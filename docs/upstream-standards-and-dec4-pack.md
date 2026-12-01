@@ -1,6 +1,6 @@
 # Upstream Standards & Dec 4 Action Pack (`agentic-web-vitals` + `IntentLock`)
 
-All measurements below were collected live on **Google Chrome `158.0.8127.38`** (`@bd978cc8489e498e709a40f55b1037e521b5a22d`) on December 1, 2026 using `/Users/adity/Projects/agentic-web-vitals` (`npm run benchmark`, 13/13 assertions passing).
+All measurements below were collected live on **Google Chrome `158.0.8127.38`** (`@bd978cc8489e498e709a40f55b1037e521b5a22d`) on December 1, 2026 using `agentic-web-vitals` (`npm run benchmark`, 13/13 assertions passing).
 
 ---
 

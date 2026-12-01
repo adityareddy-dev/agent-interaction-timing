@@ -2,6 +2,8 @@
 
 Neutral browser observability and attribution library separating **Human Web Vitals** and **Agentic Web Vitals** so engineering teams can measure and optimize both human UX and AI-agent / WebMCP flows cleanly. Built and empirically verified against **Google Chrome 158.0.8127.38** with native WebMCP (`document.modelContext`), Long Animation Frames (`LoAF`), OpenTelemetry Browser, Grafana Faro, tentative WPT tests, and a slimmed `IntentLock` (T-19 / T-25) consent guard.
 
+![agentic-web-vitals Chrome 158 live workbench](harness/results/demo_dashboard_live.png)
+
 ## Live Empirical Findings on Chrome `158.0.8127.38`
 
 Measured on December 1, 2026 (`harness/results/chrome158_empirical_report.json`) with `--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP` and official `web-vitals/attribution`:

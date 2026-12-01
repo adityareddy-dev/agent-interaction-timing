@@ -14,15 +14,15 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
 };
 
-const GAME_PATH = '/Users/adity/.gemini/antigravity/brain/b0081ff5-979d-4e24-b86e-6f6753b08016/chained_warroom_rpg.html';
+const EXTRA_GAME_PATH = process.env.EXTRA_GAME_PATH || '';
 
 export function createDemoServer() {
   return http.createServer((req, res) => {
     const urlPath = (req.url || '/').split('?')[0];
-    if (urlPath === '/game' || urlPath === '/rpg') {
-      if (!fs.existsSync(GAME_PATH)) { res.writeHead(404); res.end('Game not found'); return; }
+    if ((urlPath === '/game' || urlPath === '/rpg') && EXTRA_GAME_PATH) {
+      if (!fs.existsSync(EXTRA_GAME_PATH)) { res.writeHead(404); res.end('Not found'); return; }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      fs.createReadStream(GAME_PATH).pipe(res);
+      fs.createReadStream(EXTRA_GAME_PATH).pipe(res);
       return;
     }
     let relPath = urlPath === '/' ? 'harness/demo-app/index.html' : urlPath.replace(/^\/+/, '');
