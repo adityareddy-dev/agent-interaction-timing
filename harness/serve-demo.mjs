@@ -14,18 +14,10 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
 };
 
-const EXTRA_GAME_PATH = process.env.EXTRA_GAME_PATH || '';
-
 export function createDemoServer() {
   return http.createServer((req, res) => {
     const urlPath = (req.url || '/').split('?')[0];
-    if ((urlPath === '/game' || urlPath === '/rpg') && EXTRA_GAME_PATH) {
-      if (!fs.existsSync(EXTRA_GAME_PATH)) { res.writeHead(404); res.end('Not found'); return; }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      fs.createReadStream(EXTRA_GAME_PATH).pipe(res);
-      return;
-    }
-    let relPath = urlPath === '/' ? 'harness/demo-app/index.html' : urlPath.replace(/^\/+/, '');
+    const relPath = urlPath === '/' ? 'harness/demo-app/index.html' : urlPath.replace(/^\/+/, '');
     const absPath = path.resolve(ROOT, relPath);
     if (!absPath.startsWith(ROOT) || !fs.existsSync(absPath) || fs.statSync(absPath).isDirectory()) {
       res.writeHead(404);
@@ -42,7 +34,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const port = Number(process.env.PORT || 4158);
   const srv = createDemoServer();
   srv.listen(port, '127.0.0.1', () => {
-    console.log(`agentic-web-vitals Workbench running at http://127.0.0.1:${port}/`);
+    console.log(`agent-interaction-timing workbench running at http://127.0.0.1:${port}/`);
     console.log('Launch Chrome 158 with: --enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP');
   });
 }

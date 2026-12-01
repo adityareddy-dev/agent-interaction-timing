@@ -1,49 +1,55 @@
-# agentic-web-vitals
+# agent-interaction-timing
 
-Neutral browser observability and attribution library separating **Human Web Vitals** and **Agentic Web Vitals** so engineering teams can measure and optimize both human UX and AI-agent / WebMCP flows cleanly. Built and empirically verified against **Google Chrome 158.0.8127.38** with native WebMCP (`document.modelContext`), Long Animation Frames (`LoAF`), OpenTelemetry Browser, Grafana Faro, tentative WPT tests, and a slimmed `IntentLock` (T-19 / T-25) consent guard.
+Empirical reproduction harness, tentative Web Platform Tests (WPT), and living cross-browser/RUM compatibility matrix measuring how **Chrome `158.0.8127.38`** (`WebMCP` + `Event Timing` + `LoAF`) behaves across human, browser-automation, and WebMCP agent interactions.
 
-![agentic-web-vitals Chrome 158 live workbench](harness/results/demo_dashboard_live.png)
+![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
-## Live Empirical Findings on Chrome `158.0.8127.38`
+## Key Empirical Findings on Chrome `158.0.8127.38` (`n = 20` per variant)
 
-Measured on December 1, 2026 (`harness/results/chrome158_empirical_report.json`) with `--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP` and official `web-vitals/attribution`:
+Measured on December 1, 2026 with `--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP` (`npm run repro` -> [ontoolactivated_timing_experiment.json](harness/results/ontoolactivated_timing_experiment.json), `npm run benchmark` -> [chrome158_empirical_report.json](harness/results/chrome158_empirical_report.json)):
 
-| Control / Actor Path | `event.isTrusted` | `event.agentInvoked` | `PerformanceEventTiming` (`interactionId`) | Combined `web-vitals` INP | `LongAnimationFrame` (LoAF) | Observability Signal Provided |
-|---|---|---|---|---|---|---|
-| **A. Synthetic JS `dispatchEvent('click')`** (210 ms CPU) | `false` | `undefined` | 0 entries | Unchanged | Standard click frame | Filtered cleanly by Event Timing. |
-| **B1. Human click** (55 ms CPU) | `true` | `undefined` | `interactionId: 5744` (`56 ms`) | `56 ms` (`good`) | None (sub-blocking) | Attributed cleanly to `actor.type = human`. |
-| **B2. Browser Agent / CDP `Input.dispatchMouseEvent`** (210 ms CPU) | `true` | `undefined` | `interactionId: 5751` (`208 ms`) | Mixed (`208 ms`) | Standard click frame | Separated into `actor.type = agent.automation` so teams can track human UX and browser-agent latency independently. |
-| **C. Imperative WebMCP (`document.modelContext.executeTool`)** (240 ms CPU) | N/A | N/A | **0 entries** | Not captured in INP | **`241 ms` (`191 ms` blocking), `invoker: "ToolExecuteCallback"`** | Captured cleanly via LoAF (`actor.type = agent.webmcp.imperative`) so teams can optimize WebMCP tool responsiveness. |
-| **D. Declarative WebMCP (`<form toolname toolautosubmit>`)** (195 ms CPU) | `true` | **`true`** (`SubmitEvent`) | **0 entries** | Not captured in INP | **`197 ms` (`147 ms` blocking), `invoker: "FORM#promo-form.onsubmit"`** | Captured via `SubmitEvent.agentInvoked` + LoAF (`actor.type = agent.webmcp.declarative`). Note: `ontoolactivated` fires after synchronous execution returns in Chrome 158. |
-| **E. `IntentLock` T-25 Guard** (`checkout.submitOrder` + `apply_promo` schema check) | N/A | N/A | N/A | N/A | N/A | Verifies browser-owned local policy and SHA-256 schema-drift checks (`spoofBlocked: true`, `rugPullBlocked: true`) with structured OTel `browser.agent.consent.decision` events. |
+| Path (`Chrome 158.0.8127.38`) | `EventTiming` (`interactionId > 0`) | `LoAF` Script Invoker | `ontoolactivated` Timing (`n = 20` median) | Observation Summary |
+|---|---|---|---|---|
+| **Synthetic `dispatchEvent('click')`** (`210 ms`) | 0 entries | `BUTTON#btn-slow-promo.onclick` | N/A | `isTrusted = false`, excluded by Event Timing (matches spec). |
+| **Unattributed trusted click** (`55 ms`) | 1 entry (`64 ms`) | Sub-blocking | N/A | Labeled `actor = unknown` by default (never assumed human). |
+| **CDP `Input.dispatchMouseEvent`** (`210 ms`) | 1 entry (`216 ms`) | Standard click handler | N/A | `isTrusted = true`, enters `web-vitals` INP by design (matches spec). |
+| **Imperative `executeTool()` sync** (`200 ms`) | **0 entries** (0/20) | `ToolExecuteCallback` (`200.2 ms` dur, `150.2 ms` blk) | **`200.1 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | Invisible to Event Timing/INP, captured in LoAF, `ontoolactivated` fires after sync return. |
+| **Imperative `executeTool()` async** (`100 ms await` + `100 ms` CPU) | **0 entries** (0/20) | **`TimerHandler:setTimeout`** (`100.2 ms` dur, `50.1 ms` blk) | **`0.1 ms` from invoke** (`0.0 ms` after sync yield, `-201.1 ms` before resolve) | **Async continuation loses `"ToolExecuteCallback"` in LoAF**, leaving no browser-established WebMCP link. |
+| **Declarative `<form toolautosubmit>` sync** (`195 ms`) | **0 entries** (0/20) | `FORM#decl-form.onsubmit` (`195.3 ms` dur, `145.3 ms` blk) | **`195.2 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | `SubmitEvent.agentInvoked === true` (20/20), but LoAF entry carries no agent marker. |
 
-### Key Chrome 158 Timing Discovery
-During live testing on Chrome `158.0.8127.38`, `document.modelContext.ontoolactivated` fired **after** synchronous tool execution returned (for example, `196 ms` after the LoAF `startTime` on declarative `<form toolautosubmit>`). Any runtime correlating `ontoolactivated` with LoAF must look backward across the tool's blocking window rather than assuming `ontoolactivated` precedes execution.
+Read the full breakdown of observed behavior, spec anchors, and open questions in [docs/chrome158-observations.md](docs/chrome158-observations.md), and see the dated cross-browser and RUM SDK tables in [docs/compatibility-matrix.md](docs/compatibility-matrix.md).
 
-## Quick Start
+## Canonical 4-Value Actor Model
+
+Because CDP clicks set `isTrusted === true` and enter Event Timing, client-side instrumentation cannot prove a click came from a person without a browser-established signal. The reference instrumentation uses four canonical actor values with **`unknown` as the strict default**:
+
+- `human` (only when explicitly established by a native browser signal or controlled test harness)
+- `agent` (native WebMCP `ToolExecuteCallback` or `SubmitEvent.agentInvoked === true`)
+- `automation` (explicit automation/CDP correlation marker)
+- `unknown` (strict default for all unattributed Event Timing and LoAF entries)
+
+Every summary also reports `attributionCoverage` (`attributed`, `unknown`, `coveragePct`) so dashboards never hide unattributed traffic.
+
+## Quick Start & Reproducibility
+
+Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at the default macOS path):
 
 ```bash
 npm install
-npm test          # 9 unit tests (agent-vitals attribution + 5 IntentLock T-25 attack tests)
-npm run benchmark # Launches local Chrome 158, runs Controls A-E, verifies 13 live assertions
-npm run demo      # Serves interactive split-screen dashboard at http://127.0.0.1:4158/
-```
-
-Launch Chrome 158 against the interactive demo with WebMCP enabled:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --enable-features=WebMCPTesting \
-  --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP \
-  http://127.0.0.1:4158/
+npm test          # 10 unit tests (4-value unknown-default actor model + coverage + experimental consent checks)
+npm run test:wpt  # Runs all 3 tentative WPT HTML files live in Chrome 158 (6/6 subtests)
+npm run repro     # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
+npm run benchmark # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
+npm run demo      # Serves interactive workbench at http://127.0.0.1:4158/
 ```
 
 ## Repository Layout
 
-- `packages/agentic-web-vitals/src/index.mjs` - Zero-dependency runtime instrumentation separating human INP from automation INP and imperative/declarative WebMCP LoAF stalls, emitting OpenTelemetry Browser records.
-- `packages/agentic-web-vitals/src/faro-adapter.mjs` - Grafana Faro adapter pushing separated `human_inp_ms`, `agent_automation_inp_ms`, `agent_webmcp_loaf_ms`, and `intentlock.consent_violation` events.
-- `packages/intent-lock/src/index.mjs` - Slimmed browser-owned `IntentLock` policy engine with canonical SHA-256 schema hashing, single-use consequential consent, and post-grant rug-pull invalidation.
-- `packages/intent-lock/extension/` - Unpacked Manifest V3 Chrome extension hooking `document.modelContext.executeTool`.
+- `docs/compatibility-matrix.md` - Living two-table matrix (Table A: Browser Behavior, Table B: RUM SDK Behavior). One row per PR with reproducible JSON trace.
+- `docs/chrome158-observations.md` - Observed Chrome 158 behavior, spec references, and open questions.
+- `harness/run-timing-repro.mjs` - 60-trial (`n = 20 x 3`) sync vs. async vs. declarative `ontoolactivated` and LoAF timing repro (`npm run repro`).
+- `harness/run-wpt.mjs` - Standalone Chrome 158 runner for the tentative WPT files (`npm run test:wpt`).
+- `harness/run-chrome158-benchmark.mjs` - End-to-end Chrome 158 + `web-vitals/attribution` benchmark (`npm run benchmark`).
 - `wpt/event-timing/` & `wpt/webmcp/` - Tentative W3C Web Platform Tests (`testharness.js`).
-- `harness/` - Live Chrome 158 CDP benchmark runner, interactive demo app, and verified results (`harness/results/chrome158_empirical_report.json`, `harness/results/demo_dashboard_live.png`).
-- `docs/upstream-standards-and-dec4-pack.md` - Ready-to-file WICG issue draft, OTel Browser semantic convention proposal, WebMCP `#356` / `T-19` & `T-25` proposal, and Dec 4 Michal Mocny call bridge.
+- `packages/agent-interaction-timing/` - Reference observer (`human`, `agent`, `automation`, `unknown`) and Grafana Faro adapter.
+- `packages/intent-lock/` - Separate experimental extension policy prototype (held out of core timing scope).

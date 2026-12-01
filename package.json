@@ -1,12 +1,14 @@
 {
-  "name": "agentic-web-vitals",
-  "version": "0.1.0",
+  "name": "agent-interaction-timing",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Empirical Chrome 158 WebMCP + Event Timing + LoAF attribution library, OpenTelemetry Browser plugin, Grafana Faro adapter, WPT suite, and slimmed IntentLock (T-19/T-25) consent guard.",
+  "description": "Empirical Chrome 158 WebMCP, Event Timing, and Long Animation Frame (LoAF) reproduction harness, tentative WPT suite, and living cross-browser/RUM compatibility matrix.",
   "license": "Apache-2.0",
   "author": "Aditya Reddy",
   "scripts": {
-    "test": "node --test packages/agentic-web-vitals/test/*.test.mjs packages/intent-lock/test/*.test.mjs",
+    "test": "node --test packages/agent-interaction-timing/test/*.test.mjs packages/intent-lock/test/*.test.mjs",
+    "test:wpt": "node harness/run-wpt.mjs",
+    "repro": "node harness/run-timing-repro.mjs",
     "benchmark": "node harness/run-chrome158-benchmark.mjs",
     "demo": "node harness/serve-demo.mjs"
   },

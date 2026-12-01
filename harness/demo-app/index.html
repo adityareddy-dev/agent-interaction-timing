@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>agentic-web-vitals — Browser Performance &amp; Consent Workbench</title>
+<title>agent-interaction-timing - Chrome 158 Repro Workbench</title>
 <style>
   :root {
     --bg: #09090b;
@@ -396,7 +396,7 @@
   <header class="topbar">
     <div class="brand-group">
       <div class="logo-mark">awv</div>
-      <span class="brand-name">agentic-web-vitals</span>
+      <span class="brand-name">agent-interaction-timing</span>
       <span class="slash">/</span>
       <div class="env-meta">
         <span id="env-browser">Chrome</span>
@@ -614,8 +614,8 @@
 
 <script type="module">
   import { onINP } from '/node_modules/web-vitals/dist/web-vitals.attribution.js';
-  import { AgentVitalsInstrumentation, ACTOR_TYPES } from '/packages/agentic-web-vitals/src/index.mjs';
-  import { attachFaroAdapter } from '/packages/agentic-web-vitals/src/faro-adapter.mjs';
+  import { AgentInteractionTiming, ACTOR_TYPES, ACTOR_DETAILS } from '/packages/agent-interaction-timing/src/index.mjs';
+  import { attachFaroAdapter } from '/packages/agent-interaction-timing/src/faro-adapter.mjs';
   import { IntentLockPolicyEngine, ACTION_CLASSES } from '/packages/intent-lock/src/index.mjs';
 
   function burnCpu(ms) {
@@ -715,32 +715,34 @@
     refreshUI();
   }, { reportAllChanges: true });
 
-  // Start Agent-Originated Vitals instrumentation + Grafana Faro sink
-  const vitals = new AgentVitalsInstrumentation({
+  // Start agent-interaction-timing instrumentation + Grafana Faro sink
+  const vitals = new AgentInteractionTiming({
     onRecord: (rec) => {
       window.__DEMO_STATE__.otelRecords.push(rec);
       const a = rec.attributes;
       const nowPerf = Math.round(performance.now());
       if (rec.name === 'browser.web_vital.interaction' && a['browser.event.name'] === 'click') {
         const dur = a['browser.web_vital.value'] || 0;
-        const isAuto = a['browser.web_vital.actor.type'] === ACTOR_TYPES.AGENT_AUTOMATION;
+        const actor = a['browser.interaction.actor'] || ACTOR_TYPES.UNKNOWN;
+        const isAuto = actor === ACTOR_TYPES.AUTOMATION;
+        const isHuman = actor === ACTOR_TYPES.HUMAN;
         const shortTgt = String(a['browser.web_vital.attribution.interaction_target'] || 'click').replace(/^[A-Z]+#/, '#');
         pushTimelineItem({
           track: 'et',
           startMs: Math.max(0, nowPerf - dur),
           durationMs: dur,
-          label: isAuto ? `CDP · ${dur}ms` : `Human · ${dur}ms`,
-          fullLabel: `${shortTgt} · ${dur}ms (${isAuto ? 'CDP / automation' : 'human'})`,
+          label: isAuto ? `Automation · ${dur}ms` : (isHuman ? `Human · ${dur}ms` : `Unknown · ${dur}ms`),
+          fullLabel: `${shortTgt} · ${dur}ms (actor=${actor})`,
           kind: isAuto ? 'cdp' : 'human',
           record: rec,
         });
       } else if (rec.name === 'browser.agent.tool_frame') {
         const dur = a['browser.web_vital.value'] || 0;
-        const blk = a['browser.web_vital.loaf.blocking_duration'] || 0;
+        const blk = a['browser.agent.loaf.blocking_duration'] || 0;
         const startMs = Math.max(0, nowPerf - dur);
         const rawInv = String(a['browser.agent.script.invoker'] || 'LoAF');
         const shortInv = rawInv.includes('ToolExecuteCallback') ? 'ToolExecute' : rawInv.replace(/^FORM#[^.]+\./, 'form.');
-        const isDecl = a['browser.web_vital.actor.type'] === ACTOR_TYPES.AGENT_WEBMCP_DECLARATIVE;
+        const isDecl = a['browser.interaction.actor.detail'] === ACTOR_DETAILS.WEBMCP_DECLARATIVE;
         pushTimelineItem({
           track: 'loaf',
           startMs,
@@ -1120,9 +1122,10 @@
     rawTag.textContent = rawMax > 500 ? 'POOR' : (rawMax > 200 ? 'NEEDS WORK' : 'GOOD');
     rawTag.className = `m-tag ${rawMax > 500 ? 'tag-bad' : (rawMax > 200 ? 'tag-warn' : 'tag-good')}`;
 
-    // Metric Cell 2: Attributed Human INP
-    document.getElementById('kpi-human-inp').textContent = `${sum.humanMaxInpMs} ms`;
-    document.getElementById('pin-human-inp').style.left = `${cwvPosPct(sum.humanMaxInpMs)}%`;
+    // Metric Cell 2: Controlled Human / Unattributed INP
+    const nonAutoInp = sum.humanMaxInpMs || sum.unknownMaxInpMs;
+    document.getElementById('kpi-human-inp').textContent = `${nonAutoInp} ms`;
+    document.getElementById('pin-human-inp').style.left = `${cwvPosPct(nonAutoInp)}%`;
 
     // Metric Cell 3: Agent WebMCP LoAF Blocking
     const maxLoaf = Math.round(sum.agentWebMcpMaxLoafMs);
@@ -1130,7 +1133,7 @@
     document.getElementById('tag-agent-loaf').textContent = `${sum.agentWebMcpLoafCount} FRAMES`;
     const maxBlk = Math.max(0, maxLoaf - 50);
     document.getElementById('kpi-agent-sub').textContent = maxLoaf
-      ? `${maxBlk} ms blocking · Auto INP ${sum.agentAutomationMaxInpMs} ms`
+      ? `${maxBlk} ms blocking · Auto INP ${sum.automationMaxInpMs} ms · ${sum.attributionCoverage.coveragePct}% attr`
       : 'ToolExecuteCallback + declarative form';
     if (maxLoaf > 0) {
       document.getElementById('bar-loaf-head').style.width = `${Math.min(100, (50 / maxLoaf) * 100)}%`;
@@ -1154,14 +1157,16 @@
     document.getElementById('trk-mc-sub').textContent = `${sum.agentWebMcpLoafCount} tool calls traced`;
     document.getElementById('trk-lock-sub').textContent = `${blocks} blocked · ${allows} allowed`;
 
-    // Live plain-English executive takeaway (neutral dual-stream framing)
+    // Live plain-English executive takeaway (neutral observed-behavior framing)
     const parts = [];
-    if (sum.humanMaxInpMs > 0) parts.push(`Human INP: ${sum.humanMaxInpMs} ms`);
-    if (sum.agentAutomationMaxInpMs > 0) {
-      parts.push(`Agent click latency: ${sum.agentAutomationMaxInpMs} ms (separated from human INP)`);
+    if (nonAutoInp > 0) parts.push(`Controlled click INP: ${nonAutoInp} ms`);
+    if (sum.automationMaxInpMs > 0) {
+      parts.push(`Correlated CDP click: ${sum.automationMaxInpMs} ms`);
     }
-    if (maxLoaf > 0) parts.push(`WebMCP tool latency: ${maxLoaf} ms (measured via LoAF)`);
-    if (blocks > 0) parts.push(`IntentLock policy: ${blocks} guarded / ${allows} allowed`);
+    if (maxLoaf > 0) parts.push(`WebMCP LoAF: ${maxLoaf} ms (0 Event Timing entries)`);
+    if (sum.attributionCoverage.total > 0) {
+      parts.push(`Attribution coverage: ${sum.attributionCoverage.coveragePct}% (${sum.attributionCoverage.unknown} unknown)`);
+    }
     if (parts.length) {
       document.getElementById('takeaway-text').textContent = parts.join(' · ') + '.';
     }

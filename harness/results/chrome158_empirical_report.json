@@ -1,5 +1,5 @@
 {
-  "measuredAtUtc": "2026-12-01T18:27:33.070Z",
+  "measuredAtUtc": "2026-12-01T21:38:46.367Z",
   "browser": {
     "protocolVersion": "1.3",
     "product": "Chrome/158.0.8127.38",
@@ -32,25 +32,25 @@
       "eventTimingWithId": [
         {
           "name": "pointerup",
-          "startTime": 1643,
-          "duration": 56,
-          "interactionId": 339,
+          "startTime": 1648,
+          "duration": 64,
+          "interactionId": 7636,
           "targetId": null
         },
         {
           "name": "click",
-          "startTime": 1643,
-          "duration": 56,
-          "interactionId": 339,
+          "startTime": 1648,
+          "duration": 64,
+          "interactionId": 7636,
           "targetId": "btn-human"
         }
       ],
       "rawInps": [
         {
-          "value": 56,
+          "value": 64,
           "rating": "good",
           "target": "#btn-human",
-          "interactionId": 339
+          "interactionId": 7636
         }
       ]
     },
@@ -58,45 +58,45 @@
       "eventTimingWithId": [
         {
           "name": "pointerup",
-          "startTime": 1643,
-          "duration": 56,
-          "interactionId": 339,
+          "startTime": 1648,
+          "duration": 64,
+          "interactionId": 7636,
           "targetId": null
         },
         {
           "name": "click",
-          "startTime": 1643,
-          "duration": 56,
-          "interactionId": 339,
+          "startTime": 1648,
+          "duration": 64,
+          "interactionId": 7636,
           "targetId": "btn-human"
         },
         {
           "name": "pointerup",
-          "startTime": 2152,
+          "startTime": 2160,
           "duration": 216,
-          "interactionId": 346,
+          "interactionId": 7643,
           "targetId": null
         },
         {
           "name": "click",
-          "startTime": 2152,
+          "startTime": 2160,
           "duration": 216,
-          "interactionId": 346,
+          "interactionId": 7643,
           "targetId": "btn-slow-promo"
         }
       ],
       "rawInps": [
         {
-          "value": 56,
+          "value": 64,
           "rating": "good",
           "target": "#btn-human",
-          "interactionId": 339
+          "interactionId": 7636
         },
         {
           "value": 216,
           "rating": "needs-improvement",
           "target": "#btn-slow-promo",
-          "interactionId": 346
+          "interactionId": 7643
         }
       ]
     },
@@ -105,7 +105,7 @@
       "newEventTimingWithId": [],
       "newLoafs": [
         {
-          "startTime": 3068,
+          "startTime": 3077,
           "duration": 241,
           "blockingDuration": 191,
           "scripts": [
@@ -124,7 +124,7 @@
       "newEventTimingWithId": [],
       "newLoafs": [
         {
-          "startTime": 3811,
+          "startTime": 3822,
           "duration": 196,
           "blockingDuration": 146,
           "scripts": [
@@ -153,25 +153,39 @@
   },
   "otelSummary": {
     "totalRecords": 11,
-    "humanInpCount": 3,
-    "humanMaxInpMs": 56,
-    "agentAutomationInpCount": 3,
-    "agentAutomationMaxInpMs": 216,
+    "humanInpCount": 0,
+    "humanMaxInpMs": 0,
+    "unknownInpCount": 3,
+    "unknownMaxInpMs": 64,
+    "automationInpCount": 3,
+    "automationMaxInpMs": 216,
     "agentWebMcpLoafCount": 2,
-    "agentWebMcpMaxLoafMs": 240.6
+    "agentWebMcpMaxLoafMs": 240.6,
+    "attributionCoverage": {
+      "total": 11,
+      "attributed": 5,
+      "unknown": 6,
+      "coveragePct": 45.5,
+      "byActor": {
+        "human": 0,
+        "agent": 2,
+        "automation": 3,
+        "unknown": 6
+      }
+    }
   },
   "rawWebVitalsInps": [
     {
-      "value": 56,
+      "value": 64,
       "rating": "good",
       "target": "#btn-human",
-      "interactionId": 339
+      "interactionId": 7636
     },
     {
       "value": 216,
       "rating": "needs-improvement",
       "target": "#btn-slow-promo",
-      "interactionId": 346
+      "interactionId": 7643
     }
   ],
   "faroCallsCount": 10,

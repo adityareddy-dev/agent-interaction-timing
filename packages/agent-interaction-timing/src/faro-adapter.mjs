@@ -1,8 +1,10 @@
 /**
- * Grafana Faro Adapter for Agent-Originated Vitals & IntentLock
+ * Grafana Faro Adapter for agent-interaction-timing
  *
- * Routes separated human vs. agent INP measurements and IntentLock T-25
- * security events directly into Grafana Faro (`@grafana/faro-web-sdk`).
+ * Routes interaction measurements by canonical actor (`human`, `agent`,
+ * `automation`, `unknown`) into Grafana Faro (`@grafana/faro-web-sdk`).
+ * Unattributed Event Timing entries stay `unknown_inp_ms` instead of being
+ * assumed human.
  */
 
 import { ACTOR_TYPES } from './index.mjs';
@@ -30,15 +32,14 @@ export function attachFaroAdapter(instrumentation, faroApi) {
     const val = attrs['browser.web_vital.value'];
     if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return;
 
-    const actor = attrs['browser.web_vital.actor.type'] || ACTOR_TYPES.HUMAN;
-    let metricKey = 'human_inp_ms';
-    if (actor === ACTOR_TYPES.AGENT_AUTOMATION) metricKey = 'agent_automation_inp_ms';
-    else if (actor === ACTOR_TYPES.AGENT_WEBMCP_IMPERATIVE || actor === ACTOR_TYPES.AGENT_WEBMCP_DECLARATIVE) {
-      metricKey = 'agent_webmcp_loaf_ms';
-    }
+    const actor = attrs['browser.interaction.actor'] || ACTOR_TYPES.UNKNOWN;
+    let metricKey = 'unknown_inp_ms';
+    if (actor === ACTOR_TYPES.HUMAN) metricKey = 'human_inp_ms';
+    else if (actor === ACTOR_TYPES.AUTOMATION) metricKey = 'automation_inp_ms';
+    else if (actor === ACTOR_TYPES.AGENT) metricKey = 'agent_webmcp_loaf_ms';
 
     faroApi.pushMeasurement({
-      type: 'agent_vitals',
+      type: 'agent_interaction_timing',
       values: { [metricKey]: val },
     }, { skipDedupe: true });
   };

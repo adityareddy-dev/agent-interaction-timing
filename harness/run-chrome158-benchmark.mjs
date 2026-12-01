@@ -116,7 +116,8 @@ try {
     rawInps: window.__DEMO_STATE__.rawInps
   })`));
 
-  // --- CONTROL B1: Fast Human Click (55 ms) ---
+  // --- CONTROL B1: Fast Unattributed / Controlled Click (55 ms) ---
+  // Left unattributed on purpose to verify default `actor = unknown` behavior!
   await cdpClickSelector('#btn-human');
   await new Promise(r => setTimeout(r, 450));
   const snapB1 = JSON.parse(await evalJSON(`JSON.stringify({
@@ -190,8 +191,9 @@ try {
   assert.equal(controlEOut.spoofBlocked, true, 'IntentLock must block T-25 spoofed readOnlyHint on checkout.submitOrder');
   assert.equal(controlEOut.okPromoAllowed, true, 'IntentLock must allow initial benign promo');
   assert.equal(controlEOut.rugPullBlocked, true, 'IntentLock must block post-grant schema rug-pull');
-  assert.ok(finalSummary.summary.agentWebMcpLoafCount >= 2, 'AgentVitalsInstrumentation must attribute both imperative and declarative WebMCP LoAFs');
-  assert.ok(finalSummary.summary.humanMaxInpMs < finalSummary.summary.agentAutomationMaxInpMs, 'Human INP must remain cleanly separated below slow CDP agent INP');
+  assert.ok(finalSummary.summary.agentWebMcpLoafCount >= 2, 'AgentInteractionTiming must attribute both imperative and declarative WebMCP LoAFs');
+  assert.ok(finalSummary.summary.unknownInpCount >= 1, 'Unattributed trusted click must remain labeled actor=unknown by default');
+  assert.ok(finalSummary.summary.unknownMaxInpMs < finalSummary.summary.automationMaxInpMs, 'Fast click must stay separated below correlated slow CDP click');
 
   const report = {
     measuredAtUtc: new Date().toISOString(),

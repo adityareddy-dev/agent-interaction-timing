@@ -1,33 +1,48 @@
 /**
- * Agent-Originated Vitals — Browser Instrumentation & OpenTelemetry Attribution
+ * agent-interaction-timing - Browser Interaction & WebMCP Timing Reference Instrumentation
  *
  * Empirically grounded in Google Chrome 158 (WebMCP + Event Timing + LoAF):
- * - Separates human INP from browser-agent / CDP automation clicks.
- * - Captures imperative WebMCP stalls via LoAF (`invoker === "ToolExecuteCallback"`)
+ * - Uses a 4-value canonical actor enum (`human`, `agent`, `automation`, `unknown`)
+ *   with `unknown` as the strict default. Unattributed trusted events (`isTrusted === true`)
+ *   are never assumed to be human because CDP input also sets `isTrusted === true`.
+ * - Attributes imperative WebMCP stalls via LoAF (`invoker === "ToolExecuteCallback"`)
  *   and `document.modelContext.ontoolactivated`.
- * - Captures declarative WebMCP form stalls via `SubmitEvent.agentInvoked` + LoAF.
- * - Emits structured OpenTelemetry Browser records aligned with
- *   semantic-conventions-client-side#35 and opentelemetry-browser#486.
+ * - Attributes declarative WebMCP form stalls via `SubmitEvent.agentInvoked` + LoAF.
+ * - Reports explicit attribution coverage (`getAttributionCoverage()`) alongside metrics.
  */
 
 export const ACTOR_TYPES = Object.freeze({
   HUMAN: 'human',
-  AGENT_WEBMCP_IMPERATIVE: 'agent.webmcp.imperative',
-  AGENT_WEBMCP_DECLARATIVE: 'agent.webmcp.declarative',
-  AGENT_AUTOMATION: 'agent.automation',
-  SYNTHETIC: 'synthetic',
+  AGENT: 'agent',
+  AUTOMATION: 'automation',
+  UNKNOWN: 'unknown',
+});
+
+export const ACTOR_DETAILS = Object.freeze({
+  WEBMCP_IMPERATIVE: 'webmcp.imperative',
+  WEBMCP_DECLARATIVE: 'webmcp.declarative',
+  CDP_AUTOMATION: 'cdp.automation',
+  CONTROLLED_HUMAN: 'controlled.human',
+  UNATTRIBUTED: 'unattributed',
 });
 
 export function classifyLoafScript(script, activeToolWindow = null) {
-  if (!script) return { actorType: ACTOR_TYPES.HUMAN, reason: 'no-script' };
+  if (!script) {
+    return {
+      actorType: ACTOR_TYPES.UNKNOWN,
+      actorDetail: ACTOR_DETAILS.UNATTRIBUTED,
+      reason: 'no-script',
+    };
+  }
   const invoker = String(script.invoker || '');
   const invokerType = String(script.invokerType || '');
 
-  // Verified live on Chrome 158.0.8127.38:
+  // Observed on Chrome 158.0.8127.38:
   // document.modelContext.executeTool() emits LoAF script invoker === "ToolExecuteCallback"
   if (invoker === 'ToolExecuteCallback' || invoker.includes('ToolExecuteCallback')) {
     return {
-      actorType: ACTOR_TYPES.AGENT_WEBMCP_IMPERATIVE,
+      actorType: ACTOR_TYPES.AGENT,
+      actorDetail: ACTOR_DETAILS.WEBMCP_IMPERATIVE,
       reason: 'loaf-tool-execute-callback',
       toolName: activeToolWindow?.toolName || null,
       invoker,
@@ -35,7 +50,7 @@ export function classifyLoafScript(script, activeToolWindow = null) {
     };
   }
 
-  // Verified live on Chrome 158.0.8127.38:
+  // Observed on Chrome 158.0.8127.38:
   // Declarative <form toolname toolautosubmit> emits FORM#...onsubmit in LoAF
   // paired with SubmitEvent.agentInvoked === true and ontoolactivated.
   if (
@@ -44,7 +59,8 @@ export function classifyLoafScript(script, activeToolWindow = null) {
     invoker.toLowerCase().includes('.onsubmit')
   ) {
     return {
-      actorType: ACTOR_TYPES.AGENT_WEBMCP_DECLARATIVE,
+      actorType: ACTOR_TYPES.AGENT,
+      actorDetail: ACTOR_DETAILS.WEBMCP_DECLARATIVE,
       reason: 'declarative-submit-agent-invoked',
       toolName: activeToolWindow.toolName || null,
       invoker,
@@ -52,7 +68,13 @@ export function classifyLoafScript(script, activeToolWindow = null) {
     };
   }
 
-  return { actorType: ACTOR_TYPES.HUMAN, reason: 'standard-script', invoker, invokerType };
+  return {
+    actorType: ACTOR_TYPES.UNKNOWN,
+    actorDetail: ACTOR_DETAILS.UNATTRIBUTED,
+    reason: 'unattributed-script',
+    invoker,
+    invokerType,
+  };
 }
 
 export function overlapsWindow(startTime, duration, windows, toleranceMs = 30) {
@@ -69,7 +91,8 @@ export function overlapsWindow(startTime, duration, windows, toleranceMs = 30) {
 
 export function buildOtelRecord({
   eventName,
-  actorType,
+  actorType = ACTOR_TYPES.UNKNOWN,
+  actorDetail = ACTOR_DETAILS.UNATTRIBUTED,
   metricName,
   valueMs,
   blockingDurationMs = null,
@@ -78,26 +101,24 @@ export function buildOtelRecord({
   toolName = null,
   invoker = null,
   sourceURL = null,
-  provenanceMode = 'native-browser-signal',
+  provenanceMode = 'unattributed',
   extraAttributes = {},
 }) {
-  const isAgent = actorType !== ACTOR_TYPES.HUMAN && actorType !== ACTOR_TYPES.SYNTHETIC;
   const attributes = {
     'browser.web_vital.name': metricName,
     'browser.web_vital.value': Math.round(valueMs * 100) / 100,
-    'browser.web_vital.actor.type': actorType,
-    'browser.web_vital.actor.provenance': provenanceMode,
-    'user_agent.synthetic.type': isAgent ? 'agent' : (actorType === ACTOR_TYPES.SYNTHETIC ? 'test' : undefined),
+    'browser.interaction.actor': actorType,
+    'browser.interaction.actor.detail': actorDetail,
+    'browser.interaction.actor.provenance': provenanceMode,
     'browser.web_vital.interaction_id': interactionId || undefined,
     'browser.web_vital.attribution.interaction_target': targetSelector || undefined,
-    'browser.web_vital.loaf.blocking_duration': blockingDurationMs !== null ? Math.round(blockingDurationMs) : undefined,
+    'browser.agent.loaf.blocking_duration': blockingDurationMs !== null ? Math.round(blockingDurationMs) : undefined,
     'browser.agent.tool.name': toolName || undefined,
     'browser.agent.script.invoker': invoker || undefined,
     'browser.agent.script.source_url': sourceURL || undefined,
     ...extraAttributes,
   };
 
-  // Strip undefined attributes for clean OTLP export
   for (const k of Object.keys(attributes)) {
     if (attributes[k] === undefined) delete attributes[k];
   }
@@ -109,13 +130,14 @@ export function buildOtelRecord({
   };
 }
 
-export class AgentVitalsInstrumentation {
+export class AgentInteractionTiming {
   constructor(options = {}) {
     this.onRecord = options.onRecord || (() => {});
     this.durationThreshold = options.durationThreshold ?? 16;
     this.records = [];
     this.toolWindows = [];
     this.automationWindows = [];
+    this.humanWindows = [];
     this.seenLoafKeys = new Set();
     this.observers = [];
     this.started = false;
@@ -131,11 +153,10 @@ export class AgentVitalsInstrumentation {
   }
 
   /**
-   * Explicit correlation boundary for browser automation / CDP agents.
-   * Explicitly labeled `correlation-marker` (not cryptographic provenance) until
-   * browsers expose native PerformanceEventTiming.agentInvoked.
+   * Explicit correlation boundary for browser automation / CDP turns.
+   * Labeled `correlation-marker` until browsers expose native origination.
    */
-  beginAutomationTurn(turnId = `turn-${Date.now()}`, agentLabel = 'automation') {
+  beginAutomationTurn(turnId = `turn-${Date.now()}`, agentLabel = 'cdp') {
     const win = {
       turnId,
       agentLabel,
@@ -144,7 +165,7 @@ export class AgentVitalsInstrumentation {
     };
     this.automationWindows.push(win);
     if (typeof performance !== 'undefined' && performance.mark) {
-      performance.mark(`agent:${turnId}:begin`);
+      performance.mark(`automation:${turnId}:begin`);
     }
     return win;
   }
@@ -154,18 +175,39 @@ export class AgentVitalsInstrumentation {
     if (win) {
       win.endTime = typeof performance !== 'undefined' ? performance.now() : win.startTime;
       if (typeof performance !== 'undefined' && performance.mark) {
-        performance.mark(`agent:${turnId}:end`);
+        performance.mark(`automation:${turnId}:end`);
       }
+    }
+    return win;
+  }
+
+  /**
+   * Explicit controlled-benchmark marker for verified human test turns.
+   * Production integrations should leave unattributed clicks as `unknown`.
+   */
+  beginHumanTurn(turnId = `human-${Date.now()}`) {
+    const win = {
+      turnId,
+      startTime: typeof performance !== 'undefined' ? performance.now() : 0,
+      endTime: null,
+    };
+    this.humanWindows.push(win);
+    return win;
+  }
+
+  endHumanTurn(turnId) {
+    const win = [...this.humanWindows].reverse().find(w => w.turnId === turnId && w.endTime === null);
+    if (win) {
+      win.endTime = typeof performance !== 'undefined' ? performance.now() : win.startTime;
     }
     return win;
   }
 
   recordToolActivation(toolName, mode = 'imperative', startTime = null) {
     const now = startTime ?? (typeof performance !== 'undefined' ? performance.now() : 0);
-    // Verified live on Chrome 158: document.modelContext.ontoolactivated fires
-    // AFTER synchronous tool execution completes, so the tool's LoAF startTime
-    // precedes ontoolactivated by the tool's blocking duration. Preserve an
-    // existing declarative SubmitEvent.agentInvoked window for the same tool.
+    // Observed on Chrome 158: document.modelContext.ontoolactivated fires
+    // after synchronous tool execution returns, so the tool LoAF startTime
+    // precedes ontoolactivated by the synchronous execution duration.
     if (mode === 'imperative') {
       const recentDecl = [...this.toolWindows]
         .reverse()
@@ -185,31 +227,56 @@ export class AgentVitalsInstrumentation {
     return win;
   }
 
+  _resolveEventTimingActor(startTime, duration) {
+    const autoWin = overlapsWindow(startTime, duration, this.automationWindows, 50);
+    if (autoWin) {
+      return {
+        actorType: ACTOR_TYPES.AUTOMATION,
+        actorDetail: ACTOR_DETAILS.CDP_AUTOMATION,
+        provenanceMode: 'correlation-marker',
+        turnId: autoWin.turnId,
+      };
+    }
+    const humanWin = overlapsWindow(startTime, duration, this.humanWindows, 50);
+    if (humanWin) {
+      return {
+        actorType: ACTOR_TYPES.HUMAN,
+        actorDetail: ACTOR_DETAILS.CONTROLLED_HUMAN,
+        provenanceMode: 'controlled-harness',
+        turnId: humanWin.turnId,
+      };
+    }
+    return {
+      actorType: ACTOR_TYPES.UNKNOWN,
+      actorDetail: ACTOR_DETAILS.UNATTRIBUTED,
+      provenanceMode: 'unattributed',
+      turnId: undefined,
+    };
+  }
+
   processEventTimingEntry(entry) {
     const startTime = entry.startTime ?? 0;
     const duration = entry.duration ?? 0;
     const interactionId = entry.interactionId ?? 0;
     if (interactionId === 0) return null;
 
-    const autoWin = overlapsWindow(startTime, duration, this.automationWindows, 50);
-    const actorType = autoWin ? ACTOR_TYPES.AGENT_AUTOMATION : ACTOR_TYPES.HUMAN;
-    const provenanceMode = autoWin ? 'correlation-marker' : 'native-event-timing';
-
+    const resolved = this._resolveEventTimingActor(startTime, duration);
     const target = entry.target
       ? `${entry.target.tagName || ''}${entry.target.id ? '#' + entry.target.id : ''}`
       : null;
 
     return this.emit(buildOtelRecord({
       eventName: 'browser.web_vital.interaction',
-      actorType,
+      actorType: resolved.actorType,
+      actorDetail: resolved.actorDetail,
       metricName: 'INP',
       valueMs: duration,
       interactionId,
       targetSelector: target || null,
-      provenanceMode,
+      provenanceMode: resolved.provenanceMode,
       extraAttributes: {
         'browser.event.name': entry.name,
-        'browser.agent.turn_id': autoWin?.turnId,
+        'browser.interaction.turn_id': resolved.turnId,
       },
     }));
   }
@@ -226,13 +293,11 @@ export class AgentVitalsInstrumentation {
 
     for (const script of scripts) {
       const cls = classifyLoafScript(script, activeTool);
-      if (
-        cls.actorType === ACTOR_TYPES.AGENT_WEBMCP_IMPERATIVE ||
-        cls.actorType === ACTOR_TYPES.AGENT_WEBMCP_DECLARATIVE
-      ) {
+      if (cls.actorType === ACTOR_TYPES.AGENT) {
         return this.emit(buildOtelRecord({
           eventName: 'browser.agent.tool_frame',
           actorType: cls.actorType,
+          actorDetail: cls.actorDetail,
           metricName: 'AGENT_LOAF',
           valueMs: duration,
           blockingDurationMs: blockingDuration,
@@ -255,17 +320,17 @@ export class AgentVitalsInstrumentation {
     const first = entries[0] || {};
     const startTime = first.startTime ?? 0;
     const duration = metric.value ?? first.duration ?? 0;
-    const autoWin = overlapsWindow(startTime, duration, this.automationWindows, 50);
-    const actorType = autoWin ? ACTOR_TYPES.AGENT_AUTOMATION : ACTOR_TYPES.HUMAN;
+    const resolved = this._resolveEventTimingActor(startTime, duration);
 
     return this.emit(buildOtelRecord({
       eventName: 'browser.web_vital',
-      actorType,
+      actorType: resolved.actorType,
+      actorDetail: resolved.actorDetail,
       metricName: 'INP',
       valueMs: metric.value,
       interactionId: first.interactionId || 0,
       targetSelector: metric.attribution?.interactionTarget || null,
-      provenanceMode: autoWin ? 'correlation-marker' : 'web-vitals-onINP',
+      provenanceMode: resolved.provenanceMode === 'unattributed' ? 'web-vitals-unattributed' : resolved.provenanceMode,
       extraAttributes: {
         'browser.web_vital.rating': metric.rating,
         'browser.web_vital.attribution.input_delay': metric.attribution?.inputDelay,
@@ -279,7 +344,6 @@ export class AgentVitalsInstrumentation {
     if (this.started || typeof window === 'undefined') return this;
     this.started = true;
 
-    // 1. Native Chrome 158 WebMCP activation hook
     if (typeof document !== 'undefined' && document.modelContext) {
       const mc = document.modelContext;
       this._prevOnToolActivated = mc.ontoolactivated;
@@ -291,7 +355,8 @@ export class AgentVitalsInstrumentation {
       mc.ontoolcancel = (ev) => {
         this.emit(buildOtelRecord({
           eventName: 'browser.agent.tool_cancel',
-          actorType: ACTOR_TYPES.AGENT_WEBMCP_IMPERATIVE,
+          actorType: ACTOR_TYPES.AGENT,
+          actorDetail: ACTOR_DETAILS.WEBMCP_IMPERATIVE,
           metricName: 'AGENT_TOOL_CANCEL',
           valueMs: 0,
           toolName: ev?.toolName || 'unknown',
@@ -301,7 +366,6 @@ export class AgentVitalsInstrumentation {
       };
     }
 
-    // 2. Native Chrome 158 SubmitEvent.agentInvoked hook (Declarative WebMCP forms)
     if (typeof document !== 'undefined') {
       this._onSubmit = (ev) => {
         if (ev && ev.agentInvoked === true) {
@@ -312,7 +376,6 @@ export class AgentVitalsInstrumentation {
       document.addEventListener('submit', this._onSubmit, true);
     }
 
-    // 3. PerformanceObserver for Event Timing + Long Animation Frames
     if (typeof PerformanceObserver !== 'undefined') {
       const supported = PerformanceObserver.supportedEntryTypes || [];
       if (supported.includes('event')) {
@@ -331,7 +394,6 @@ export class AgentVitalsInstrumentation {
       }
     }
 
-    // 4. Optional official web-vitals/attribution onINP integration
     if (typeof onINP === 'function') {
       onINP((metric) => this.processInPMetric(metric), { reportAllChanges: true });
     }
@@ -339,25 +401,50 @@ export class AgentVitalsInstrumentation {
     return this;
   }
 
+  getAttributionCoverage() {
+    const byActor = {
+      [ACTOR_TYPES.HUMAN]: 0,
+      [ACTOR_TYPES.AGENT]: 0,
+      [ACTOR_TYPES.AUTOMATION]: 0,
+      [ACTOR_TYPES.UNKNOWN]: 0,
+    };
+    for (const r of this.records) {
+      const a = r.attributes?.['browser.interaction.actor'] || ACTOR_TYPES.UNKNOWN;
+      if (a in byActor) byActor[a]++;
+      else byActor[ACTOR_TYPES.UNKNOWN]++;
+    }
+    const total = this.records.length;
+    const unknown = byActor[ACTOR_TYPES.UNKNOWN];
+    const attributed = total - unknown;
+    return {
+      total,
+      attributed,
+      unknown,
+      coveragePct: total ? Math.round((attributed / total) * 1000) / 10 : 0,
+      byActor,
+    };
+  }
+
   getSummary() {
-    const humanInps = this.records.filter(
-      r => r.attributes['browser.web_vital.name'] === 'INP' && r.attributes['browser.web_vital.actor.type'] === ACTOR_TYPES.HUMAN
+    const byMetricAndActor = (metric, actor) => this.records.filter(
+      r => r.attributes['browser.web_vital.name'] === metric && r.attributes['browser.interaction.actor'] === actor
     );
-    const agentInps = this.records.filter(
-      r => r.attributes['browser.web_vital.name'] === 'INP' && r.attributes['browser.web_vital.actor.type'] !== ACTOR_TYPES.HUMAN
-    );
-    const agentLoafs = this.records.filter(
-      r => r.attributes['browser.web_vital.name'] === 'AGENT_LOAF'
-    );
+    const humanInps = byMetricAndActor('INP', ACTOR_TYPES.HUMAN);
+    const unknownInps = byMetricAndActor('INP', ACTOR_TYPES.UNKNOWN);
+    const autoInps = byMetricAndActor('INP', ACTOR_TYPES.AUTOMATION);
+    const agentLoafs = byMetricAndActor('AGENT_LOAF', ACTOR_TYPES.AGENT);
     const maxVal = (arr) => arr.length ? Math.max(...arr.map(x => x.attributes['browser.web_vital.value'])) : 0;
     return {
       totalRecords: this.records.length,
       humanInpCount: humanInps.length,
       humanMaxInpMs: maxVal(humanInps),
-      agentAutomationInpCount: agentInps.length,
-      agentAutomationMaxInpMs: maxVal(agentInps),
+      unknownInpCount: unknownInps.length,
+      unknownMaxInpMs: maxVal(unknownInps),
+      automationInpCount: autoInps.length,
+      automationMaxInpMs: maxVal(autoInps),
       agentWebMcpLoafCount: agentLoafs.length,
       agentWebMcpMaxLoafMs: maxVal(agentLoafs),
+      attributionCoverage: this.getAttributionCoverage(),
     };
   }
 
@@ -370,3 +457,5 @@ export class AgentVitalsInstrumentation {
     this.started = false;
   }
 }
+
+export const AgentVitalsInstrumentation = AgentInteractionTiming;
