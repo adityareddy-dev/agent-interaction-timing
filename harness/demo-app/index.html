@@ -421,7 +421,7 @@
   <div class="takeaway-strip">
     <div class="takeaway-left">
       <span class="takeaway-badge">Summary</span>
-      <span id="takeaway-text">Click "▶ Run Proof (A–E)" to compare unfiltered web-vitals INP against human-only INP, WebMCP LoAF blocking, and IntentLock T-25 blocks.</span>
+      <span id="takeaway-text">Click "▶ Run Proof (A–E)" to separate Human Web Vitals from Agentic Web Vitals (automation clicks, WebMCP LoAF latency, and IntentLock consent telemetry).</span>
     </div>
     <div class="mode-switch" title="Switch between clean executive summary and full DevTools inspector">
       <button class="mbtn active" id="mode-devtools">DevTools</button>
@@ -433,12 +433,12 @@
   <section class="metrics-rail">
     <div class="mcell">
       <div class="m-top">
-        <span class="m-label">Unfiltered web-vitals INP</span>
+        <span class="m-label">Combined web-vitals INP</span>
         <span class="m-tag tag-good" id="tag-raw-inp">GOOD</span>
       </div>
       <div class="m-val-row">
         <span class="m-val" id="kpi-raw-inp">0 ms</span>
-        <span class="m-sub">Polluted by CDP · blind to WebMCP</span>
+        <span class="m-sub">Unseparated · misses WebMCP tools</span>
       </div>
       <div class="cwv-bar">
         <div class="cwv-g"></div><div class="cwv-a"></div><div class="cwv-r"></div>
@@ -448,8 +448,8 @@
 
     <div class="mcell">
       <div class="m-top">
-        <span class="m-label">Attributed Human INP</span>
-        <span class="m-tag tag-good" id="tag-human-inp">CLEAN SLO</span>
+        <span class="m-label">Human Web Vitals (INP)</span>
+        <span class="m-tag tag-good" id="tag-human-inp">HUMAN</span>
       </div>
       <div class="m-val-row">
         <span class="m-val" id="kpi-human-inp">0 ms</span>
@@ -463,7 +463,7 @@
 
     <div class="mcell">
       <div class="m-top">
-        <span class="m-label">Agent Blocking (WebMCP LoAF)</span>
+        <span class="m-label">Agentic Web Vitals (LoAF)</span>
         <span class="m-tag tag-blue" id="tag-agent-loaf">0 FRAMES</span>
       </div>
       <div class="m-val-row">
@@ -1002,8 +1002,8 @@
         gap.className = 'blindspot-callout';
         gap.style.left = `${toPct(ev.startMs)}%`;
         gap.style.width = `${Math.max(wPct(ev.durationMs), 18)}%`;
-        gap.textContent = '0 INP (blind spot)';
-        gap.title = 'WebMCP tool blocked main thread with zero Event Timing interaction entries';
+        gap.textContent = 'Not in EventTiming';
+        gap.title = 'WebMCP tool execution is not reported by Event Timing and is measured separately via LoAF';
         laneEt.appendChild(gap);
       } else if (ev.track === 'webmcp') {
         const bar = document.createElement('div');
@@ -1154,14 +1154,14 @@
     document.getElementById('trk-mc-sub').textContent = `${sum.agentWebMcpLoafCount} tool calls traced`;
     document.getElementById('trk-lock-sub').textContent = `${blocks} blocked · ${allows} allowed`;
 
-    // Live plain-English executive takeaway
+    // Live plain-English executive takeaway (neutral dual-stream framing)
     const parts = [];
-    if (sum.humanMaxInpMs > 0) parts.push(`Human INP stayed ${sum.humanMaxInpMs} ms (Good)`);
-    if (sum.agentAutomationMaxInpMs > 0 && rawMax > sum.humanMaxInpMs) {
-      parts.push(`CDP click polluted unfiltered INP to ${rawMax} ms`);
+    if (sum.humanMaxInpMs > 0) parts.push(`Human INP: ${sum.humanMaxInpMs} ms`);
+    if (sum.agentAutomationMaxInpMs > 0) {
+      parts.push(`Agent click latency: ${sum.agentAutomationMaxInpMs} ms (separated from human INP)`);
     }
-    if (maxLoaf > 0) parts.push(`WebMCP froze main thread for ${maxLoaf} ms invisibly to INP`);
-    if (blocks > 0) parts.push(`IntentLock blocked ${blocks} T-25 consent attack${blocks > 1 ? 's' : ''}`);
+    if (maxLoaf > 0) parts.push(`WebMCP tool latency: ${maxLoaf} ms (measured via LoAF)`);
+    if (blocks > 0) parts.push(`IntentLock policy: ${blocks} guarded / ${allows} allowed`);
     if (parts.length) {
       document.getElementById('takeaway-text').textContent = parts.join(' · ') + '.';
     }

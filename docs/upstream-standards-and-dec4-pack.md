@@ -177,9 +177,9 @@ Pause and let Michal answer.
 
 ### 0:45 to 1:30
 
-> I hit one related case while testing Chrome 158 this week. A WebMCP tool can update the page without a pointer or key event. In my test, a 240 ms imperative `executeTool` call produced zero Event Timing entries, while LoAF caught it under `ToolExecuteCallback`, and a 210 ms browser-agent click polluted `web-vitals` INP from 56 ms up to 208 ms.
+> I hit one related case while testing Chrome 158 this week. As sites optimize for both humans and AI agents, we need clean visibility into both streams. In my test, a 240 ms imperative `executeTool` call produced zero Event Timing entries while LoAF caught it under `ToolExecuteCallback`, and a 210 ms browser-agent click merged into combined `web-vitals` INP alongside a 64 ms human click.
 
-> I put together a small runnable harness around `document.modelContext`, declarative `<form toolautosubmit>`, and `web-vitals` so we can see Event Timing, INP, and LoAF side by side on each path.
+> I put together a small runnable harness (`agentic-web-vitals`) around `document.modelContext`, declarative `<form toolautosubmit>`, and `web-vitals` so teams can inspect human INP and agentic tool/LoAF timing side by side and optimize both.
 
 ### 1:30 to 3:00
 
