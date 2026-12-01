@@ -36,11 +36,12 @@ Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at t
 
 ```bash
 npm install
-npm test                # 10 unit tests (4-value unknown-default actor model + coverage + experimental consent checks)
+npm test                # 15 unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
 npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158 (7/7 subtests)
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
-npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, and Faro #2370 across 3 engines -> JSON trace
+npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
+npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces
 npm run benchmark       # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
 npm run demo            # Serves interactive workbench at http://127.0.0.1:4158/
 ```
@@ -59,9 +60,11 @@ Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cr
 - `docs/chrome158-observations.md` - Observed Chrome 158 behavior, spec references, and open questions.
 - `harness/run-timing-repro.mjs` - 60-trial (`n = 20 x 3`) sync vs. async vs. declarative `ontoolactivated` and LoAF timing repro (`npm run repro`).
 - `harness/run-cross-browser-matrix.mjs` - Cross-engine Blink / Gecko / WebKit Event Timing and LoAF sweep (`npm run repro:browsers`).
-- `harness/run-soft-nav-fixture.mjs` - 3-engine Soft Navigations cross-SDK comparison fixture (`npm run repro:softnavs`).
+- `harness/run-soft-nav-fixture.mjs` - 3-engine Soft Navigations cross-SDK comparison fixture with before/after guard verification (`npm run repro:softnavs`).
+- `harness/replay-web-vitals-attribution.mjs` - Reusable `web-vitals` `v6.2.3` vs. `main` INP attribution replay script (`npm run replay:inp`).
 - `harness/run-wpt.mjs` - Standalone Chrome 158 runner for the tentative WPT files (`npm run test:wpt`, 7/7 subtests).
 - `harness/run-chrome158-benchmark.mjs` - End-to-end Chrome 158 + `web-vitals/attribution` benchmark (`npm run benchmark`).
 - `wpt/event-timing/` & `wpt/webmcp/` - Tentative W3C Web Platform Tests (`testharness.js`).
 - `packages/agent-interaction-timing/` - Reference observer (`human`, `agent`, `automation`, `unknown`) and Grafana Faro adapter.
+- `packages/otel-browser-actor-draft/` - Experimental OpenTelemetry Browser actor attribution prototype composing with `browser.web_vital.inp.*` (`#486`).
 - `packages/intent-lock/` - Separate experimental extension policy prototype (held out of core timing scope).

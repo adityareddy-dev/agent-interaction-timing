@@ -1,0 +1,166 @@
+{
+  "measuredAtUtc": "2026-12-01T23:08:02.407Z",
+  "mode": "control_self_test",
+  "versions": {
+    "before": "web-vitals@6.2.3 (400d0196)",
+    "after": "web-vitals@main (94b3b4b)"
+  },
+  "eligibleCount": 5,
+  "excludedNoLoafCount": 0,
+  "affectedCount": 5,
+  "affectedPct": 100,
+  "negativeUnattributedBefore": 3,
+  "negativeUnattributedFixed": 3,
+  "longestScriptChanged": 0,
+  "dominantSubpartChanged": 2,
+  "maxFieldDeltaStatsMs": {
+    "n": 5,
+    "median": 180,
+    "p75": 1906,
+    "p95": 1906,
+    "max": 3120
+  },
+  "perFixAffected": {
+    "#810": 1,
+    "#815": 3,
+    "#816": 1,
+    "#817": 1,
+    "#822": 3
+  },
+  "ratingBuckets": {
+    "good_le_200": {
+      "eligible": 5,
+      "affected": 5
+    },
+    "needs_improvement_200_500": {
+      "eligible": 0,
+      "affected": 0
+    },
+    "poor_gt_500": {
+      "eligible": 0,
+      "affected": 0
+    }
+  },
+  "details": [
+    {
+      "id": "control_815_negative_paint_clamp",
+      "inpValue": 96,
+      "affected": true,
+      "maxDelta": 2,
+      "before": {
+        "totalScriptDuration": 50,
+        "totalStyleAndLayoutDuration": 30,
+        "totalPaintDuration": -2,
+        "totalUnattributedDuration": 18,
+        "longestScriptInvoker": "BUTTON#ok.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 50
+      },
+      "after": {
+        "totalScriptDuration": 50,
+        "totalStyleAndLayoutDuration": 28,
+        "totalPaintDuration": 0,
+        "totalUnattributedDuration": 18,
+        "longestScriptInvoker": "BUTTON#ok.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 50
+      }
+    },
+    {
+      "id": "control_816_pre_interaction_layout_120_to_40",
+      "inpValue": 60,
+      "affected": true,
+      "maxDelta": 80,
+      "before": {
+        "totalScriptDuration": 0,
+        "totalStyleAndLayoutDuration": 120,
+        "totalPaintDuration": 0,
+        "totalUnattributedDuration": -60,
+        "longestScriptInvoker": null,
+        "longestScriptSubpart": null,
+        "longestScriptIntersectingDuration": 0
+      },
+      "after": {
+        "totalScriptDuration": 0,
+        "totalStyleAndLayoutDuration": 40,
+        "totalPaintDuration": 0,
+        "totalUnattributedDuration": 20,
+        "longestScriptInvoker": null,
+        "longestScriptSubpart": null,
+        "longestScriptIntersectingDuration": 0
+      }
+    },
+    {
+      "id": "control_817_alert_dialog_script_clip_1992_to_94",
+      "inpValue": 104,
+      "affected": true,
+      "maxDelta": 1906,
+      "before": {
+        "totalScriptDuration": 1992,
+        "totalStyleAndLayoutDuration": 20,
+        "totalPaintDuration": -1906,
+        "totalUnattributedDuration": -2,
+        "longestScriptInvoker": "BUTTON#alert.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 1992
+      },
+      "after": {
+        "totalScriptDuration": 94,
+        "totalStyleAndLayoutDuration": 0,
+        "totalPaintDuration": 0,
+        "totalUnattributedDuration": 10,
+        "longestScriptInvoker": "BUTTON#alert.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 94
+      }
+    },
+    {
+      "id": "control_822_post_paint_style_layout_clip",
+      "inpValue": 120,
+      "affected": true,
+      "maxDelta": 180,
+      "before": {
+        "totalScriptDuration": 40,
+        "totalStyleAndLayoutDuration": 220,
+        "totalPaintDuration": -180,
+        "totalUnattributedDuration": 40,
+        "longestScriptInvoker": "BUTTON#modal.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 40
+      },
+      "after": {
+        "totalScriptDuration": 40,
+        "totalStyleAndLayoutDuration": 40,
+        "totalPaintDuration": 0,
+        "totalUnattributedDuration": 40,
+        "longestScriptInvoker": "BUTTON#modal.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 40
+      }
+    },
+    {
+      "id": "control_810_non_rendering_loaf_zero_style_start",
+      "inpValue": 160,
+      "affected": true,
+      "maxDelta": 3120,
+      "before": {
+        "totalScriptDuration": 110,
+        "totalStyleAndLayoutDuration": 3120,
+        "totalPaintDuration": 40,
+        "totalUnattributedDuration": -3110,
+        "longestScriptInvoker": "BUTTON#bg.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 110
+      },
+      "after": {
+        "totalScriptDuration": 110,
+        "totalStyleAndLayoutDuration": 0,
+        "totalPaintDuration": 40,
+        "totalUnattributedDuration": 10,
+        "longestScriptInvoker": "BUTTON#bg.onclick",
+        "longestScriptSubpart": "processing-duration",
+        "longestScriptIntersectingDuration": 110
+      }
+    }
+  ]
+}

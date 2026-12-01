@@ -98,7 +98,7 @@ const SPA_HTML = `<!doctype html>
       return attrs;
     }
 
-    // Exact context projection from grafana/faro-web-sdk#2370 (webVitalsWithAttribution.ts)
+    // Exact context projection from grafana/faro-web-sdk#2370 (current PR)
     function projectFaro2370(metric, reportSoftNavs) {
       if (metric.name === 'TTFB' && metric.navigationType === 'soft-navigation') {
         return null;
@@ -117,6 +117,25 @@ const SPA_HTML = `<!doctype html>
       return ctx;
     }
 
+    // Guarded Faro projection applying the exact review fix (if metric.navigationId + isSoftNavSupported + reportSoftNavs: false on onTTFB)
+    function projectFaro2370Guarded(metric, reportSoftNavs) {
+      const softNavsActive = Boolean(reportSoftNavs) && otelIsSoftNavSupported();
+      const ctx = {
+        name: metric.name,
+        value: Math.round(metric.value * 10) / 10,
+        navigation_type: metric.navigationType,
+      };
+      if (reportSoftNavs) {
+        if (metric.navigationId) {
+          ctx['navigation_id'] = String(metric.navigationId);
+        }
+        if (softNavsActive && metric.navigationURL) {
+          ctx['navigation_url'] = metric.navigationURL;
+        }
+      }
+      return ctx;
+    }
+
     window.__SOFTNAV_TRACE__ = {
       ua: navigator.userAgent,
       locationStart: location.href,
@@ -127,6 +146,7 @@ const SPA_HTML = `<!doctype html>
       rawWebVitals: [],
       otel512Emissions: [],
       faro2370Emissions: [],
+      faro2370GuardedEmissions: [],
     };
 
     if (window.__SOFTNAV_TRACE__.supportsSoftNavEntry) {
@@ -155,6 +175,7 @@ const SPA_HTML = `<!doctype html>
       });
       if (!skipOtelTtfb) {
         window.__SOFTNAV_TRACE__.otel512Emissions.push(projectOtel512(metric, true));
+        window.__SOFTNAV_TRACE__.faro2370GuardedEmissions.push(projectFaro2370Guarded(metric, true));
       }
       const faro = projectFaro2370(metric, true);
       if (faro) window.__SOFTNAV_TRACE__.faro2370Emissions.push(faro);
@@ -166,8 +187,9 @@ const SPA_HTML = `<!doctype html>
     wv.onCLS((m) => recordMetric(m), opts);
     wv.onINP((m) => recordMetric(m), opts);
     wv.onTTFB((m) => {
-      // OTel #512 passes reportSoftNavs: false on onTTFB
+      // OTel #512 and guarded Faro pass reportSoftNavs: false on onTTFB
       window.__SOFTNAV_TRACE__.otel512Emissions.push(projectOtel512(m, true));
+      window.__SOFTNAV_TRACE__.faro2370GuardedEmissions.push(projectFaro2370Guarded(m, true));
     }, ttfbOtelOpts);
     wv.onTTFB((m) => {
       // Faro #2370 passes reportSoftNavs: true to onTTFB and filters navigationType === 'soft-navigation'
@@ -229,14 +251,16 @@ async function runEngine(label, launcher, opts = {}) {
     await page.waitForTimeout(500);
     const trace = await page.evaluate(() => window.__SOFTNAV_TRACE__);
 
-    // Compute discrepancies between OTel #512 and Faro #2370 on this engine
+    // Compute discrepancies between OTel #512, Faro #2370 current, and Faro #2370 guarded on this engine
     const faroPlaceholderZeros = trace.faro2370Emissions.filter((x) => x.navigation_id === '0').length;
+    const faroGuardedPlaceholderZeros = trace.faro2370GuardedEmissions.filter((x) => x.navigation_id === '0').length;
     const otelPlaceholderZeros = trace.otel512Emissions.filter((x) => x['browser.web_vital.navigation_id'] === 0).length;
     const faroStaleLandingUrlsOnUnsupportedEngine = trace.otelIsSoftNavSupported
       ? 0
       : trace.rawWebVitals.filter(
           (r) => r.currentHrefAtEmit.includes('/checkout-route') && r.navigationURL && r.navigationURL.includes('/landing-route')
         ).length;
+    const faroGuardedUrlsEmitted = trace.faro2370GuardedEmissions.filter((x) => 'navigation_url' in x).length;
     const otelUrlsEmitted = trace.otel512Emissions.filter((x) => 'browser.web_vital.navigation_url' in x).length;
     const faroUrlsEmitted = trace.faro2370Emissions.filter((x) => 'navigation_url' in x).length;
 
@@ -249,14 +273,19 @@ async function runEngine(label, launcher, opts = {}) {
       discrepancySummary: {
         otelEmissionsCount: trace.otel512Emissions.length,
         faroEmissionsCount: trace.faro2370Emissions.length,
+        faroGuardedEmissionsCount: trace.faro2370GuardedEmissions.length,
         otelPlaceholderZeroNavIds: otelPlaceholderZeros,
         faroPlaceholderZeroNavIds: faroPlaceholderZeros,
+        faroGuardedPlaceholderZeroNavIds: faroGuardedPlaceholderZeros,
         otelNavUrlsEmitted: otelUrlsEmitted,
         faroNavUrlsEmitted: faroUrlsEmitted,
+        faroGuardedNavUrlsEmitted: faroGuardedUrlsEmitted,
         faroStaleLandingUrlsOnUnsupportedEngine,
+        faroGuardedStaleLandingUrlsOnUnsupportedEngine: trace.otelIsSoftNavSupported ? 0 : faroGuardedUrlsEmitted,
       },
       otel512Sample: trace.otel512Emissions.slice(-4),
       faro2370Sample: trace.faro2370Emissions.slice(-4),
+      faro2370GuardedSample: trace.faro2370GuardedEmissions.slice(-4),
     };
   } finally {
     await ctx.close();
