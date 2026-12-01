@@ -1,7 +1,7 @@
 /**
  * Standalone Chrome 158 runner for the 3 tentative WPT HTML files in `wpt/`.
  * Provides a minimal `testharness.js` + CDP `test_driver.click` shim so anyone
- * can verify all 6 tentative WPT subtests locally with `npm run test:wpt`.
+ * can verify all 7 tentative WPT subtests locally with `npm run test:wpt`.
  */
 
 import http from 'node:http';

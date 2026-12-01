@@ -36,27 +36,31 @@ Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at t
 
 ```bash
 npm install
-npm test              # 10 unit tests (4-value unknown-default actor model + coverage + experimental consent checks)
-npm run test:wpt      # Runs all 3 tentative WPT HTML files live in Chrome 158 (6/6 subtests)
-npm run repro         # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
-npm run repro:browsers # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
-npm run benchmark     # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
-npm run demo          # Serves interactive workbench at http://127.0.0.1:4158/
+npm test                # 10 unit tests (4-value unknown-default actor model + coverage + experimental consent checks)
+npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158 (7/7 subtests)
+npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
+npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
+npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, and Faro #2370 across 3 engines -> JSON trace
+npm run benchmark       # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
+npm run demo            # Serves interactive workbench at http://127.0.0.1:4158/
 ```
 
 ## Cross-Engine Summary (Measured Dec 1, 2026)
 
-Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cross_browser_matrix.json)) across Blink, Gecko, and WebKit confirmed two interop facts:
+Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cross_browser_matrix.json)) and `npm run repro:softnavs` ([soft_nav_comparison.json](harness/results/soft_nav_comparison.json)) across Blink, Gecko, and WebKit confirmed three interop facts:
 
 - **All 3 engines (`Chrome 158.0.8127.38`, `Firefox 157.0`, `WebKit 27.2`)** ship `PerformanceEventTiming` with `interactionId` and record automated clicks (`210 ms` handler) as `isTrusted = true` -> **`208 ms` (`needs-improvement`)** in `web-vitals` INP, while excluding synthetic `dispatchEvent('click')` (`isTrusted = false`, `0` entries).
 - **Only Chromium ships Long Animation Frames (`LoAF`) today** (`Firefox 157.0` and `WebKit 27.2` report `supportsLoaf = false`), meaning LoAF-only attribution cannot serve as a cross-browser substitute for native interaction origination.
+- **Soft Navigations cross-SDK guard divergence (`reportSoftNavs: true`):** On Chrome 158 (`--enable-features=SoftNavigationHeuristics`), `web-vitals` 6.2.3 emits real soft-navigation LCP/FCP/CLS for `/checkout-route`. On Firefox 157 and WebKit 27.2 (no `soft-navigation` API), `web-vitals` returns `navigationId: 0` and keeps `navigationURL` on the initial landing URL after `history.pushState`. Guarding both fields (as in OpenTelemetry Browser `#512`) emits `0` placeholder zeros and `0` stale URLs; omitting those guards (as in Grafana Faro `#2370`) emits `navigation_id: "0"` and stale landing URLs on every non-Chromium measurement.
 
 ## Repository Layout
 
 - `docs/compatibility-matrix.md` - Living two-table matrix (Table A: Browser Behavior, Table B: RUM SDK Behavior). One row per PR with reproducible JSON trace.
 - `docs/chrome158-observations.md` - Observed Chrome 158 behavior, spec references, and open questions.
 - `harness/run-timing-repro.mjs` - 60-trial (`n = 20 x 3`) sync vs. async vs. declarative `ontoolactivated` and LoAF timing repro (`npm run repro`).
-- `harness/run-wpt.mjs` - Standalone Chrome 158 runner for the tentative WPT files (`npm run test:wpt`).
+- `harness/run-cross-browser-matrix.mjs` - Cross-engine Blink / Gecko / WebKit Event Timing and LoAF sweep (`npm run repro:browsers`).
+- `harness/run-soft-nav-fixture.mjs` - 3-engine Soft Navigations cross-SDK comparison fixture (`npm run repro:softnavs`).
+- `harness/run-wpt.mjs` - Standalone Chrome 158 runner for the tentative WPT files (`npm run test:wpt`, 7/7 subtests).
 - `harness/run-chrome158-benchmark.mjs` - End-to-end Chrome 158 + `web-vitals/attribution` benchmark (`npm run benchmark`).
 - `wpt/event-timing/` & `wpt/webmcp/` - Tentative W3C Web Platform Tests (`testharness.js`).
 - `packages/agent-interaction-timing/` - Reference observer (`human`, `agent`, `automation`, `unknown`) and Grafana Faro adapter.

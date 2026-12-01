@@ -1,0 +1,223 @@
+{
+  "measuredAtUtc": "2026-12-01T22:35:51.872Z",
+  "engines": [
+    {
+      "label": "chrome_158_softnavs",
+      "browserVersion": "158.0.8127.38",
+      "supportsSoftNavEntry": true,
+      "otelIsSoftNavSupported": true,
+      "softNavEntriesObserved": [
+        {
+          "name": "http://127.0.0.1:58870/checkout-route",
+          "startTime": 461.9,
+          "navigationId": 4233
+        }
+      ],
+      "discrepancySummary": {
+        "otelEmissionsCount": 8,
+        "faroEmissionsCount": 8,
+        "otelPlaceholderZeroNavIds": 0,
+        "faroPlaceholderZeroNavIds": 0,
+        "otelNavUrlsEmitted": 8,
+        "faroNavUrlsEmitted": 8,
+        "faroStaleLandingUrlsOnUnsupportedEngine": 0
+      },
+      "otel512Sample": [
+        {
+          "browser.web_vital.name": "LCP",
+          "browser.web_vital.value": 42.1,
+          "browser.web_vital.navigation_type": "soft-navigation",
+          "browser.web_vital.navigation_id": 4233,
+          "browser.web_vital.navigation_url": "http://127.0.0.1:58870/checkout-route"
+        },
+        {
+          "browser.web_vital.name": "FCP",
+          "browser.web_vital.value": 42.1,
+          "browser.web_vital.navigation_type": "soft-navigation",
+          "browser.web_vital.navigation_id": 4233,
+          "browser.web_vital.navigation_url": "http://127.0.0.1:58870/checkout-route"
+        },
+        {
+          "browser.web_vital.name": "CLS",
+          "browser.web_vital.value": 0,
+          "browser.web_vital.navigation_type": "soft-navigation",
+          "browser.web_vital.navigation_id": 4233,
+          "browser.web_vital.navigation_url": "http://127.0.0.1:58870/checkout-route"
+        },
+        {
+          "browser.web_vital.name": "INP",
+          "browser.web_vital.value": 40,
+          "browser.web_vital.navigation_type": "navigate",
+          "browser.web_vital.navigation_id": 4226,
+          "browser.web_vital.navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        }
+      ],
+      "faro2370Sample": [
+        {
+          "name": "LCP",
+          "value": 42.1,
+          "navigation_type": "soft-navigation",
+          "navigation_id": "4233",
+          "navigation_url": "http://127.0.0.1:58870/checkout-route"
+        },
+        {
+          "name": "FCP",
+          "value": 42.1,
+          "navigation_type": "soft-navigation",
+          "navigation_id": "4233",
+          "navigation_url": "http://127.0.0.1:58870/checkout-route"
+        },
+        {
+          "name": "CLS",
+          "value": 0,
+          "navigation_type": "soft-navigation",
+          "navigation_id": "4233",
+          "navigation_url": "http://127.0.0.1:58870/checkout-route"
+        },
+        {
+          "name": "INP",
+          "value": 40,
+          "navigation_type": "navigate",
+          "navigation_id": "4226",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        }
+      ]
+    },
+    {
+      "label": "firefox_157_gecko",
+      "browserVersion": "157.0",
+      "supportsSoftNavEntry": false,
+      "otelIsSoftNavSupported": false,
+      "softNavEntriesObserved": [],
+      "discrepancySummary": {
+        "otelEmissionsCount": 6,
+        "faroEmissionsCount": 6,
+        "otelPlaceholderZeroNavIds": 0,
+        "faroPlaceholderZeroNavIds": 6,
+        "otelNavUrlsEmitted": 0,
+        "faroNavUrlsEmitted": 6,
+        "faroStaleLandingUrlsOnUnsupportedEngine": 3
+      },
+      "otel512Sample": [
+        {
+          "browser.web_vital.name": "TTFB",
+          "browser.web_vital.value": 7,
+          "browser.web_vital.navigation_type": "navigate"
+        },
+        {
+          "browser.web_vital.name": "LCP",
+          "browser.web_vital.value": 519,
+          "browser.web_vital.navigation_type": "navigate"
+        },
+        {
+          "browser.web_vital.name": "INP",
+          "browser.web_vital.value": 8,
+          "browser.web_vital.navigation_type": "navigate"
+        },
+        {
+          "browser.web_vital.name": "INP",
+          "browser.web_vital.value": 96,
+          "browser.web_vital.navigation_type": "navigate"
+        }
+      ],
+      "faro2370Sample": [
+        {
+          "name": "TTFB",
+          "value": 7,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        },
+        {
+          "name": "LCP",
+          "value": 519,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        },
+        {
+          "name": "INP",
+          "value": 8,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        },
+        {
+          "name": "INP",
+          "value": 96,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        }
+      ]
+    },
+    {
+      "label": "webkit_27_safari",
+      "browserVersion": "27.2",
+      "supportsSoftNavEntry": false,
+      "otelIsSoftNavSupported": false,
+      "softNavEntriesObserved": [],
+      "discrepancySummary": {
+        "otelEmissionsCount": 5,
+        "faroEmissionsCount": 5,
+        "otelPlaceholderZeroNavIds": 0,
+        "faroPlaceholderZeroNavIds": 5,
+        "otelNavUrlsEmitted": 0,
+        "faroNavUrlsEmitted": 5,
+        "faroStaleLandingUrlsOnUnsupportedEngine": 2
+      },
+      "otel512Sample": [
+        {
+          "browser.web_vital.name": "FCP",
+          "browser.web_vital.value": 84,
+          "browser.web_vital.navigation_type": "navigate"
+        },
+        {
+          "browser.web_vital.name": "LCP",
+          "browser.web_vital.value": 84,
+          "browser.web_vital.navigation_type": "navigate"
+        },
+        {
+          "browser.web_vital.name": "INP",
+          "browser.web_vital.value": 16,
+          "browser.web_vital.navigation_type": "navigate"
+        },
+        {
+          "browser.web_vital.name": "INP",
+          "browser.web_vital.value": 88,
+          "browser.web_vital.navigation_type": "navigate"
+        }
+      ],
+      "faro2370Sample": [
+        {
+          "name": "FCP",
+          "value": 84,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        },
+        {
+          "name": "LCP",
+          "value": 84,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        },
+        {
+          "name": "INP",
+          "value": 16,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        },
+        {
+          "name": "INP",
+          "value": 88,
+          "navigation_type": "navigate",
+          "navigation_id": "0",
+          "navigation_url": "http://127.0.0.1:58870/landing-route?token=secret123"
+        }
+      ]
+    }
+  ]
+}

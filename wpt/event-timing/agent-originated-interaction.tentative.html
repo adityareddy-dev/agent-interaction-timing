@@ -1,5 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
+<meta name="timeout" content="long">
 <title>Event Timing attribution for synthetic, trusted, and tool input</title>
 <link rel="help" href="https://w3c.github.io/event-timing/">
 <link rel="help" href="https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md">
@@ -27,8 +28,9 @@ function observeEvents(t) {
   assert_implements_optional(
     window.PerformanceObserver?.supportedEntryTypes.includes("event") &&
       "PerformanceEventTiming" in window &&
-      "interactionId" in PerformanceEventTiming.prototype,
-    "Event Timing with interaction IDs is available");
+      "interactionId" in PerformanceEventTiming.prototype &&
+      "eventCounts" in performance,
+    "Event Timing with interaction IDs and eventCounts is available");
 
   const entries = [];
   const observer = new PerformanceObserver(list => entries.push(...list.getEntries()));

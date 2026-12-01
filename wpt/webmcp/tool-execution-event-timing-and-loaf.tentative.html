@@ -1,5 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
+<meta name="timeout" content="long">
 <title>Event Timing and long frame attribution during direct tool execution</title>
 <link rel="help" href="https://webmachinelearning.github.io/webmcp/">
 <link rel="help" href="https://w3c.github.io/event-timing/">
@@ -90,4 +91,89 @@ promise_test(async t => {
     e.interactionId !== 0);
   assert_equals(interactions.length, 0, "Direct execution produced no observed interaction");
 }, "A direct tool call can block a frame without producing an Event Timing interaction");
+
+promise_test(async t => {
+  const context = document.modelContext;
+  assert_implements_optional(
+    context && typeof context.registerTool === "function" &&
+      typeof context.getTools === "function" && typeof context.executeTool === "function" &&
+      "ontoolactivated" in context,
+    "WebMCP tool registration, execution, and ontoolactivated are available");
+
+  const types = window.PerformanceObserver?.supportedEntryTypes || [];
+  assert_implements_optional(
+    "PerformanceLongAnimationFrameTiming" in window && types.includes("long-animation-frame"),
+    "Long Animation Frames are available");
+  assert_implements_optional(
+    types.includes("event") && "PerformanceEventTiming" in window &&
+      "interactionId" in PerformanceEventTiming.prototype,
+    "Event Timing with interaction IDs is available");
+
+  const events = [];
+  const frames = [];
+  const observer = new PerformanceObserver(list => {
+    events.push(...list.getEntriesByType("event"));
+    frames.push(...list.getEntriesByType("long-animation-frame"));
+  });
+  observer.observe({ type: "event", durationThreshold: 16 });
+  observer.observe({ type: "long-animation-frame" });
+  t.add_cleanup(() => observer.disconnect());
+
+  let activatedAt = null;
+  const previousActivated = context.ontoolactivated;
+  context.ontoolactivated = () => {
+    if (activatedAt === null) activatedAt = performance.now();
+  };
+  t.add_cleanup(() => { context.ontoolactivated = previousActivated; });
+
+  const name = "wpt_async_continuation";
+  const output = document.querySelector("output");
+  let workStart;
+  let workEnd;
+
+  await context.registerTool({
+    name,
+    description: "Run slow work after an async boundary",
+    inputSchema: { type: "object", properties: {} },
+    async execute() {
+      await new Promise(resolve => setTimeout(resolve, 80));
+      workStart = performance.now();
+      while (performance.now() - workStart < 110) {}
+      output.textContent = "Async rendered";
+      workEnd = performance.now();
+      return { rendered: true };
+    }
+  }, { signal: t.get_signal() });
+
+  const tool = (await context.getTools()).find(tool => tool.name === name);
+  assert_true(Boolean(tool), "The async tool was discovered");
+
+  const start = performance.now();
+  await context.executeTool(tool, {});
+  const end = performance.now();
+
+  assert_not_equals(activatedAt, null, "toolactivated fired for async tool execution");
+  assert_greater_than(workEnd, activatedAt, "toolactivated fired before async resolution");
+
+  const midpoint = (workStart + workEnd) / 2;
+  const containsWork = entry => entry.startTime <= midpoint &&
+    midpoint < entry.startTime + entry.duration;
+  const findFrame = () => frames.find(containsWork);
+
+  await t.step_wait(() => Boolean(findFrame()), "Wait for the post-await long frame");
+  const frame = findFrame();
+  assert_greater_than_equal(frame.duration, 100, "Post-await frame covers the slow work");
+  assert_false(
+    frame.scripts.some(s => s.invoker === "ToolExecuteCallback"),
+    "Post-await LoAF loses ToolExecuteCallback invoker across setTimeout boundary"
+  );
+
+  await new Promise(resolve => requestAnimationFrame(resolve));
+  await new Promise(resolve => requestAnimationFrame(resolve));
+  events.push(...observer.takeRecords().filter(e => e.entryType === "event"));
+
+  const interactions = events.filter(e => e.startTime >= start && e.startTime <= end &&
+    e.interactionId !== 0);
+  assert_equals(interactions.length, 0, "Async tool execution produced no Event Timing interaction");
+}, "An async tool continuation blocks a frame without Event Timing or ToolExecuteCallback LoAF attribution");
 </script>
