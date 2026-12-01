@@ -1,0 +1,241 @@
+{
+  "measuredAtUtc": "2026-12-01T22:03:07.330Z",
+  "engines": [
+    {
+      "label": "chrome_158_default_flags",
+      "browserVersion": "158.0.8127.38",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "capabilities": {
+        "hasModelContext": false,
+        "supportsEventTiming": true,
+        "supportsLoaf": true,
+        "supportsSoftNavigation": true
+      },
+      "S1_synthetic_dispatchEvent": {
+        "isTrusted": false,
+        "eventTimingWithInteractionIdCount": 0,
+        "webVitalsInpCount": 0
+      },
+      "S2_automated_fast_click_55ms": {
+        "isTrusted": true,
+        "eventTimingWithInteractionIdCount": 3,
+        "latestEventTiming": {
+          "name": "click",
+          "startTime": 919.8,
+          "duration": 72,
+          "interactionId": 9784,
+          "targetId": "btn-fast"
+        },
+        "latestWebVitalsInp": null
+      },
+      "S3_automated_slow_click_210ms_after_pushState": {
+        "isTrusted": true,
+        "eventTimingWithInteractionIdCount": 6,
+        "latestEventTiming": {
+          "name": "click",
+          "startTime": 1486.5,
+          "duration": 208,
+          "interactionId": 9791,
+          "targetId": "btn-slow"
+        },
+        "loafsObserved": 3,
+        "latestLoaf": {
+          "startTime": 1486.6,
+          "duration": 210.7,
+          "blockingDuration": 160.5,
+          "invokers": [
+            "BUTTON#btn-slow.onclick"
+          ]
+        },
+        "webVitalsDefaultSequence": [
+          {
+            "value": 72,
+            "rating": "good",
+            "navigationType": "navigate",
+            "navigationId": 2673,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-fast"
+          }
+        ],
+        "webVitalsReportSoftNavsSequence": [
+          {
+            "value": 72,
+            "rating": "good",
+            "navigationType": "navigate",
+            "navigationId": 2673,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-fast"
+          }
+        ]
+      }
+    },
+    {
+      "label": "firefox_gecko",
+      "browserVersion": "157.0",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "capabilities": {
+        "hasModelContext": false,
+        "supportsEventTiming": true,
+        "supportsLoaf": false,
+        "supportsSoftNavigation": false
+      },
+      "S1_synthetic_dispatchEvent": {
+        "isTrusted": false,
+        "eventTimingWithInteractionIdCount": 0,
+        "webVitalsInpCount": 0
+      },
+      "S2_automated_fast_click_55ms": {
+        "isTrusted": true,
+        "eventTimingWithInteractionIdCount": 3,
+        "latestEventTiming": {
+          "name": "click",
+          "startTime": 1000,
+          "duration": 56,
+          "interactionId": 7142,
+          "targetId": "btn-fast"
+        },
+        "latestWebVitalsInp": {
+          "value": 56,
+          "rating": "good",
+          "navigationType": "navigate",
+          "navigationId": 0,
+          "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+          "target": "#btn-fast"
+        }
+      },
+      "S3_automated_slow_click_210ms_after_pushState": {
+        "isTrusted": true,
+        "eventTimingWithInteractionIdCount": 6,
+        "latestEventTiming": {
+          "name": "click",
+          "startTime": 1546,
+          "duration": 208,
+          "interactionId": 7149,
+          "targetId": "btn-slow"
+        },
+        "loafsObserved": 0,
+        "latestLoaf": null,
+        "webVitalsDefaultSequence": [
+          {
+            "value": 56,
+            "rating": "good",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-fast"
+          },
+          {
+            "value": 208,
+            "rating": "needs-improvement",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-slow"
+          }
+        ],
+        "webVitalsReportSoftNavsSequence": [
+          {
+            "value": 56,
+            "rating": "good",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-fast"
+          },
+          {
+            "value": 208,
+            "rating": "needs-improvement",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-slow"
+          }
+        ]
+      }
+    },
+    {
+      "label": "webkit_safari_engine",
+      "browserVersion": "27.2",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "capabilities": {
+        "hasModelContext": false,
+        "supportsEventTiming": true,
+        "supportsLoaf": false,
+        "supportsSoftNavigation": false
+      },
+      "S1_synthetic_dispatchEvent": {
+        "isTrusted": false,
+        "eventTimingWithInteractionIdCount": 0,
+        "webVitalsInpCount": 0
+      },
+      "S2_automated_fast_click_55ms": {
+        "isTrusted": true,
+        "eventTimingWithInteractionIdCount": 3,
+        "latestEventTiming": {
+          "name": "click",
+          "startTime": 926,
+          "duration": 56,
+          "interactionId": 5736,
+          "targetId": "btn-fast"
+        },
+        "latestWebVitalsInp": {
+          "value": 56,
+          "rating": "good",
+          "navigationType": "navigate",
+          "navigationId": 0,
+          "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+          "target": "#btn-fast"
+        }
+      },
+      "S3_automated_slow_click_210ms_after_pushState": {
+        "isTrusted": true,
+        "eventTimingWithInteractionIdCount": 6,
+        "latestEventTiming": {
+          "name": "click",
+          "startTime": 1459,
+          "duration": 208,
+          "interactionId": 5743,
+          "targetId": "btn-slow"
+        },
+        "loafsObserved": 0,
+        "latestLoaf": null,
+        "webVitalsDefaultSequence": [
+          {
+            "value": 56,
+            "rating": "good",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-fast"
+          },
+          {
+            "value": 208,
+            "rating": "needs-improvement",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-slow"
+          }
+        ],
+        "webVitalsReportSoftNavsSequence": [
+          {
+            "value": 56,
+            "rating": "good",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-fast"
+          },
+          {
+            "value": 208,
+            "rating": "needs-improvement",
+            "navigationType": "navigate",
+            "navigationId": 0,
+            "navigationURL": "http://127.0.0.1:57738/landing-route?token=secret123",
+            "target": "#btn-slow"
+          }
+        ]
+      }
+    }
+  ]
+}

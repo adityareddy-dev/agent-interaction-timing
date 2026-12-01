@@ -36,12 +36,20 @@ Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at t
 
 ```bash
 npm install
-npm test          # 10 unit tests (4-value unknown-default actor model + coverage + experimental consent checks)
-npm run test:wpt  # Runs all 3 tentative WPT HTML files live in Chrome 158 (6/6 subtests)
-npm run repro     # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
-npm run benchmark # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
-npm run demo      # Serves interactive workbench at http://127.0.0.1:4158/
+npm test              # 10 unit tests (4-value unknown-default actor model + coverage + experimental consent checks)
+npm run test:wpt      # Runs all 3 tentative WPT HTML files live in Chrome 158 (6/6 subtests)
+npm run repro         # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
+npm run repro:browsers # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
+npm run benchmark     # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
+npm run demo          # Serves interactive workbench at http://127.0.0.1:4158/
 ```
+
+## Cross-Engine Summary (Measured Dec 1, 2026)
+
+Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cross_browser_matrix.json)) across Blink, Gecko, and WebKit confirmed two interop facts:
+
+- **All 3 engines (`Chrome 158.0.8127.38`, `Firefox 157.0`, `WebKit 27.2`)** ship `PerformanceEventTiming` with `interactionId` and record automated clicks (`210 ms` handler) as `isTrusted = true` -> **`208 ms` (`needs-improvement`)** in `web-vitals` INP, while excluding synthetic `dispatchEvent('click')` (`isTrusted = false`, `0` entries).
+- **Only Chromium ships Long Animation Frames (`LoAF`) today** (`Firefox 157.0` and `WebKit 27.2` report `supportsLoaf = false`), meaning LoAF-only attribution cannot serve as a cross-browser substitute for native interaction origination.
 
 ## Repository Layout
 

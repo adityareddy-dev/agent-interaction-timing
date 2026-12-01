@@ -9,10 +9,14 @@
     "test": "node --test packages/agent-interaction-timing/test/*.test.mjs packages/intent-lock/test/*.test.mjs",
     "test:wpt": "node harness/run-wpt.mjs",
     "repro": "node harness/run-timing-repro.mjs",
+    "repro:browsers": "node harness/run-cross-browser-matrix.mjs",
     "benchmark": "node harness/run-chrome158-benchmark.mjs",
     "demo": "node harness/serve-demo.mjs"
   },
   "dependencies": {
     "web-vitals": "^6.2.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
   }
 }
