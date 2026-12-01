@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "IntentLock — WebMCP T-19/T-25 Consent & Vitals Guard",
+  "version": "0.1.0",
+  "description": "Browser-owned local policy, cryptographic schema-drift detection, and OpenTelemetry attribution for Chrome 158+ WebMCP tools.",
+  "permissions": ["storage", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

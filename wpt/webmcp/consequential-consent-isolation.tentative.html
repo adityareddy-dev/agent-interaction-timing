@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Consent fingerprint isolation across WebMCP registrations</title>
+<link rel="help" href="https://webmachinelearning.github.io/webmcp/">
+<link rel="help" href="https://w3c.github.io/threat-model-webmcp/">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+
+<script>
+function canonical(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  return "{" + Object.keys(value).sort().map(key =>
+    JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}";
+}
+
+async function fingerprint(tool) {
+  const identity = {
+    origin: tool.origin,
+    name: tool.name,
+    inputSchema: tool.inputSchema,
+    consequentialHint: tool.annotations.consequentialHint,
+    readOnlyHint: tool.annotations.readOnlyHint
+  };
+  const bytes = new TextEncoder().encode(canonical(identity));
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+const changes = {
+  inputSchema: tool => { tool.inputSchema.properties.value.type = "number"; },
+  consequentialHint: tool => { tool.annotations.consequentialHint = true; },
+  readOnlyHint: tool => { tool.annotations.readOnlyHint = true; }
+};
+
+for (const [field, change] of Object.entries(changes)) {
+  promise_test(async t => {
+    const context = document.modelContext;
+    assert_implements_optional(
+      context && typeof context.registerTool === "function" &&
+        typeof context.getTools === "function" && typeof context.executeTool === "function",
+      "WebMCP tool registration and execution are available");
+
+    const name = "wpt_consent_" + field.toLowerCase();
+    const discover = async () => {
+      const tool = (await context.getTools()).find(tool => tool.name === name);
+      assert_true(Boolean(tool), "The registration is discoverable");
+      return tool;
+    };
+
+    let runs = 0;
+    const definition = {
+      name,
+      description: "Consent isolation fixture",
+      inputSchema: { type: "object", properties: { value: { type: "string" } } },
+      annotations: { consequentialHint: false, readOnlyHint: false },
+      execute() {
+        runs++;
+        return { ok: true };
+      }
+    };
+
+    const first = new AbortController();
+    t.add_cleanup(() => first.abort());
+    await context.registerTool(definition, { signal: first.signal });
+    const original = await discover();
+    const originalHash = await fingerprint(original);
+
+    change(definition);
+    assert_equals(await fingerprint(await discover()), originalHash,
+                  "Editing the page's dictionary preserves the registered snapshot");
+
+    first.abort();
+    await context.registerTool(definition, { signal: t.get_signal() });
+    const replacement = await discover();
+    assert_not_equals(await fingerprint(replacement), originalHash,
+                      "The replacement has a different consent fingerprint");
+
+    await promise_rejects_dom(t, "NotFoundError", context.executeTool(original, {}));
+    assert_equals(runs, 0, "The stale handle did not invoke either definition");
+    await context.executeTool(replacement, {});
+    assert_equals(runs, 1, "The replacement can execute");
+  }, "Changing " + field + " isolates the replacement from the original registration");
+}
+</script>

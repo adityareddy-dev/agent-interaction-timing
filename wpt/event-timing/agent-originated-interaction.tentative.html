@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Event Timing attribution for synthetic, trusted, and tool input</title>
+<link rel="help" href="https://w3c.github.io/event-timing/">
+<link rel="help" href="https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md">
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/resources/testdriver.js"></script>
+<script src="/resources/testdriver-vendor.js"></script>
+
+<button id="synthetic" type="button">Synthetic click</button>
+<button id="trusted" type="button">Trusted click</button>
+<form id="agent" toolname="wpt_submit_probe"
+      tooldescription="Submit the attribution probe" toolautosubmit>
+  <button type="submit">Submit probe</button>
+</form>
+
+<script>
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+
+function slowHandler() {
+  const start = performance.now();
+  while (performance.now() - start < 64) {}
+}
+
+function observeEvents(t) {
+  assert_implements_optional(
+    window.PerformanceObserver?.supportedEntryTypes.includes("event") &&
+      "PerformanceEventTiming" in window &&
+      "interactionId" in PerformanceEventTiming.prototype,
+    "Event Timing with interaction IDs is available");
+
+  const entries = [];
+  const observer = new PerformanceObserver(list => entries.push(...list.getEntries()));
+  observer.observe({ type: "event", durationThreshold: 16 });
+  t.add_cleanup(() => observer.disconnect());
+  return entries;
+}
+
+promise_test(async t => {
+  const entries = observeEvents(t);
+  const synthetic = document.querySelector("#synthetic");
+  const trusted = document.querySelector("#trusted");
+  const clicks = [];
+
+  for (const button of [synthetic, trusted]) {
+    button.addEventListener("click", event => {
+      clicks.push(event.isTrusted);
+      slowHandler();
+    }, { once: true, signal: t.get_signal() });
+  }
+
+  await nextFrame();
+  const before = performance.eventCounts.get("click");
+  synthetic.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await nextFrame();
+  await nextFrame();
+  await test_driver.click(trusted);
+
+  const trustedClick = () => entries.find(e => e.target === trusted && e.name === "click");
+  await t.step_wait(() => Boolean(trustedClick()), "Wait for the trusted click entry");
+
+  assert_array_equals(clicks, [false, true], "Trust observed during dispatch");
+  assert_greater_than(trustedClick().interactionId, 0, "Trusted click interaction ID");
+  assert_equals(performance.eventCounts.get("click") - before, 1,
+                "Only the trusted click was counted");
+  assert_false(entries.some(e => e.target === synthetic && e.name === "click"),
+               "The synthetic click produced no timing entry");
+}, "Event Timing excludes dispatchEvent clicks and assigns a trusted click an interaction ID");
+
+promise_test(async t => {
+  const entries = observeEvents(t);
+  const context = document.modelContext;
+  assert_implements_optional(
+    context && typeof context.getTools === "function" &&
+      typeof context.executeTool === "function" &&
+      "agentInvoked" in SubmitEvent.prototype &&
+      typeof SubmitEvent.prototype.respondWith === "function",
+    "Declarative WebMCP is available");
+
+  const form = document.querySelector("#agent");
+  const tool = (await context.getTools()).find(tool => tool.name === "wpt_submit_probe");
+  assert_true(Boolean(tool), "The declarative tool was discovered");
+
+  let submit;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    submit = event;
+    event.respondWith(Promise.resolve("ok"));
+    slowHandler();
+  }, { once: true, signal: t.get_signal() });
+
+  await context.executeTool(tool, {});
+  assert_true(submit instanceof SubmitEvent, "Tool execution submitted the form");
+  assert_true(submit.agentInvoked, "The browser marked the submission as agent invoked");
+
+  await nextFrame();
+  await nextFrame();
+  assert_false(performance.eventCounts.has("submit"), "Event Timing does not track submit");
+  assert_false(entries.some(e => e.name === "submit" && e.target === form),
+               "The marked submission has no corresponding submit timing entry");
+}, "Declarative tool submission exposes agentInvoked on the DOM event");
+</script>
