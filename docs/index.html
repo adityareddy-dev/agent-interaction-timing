@@ -244,20 +244,20 @@
 
     <section class="kpis" aria-label="Key Verified Measurements">
       <div class="kpi">
-        <div class="kpi-val">208 ms</div>
-        <div class="kpi-lbl">Automated DOM click Event Timing (<code>isTrusted = true</code>) across Chrome 158, Firefox 157, and WebKit 27.2 (matched Chrome CDP control: <code>216 ms</code> unmarked vs <code>208 ms</code> marked)</div>
+        <div class="kpi-val">24 ms → 248 ms</div>
+        <div class="kpi-lbl">Same 20 ms button INP (<code>good</code> → <code>needs-improvement</code>) when clicked during sync vs async 260 ms WebMCP tools (<code>225 ms</code> <code>inputDelay</code>; async blames <code>TimerHandler:setTimeout</code>)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">0 / 110</div>
-        <div class="kpi-lbl">Delivered Event Timing entries (even <code>interactionId = 0</code>) across 60 WebMCP phase trials + 50 async-boundary trials on Chrome <code>158.0.8127.91</code></div>
+        <div class="kpi-val">0 / 110 + Prod</div>
+        <div class="kpi-lbl">Zero delivered Event Timing entries across 110 local WebMCP trials AND live production <code>craftquantities.com</code> calls (<code>get_my_project_summary</code>: <code>472.1 ms</code>, <code>ontoolactivated</code> <code>-467.6 ms</code> early)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">15/15 vs 0/30</div>
-        <div class="kpi-lbl"><code>ToolExecuteCallback</code> preserved across microtasks (<code>sync</code>, <code>Promise.resolve</code>, <code>queueMicrotask</code>) vs dropped across every macrotask/scheduler boundary (<code>setTimeout</code>, <code>postTask</code>, <code>MessageChannel</code>, <code>rAF</code>)</div>
+        <div class="kpi-lbl"><code>ToolExecuteCallback</code> preserved across microtasks vs dropped across all 5 macrotask/scheduler boundaries (verified in Blink <code>158</code> C++ source + trace-only patch sketch)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">4 / 4 (0% FP)</div>
-        <div class="kpi-lbl">Blinded 180 ms delay phases localized on Chrome <code>158.0.8127.91</code> with strict <code>actor = "unknown"</code> default and 0% actor misattribution</div>
+        <div class="kpi-lbl">Blinded 180 ms delay phases localized on Chrome <code>158.0.8127.91</code> (<code>WindTunnel #42</code>) with explicit <code>invocation_path</code> and <code>0%</code> actor misattribution</div>
       </div>
     </section>
 
@@ -397,6 +397,107 @@
       </div>
 
       <div class="card">
+        <h2>Concurrent Human INP Tax (<code>npm run repro:inp-tax</code>, <code>web-vitals</code> + OTel <code>0.13.0</code>)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/concurrent_inp_tax.json"><code>concurrent_inp_tax.json</code></a>
+          (<code>n = 5</code> per scenario on Chrome <code>158.0.8127.91</code>). Clicking the exact same <code>20 ms</code> button during a <code>260 ms</code> WebMCP tool pushes INP from <code>24 ms</code> (<code>good</code>) to <code>248 ms</code> (<code>needs-improvement</code>) via <code>225 ms</code> of <code>inputDelay</code>. On async tools, <code>web-vitals</code> and OTel Browser <code>0.13.0</code> blame <code>TimerHandler:setTimeout</code> with an empty function name.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario (20 ms Fast Button)</th>
+                <th>Median INP</th>
+                <th>Median <code>inputDelay</code></th>
+                <th><code>web-vitals</code> / OTel <code>0.13.0</code> Invoker</th>
+                <th>Rating</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>baseline_idle_click</code></td>
+                <td><span class="pill pill-ok">24 ms</span></td>
+                <td><code>0.3 ms</code></td>
+                <td><code>none</code></td>
+                <td><span class="pill pill-ok">good</span></td>
+              </tr>
+              <tr>
+                <td><code>click_during_sync_webmcp_260ms</code></td>
+                <td><span class="pill pill-warn">248 ms</span></td>
+                <td><code>224.7 ms</code></td>
+                <td><code>ToolExecuteCallback</code> (<code>execute</code>)</td>
+                <td><span class="pill pill-warn">needs-improvement</span></td>
+              </tr>
+              <tr>
+                <td><code>click_during_async_webmcp_260ms</code></td>
+                <td><span class="pill pill-danger">248 ms</span></td>
+                <td><code>225.2 ms</code></td>
+                <td><span class="pill pill-danger">TimerHandler:setTimeout</span> (<code>""</code>)</td>
+                <td><span class="pill pill-warn">needs-improvement</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live Production WebMCP Probe: <code>craftquantities.com</code> (<code>npm run repro:prod</code>)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/production_craftquantities_probe.json"><code>production_craftquantities_probe.json</code></a>
+          (read-only Chrome <code>158.0.8127.91</code> probe linked on <a href="https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497"><code>webmcp#402</code></a>).
+          On <code>concrete-calculator</code>, <code>window.load</code> finished at <code>754.2 ms</code>, Wave 1 registered <code>8</code> global tools at <code>881.4 ms</code>, and Wave 2 registered all <code>19</code> page tools at <code>1,492.9 ms</code>. Read-only calls reproduced the async <code>ontoolactivated</code> gap in production with zero Event Timing entries.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Production Tool (<code>readOnlyHint: true</code>)</th>
+                <th>Wall Time</th>
+                <th>Event Timing</th>
+                <th><code>ontoolactivated</code> from Invoke</th>
+                <th>Offset vs Resolve</th>
+                <th>Double-rAF Paint Settle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>get_citation</code> (<code>/developers/webmcp/</code>)</td>
+                <td><code>116.1 ms</code></td>
+                <td><code>0</code></td>
+                <td><code>0.4 ms</code></td>
+                <td><span class="pill pill-warn">-115.7 ms</span></td>
+                <td><code>25.4 ms</code></td>
+              </tr>
+              <tr>
+                <td><code>get_my_project_summary</code> (<code>/developers/webmcp/</code>)</td>
+                <td><code>472.1 ms</code></td>
+                <td><code>0</code></td>
+                <td><code>4.5 ms</code></td>
+                <td><span class="pill pill-danger">-467.6 ms</span></td>
+                <td><code>22.4 ms</code></td>
+              </tr>
+              <tr>
+                <td><code>get_calculator_method</code> (<code>concrete-calculator</code>)</td>
+                <td><code>2.6 ms</code></td>
+                <td><code>0</code></td>
+                <td><code>1.9 ms</code></td>
+                <td><code>-0.7 ms</code></td>
+                <td><code>26.7 ms</code></td>
+              </tr>
+              <tr>
+                <td><code>get_calculator_share_link</code> (<code>concrete-calculator</code>)</td>
+                <td><code>1.1 ms</code></td>
+                <td><code>0</code></td>
+                <td><code>0.4 ms</code></td>
+                <td><code>-0.7 ms</code></td>
+                <td><code>18.4 ms</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
         <h2>10-Case Async Boundary &amp; Concurrency Matrix (<code>npm run repro:async</code>, 50 Trials)</h2>
         <p>
           Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/async_boundary_experiment.json"><code>async_boundary_experiment.json</code></a>
@@ -510,12 +611,13 @@
         <div class="card">
           <h2>Active Upstream Work &amp; Receipts</h2>
           <ul style="margin:0;padding-left:1.1rem;font-size:0.9rem">
-            <li><a href="https://github.com/open-telemetry/opentelemetry-browser/pull/486">open-telemetry/opentelemetry-browser#486</a> (merged Dec 2, 2026: INP attribution attributes)</li>
-            <li><a href="https://github.com/w3c/charter-drafts/pull/956#issuecomment-7337024171">w3c/charter-drafts#956</a> (coarse non-fingerprinting charter scope comment)</li>
-            <li><a href="https://github.com/WICG/agent-interaction-measurement/issues/1#issuecomment-7337032228">WICG/agent-interaction-measurement#1</a> (attended vs. background data reply)</li>
-            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/683">GoogleChromeLabs/webmcp-tools#683</a> (<code>react-flightsearch</code> route-render completion fix)</li>
-            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/684">GoogleChromeLabs/webmcp-tools#684</a> (<code>webmcp-evals</code> page-side Event Timing, LoAF, paint settle)</li>
-            <li><a href="https://github.com/nekuda-ai/WindTunnel/pull/42">nekuda-ai/WindTunnel#42</a> (opt-in Playwright timing observer + 4-phase blinded delay probe)</li>
+            <li><a href="https://github.com/open-telemetry/opentelemetry-browser/pull/486">open-telemetry/opentelemetry-browser#486</a> (merged &amp; shipped Dec 2 in <code>0.13.0</code>: INP attribution attributes)</li>
+            <li><a href="https://github.com/w3c/charter-drafts/pull/956#issuecomment-7337024171">w3c/charter-drafts#956</a> &amp; <a href="https://github.com/w3c/charter-drafts/pull/958#issuecomment-7357480435">#958</a> (coarse charter scope + empirical <code>isTrusted</code> reply)</li>
+            <li><a href="https://github.com/WICG/agent-interaction-measurement/issues/1#issuecomment-7337032228">WICG/agent-interaction-measurement#1</a> &amp; <a href="https://github.com/WICG/agent-interaction-measurement/issues/2">#2</a> (attended vs. background + Event Timing/LoAF proof)</li>
+            <li><a href="https://github.com/webmachinelearning/webmcp/issues/126#issuecomment-7339866057">webmachinelearning/webmcp#126</a> &amp; <a href="https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497">#402</a> (60-trial lifecycle + live <code>craftquantities.com</code> probe)</li>
+            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/683">GoogleChromeLabs/webmcp-tools#683</a> &amp; <a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/684">#684</a> (<code>react-flightsearch</code> settle fix + <code>webmcp-evals</code> page timing)</li>
+            <li><a href="https://github.com/nekuda-ai/WindTunnel/pull/42">nekuda-ai/WindTunnel#42</a> (opt-in Playwright timing + <code>invocation_path</code> + 4-phase blinded delay probe)</li>
+            <li><a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/blink-task-attribution-audit.md">Blink 158 5-Scheduler C++ Audit &amp; Trace-Only Patch Sketch</a></li>
           </ul>
         </div>
       </div>
@@ -529,6 +631,8 @@ npm test                # Unit tests (4-value actor model + OTel #486 draft)
 npm run test:wpt        # 7/7 tentative WPT subtests live on Chrome 158
 npm run repro           # 60-trial ontoolactivated and async LoAF experiment
 npm run repro:async     # 10-case (50-trial) async-boundary and concurrency LoAF matrix
+npm run repro:inp-tax   # Concurrent human INP tax (24 ms -> 248 ms, OTel 0.13.0 mapping)
+npm run repro:prod      # Read-only production craftquantities.com WebMCP timing probe
 npm run repro:browsers  # Chrome 158, Firefox 157, and WebKit 27.2 sweep
 npm run benchmark       # Matched Chrome 158 controls benchmark</pre>
       </div>
@@ -622,16 +726,16 @@ npm run benchmark       # Matched Chrome 158 controls benchmark</pre>
     });
 
     const ASYNC_CASES = [
-      { name: "sync_execute", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.2 ms", ok: true },
-      { name: "promise_resolve_microtask", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.2 ms", ok: true },
-      { name: "queueMicrotask_cb", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.2 ms", ok: true },
-      { name: "setTimeout_callback_body", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.2 ms / 70.2 ms", ok: false },
-      { name: "await_setTimeout_continuation", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.1 ms / 70.2 ms", ok: false },
+      { name: "sync_execute", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.3 ms / 70.2 ms", ok: true },
+      { name: "promise_resolve_microtask", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.3 ms / 70.2 ms", ok: true },
+      { name: "queueMicrotask_cb", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.1 ms", ok: true },
+      { name: "setTimeout_callback_body", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.3 ms / 70.2 ms", ok: false },
+      { name: "await_setTimeout_continuation", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.2 ms / 70.1 ms", ok: false },
       { name: "scheduler_postTask", et: "0 / 5", kept: "0 / 5", invoker: "SchedulerPostTaskCallback", loaf: "120.2 ms / 70.2 ms", ok: false },
-      { name: "message_channel", et: "0 / 5", kept: "0 / 5", invoker: "MessagePort.onmessage", loaf: "120.2 ms / 70.2 ms", ok: false },
-      { name: "request_animation_frame", et: "0 / 5", kept: "0 / 5", invoker: "FrameRequestCallback", loaf: "120.2 ms / 70.2 ms", ok: false },
-      { name: "overlap_unrelated_timer (isolation)", et: "0 / 5", kept: "0 / 5 (clean)", invoker: "TimerHandler:setTimeout", loaf: "120.2 ms / 70.0 ms", ok: true },
-      { name: "overlap_cross_resolved_promise", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.1 ms / 70.0 ms", ok: false },
+      { name: "message_channel", et: "0 / 5", kept: "0 / 5", invoker: "MessagePort.onmessage", loaf: "120.2 ms / 70.1 ms", ok: false },
+      { name: "request_animation_frame", et: "0 / 5", kept: "0 / 5", invoker: "FrameRequestCallback", loaf: "120.3 ms / 70.2 ms", ok: false },
+      { name: "overlap_unrelated_timer (isolation)", et: "0 / 5", kept: "0 / 5 (clean)", invoker: "TimerHandler:setTimeout", loaf: "120.3 ms / 70.1 ms", ok: true },
+      { name: "overlap_cross_resolved_promise", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.1 ms / 70.1 ms", ok: false },
     ];
 
     const asyncTbody = document.getElementById("async-tbody");

@@ -19,9 +19,17 @@ Measured December 1 to 2, 2026 with `--enable-features=WebMCPTesting --enable-bl
 | **Imperative `executeTool()` async** (`100 ms await` + `100 ms` CPU) | **0 / 0 entries** (0/20) | **`TimerHandler:setTimeout`** (`100.2 ms` dur, `50.2 ms` blk) | **`0.1 ms` from invoke** (`0.0 ms` after sync yield, `-202.1 ms` before resolve) | **Async continuation loses `"ToolExecuteCallback"` in LoAF**, leaving no browser-established WebMCP link. |
 | **Declarative `<form toolautosubmit>` sync** (`195 ms`) | **0 / 0 entries** (0/20) | `FORM#decl-form.onsubmit` (`195.3 ms` dur, `145.3 ms` blk) | **`195.2 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | `SubmitEvent.agentInvoked === true` (20/20), but LoAF entry carries no agent marker. |
 
+### Concurrent Human INP Tax (`npm run repro:inp-tax`, `web-vitals` + OTel Browser `0.13.0`)
+
+Measured on live Chrome `158.0.8127.91` ([concurrent_inp_tax.json](harness/results/concurrent_inp_tax.json), `n = 5` per scenario): clicking the exact same fast `20 ms` button (`#fast-btn`) jumps from **`24 ms` (`good`, `0.3 ms` `inputDelay`)** when idle to **`248 ms` (`needs-improvement`, `224.7 ms` / `225.2 ms` `inputDelay`)** when landing during a `260 ms` WebMCP tool. During a synchronous tool, `web-vitals` and OTel Browser `0.13.0` blame `ToolExecuteCallback` (`execute`); during an async post-`await` tool, both blame `TimerHandler:setTimeout` (`""`).
+
+### Live Production WebMCP Probe (`npm run repro:prod`, `craftquantities.com`)
+
+Read-only Chrome `158.0.8127.91` check ([production_craftquantities_probe.json](harness/results/production_craftquantities_probe.json), linked on [webmcp #402](https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497)): on `/calculators/materials-quantities/concrete-calculator/`, `window.load` finished at `754.2 ms`, Wave 1 registered `8` tools at `881.4 ms`, and Wave 2 settled all `19` page tools at `1,492.9 ms`. Read-only production calls (`get_citation` `116.1 ms`, `get_my_project_summary` `472.1 ms`) emitted `0` Event Timing entries while `ontoolactivated` fired `115.7 ms` and `467.6 ms` before promise resolution.
+
 ### Async-Boundary & Concurrency Matrix (`npm run repro:async`, 50 trials on Chrome `158.0.8127.91`)
 
-Same-task microtasks (`sync_execute`, `await Promise.resolve()`, `queueMicrotask`) keep `ToolExecuteCallback` in `15/15` trials (`120.2 ms` median LoAF, `70.2 ms` blocking). Every macrotask or scheduler boundary (`setTimeout` callback body, `await setTimeout`, `scheduler.postTask`, `MessageChannel`, `requestAnimationFrame`, and a cross-resolved external Promise) drops `ToolExecuteCallback` in `0/30` trials into generic invokers (`TimerHandler:setTimeout`, `SchedulerPostTaskCallback`, `MessagePort.onmessage`, `FrameRequestCallback`). An overlapping unrelated page timer (`overlap_unrelated_timer`) does not inherit `ToolExecuteCallback` (`0/5`). All `50` trials emitted `0` delivered Event Timing entries (even with `interactionId === 0`).
+Same-task microtasks (`sync_execute`, `await Promise.resolve()`, `queueMicrotask`) keep `ToolExecuteCallback` in `15/15` trials (`120.3`/`120.2 ms` median LoAF, `70.2`/`70.1 ms` blocking). Every macrotask or scheduler boundary (`setTimeout` callback body, `await setTimeout`, `scheduler.postTask`, pure `MessageChannel`, `requestAnimationFrame`, and a cross-resolved external Promise) drops `ToolExecuteCallback` in `0/30` trials into generic invokers (`TimerHandler:setTimeout`, `SchedulerPostTaskCallback`, `MessagePort.onmessage`, `FrameRequestCallback`). An overlapping unrelated page timer (`overlap_unrelated_timer`) does not inherit `ToolExecuteCallback` (`0/5`). All `50` trials emitted `0` delivered Event Timing entries (even with `interactionId === 0`). See [docs/blink-task-attribution-audit.md](docs/blink-task-attribution-audit.md) for the exact Chromium `158` 5-scheduler C++ audit and minimal trace-only patch sketch.
 
 Read the full breakdown of observed behavior, spec anchors, and open questions in [docs/chrome158-observations.md](docs/chrome158-observations.md), and see the dated cross-browser and RUM SDK tables in [docs/compatibility-matrix.md](docs/compatibility-matrix.md).
 
@@ -46,6 +54,8 @@ npm test                # 15 unit tests (4-value actor model + OTel #486 actor d
 npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158 (7/7 subtests)
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
 npm run repro:async     # Runs 50 live Chrome 158 trials across 10 async-boundary and concurrency cases -> JSON trace
+npm run repro:inp-tax   # Runs concurrent human INP tax (24 ms -> 248 ms) with web-vitals + OTel 0.13.0 mapping
+npm run repro:prod      # Runs read-only production WebMCP probe on craftquantities.com -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces
