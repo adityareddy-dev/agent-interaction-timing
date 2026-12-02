@@ -2,7 +2,7 @@
 
 Empirical reproduction harness, tentative Web Platform Tests (WPT), and living cross-browser/RUM compatibility matrix measuring how **Chrome `158.0.8127.38`** (`WebMCP` + `Event Timing` + `LoAF`) behaves across human, browser-automation, and WebMCP agent interactions.
 
-**Interactive Trace Viewer:** [adityareddy-dev.github.io/agent-interaction-timing](https://adityareddy-dev.github.io/agent-interaction-timing/)
+**Interactive Trace Viewer:** [adityareddy.dev/agent-interaction-timing](https://adityareddy.dev/agent-interaction-timing/)
 
 ![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
