@@ -6,18 +6,22 @@ Empirical reproduction harness, tentative Web Platform Tests (WPT), and living c
 
 ![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
-## Key Empirical Findings on Chrome `158.0.8127.38` (`n = 20` per variant)
+## Key Empirical Findings on Chrome `158` (`158.0.8127.38` / `158.0.8127.91`, `n = 20` per variant)
 
-Measured on December 1, 2026 with `--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP` (`npm run repro` -> [ontoolactivated_timing_experiment.json](harness/results/ontoolactivated_timing_experiment.json), `npm run benchmark` -> [chrome158_empirical_report.json](harness/results/chrome158_empirical_report.json)):
+Measured December 1 to 2, 2026 with `--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP` (`npm run repro` -> [ontoolactivated_timing_experiment.json](harness/results/ontoolactivated_timing_experiment.json), `npm run repro:async` -> [async_boundary_experiment.json](harness/results/async_boundary_experiment.json), `npm run benchmark` -> [chrome158_empirical_report.json](harness/results/chrome158_empirical_report.json)):
 
-| Path (`Chrome 158.0.8127.38`) | `EventTiming` (`interactionId > 0`) | `LoAF` Script Invoker | `ontoolactivated` Timing (`n = 20` median) | Observation Summary |
+| Path (`Chrome 158.0.8127.91`) | `EventTiming` (delivered / `interactionId > 0`) | `LoAF` Script Invoker | `ontoolactivated` Timing (`n = 20` median) | Observation Summary |
 |---|---|---|---|---|
-| **Synthetic `dispatchEvent('click')`** (`210 ms`) | 0 entries | `BUTTON#btn-slow-promo.onclick` | N/A | `isTrusted = false`, excluded by Event Timing (matches spec). |
-| **Unattributed trusted click** (`55 ms`) | 1 entry (`64 ms`) | Sub-blocking | N/A | Labeled `actor = unknown` by default (never assumed human). |
-| **CDP `Input.dispatchMouseEvent`** (`210 ms`) | 1 entry (`216 ms`) | Standard click handler | N/A | `isTrusted = true`, enters `web-vitals` INP by design (matches spec). |
-| **Imperative `executeTool()` sync** (`200 ms`) | **0 entries** (0/20) | `ToolExecuteCallback` (`200.2 ms` dur, `150.2 ms` blk) | **`200.1 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | Invisible to Event Timing/INP, captured in LoAF, `ontoolactivated` fires after sync return. |
-| **Imperative `executeTool()` async** (`100 ms await` + `100 ms` CPU) | **0 entries** (0/20) | **`TimerHandler:setTimeout`** (`100.2 ms` dur, `50.1 ms` blk) | **`0.1 ms` from invoke** (`0.0 ms` after sync yield, `-201.1 ms` before resolve) | **Async continuation loses `"ToolExecuteCallback"` in LoAF**, leaving no browser-established WebMCP link. |
-| **Declarative `<form toolautosubmit>` sync** (`195 ms`) | **0 entries** (0/20) | `FORM#decl-form.onsubmit` (`195.3 ms` dur, `145.3 ms` blk) | **`195.2 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | `SubmitEvent.agentInvoked === true` (20/20), but LoAF entry carries no agent marker. |
+| **Synthetic `dispatchEvent('click')`** (`210 ms`) | 0 / 0 entries | `BUTTON#btn-slow-promo.onclick` | N/A | `isTrusted = false`, excluded by Event Timing (matches spec). |
+| **Unmarked CDP click** (`55 ms` / matched `210 ms`) | 1 entry (`64 ms` / `216 ms`) | Sub-blocking / click handler | N/A | Labeled `actor = unknown` by default (headless runs test CDP, never assumed human). |
+| **Matched marked CDP click** (`210 ms`) | 1 entry (`208 ms`) | Standard click handler | N/A | `isTrusted = true`, identical Event Timing to unmarked `210 ms` click; enters `web-vitals` INP. |
+| **Page-script imperative `executeTool()` sync** (`200 ms`) | **0 / 0 entries** (0/20) | `ToolExecuteCallback` (`200.2 ms` dur, `150.1 ms` blk) | **`200.1 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | Invisible to Event Timing/INP; `ToolExecuteCallback` identifies the WebMCP path even from page JS. |
+| **Imperative `executeTool()` async** (`100 ms await` + `100 ms` CPU) | **0 / 0 entries** (0/20) | **`TimerHandler:setTimeout`** (`100.2 ms` dur, `50.2 ms` blk) | **`0.1 ms` from invoke** (`0.0 ms` after sync yield, `-202.1 ms` before resolve) | **Async continuation loses `"ToolExecuteCallback"` in LoAF**, leaving no browser-established WebMCP link. |
+| **Declarative `<form toolautosubmit>` sync** (`195 ms`) | **0 / 0 entries** (0/20) | `FORM#decl-form.onsubmit` (`195.3 ms` dur, `145.3 ms` blk) | **`195.2 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | `SubmitEvent.agentInvoked === true` (20/20), but LoAF entry carries no agent marker. |
+
+### Async-Boundary & Concurrency Matrix (`npm run repro:async`, 50 trials on Chrome `158.0.8127.91`)
+
+Same-task microtasks (`sync_execute`, `await Promise.resolve()`, `queueMicrotask`) keep `ToolExecuteCallback` in `15/15` trials (`120.2 ms` median LoAF, `70.2 ms` blocking). Every macrotask or scheduler boundary (`setTimeout` callback body, `await setTimeout`, `scheduler.postTask`, `MessageChannel`, `requestAnimationFrame`, and a cross-resolved external Promise) drops `ToolExecuteCallback` in `0/30` trials into generic invokers (`TimerHandler:setTimeout`, `SchedulerPostTaskCallback`, `MessagePort.onmessage`, `FrameRequestCallback`). An overlapping unrelated page timer (`overlap_unrelated_timer`) does not inherit `ToolExecuteCallback` (`0/5`). All `50` trials emitted `0` delivered Event Timing entries (even with `interactionId === 0`).
 
 Read the full breakdown of observed behavior, spec anchors, and open questions in [docs/chrome158-observations.md](docs/chrome158-observations.md), and see the dated cross-browser and RUM SDK tables in [docs/compatibility-matrix.md](docs/compatibility-matrix.md).
 
@@ -41,6 +45,7 @@ npm install
 npm test                # 15 unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
 npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158 (7/7 subtests)
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
+npm run repro:async     # Runs 50 live Chrome 158 trials across 10 async-boundary and concurrency cases -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces

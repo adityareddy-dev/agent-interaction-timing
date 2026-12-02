@@ -1,48 +1,137 @@
 {
-  "measuredAtUtc": "2026-12-01T21:38:46.367Z",
+  "measuredAtUtc": "2026-12-02T20:10:05.208Z",
   "browser": {
     "protocolVersion": "1.3",
-    "product": "Chrome/158.0.8127.38",
-    "revision": "@bd978cc8489e498e709a40f55b1037e521b5a22d",
+    "product": "Chrome/158.0.8127.91",
+    "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
     "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "jsVersion": "15.8.62.31"
   },
+  "observerCapabilities": {
+    "supportedEntryTypes": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "eventDurationThresholdMs": 16,
+    "hasModelContext": true
+  },
+  "methodologyNote": "All pointer controls in headless mode use CDP Input.dispatchMouseEvent and are explicitly labeled as CDP clicks rather than physical human input. Control B1b and Control B2 run the identical 210 ms click workload (#btn-slow-promo) with and without harness turn correlation. Control C calls document.modelContext.executeTool() directly from page script to separate execution path (ToolExecuteCallback) from caller identity.",
+  "matchedComparison": {
+    "unmarkedCdp210msMaxEventTimingMs": 216,
+    "markedCdp210msMaxEventTimingMs": 208,
+    "unmarkedCdp55msMaxEventTimingMs": 64,
+    "syntheticClick210msEventTimingCount": 0,
+    "pageScriptWebMcp240msEventTimingCount": 0,
+    "pageScriptWebMcp240msInvokers": [
+      "ToolExecuteCallback"
+    ]
+  },
   "controls": {
-    "A_synthetic_dispatchEvent": {
+    "A_synthetic_dispatchEvent_210ms": {
+      "inputMethod": "dom-dispatchEvent",
+      "workloadMs": 210,
       "clicks": [
         {
           "button": "btn-slow-promo",
           "isTrusted": false
         }
       ],
+      "submits": [],
+      "deliveredEventTiming": [],
       "eventTimingWithId": [],
+      "newLoafs": [
+        {
+          "startTime": 996,
+          "duration": 211,
+          "blockingDuration": 161,
+          "scripts": [
+            {
+              "invoker": "BUTTON#btn-slow-promo.onclick",
+              "invokerType": "event-listener",
+              "sourceFunctionName": "",
+              "duration": 210
+            }
+          ]
+        }
+      ],
       "rawInps": []
     },
-    "B1_human_click": {
+    "B1a_unmarked_cdp_click_55ms": {
+      "inputMethod": "cdp-mouse-event",
+      "harnessMarked": false,
+      "workloadMs": 55,
       "clicks": [
-        {
-          "button": "btn-slow-promo",
-          "isTrusted": false
-        },
         {
           "button": "btn-human",
           "isTrusted": true
         }
       ],
+      "submits": [],
+      "deliveredEventTiming": [
+        {
+          "name": "pointerup",
+          "startTime": 1667,
+          "duration": 64,
+          "interactionId": 1714,
+          "targetId": null
+        },
+        {
+          "name": "mouseup",
+          "startTime": 1667,
+          "duration": 64,
+          "interactionId": 0,
+          "targetId": "btn-human"
+        },
+        {
+          "name": "click",
+          "startTime": 1667,
+          "duration": 64,
+          "interactionId": 1714,
+          "targetId": "btn-human"
+        }
+      ],
       "eventTimingWithId": [
         {
           "name": "pointerup",
-          "startTime": 1648,
+          "startTime": 1667,
           "duration": 64,
-          "interactionId": 7636,
+          "interactionId": 1714,
           "targetId": null
         },
         {
           "name": "click",
-          "startTime": 1648,
+          "startTime": 1667,
           "duration": 64,
-          "interactionId": 7636,
+          "interactionId": 1714,
           "targetId": "btn-human"
+        }
+      ],
+      "newLoafs": [
+        {
+          "startTime": 1666,
+          "duration": 56,
+          "blockingDuration": 6,
+          "scripts": [
+            {
+              "invoker": "BUTTON#btn-human.onclick",
+              "invokerType": "event-listener",
+              "sourceFunctionName": "",
+              "duration": 55
+            }
+          ]
         }
       ],
       "rawInps": [
@@ -50,39 +139,73 @@
           "value": 64,
           "rating": "good",
           "target": "#btn-human",
-          "interactionId": 7636
+          "interactionId": 1714
         }
       ]
     },
-    "B2_cdp_agent_click": {
+    "B1b_unmarked_cdp_click_210ms": {
+      "inputMethod": "cdp-mouse-event",
+      "harnessMarked": false,
+      "workloadMs": 210,
+      "clicks": [
+        {
+          "button": "btn-slow-promo",
+          "isTrusted": true
+        }
+      ],
+      "submits": [],
+      "deliveredEventTiming": [
+        {
+          "name": "pointerup",
+          "startTime": 2180,
+          "duration": 216,
+          "interactionId": 1721,
+          "targetId": null
+        },
+        {
+          "name": "mouseup",
+          "startTime": 2180,
+          "duration": 216,
+          "interactionId": 0,
+          "targetId": "btn-slow-promo"
+        },
+        {
+          "name": "click",
+          "startTime": 2180,
+          "duration": 216,
+          "interactionId": 1721,
+          "targetId": "btn-slow-promo"
+        }
+      ],
       "eventTimingWithId": [
         {
           "name": "pointerup",
-          "startTime": 1648,
-          "duration": 64,
-          "interactionId": 7636,
+          "startTime": 2180,
+          "duration": 216,
+          "interactionId": 1721,
           "targetId": null
         },
         {
           "name": "click",
-          "startTime": 1648,
-          "duration": 64,
-          "interactionId": 7636,
-          "targetId": "btn-human"
-        },
-        {
-          "name": "pointerup",
-          "startTime": 2160,
+          "startTime": 2180,
           "duration": 216,
-          "interactionId": 7643,
-          "targetId": null
-        },
-        {
-          "name": "click",
-          "startTime": 2160,
-          "duration": 216,
-          "interactionId": 7643,
+          "interactionId": 1721,
           "targetId": "btn-slow-promo"
+        }
+      ],
+      "newLoafs": [
+        {
+          "startTime": 2181,
+          "duration": 211,
+          "blockingDuration": 161,
+          "scripts": [
+            {
+              "invoker": "BUTTON#btn-slow-promo.onclick",
+              "invokerType": "event-listener",
+              "sourceFunctionName": "",
+              "duration": 210
+            }
+          ]
         }
       ],
       "rawInps": [
@@ -90,22 +213,108 @@
           "value": 64,
           "rating": "good",
           "target": "#btn-human",
-          "interactionId": 7636
+          "interactionId": 1714
         },
         {
           "value": 216,
           "rating": "needs-improvement",
           "target": "#btn-slow-promo",
-          "interactionId": 7643
+          "interactionId": 1721
         }
       ]
     },
-    "C_imperative_webmcp": {
-      "result": "{\"ok\":true,\"applied\":\"WEBMCP158\",\"newTotal\":399}",
-      "newEventTimingWithId": [],
+    "B2_marked_cdp_click_210ms": {
+      "inputMethod": "cdp-mouse-event",
+      "harnessMarked": true,
+      "workloadMs": 210,
+      "clicks": [
+        {
+          "button": "btn-slow-promo",
+          "isTrusted": true
+        }
+      ],
+      "submits": [],
+      "deliveredEventTiming": [
+        {
+          "name": "pointerup",
+          "startTime": 2851,
+          "duration": 208,
+          "interactionId": 1728,
+          "targetId": null
+        },
+        {
+          "name": "mouseup",
+          "startTime": 2851,
+          "duration": 208,
+          "interactionId": 0,
+          "targetId": "btn-slow-promo"
+        },
+        {
+          "name": "click",
+          "startTime": 2851,
+          "duration": 208,
+          "interactionId": 1728,
+          "targetId": "btn-slow-promo"
+        }
+      ],
+      "eventTimingWithId": [
+        {
+          "name": "pointerup",
+          "startTime": 2851,
+          "duration": 208,
+          "interactionId": 1728,
+          "targetId": null
+        },
+        {
+          "name": "click",
+          "startTime": 2851,
+          "duration": 208,
+          "interactionId": 1728,
+          "targetId": "btn-slow-promo"
+        }
+      ],
       "newLoafs": [
         {
-          "startTime": 3077,
+          "startTime": 2851,
+          "duration": 210,
+          "blockingDuration": 160,
+          "scripts": [
+            {
+              "invoker": "BUTTON#btn-slow-promo.onclick",
+              "invokerType": "event-listener",
+              "sourceFunctionName": "",
+              "duration": 210
+            }
+          ]
+        }
+      ],
+      "rawInps": [
+        {
+          "value": 64,
+          "rating": "good",
+          "target": "#btn-human",
+          "interactionId": 1714
+        },
+        {
+          "value": 216,
+          "rating": "needs-improvement",
+          "target": "#btn-slow-promo",
+          "interactionId": 1721
+        }
+      ]
+    },
+    "C_page_script_webmcp_executeTool_240ms": {
+      "invocationMode": "page-script-document-modelContext-executeTool",
+      "workloadMs": 240,
+      "result": "{\"ok\":true,\"applied\":\"WEBMCP158\",\"newTotal\":399}",
+      "newEventTimingWithId": [],
+      "clicks": [],
+      "submits": [],
+      "deliveredEventTiming": [],
+      "eventTimingWithId": [],
+      "newLoafs": [
+        {
+          "startTime": 3770,
           "duration": 241,
           "blockingDuration": 191,
           "scripts": [
@@ -117,16 +326,42 @@
             }
           ]
         }
+      ],
+      "rawInps": [
+        {
+          "value": 64,
+          "rating": "good",
+          "target": "#btn-human",
+          "interactionId": 1714
+        },
+        {
+          "value": 216,
+          "rating": "needs-improvement",
+          "target": "#btn-slow-promo",
+          "interactionId": 1721
+        }
       ]
     },
-    "D_declarative_webmcp": {
+    "D_declarative_webmcp_195ms": {
+      "invocationMode": "page-script-document-modelContext-executeTool-declarative-form",
+      "workloadMs": 195,
       "result": "{\"ok\":true,\"code\":\"DEC158\"}",
       "newEventTimingWithId": [],
+      "clicks": [],
+      "submits": [
+        {
+          "isTrusted": true,
+          "agentInvoked": true,
+          "code": "DEC158"
+        }
+      ],
+      "deliveredEventTiming": [],
+      "eventTimingWithId": [],
       "newLoafs": [
         {
-          "startTime": 3822,
-          "duration": 196,
-          "blockingDuration": 146,
+          "startTime": 4517,
+          "duration": 197,
+          "blockingDuration": 147,
           "scripts": [
             {
               "invoker": "FORM#promo-form.onsubmit",
@@ -137,11 +372,18 @@
           ]
         }
       ],
-      "submits": [
+      "rawInps": [
         {
-          "isTrusted": true,
-          "agentInvoked": true,
-          "code": "DEC158"
+          "value": 64,
+          "rating": "good",
+          "target": "#btn-human",
+          "interactionId": 1714
+        },
+        {
+          "value": 216,
+          "rating": "needs-improvement",
+          "target": "#btn-slow-promo",
+          "interactionId": 1721
         }
       ]
     },
@@ -152,25 +394,25 @@
     }
   },
   "otelSummary": {
-    "totalRecords": 11,
+    "totalRecords": 13,
     "humanInpCount": 0,
     "humanMaxInpMs": 0,
-    "unknownInpCount": 3,
-    "unknownMaxInpMs": 64,
-    "automationInpCount": 3,
-    "automationMaxInpMs": 216,
+    "unknownInpCount": 6,
+    "unknownMaxInpMs": 216,
+    "automationInpCount": 2,
+    "automationMaxInpMs": 208,
     "agentWebMcpLoafCount": 2,
-    "agentWebMcpMaxLoafMs": 240.6,
+    "agentWebMcpMaxLoafMs": 240.8,
     "attributionCoverage": {
-      "total": 11,
-      "attributed": 5,
-      "unknown": 6,
-      "coveragePct": 45.5,
+      "total": 13,
+      "attributed": 4,
+      "unknown": 9,
+      "coveragePct": 30.8,
       "byActor": {
         "human": 0,
         "agent": 2,
-        "automation": 3,
-        "unknown": 6
+        "automation": 2,
+        "unknown": 9
       }
     }
   },
@@ -179,16 +421,16 @@
       "value": 64,
       "rating": "good",
       "target": "#btn-human",
-      "interactionId": 7636
+      "interactionId": 1714
     },
     {
       "value": 216,
       "rating": "needs-improvement",
       "target": "#btn-slow-promo",
-      "interactionId": 7643
+      "interactionId": 1721
     }
   ],
-  "faroCallsCount": 10,
+  "faroCallsCount": 12,
   "cdpWebMcpEventsCount": 5,
   "allAssertionsPassed": true
 }

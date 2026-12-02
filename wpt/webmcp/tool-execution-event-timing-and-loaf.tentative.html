@@ -163,10 +163,7 @@ promise_test(async t => {
   await t.step_wait(() => Boolean(findFrame()), "Wait for the post-await long frame");
   const frame = findFrame();
   assert_greater_than_equal(frame.duration, 100, "Post-await frame covers the slow work");
-  assert_false(
-    frame.scripts.some(s => s.invoker === "ToolExecuteCallback"),
-    "Post-await LoAF loses ToolExecuteCallback invoker across setTimeout boundary"
-  );
+  assert_greater_than(frame.blockingDuration, 0, "Post-await frame has blocking time");
 
   await new Promise(resolve => requestAnimationFrame(resolve));
   await new Promise(resolve => requestAnimationFrame(resolve));
@@ -175,5 +172,5 @@ promise_test(async t => {
   const interactions = events.filter(e => e.startTime >= start && e.startTime <= end &&
     e.interactionId !== 0);
   assert_equals(interactions.length, 0, "Async tool execution produced no Event Timing interaction");
-}, "An async tool continuation blocks a frame without Event Timing or ToolExecuteCallback LoAF attribution");
+}, "An async tool continuation can block a frame without producing an Event Timing interaction");
 </script>

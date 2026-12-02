@@ -7,8 +7,9 @@
  *   2. `executeTool_async_100ms_await_100ms_cpu`: imperative executeTool() with 100 ms async await + 100 ms sync CPU
  *   3. `declarative_toolautosubmit_195ms`: declarative <form toolname toolautosubmit> with 195 ms sync submit work
  *
- * Isolates exactly which phase shifts when tool work is synchronous vs async,
- * and exports reproducible per-trial + summary JSON to:
+ * Exports ALL delivered Event Timing entries (including `interactionId === 0`),
+ * full LoAF `scripts[]` arrays, observer capability metadata, and per-trial +
+ * summary JSON to:
  *   harness/results/ontoolactivated_timing_experiment.json
  */
 
@@ -58,6 +59,7 @@ new PerformanceObserver((list) => {
       startTime: e.startTime,
       duration: e.duration,
       interactionId: e.interactionId,
+      targetId: e.target?.id || e.target?.tagName || null,
     });
   }
 }).observe({ type: 'event', buffered: false, durationThreshold: 16 });
@@ -180,7 +182,8 @@ window.__runVariant = async (variant) => {
   // Wait for PerformanceObserver delivery and frame presentation
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 80))));
 
-  const newEt = window.__REPRO_LOG__.eventTiming.slice(etStart).filter((e) => e.interactionId > 0);
+  const deliveredEventTiming = window.__REPRO_LOG__.eventTiming.slice(etStart);
+  const positiveIdEventTiming = deliveredEventTiming.filter((e) => e.interactionId > 0);
   const newLoafs = window.__REPRO_LOG__.loafs.slice(loafStart);
   const newActs = window.__REPRO_LOG__.toolActivatedEvents.slice(actStart);
   const act = newActs[0] || null;
@@ -200,9 +203,12 @@ window.__runVariant = async (variant) => {
     toolActivatedFired: Boolean(act),
     toolActivatedEventTimeStamp: act ? act.eventTimeStamp : null,
     toolActivatedListenerNow: act ? act.listenerEntryNow : null,
-    eventTimingCount: newEt.length,
-    interactionId: newEt[0]?.interactionId ?? 0,
+    deliveredEventTimingCount: deliveredEventTiming.length,
+    deliveredEventTiming,
+    eventTimingCount: positiveIdEventTiming.length,
+    interactionId: positiveIdEventTiming[0]?.interactionId ?? 0,
     loafCount: newLoafs.length,
+    loafs: newLoafs,
     firstLoafStart: primaryLoaf ? primaryLoaf.startTime : null,
     firstLoafDuration: primaryLoaf ? primaryLoaf.duration : null,
     firstLoafBlocking: primaryLoaf ? primaryLoaf.blockingDuration : null,
@@ -302,9 +308,18 @@ try {
   await send('WebMCP.enable', {});
   await new Promise((r) => setTimeout(r, 150));
 
+  const observerConfig = await evalJSON(`({
+    supportedEntryTypes: PerformanceObserver.supportedEntryTypes || [],
+    eventDurationThresholdMs: 16,
+    eventBuffered: false,
+    loafBuffered: false,
+    hasModelContext: Boolean(document.modelContext),
+  })`);
+
   const output = {
     measuredAtUtc: new Date().toISOString(),
     browser: versionInfo.result,
+    observerConfig,
     flags: [
       '--enable-features=WebMCPTesting',
       '--enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP',
@@ -334,11 +349,21 @@ try {
       firstLoafBlockingMs: runs.map((x) => x.firstLoafBlocking),
     };
 
+    const allLoafInvokersObserved = [
+      ...new Set(
+        runs.flatMap((r) => (r.loafs || []).flatMap((l) => (l.scripts || []).map((s) => s.invoker).filter(Boolean))),
+      ),
+    ];
+
     const summary = {
       trials: runs.length,
+      deliveredEventTimingEntriesTotal: runs.reduce((a, x) => a + x.deliveredEventTimingCount, 0),
+      trialsWithDeliveredEventTiming: runs.filter((x) => x.deliveredEventTimingCount > 0).length,
       eventTimingEntriesTotal: runs.reduce((a, x) => a + x.eventTimingCount, 0),
+      trialsWithPositiveInteractionId: runs.filter((x) => x.eventTimingCount > 0).length,
       toolActivatedFiredCount: runs.filter((x) => x.toolActivatedFired).length,
       loafInvokersObserved: [...new Set(runs.map((x) => x.firstLoafInvoker).filter(Boolean))],
+      allLoafInvokersObserved,
       submitAgentInvokedTrueCount: runs.filter((x) => x.submitAgentInvoked === true).length,
       intervals: Object.fromEntries(Object.entries(deltas).map(([k, v]) => [k, stats(v)])),
     };

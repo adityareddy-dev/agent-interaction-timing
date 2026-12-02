@@ -1,17 +1,24 @@
 /**
  * Automated End-to-End Live Google Chrome 158 Empirical Benchmark
  *
- * Executes all 5 Controls against real Chrome 158 + official web-vitals/attribution:
- *   Control A: Synthetic DOM dispatchEvent('click') (210 ms CPU)
- *   Control B1: Clean Human Click (55 ms CPU, simulated via un-marked input)
- *   Control B2: Browser Agent / CDP click (210 ms CPU, Input.dispatchMouseEvent)
- *   Control C: Native Chrome 158 Imperative WebMCP executeTool('apply_promo') (240 ms CPU)
- *   Control D: Native Chrome 158 Declarative WebMCP <form toolautosubmit> (195 ms CPU)
- *   Control E: IntentLock T-25 Deceptive Annotation Spoof + Schema Rug-Pull Verification
+ * Executes matched controls against real Chrome 158 + official web-vitals/attribution:
+ *   Control A:   Synthetic DOM dispatchEvent('click') (210 ms CPU, isTrusted=false)
+ *   Control B1a: Unmarked CDP mouse click (55 ms CPU, no automation turn marker -> actor=unknown)
+ *   Control B1b: Matched unmarked CDP mouse click (210 ms CPU, no automation turn marker -> actor=unknown)
+ *   Control B2:  Marked CDP mouse click (210 ms CPU, correlated automation turn -> actor=automation)
+ *   Control C:   Page-script imperative WebMCP executeTool('apply_promo') (240 ms CPU)
+ *                (Negative control proving ToolExecuteCallback reflects execution path, not caller identity)
+ *   Control D:   Declarative WebMCP <form toolautosubmit> (195 ms CPU, SubmitEvent.agentInvoked=true)
+ *   Control E:   IntentLock T-25 Deceptive Annotation Spoof + Schema Rug-Pull Verification
+ *
+ * Methodology note: Headless runs dispatch trusted pointer input through CDP
+ * Input.dispatchMouseEvent. Physical human pointer input requires a headed manual arm
+ * and is never labeled "human" in headless runs.
  *
  * Writes:
  *   harness/results/chrome158_empirical_report.json
  *   harness/results/demo_dashboard_live.png
+ *   harness/results/demo_dashboard_light.png
  */
 
 import { spawn } from 'node:child_process';
@@ -26,7 +33,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RESULTS_DIR = path.resolve(__dirname, 'results');
 fs.mkdirSync(RESULTS_DIR, { recursive: true });
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 if (!fs.existsSync(CHROME)) {
   throw new Error(`Google Chrome binary not found at ${CHROME}`);
 }
@@ -101,62 +108,79 @@ async function cdpClickSelector(sel) {
   await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
 }
 
+async function getOffsets() {
+  return JSON.parse(await evalJSON(`JSON.stringify({
+    rawEvents: window.__DEMO_STATE__.rawEventTiming.length,
+    rawLoafs: window.__DEMO_STATE__.rawLoafs.length,
+    clicks: window.__DEMO_STATE__.clicks.length,
+    submits: window.__DEMO_STATE__.submits.length,
+  })`));
+}
+
+async function captureSlice(before) {
+  return JSON.parse(await evalJSON(`JSON.stringify({
+    clicks: window.__DEMO_STATE__.clicks.slice(${before.clicks}),
+    submits: window.__DEMO_STATE__.submits.slice(${before.submits}),
+    deliveredEventTiming: window.__DEMO_STATE__.rawEventTiming.slice(${before.rawEvents}),
+    eventTimingWithId: window.__DEMO_STATE__.rawEventTiming.slice(${before.rawEvents}).filter(e => e.interactionId > 0),
+    newLoafs: window.__DEMO_STATE__.rawLoafs.slice(${before.rawLoafs}),
+    rawInps: window.__DEMO_STATE__.rawInps,
+  })`));
+}
+
 try {
   await new Promise(r => setTimeout(r, 700));
   const versionInfo = await send('Browser.getVersion', {});
   await send('WebMCP.enable', {});
   await new Promise(r => setTimeout(r, 200));
 
-  // --- CONTROL A: Synthetic DOM dispatchEvent (210 ms) ---
+  const observerCapabilities = JSON.parse(await evalJSON(`JSON.stringify({
+    supportedEntryTypes: PerformanceObserver.supportedEntryTypes || [],
+    eventDurationThresholdMs: 16,
+    hasModelContext: Boolean(document.modelContext),
+  })`));
+
+  // --- CONTROL A: Synthetic DOM dispatchEvent (210 ms, isTrusted=false) ---
+  const beforeA = await getOffsets();
   await evalJSON(`window.__runControlA()`);
   await new Promise(r => setTimeout(r, 450));
-  const snapA = JSON.parse(await evalJSON(`JSON.stringify({
-    clicks: window.__DEMO_STATE__.clicks,
-    eventTimingWithId: window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0),
-    rawInps: window.__DEMO_STATE__.rawInps
-  })`));
+  const snapA = await captureSlice(beforeA);
 
-  // --- CONTROL B1: Fast Unattributed / Controlled Click (55 ms) ---
-  // Left unattributed on purpose to verify default `actor = unknown` behavior!
+  // --- CONTROL B1a: Unmarked CDP Click (55 ms, no automation turn marker -> actor=unknown) ---
+  const beforeB1a = await getOffsets();
   await cdpClickSelector('#btn-human');
   await new Promise(r => setTimeout(r, 450));
-  const snapB1 = JSON.parse(await evalJSON(`JSON.stringify({
-    clicks: window.__DEMO_STATE__.clicks,
-    eventTimingWithId: window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0),
-    rawInps: window.__DEMO_STATE__.rawInps
-  })`));
+  const snapB1a = await captureSlice(beforeB1a);
 
-  // --- CONTROL B2: Slow Browser Agent / CDP Click (210 ms, correlated automation turn) ---
+  // --- CONTROL B1b: Matched Unmarked CDP Click (210 ms, no automation turn marker -> actor=unknown) ---
+  // Uses the exact same #btn-slow-promo 210 ms workload as Control B2 without beginAutomationTurn().
+  const beforeB1b = await getOffsets();
+  await cdpClickSelector('#btn-slow-promo');
+  await new Promise(r => setTimeout(r, 450));
+  const snapB1b = await captureSlice(beforeB1b);
+
+  // --- CONTROL B2: Matched Marked CDP Click (210 ms, correlated automation turn -> actor=automation) ---
+  const beforeB2 = await getOffsets();
   await evalJSON(`window.__VITALS__.beginAutomationTurn('cdp-autobrowse-1', 'cdp')`);
   await cdpClickSelector('#btn-slow-promo');
   await new Promise(r => setTimeout(r, 450));
   await evalJSON(`window.__VITALS__.endAutomationTurn('cdp-autobrowse-1')`);
   await new Promise(r => setTimeout(r, 250));
-  const snapB2 = JSON.parse(await evalJSON(`JSON.stringify({
-    eventTimingWithId: window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0),
-    rawInps: window.__DEMO_STATE__.rawInps
-  })`));
+  const snapB2 = await captureSlice(beforeB2);
 
-  // --- CONTROL C: Native Chrome 158 Imperative WebMCP executeTool('apply_promo', 240 ms) ---
-  const beforeCEvents = Number(await evalJSON(`window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0).length`));
-  const beforeCLoafs = Number(await evalJSON(`window.__DEMO_STATE__.rawLoafs.length`));
+  // --- CONTROL C: Page-Script Imperative WebMCP executeTool('apply_promo', 240 ms) ---
+  // Directly called from page JavaScript via document.modelContext.executeTool().
+  // Demonstrates that ToolExecuteCallback reflects the WebMCP execution path, not caller identity.
+  const beforeC = await getOffsets();
   const controlCOut = await evalJSON(`window.__runControlC()`);
   await new Promise(r => setTimeout(r, 500));
-  const snapC = JSON.parse(await evalJSON(`JSON.stringify({
-    newEventTimingWithId: window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0).slice(${beforeCEvents}),
-    newLoafs: window.__DEMO_STATE__.rawLoafs.slice(${beforeCLoafs})
-  })`));
+  const snapC = await captureSlice(beforeC);
 
-  // --- CONTROL D: Native Chrome 158 Declarative WebMCP <form toolautosubmit> (195 ms) ---
-  const beforeDEvents = Number(await evalJSON(`window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0).length`));
-  const beforeDLoafs = Number(await evalJSON(`window.__DEMO_STATE__.rawLoafs.length`));
+  // --- CONTROL D: Declarative WebMCP <form toolautosubmit> (195 ms) ---
+  const beforeD = await getOffsets();
   const controlDOut = await evalJSON(`window.__runControlD()`);
   await new Promise(r => setTimeout(r, 500));
-  const snapD = JSON.parse(await evalJSON(`JSON.stringify({
-    newEventTimingWithId: window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0).slice(${beforeDEvents}),
-    newLoafs: window.__DEMO_STATE__.rawLoafs.slice(${beforeDLoafs}),
-    submits: window.__DEMO_STATE__.submits
-  })`));
+  const snapD = await captureSlice(beforeD);
 
   // --- CONTROL E: IntentLock T-25 Spoof & Schema Rug-Pull ---
   const controlEOut = JSON.parse(await evalJSON(`(async () => JSON.stringify(await window.__runControlE()))()`));
@@ -169,7 +193,7 @@ try {
     faroCalls: window.__DEMO_STATE__.faroCalls
   })`));
 
-  // Capture live visual screenshots of populated Chrome 158 workbench (Dark Graphite + Daylight Paper)!
+  // Capture live visual screenshots of populated Chrome 158 workbench (Dark Graphite + Daylight Paper)
   const shot = await send('Page.captureScreenshot', { format: 'png' });
   const shotPath = path.join(RESULTS_DIR, 'demo_dashboard_live.png');
   fs.writeFileSync(shotPath, Buffer.from(shot.result.data, 'base64'));
@@ -179,31 +203,61 @@ try {
   const shotLight = await send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(path.join(RESULTS_DIR, 'demo_dashboard_light.png'), Buffer.from(shotLight.result.data, 'base64'));
 
-  // Empirical Assertions (Deterministic Machine Oracle!)
+  // Empirical Assertions
   assert.equal(snapA.clicks[0].isTrusted, false, 'Control A synthetic click must have isTrusted=false');
   assert.equal(snapA.eventTimingWithId.length, 0, 'Control A must emit 0 EventTiming interactions');
-  assert.ok(snapB1.eventTimingWithId.length >= 1, 'Control B1 human click must emit EventTiming interaction');
-  assert.ok(snapB2.eventTimingWithId.length > snapB1.eventTimingWithId.length, 'Control B2 CDP click must emit EventTiming interaction');
-  assert.equal(snapC.newEventTimingWithId.length, 0, 'Control C imperative WebMCP must emit 0 EventTiming interactions');
-  assert.ok(snapC.newLoafs.some(l => l.scripts.some(s => s.invoker === 'ToolExecuteCallback')), 'Control C must emit LoAF ToolExecuteCallback');
-  assert.equal(snapD.newEventTimingWithId.length, 0, 'Control D declarative WebMCP must emit 0 EventTiming interactions');
+  assert.equal(snapB1a.clicks[0].isTrusted, true, 'Control B1a unmarked 55 ms CDP click must have isTrusted=true');
+  assert.ok(snapB1a.eventTimingWithId.length >= 1, 'Control B1a unmarked 55 ms CDP click must emit EventTiming interaction');
+  assert.equal(snapB1b.clicks[0].isTrusted, true, 'Control B1b unmarked 210 ms CDP click must have isTrusted=true');
+  assert.ok(snapB1b.eventTimingWithId.length >= 1, 'Control B1b unmarked 210 ms CDP click must emit EventTiming interaction');
+  assert.equal(snapB2.clicks[0].isTrusted, true, 'Control B2 marked 210 ms CDP click must have isTrusted=true');
+  assert.ok(snapB2.eventTimingWithId.length >= 1, 'Control B2 marked 210 ms CDP click must emit EventTiming interaction');
+  assert.equal(snapC.eventTimingWithId.length, 0, 'Control C page-script WebMCP executeTool must emit 0 EventTiming interactions');
+  assert.ok(snapC.newLoafs.some(l => l.scripts.some(s => s.invoker === 'ToolExecuteCallback')), 'Control C page-script executeTool must emit LoAF ToolExecuteCallback');
+  assert.equal(snapD.eventTimingWithId.length, 0, 'Control D declarative WebMCP must emit 0 EventTiming interactions');
   assert.equal(snapD.submits[0].agentInvoked, true, 'Control D declarative WebMCP must set SubmitEvent.agentInvoked=true');
   assert.equal(controlEOut.spoofBlocked, true, 'IntentLock must block T-25 spoofed readOnlyHint on checkout.submitOrder');
   assert.equal(controlEOut.okPromoAllowed, true, 'IntentLock must allow initial benign promo');
   assert.equal(controlEOut.rugPullBlocked, true, 'IntentLock must block post-grant schema rug-pull');
   assert.ok(finalSummary.summary.agentWebMcpLoafCount >= 2, 'AgentInteractionTiming must attribute both imperative and declarative WebMCP LoAFs');
-  assert.ok(finalSummary.summary.unknownInpCount >= 1, 'Unattributed trusted click must remain labeled actor=unknown by default');
-  assert.ok(finalSummary.summary.unknownMaxInpMs < finalSummary.summary.automationMaxInpMs, 'Fast click must stay separated below correlated slow CDP click');
+  assert.ok(finalSummary.summary.unknownInpCount >= 2, 'Both unmarked CDP clicks must stay labeled actor=unknown by default');
+  assert.ok(finalSummary.summary.automationInpCount >= 1, 'Marked CDP click must be labeled actor=automation');
+
+  const maxDur = (entries) => entries.length ? Math.max(...entries.map(e => e.duration)) : null;
 
   const report = {
     measuredAtUtc: new Date().toISOString(),
     browser: versionInfo.result,
+    observerCapabilities,
+    methodologyNote:
+      'All pointer controls in headless mode use CDP Input.dispatchMouseEvent and are explicitly labeled as CDP clicks rather than physical human input. Control B1b and Control B2 run the identical 210 ms click workload (#btn-slow-promo) with and without harness turn correlation. Control C calls document.modelContext.executeTool() directly from page script to separate execution path (ToolExecuteCallback) from caller identity.',
+    matchedComparison: {
+      unmarkedCdp210msMaxEventTimingMs: maxDur(snapB1b.eventTimingWithId),
+      markedCdp210msMaxEventTimingMs: maxDur(snapB2.eventTimingWithId),
+      unmarkedCdp55msMaxEventTimingMs: maxDur(snapB1a.eventTimingWithId),
+      syntheticClick210msEventTimingCount: snapA.eventTimingWithId.length,
+      pageScriptWebMcp240msEventTimingCount: snapC.eventTimingWithId.length,
+      pageScriptWebMcp240msInvokers: [...new Set(snapC.newLoafs.flatMap(l => l.scripts.map(s => s.invoker)))],
+    },
     controls: {
-      A_synthetic_dispatchEvent: snapA,
-      B1_human_click: snapB1,
-      B2_cdp_agent_click: snapB2,
-      C_imperative_webmcp: { result: controlCOut, ...snapC },
-      D_declarative_webmcp: { result: controlDOut, ...snapD },
+      A_synthetic_dispatchEvent_210ms: { inputMethod: 'dom-dispatchEvent', workloadMs: 210, ...snapA },
+      B1a_unmarked_cdp_click_55ms: { inputMethod: 'cdp-mouse-event', harnessMarked: false, workloadMs: 55, ...snapB1a },
+      B1b_unmarked_cdp_click_210ms: { inputMethod: 'cdp-mouse-event', harnessMarked: false, workloadMs: 210, ...snapB1b },
+      B2_marked_cdp_click_210ms: { inputMethod: 'cdp-mouse-event', harnessMarked: true, workloadMs: 210, ...snapB2 },
+      C_page_script_webmcp_executeTool_240ms: {
+        invocationMode: 'page-script-document-modelContext-executeTool',
+        workloadMs: 240,
+        result: controlCOut,
+        newEventTimingWithId: snapC.eventTimingWithId,
+        ...snapC,
+      },
+      D_declarative_webmcp_195ms: {
+        invocationMode: 'page-script-document-modelContext-executeTool-declarative-form',
+        workloadMs: 195,
+        result: controlDOut,
+        newEventTimingWithId: snapD.eventTimingWithId,
+        ...snapD,
+      },
       E_intentlock_t25: controlEOut,
     },
     otelSummary: finalSummary.summary,
@@ -217,9 +271,8 @@ try {
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
   console.log('CHROME158_BENCHMARK_ALL_PASSED!');
   console.log('Browser:', report.browser.product);
+  console.log('Matched comparison:', JSON.stringify(report.matchedComparison));
   console.log('Summary:', JSON.stringify(report.otelSummary));
-  console.log('Raw web-vitals INP sequence:', JSON.stringify(report.rawWebVitalsInps));
-  console.log('IntentLock T-25:', JSON.stringify(controlEOut));
   console.log('Faro Adapter Calls:', report.faroCallsCount, '| CDP WebMCP Events:', report.cdpWebMcpEventsCount);
 } finally {
   ws.close();

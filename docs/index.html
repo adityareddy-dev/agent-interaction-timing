@@ -245,15 +245,15 @@
     <section class="kpis" aria-label="Key Verified Measurements">
       <div class="kpi">
         <div class="kpi-val">208 ms</div>
-        <div class="kpi-lbl">Automated DOM click Event Timing (<code>isTrusted = true</code>) across Chrome 158, Firefox 157, and WebKit 27.2 (<code>216 ms</code> standalone Chrome CDP control)</div>
+        <div class="kpi-lbl">Automated DOM click Event Timing (<code>isTrusted = true</code>) across Chrome 158, Firefox 157, and WebKit 27.2 (matched Chrome CDP control: <code>216 ms</code> unmarked vs <code>208 ms</code> marked)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">0 / 60</div>
-        <div class="kpi-lbl">Event Timing entries emitted by WebMCP tool runs on Chrome <code>158</code> (20 sync, 20 async, 20 declarative)</div>
+        <div class="kpi-val">0 / 110</div>
+        <div class="kpi-lbl">Delivered Event Timing entries (even <code>interactionId = 0</code>) across 60 WebMCP phase trials + 50 async-boundary trials on Chrome <code>158.0.8127.91</code></div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">-201.1 ms</div>
-        <div class="kpi-lbl">Median <code>ontoolactivated</code> offset before async <code>executeTool()</code> resolves, with post-<code>await</code> LoAF losing <code>ToolExecuteCallback</code></div>
+        <div class="kpi-val">15/15 vs 0/30</div>
+        <div class="kpi-lbl"><code>ToolExecuteCallback</code> preserved across microtasks (<code>sync</code>, <code>Promise.resolve</code>, <code>queueMicrotask</code>) vs dropped across every macrotask/scheduler boundary (<code>setTimeout</code>, <code>postTask</code>, <code>MessageChannel</code>, <code>rAF</code>)</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">4 / 4 (0% FP)</div>
@@ -263,7 +263,7 @@
 
     <nav class="tabs" role="tablist" aria-label="Trace Datasets">
       <button class="tab active" role="tab" aria-selected="true" data-tab="engines">1. 3-Engine Matrix</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="webmcp">2. 60-Trial WebMCP &amp; LoAF Drop</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="webmcp">2. WebMCP &amp; Async LoAF Matrix</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="blinded">3. 4-Phase Blinded Delay Probe</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="schema">4. Coarse Schema &amp; Links</button>
     </nav>
@@ -294,10 +294,10 @@
       </div>
 
       <div class="card">
-        <h2>Chrome 158 Standalone 5-Control Benchmark</h2>
+        <h2>Chrome 158.0.8127.91 Matched Controls Benchmark</h2>
         <p>
           Run with <code>--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP</code>
-          (<code>npm run benchmark</code>).
+          (<code>npm run benchmark</code>). Headless pointer controls use CDP <code>Input.dispatchMouseEvent</code> and are labeled honestly as CDP clicks rather than physical human clicks. Control C calls <code>document.modelContext.executeTool()</code> directly from page JavaScript to show <code>ToolExecuteCallback</code> identifies the WebMCP execution path rather than caller identity alone.
         </p>
         <div class="table-wrap">
           <table>
@@ -317,22 +317,28 @@
                 <td><code>unknown</code></td>
               </tr>
               <tr>
-                <td>B1. Unattributed trusted click (55 ms)</td>
+                <td>B1a. Unmarked CDP click (55 ms)</td>
                 <td><span class="pill pill-ok">64 ms</span></td>
                 <td>Sub-blocking</td>
                 <td><code>unknown</code> (never assumed human)</td>
               </tr>
               <tr>
-                <td>B2. CDP <code>Input.dispatchMouseEvent</code> (210 ms)</td>
+                <td>B1b. Matched unmarked CDP click (210 ms)</td>
                 <td><span class="pill pill-warn">216 ms</span></td>
+                <td>Standard click handler</td>
+                <td><code>unknown</code> (identical Event Timing to B2)</td>
+              </tr>
+              <tr>
+                <td>B2. Matched marked CDP click (210 ms)</td>
+                <td><span class="pill pill-warn">208 ms</span></td>
                 <td>Standard click handler</td>
                 <td><code>automation</code> (correlated harness turn)</td>
               </tr>
               <tr>
-                <td>C. Imperative WebMCP <code>executeTool</code> (240 ms)</td>
+                <td>C. Page-script imperative WebMCP <code>executeTool</code> (240 ms)</td>
                 <td><span class="pill pill-danger">0 entries</span></td>
-                <td><code>ToolExecuteCallback</code> (<code>241 ms</code>, blocking <code>191 ms</code>)</td>
-                <td><code>agent</code> (native invoker)</td>
+                <td><code>ToolExecuteCallback</code> (<code>240.8 ms</code>, blocking <code>190.8 ms</code>)</td>
+                <td><code>agent</code> (native execution path, even from page JS)</td>
               </tr>
               <tr>
                 <td>D. Declarative <code>&lt;form toolautosubmit&gt;</code> (195 ms)</td>
@@ -348,10 +354,10 @@
 
     <section id="panel-webmcp" class="panel" role="tabpanel">
       <div class="card">
-        <h2>60-Trial Chrome 158 <code>ontoolactivated</code> &amp; Async LoAF Attribution Study</h2>
+        <h2>60-Trial Chrome 158.0.8127.91 <code>ontoolactivated</code> &amp; Async LoAF Attribution Study</h2>
         <p>
           Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/ontoolactivated_timing_experiment.json"><code>ontoolactivated_timing_experiment.json</code></a>
-          (<code>n = 20</code> per variant, Chrome <code>158.0.8127.38</code>). Across all 60 runs,
+          (<code>n = 20</code> per variant, Chrome <code>158.0.8127.91</code>). Across all 60 runs, zero Event Timing entries were delivered (not even <code>interactionId = 0</code>),
           <code>ontoolactivated</code> fired <code>0.0 ms</code> median (<code>0.1 ms</code> p95) after synchronous handler return,
           and crossing an async <code>setTimeout</code> dropped <code>ToolExecuteCallback</code> from LoAF completely.
         </p>
@@ -367,11 +373,11 @@
 
         <div class="timeline-row">
           <div><strong>Async imperative (100+100 ms)</strong><br><span style="color:var(--muted);font-size:0.78rem">0/20 Event Timing</span></div>
-          <div class="bar-track" title="ontoolactivated at 0.1 ms, 100 ms await, TimerHandler:setTimeout LoAF 100.2 ms, resolve at 201.2 ms">
-            <div class="marker" style="left:1%" title="ontoolactivated fired at 0.1 ms (-201.1 ms before resolve)"></div>
+          <div class="bar-track" title="ontoolactivated at 0.1 ms, 100 ms await, TimerHandler:setTimeout LoAF 100.2 ms, resolve at 202.2 ms">
+            <div class="marker" style="left:1%" title="ontoolactivated fired at 0.1 ms (-202.1 ms before resolve)"></div>
             <div class="bar-fill" style="left:48%;width:48%;background:#b45309">TimerHandler:setTimeout (100.2 ms)</div>
           </div>
-          <div><span class="pill pill-danger">-201.1 ms</span></div>
+          <div><span class="pill pill-danger">-202.1 ms</span></div>
         </div>
 
         <div class="timeline-row">
@@ -387,6 +393,28 @@
           <span><span class="swatch" style="background:#ef4444"></span>Red line = <code>document.modelContext.ontoolactivated</code> timestamp</span>
           <span><span class="swatch" style="background:#0f766e"></span>Native WebMCP LoAF invoker</span>
           <span><span class="swatch" style="background:#b45309"></span>Post-<code>await</code> LoAF invoker (WebMCP link lost)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>10-Case Async Boundary &amp; Concurrency Matrix (<code>npm run repro:async</code>, 50 Trials)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/async_boundary_experiment.json"><code>async_boundary_experiment.json</code></a>
+          (<code>n = 5</code> per case, <code>120 ms</code> CPU workload on Chrome <code>158.0.8127.91</code>). Microtasks stay inside the initial <code>ToolExecuteCallback</code> LoAF probe (<code>15/15</code>), while every macrotask and scheduler boundary drops <code>ToolExecuteCallback</code> (<code>0/30</code>). Overlapping unrelated timers do not inherit <code>ToolExecuteCallback</code> (<code>0/5</code>).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Async Boundary / Concurrency Case</th>
+                <th>Delivered Event Timing</th>
+                <th><code>ToolExecuteCallback</code> Preserved</th>
+                <th>Observed LoAF Invoker</th>
+                <th>Median LoAF / Blocking</th>
+              </tr>
+            </thead>
+            <tbody id="async-tbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -411,15 +439,15 @@
                 <td><code>200.1 ms</code> (p95 <code>200.3 ms</code>)</td>
                 <td>N/A (sync)</td>
                 <td><code>ToolExecuteCallback</code></td>
-                <td><code>200.2 ms</code> / <code>150.2 ms</code></td>
+                <td><code>200.2 ms</code> / <code>150.1 ms</code></td>
               </tr>
               <tr>
                 <td><code>executeTool_async_100ms_await_100ms_cpu</code></td>
                 <td><code>0 / 20</code></td>
                 <td><code>0.1 ms</code> (p95 <code>0.2 ms</code>)</td>
-                <td><span class="pill pill-danger">-201.1 ms</span> (resolve <code>201.2 ms</code>)</td>
+                <td><span class="pill pill-danger">-202.1 ms</span> (resolve <code>202.2 ms</code>)</td>
                 <td><span class="pill pill-warn">TimerHandler:setTimeout</span></td>
-                <td><code>100.2 ms</code> / <code>50.1 ms</code></td>
+                <td><code>100.2 ms</code> / <code>50.2 ms</code></td>
               </tr>
               <tr>
                 <td><code>declarative_toolautosubmit_195ms</code></td>
@@ -500,8 +528,9 @@ npm install
 npm test                # Unit tests (4-value actor model + OTel #486 draft)
 npm run test:wpt        # 7/7 tentative WPT subtests live on Chrome 158
 npm run repro           # 60-trial ontoolactivated and async LoAF experiment
+npm run repro:async     # 10-case (50-trial) async-boundary and concurrency LoAF matrix
 npm run repro:browsers  # Chrome 158, Firefox 157, and WebKit 27.2 sweep
-npm run benchmark       # 5-control Chrome 158 benchmark</pre>
+npm run benchmark       # Matched Chrome 158 controls benchmark</pre>
       </div>
     </section>
 
@@ -590,6 +619,32 @@ npm run benchmark       # 5-control Chrome 158 benchmark</pre>
         <td><code>${row.mc}</code></td>
       `;
       engineTbody.appendChild(tr);
+    });
+
+    const ASYNC_CASES = [
+      { name: "sync_execute", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.2 ms", ok: true },
+      { name: "promise_resolve_microtask", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.2 ms", ok: true },
+      { name: "queueMicrotask_cb", et: "0 / 5", kept: "5 / 5", invoker: "ToolExecuteCallback", loaf: "120.2 ms / 70.2 ms", ok: true },
+      { name: "setTimeout_callback_body", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.2 ms / 70.2 ms", ok: false },
+      { name: "await_setTimeout_continuation", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.1 ms / 70.2 ms", ok: false },
+      { name: "scheduler_postTask", et: "0 / 5", kept: "0 / 5", invoker: "SchedulerPostTaskCallback", loaf: "120.2 ms / 70.2 ms", ok: false },
+      { name: "message_channel", et: "0 / 5", kept: "0 / 5", invoker: "MessagePort.onmessage", loaf: "120.2 ms / 70.2 ms", ok: false },
+      { name: "request_animation_frame", et: "0 / 5", kept: "0 / 5", invoker: "FrameRequestCallback", loaf: "120.2 ms / 70.2 ms", ok: false },
+      { name: "overlap_unrelated_timer (isolation)", et: "0 / 5", kept: "0 / 5 (clean)", invoker: "TimerHandler:setTimeout", loaf: "120.2 ms / 70.0 ms", ok: true },
+      { name: "overlap_cross_resolved_promise", et: "0 / 5", kept: "0 / 5", invoker: "TimerHandler:setTimeout", loaf: "120.1 ms / 70.0 ms", ok: false },
+    ];
+
+    const asyncTbody = document.getElementById("async-tbody");
+    ASYNC_CASES.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><code>${row.name}</code></td>
+        <td><code>${row.et}</code></td>
+        <td><span class="pill ${row.ok ? "pill-ok" : "pill-warn"}">${row.kept}</span></td>
+        <td><code>${row.invoker}</code></td>
+        <td><code>${row.loaf}</code></td>
+      `;
+      asyncTbody.appendChild(tr);
     });
 
     const blindedTbody = document.getElementById("blinded-tbody");
