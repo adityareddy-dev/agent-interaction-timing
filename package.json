@@ -10,6 +10,8 @@
     "test:wpt": "node harness/run-wpt.mjs",
     "repro": "node harness/run-timing-repro.mjs",
     "repro:async": "node harness/run-async-boundary-experiment.mjs",
+    "repro:inp-tax": "node harness/run-concurrent-inp-tax.mjs",
+    "repro:prod": "node harness/run-production-webmcp-probe.mjs",
     "repro:browsers": "node harness/run-cross-browser-matrix.mjs",
     "repro:softnavs": "node harness/run-soft-nav-fixture.mjs",
     "replay:inp": "node harness/replay-web-vitals-attribution.mjs",

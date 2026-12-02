@@ -1,5 +1,5 @@
 {
-  "measuredAtUtc": "2026-12-02T20:10:06.306Z",
+  "measuredAtUtc": "2026-12-02T20:40:17.151Z",
   "browser": {
     "protocolVersion": "1.3",
     "product": "Chrome/158.0.8127.91",
@@ -45,7 +45,7 @@
         "observedLoafInvokers": [
           "ToolExecuteCallback"
         ],
-        "medianLoafDurationMs": 120.2,
+        "medianLoafDurationMs": 120.3,
         "medianLoafBlockingMs": 70.2
       },
       "runs": [
@@ -60,24 +60,24 @@
           "activations": [
             {
               "toolName": "sync_execute",
-              "eventTimeStamp": 849.8999999910593,
-              "listenerNow": 850
+              "eventTimeStamp": 869.5999999940395,
+              "listenerNow": 869.5999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 729.5999999940395,
-              "duration": 120.6000000089407,
-              "blockingDuration": 70.5,
+              "startTime": 749.2999999970198,
+              "duration": 120.70000000298023,
+              "blockingDuration": 70.6,
               "scripts": [
                 {
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 729.7000000029802,
-                  "executionStart": 729.7000000029802,
-                  "duration": 120.09999999403954
+                  "startTime": 749.2999999970198,
+                  "executionStart": 749.2999999970198,
+                  "duration": 120.29999999701977
                 }
               ]
             }
@@ -86,8 +86,8 @@
             "ToolExecuteCallback"
           ],
           "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.6,
-          "maxLoafBlockingMs": 70.5
+          "maxLoafDurationMs": 120.7,
+          "maxLoafBlockingMs": 70.6
         },
         {
           "caseName": "sync_execute",
@@ -100,94 +100,14 @@
           "activations": [
             {
               "toolName": "sync_execute",
-              "eventTimeStamp": 1096,
-              "listenerNow": 1096.0999999940395
+              "eventTimeStamp": 1107.5999999940395,
+              "listenerNow": 1107.5999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 975.8999999910593,
-              "duration": 120.40000000596046,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 976,
-                  "executionStart": 976,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.4,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "sync_execute",
-          "unsupported": false,
-          "durationWallMs": 120.3,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "sync_execute",
-              "eventTimeStamp": 1329.2999999970198,
-              "listenerNow": 1329.2999999970198
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 1209.2999999970198,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 1209.2999999970198,
-                  "executionStart": 1209.2999999970198,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70
-        },
-        {
-          "caseName": "sync_execute",
-          "unsupported": false,
-          "durationWallMs": 120.4,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "sync_execute",
-              "eventTimeStamp": 1562.2000000029802,
-              "listenerNow": 1562.2000000029802
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 1442.0999999940395,
+              "startTime": 987.5999999940395,
               "duration": 120.20000000298023,
               "blockingDuration": 70.2,
               "scripts": [
@@ -195,9 +115,9 @@
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 1442.0999999940395,
-                  "executionStart": 1442.0999999940395,
-                  "duration": 120.1000000089407
+                  "startTime": 987.5999999940395,
+                  "executionStart": 987.5999999940395,
+                  "duration": 120
                 }
               ]
             }
@@ -212,7 +132,7 @@
         {
           "caseName": "sync_execute",
           "unsupported": false,
-          "durationWallMs": 120.3,
+          "durationWallMs": 120.5,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -220,23 +140,23 @@
           "activations": [
             {
               "toolName": "sync_execute",
-              "eventTimeStamp": 1794.7000000029802,
-              "listenerNow": 1794.7000000029802
+              "eventTimeStamp": 1341.0999999940395,
+              "listenerNow": 1341.0999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 1674.7000000029802,
-              "duration": 120.09999999403954,
+              "startTime": 1221.0999999940395,
+              "duration": 120.20000000298023,
               "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 1674.7000000029802,
-                  "executionStart": 1674.7000000029802,
+                  "startTime": 1221.0999999940395,
+                  "executionStart": 1221.0999999940395,
                   "duration": 120
                 }
               ]
@@ -246,7 +166,87 @@
             "ToolExecuteCallback"
           ],
           "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.1,
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "sync_execute",
+          "unsupported": false,
+          "durationWallMs": 120.6,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "sync_execute",
+              "eventTimeStamp": 1573.7999999970198,
+              "listenerNow": 1573.7999999970198
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 1453.7999999970198,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.3,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 1453.7999999970198,
+                  "executionStart": 1453.7999999970198,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.3
+        },
+        {
+          "caseName": "sync_execute",
+          "unsupported": false,
+          "durationWallMs": 120.6,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "sync_execute",
+              "eventTimeStamp": 1807.2000000029802,
+              "listenerNow": 1807.2000000029802
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 1687.0999999940395,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.2,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 1687.2000000029802,
+                  "executionStart": 1687.2000000029802,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
           "maxLoafBlockingMs": 70.2
         }
       ]
@@ -262,7 +262,7 @@
         "observedLoafInvokers": [
           "ToolExecuteCallback"
         ],
-        "medianLoafDurationMs": 120.2,
+        "medianLoafDurationMs": 120.3,
         "medianLoafBlockingMs": 70.2
       },
       "runs": [
@@ -277,14 +277,94 @@
           "activations": [
             {
               "toolName": "promise_resolve_microtask",
-              "eventTimeStamp": 2029.0999999940395,
-              "listenerNow": 2029.0999999940395
+              "eventTimeStamp": 2040.7000000029802,
+              "listenerNow": 2040.7000000029802
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 1909,
+              "startTime": 1920.7000000029802,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.2,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 1920.7000000029802,
+                  "executionStart": 1920.7000000029802,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "promise_resolve_microtask",
+          "unsupported": false,
+          "durationWallMs": 120.3,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "promise_resolve_microtask",
+              "eventTimeStamp": 2273.7999999970198,
+              "listenerNow": 2273.7999999970198
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 2153.7000000029802,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 2153.7000000029802,
+                  "executionStart": 2153.7000000029802,
+                  "duration": 120.09999999403954
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "promise_resolve_microtask",
+          "unsupported": false,
+          "durationWallMs": 120.5,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "promise_resolve_microtask",
+              "eventTimeStamp": 2507.0999999940395,
+              "listenerNow": 2507.2000000029802
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 2387,
               "duration": 120.29999999701977,
               "blockingDuration": 70.3,
               "scripts": [
@@ -292,9 +372,9 @@
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 1909,
-                  "executionStart": 1909,
-                  "duration": 120.09999999403954
+                  "startTime": 2387.0999999940395,
+                  "executionStart": 2387.0999999940395,
+                  "duration": 120
                 }
               ]
             }
@@ -309,126 +389,6 @@
         {
           "caseName": "promise_resolve_microtask",
           "unsupported": false,
-          "durationWallMs": 120.4,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "promise_resolve_microtask",
-              "eventTimeStamp": 2262.5,
-              "listenerNow": 2262.5999999940395
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 2142.5,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 2142.5,
-                  "executionStart": 2142.5,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "promise_resolve_microtask",
-          "unsupported": false,
-          "durationWallMs": 120.4,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "promise_resolve_microtask",
-              "eventTimeStamp": 2493.7000000029802,
-              "listenerNow": 2493.7000000029802
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 2373.5999999940395,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 2373.7000000029802,
-                  "executionStart": 2373.7000000029802,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "promise_resolve_microtask",
-          "unsupported": false,
-          "durationWallMs": 120.4,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "promise_resolve_microtask",
-              "eventTimeStamp": 2727.5999999940395,
-              "listenerNow": 2727.5999999940395
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 2607.5999999940395,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 2607.5999999940395,
-                  "executionStart": 2607.5999999940395,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "promise_resolve_microtask",
-          "unsupported": false,
           "durationWallMs": 120.3,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
@@ -437,23 +397,63 @@
           "activations": [
             {
               "toolName": "promise_resolve_microtask",
-              "eventTimeStamp": 2960.8999999910593,
-              "listenerNow": 2960.8999999910593
+              "eventTimeStamp": 2740.2000000029802,
+              "listenerNow": 2740.2000000029802
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 2840.8999999910593,
-              "duration": 120.20000000298023,
+              "startTime": 2620.2000000029802,
+              "duration": 120.29999999701977,
               "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 2840.8999999910593,
-                  "executionStart": 2840.8999999910593,
+                  "startTime": 2620.2000000029802,
+                  "executionStart": 2620.2000000029802,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "promise_resolve_microtask",
+          "unsupported": false,
+          "durationWallMs": 120.4,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "promise_resolve_microtask",
+              "eventTimeStamp": 2973.5999999940395,
+              "listenerNow": 2973.5999999940395
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 2853.5999999940395,
+              "duration": 120.20000000298023,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 2853.5999999940395,
+                  "executionStart": 2853.5999999940395,
                   "duration": 120
                 }
               ]
@@ -464,7 +464,7 @@
           ],
           "hasToolExecuteCallback": true,
           "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -480,13 +480,13 @@
           "ToolExecuteCallback"
         ],
         "medianLoafDurationMs": 120.2,
-        "medianLoafBlockingMs": 70.2
+        "medianLoafBlockingMs": 70.1
       },
       "runs": [
         {
           "caseName": "queueMicrotask_cb",
           "unsupported": false,
-          "durationWallMs": 120.6,
+          "durationWallMs": 120.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -494,54 +494,14 @@
           "activations": [
             {
               "toolName": "queueMicrotask_cb",
-              "eventTimeStamp": 3194.2999999970198,
-              "listenerNow": 3194.2999999970198
+              "eventTimeStamp": 3207.0999999940395,
+              "listenerNow": 3207.0999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 3074.2000000029802,
-              "duration": 120.3999999910593,
-              "blockingDuration": 70.3,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 3074.2000000029802,
-                  "executionStart": 3074.2000000029802,
-                  "duration": 120.09999999403954
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.4,
-          "maxLoafBlockingMs": 70.3
-        },
-        {
-          "caseName": "queueMicrotask_cb",
-          "unsupported": false,
-          "durationWallMs": 120.3,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "queueMicrotask_cb",
-              "eventTimeStamp": 3427.8999999910593,
-              "listenerNow": 3427.8999999910593
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 3307.7999999970198,
+              "startTime": 3087.0999999940395,
               "duration": 120.20000000298023,
               "blockingDuration": 70.2,
               "scripts": [
@@ -549,9 +509,9 @@
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 3307.7999999970198,
-                  "executionStart": 3307.7999999970198,
-                  "duration": 120.09999999403954
+                  "startTime": 3087.0999999940395,
+                  "executionStart": 3087.0999999940395,
+                  "duration": 120
                 }
               ]
             }
@@ -574,23 +534,63 @@
           "activations": [
             {
               "toolName": "queueMicrotask_cb",
-              "eventTimeStamp": 3658.7999999970198,
-              "listenerNow": 3658.7999999970198
+              "eventTimeStamp": 3440.2000000029802,
+              "listenerNow": 3440.2999999970198
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 3538.7999999970198,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
+              "startTime": 3320.2000000029802,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 3538.7999999970198,
-                  "executionStart": 3538.7999999970198,
+                  "startTime": 3320.2000000029802,
+                  "executionStart": 3320.2000000029802,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "queueMicrotask_cb",
+          "unsupported": false,
+          "durationWallMs": 120.3,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "queueMicrotask_cb",
+              "eventTimeStamp": 3673.5999999940395,
+              "listenerNow": 3673.5999999940395
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 3553.5999999940395,
+              "duration": 120.20000000298023,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 3553.5999999940395,
+                  "executionStart": 3553.5999999940395,
                   "duration": 120
                 }
               ]
@@ -601,6 +601,46 @@
           ],
           "hasToolExecuteCallback": true,
           "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "queueMicrotask_cb",
+          "unsupported": false,
+          "durationWallMs": 120.4,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "queueMicrotask_cb",
+              "eventTimeStamp": 3907,
+              "listenerNow": 3907
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 3786.8999999910593,
+              "duration": 120.30000001192093,
+              "blockingDuration": 70.2,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 3786.8999999910593,
+                  "executionStart": 3786.8999999910593,
+                  "duration": 120.1000000089407
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "ToolExecuteCallback"
+          ],
+          "hasToolExecuteCallback": true,
+          "maxLoafDurationMs": 120.3,
           "maxLoafBlockingMs": 70.2
         },
         {
@@ -614,23 +654,23 @@
           "activations": [
             {
               "toolName": "queueMicrotask_cb",
-              "eventTimeStamp": 3894.3999999910593,
-              "listenerNow": 3894.3999999910593
+              "eventTimeStamp": 4140.29999999702,
+              "listenerNow": 4140.29999999702
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 3774.3999999910593,
-              "duration": 120.1000000089407,
-              "blockingDuration": 70,
+              "startTime": 4020.2999999970198,
+              "duration": 120.09999999403954,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "ToolExecuteCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 3774.3999999910593,
-                  "executionStart": 3774.3999999910593,
+                  "startTime": 4020.2999999970198,
+                  "executionStart": 4020.2999999970198,
                   "duration": 120
                 }
               ]
@@ -641,47 +681,7 @@
           ],
           "hasToolExecuteCallback": true,
           "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
-        },
-        {
-          "caseName": "queueMicrotask_cb",
-          "unsupported": false,
-          "durationWallMs": 120.3,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "queueMicrotask_cb",
-              "eventTimeStamp": 4127.79999999702,
-              "listenerNow": 4127.899999991059
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 4007.7999999970198,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "ToolExecuteCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 4007.7999999970198,
-                  "executionStart": 4007.7999999970198,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "ToolExecuteCallback"
-          ],
-          "hasToolExecuteCallback": true,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -696,14 +696,14 @@
         "observedLoafInvokers": [
           "TimerHandler:setTimeout"
         ],
-        "medianLoafDurationMs": 120.2,
+        "medianLoafDurationMs": 120.3,
         "medianLoafBlockingMs": 70.2
       },
       "runs": [
         {
           "caseName": "setTimeout_callback_body",
           "unsupported": false,
-          "durationWallMs": 160.8,
+          "durationWallMs": 161.5,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -711,23 +711,23 @@
           "activations": [
             {
               "toolName": "setTimeout_callback_body",
-              "eventTimeStamp": 4241.899999991059,
-              "listenerNow": 4241.899999991059
+              "eventTimeStamp": 4253.79999999702,
+              "listenerNow": 4253.79999999702
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 4282,
-              "duration": 120.3999999910593,
-              "blockingDuration": 70.3,
+              "startTime": 4294.79999999702,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 4282,
-                  "executionStart": 4282,
+                  "startTime": 4294.79999999702,
+                  "executionStart": 4294.79999999702,
                   "duration": 120.20000000298023
                 }
               ]
@@ -737,8 +737,128 @@
             "TimerHandler:setTimeout"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.4,
-          "maxLoafBlockingMs": 70.3
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "setTimeout_callback_body",
+          "unsupported": false,
+          "durationWallMs": 161.5,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "setTimeout_callback_body",
+              "eventTimeStamp": 4537.0999999940395,
+              "listenerNow": 4537.0999999940395
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 4578.20000000298,
+              "duration": 120.19999998807907,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 4578.20000000298,
+                  "executionStart": 4578.20000000298,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "setTimeout_callback_body",
+          "unsupported": false,
+          "durationWallMs": 161.6,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "setTimeout_callback_body",
+              "eventTimeStamp": 4820.399999991059,
+              "listenerNow": 4820.399999991059
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 4861.399999991059,
+              "duration": 120.30000001192093,
+              "blockingDuration": 70.2,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 4861.399999991059,
+                  "executionStart": 4861.399999991059,
+                  "duration": 120.1000000089407
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "setTimeout_callback_body",
+          "unsupported": false,
+          "durationWallMs": 161.4,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "setTimeout_callback_body",
+              "eventTimeStamp": 5103.70000000298,
+              "listenerNow": 5103.70000000298
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 5144.70000000298,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.2,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 5144.70000000298,
+                  "executionStart": 5144.70000000298,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.2
         },
         {
           "caseName": "setTimeout_callback_body",
@@ -751,143 +871,23 @@
           "activations": [
             {
               "toolName": "setTimeout_callback_body",
-              "eventTimeStamp": 4524.5,
-              "listenerNow": 4524.5
+              "eventTimeStamp": 5386.899999991059,
+              "listenerNow": 5386.899999991059
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 4565.399999991059,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
+              "startTime": 5427.899999991059,
+              "duration": 120.1000000089407,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 4565.399999991059,
-                  "executionStart": 4565.399999991059,
-                  "duration": 120.1000000089407
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "setTimeout_callback_body",
-          "unsupported": false,
-          "durationWallMs": 162.5,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "setTimeout_callback_body",
-              "eventTimeStamp": 4807.5999999940395,
-              "listenerNow": 4807.5999999940395
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 4849.70000000298,
-              "duration": 120.19999998807907,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 4849.70000000298,
-                  "executionStart": 4849.70000000298,
-                  "duration": 120.09999999403954
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "setTimeout_callback_body",
-          "unsupported": false,
-          "durationWallMs": 161.2,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "setTimeout_callback_body",
-              "eventTimeStamp": 5090.29999999702,
-              "listenerNow": 5090.29999999702
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 5131,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 5131,
-                  "executionStart": 5131,
-                  "duration": 120.09999999403954
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "setTimeout_callback_body",
-          "unsupported": false,
-          "durationWallMs": 162.5,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "setTimeout_callback_body",
-              "eventTimeStamp": 5374.5,
-              "listenerNow": 5374.5
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 5416.5,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 5416.5,
-                  "executionStart": 5416.5,
+                  "startTime": 5427.899999991059,
+                  "executionStart": 5427.899999991059,
                   "duration": 120
                 }
               ]
@@ -897,8 +897,8 @@
             "TimerHandler:setTimeout"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafDurationMs": 120.1,
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -913,14 +913,14 @@
         "observedLoafInvokers": [
           "TimerHandler:setTimeout"
         ],
-        "medianLoafDurationMs": 120.1,
-        "medianLoafBlockingMs": 70.2
+        "medianLoafDurationMs": 120.2,
+        "medianLoafBlockingMs": 70.1
       },
       "runs": [
         {
           "caseName": "await_setTimeout_continuation",
           "unsupported": false,
-          "durationWallMs": 162,
+          "durationWallMs": 161.6,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -928,24 +928,24 @@
           "activations": [
             {
               "toolName": "await_setTimeout_continuation",
-              "eventTimeStamp": 5657.899999991059,
-              "listenerNow": 5657.899999991059
+              "eventTimeStamp": 5671,
+              "listenerNow": 5671
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 5699.399999991059,
+              "startTime": 5712.0999999940395,
               "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 5699.399999991059,
-                  "executionStart": 5699.399999991059,
-                  "duration": 120.1000000089407
+                  "startTime": 5712.0999999940395,
+                  "executionStart": 5712.0999999940395,
+                  "duration": 120
                 }
               ]
             }
@@ -955,12 +955,12 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "await_setTimeout_continuation",
           "unsupported": false,
-          "durationWallMs": 162.3,
+          "durationWallMs": 160.9,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -968,24 +968,64 @@
           "activations": [
             {
               "toolName": "await_setTimeout_continuation",
-              "eventTimeStamp": 5941.0999999940395,
-              "listenerNow": 5941.0999999940395
+              "eventTimeStamp": 5953.5999999940395,
+              "listenerNow": 5953.5999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 5983,
-              "duration": 120.29999999701977,
-              "blockingDuration": 70.2,
+              "startTime": 5994.0999999940395,
+              "duration": 120.1000000089407,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 5983,
-                  "executionStart": 5983,
-                  "duration": 120.20000000298023
+                  "startTime": 5994.0999999940395,
+                  "executionStart": 5994.0999999940395,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.1,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "await_setTimeout_continuation",
+          "unsupported": false,
+          "durationWallMs": 161.1,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "await_setTimeout_continuation",
+              "eventTimeStamp": 6237.0999999940395,
+              "listenerNow": 6237.0999999940395
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 6277.5999999940395,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 6277.5999999940395,
+                  "executionStart": 6277.5999999940395,
+                  "duration": 120
                 }
               ]
             }
@@ -995,12 +1035,12 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "await_setTimeout_continuation",
           "unsupported": false,
-          "durationWallMs": 162.4,
+          "durationWallMs": 161.2,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1008,63 +1048,23 @@
           "activations": [
             {
               "toolName": "await_setTimeout_continuation",
-              "eventTimeStamp": 6224.20000000298,
-              "listenerNow": 6224.20000000298
+              "eventTimeStamp": 6520.5999999940395,
+              "listenerNow": 6520.5999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 6266.29999999702,
+              "startTime": 6561.70000000298,
               "duration": 120.09999999403954,
-              "blockingDuration": 70,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 6266.29999999702,
-                  "executionStart": 6266.29999999702,
-                  "duration": 120.09999999403954
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
-        },
-        {
-          "caseName": "await_setTimeout_continuation",
-          "unsupported": false,
-          "durationWallMs": 161.3,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "await_setTimeout_continuation",
-              "eventTimeStamp": 6507.70000000298,
-              "listenerNow": 6507.70000000298
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 6548.70000000298,
-              "duration": 120.09999999403954,
-              "blockingDuration": 70,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 6548.70000000298,
-                  "executionStart": 6548.70000000298,
+                  "startTime": 6561.70000000298,
+                  "executionStart": 6561.70000000298,
                   "duration": 120
                 }
               ]
@@ -1075,12 +1075,12 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "await_setTimeout_continuation",
           "unsupported": false,
-          "durationWallMs": 160.6,
+          "durationWallMs": 161.1,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1088,23 +1088,23 @@
           "activations": [
             {
               "toolName": "await_setTimeout_continuation",
-              "eventTimeStamp": 6790.79999999702,
-              "listenerNow": 6790.79999999702
+              "eventTimeStamp": 6786.0999999940395,
+              "listenerNow": 6786.0999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 6831.0999999940395,
-              "duration": 120.1000000089407,
-              "blockingDuration": 70.2,
+              "startTime": 6827.20000000298,
+              "duration": 120.19999998807907,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 6831.0999999940395,
-                  "executionStart": 6831.0999999940395,
+                  "startTime": 6827.20000000298,
+                  "executionStart": 6827.20000000298,
                   "duration": 120
                 }
               ]
@@ -1114,8 +1114,8 @@
             "TimerHandler:setTimeout"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -1137,7 +1137,7 @@
         {
           "caseName": "scheduler_postTask",
           "unsupported": false,
-          "durationWallMs": 152.8,
+          "durationWallMs": 151.6,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1145,63 +1145,23 @@
           "activations": [
             {
               "toolName": "scheduler_postTask",
-              "eventTimeStamp": 7074.70000000298,
-              "listenerNow": 7074.70000000298
+              "eventTimeStamp": 7053.0999999940395,
+              "listenerNow": 7053.0999999940395
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 7106.70000000298,
-              "duration": 120.29999999701977,
-              "blockingDuration": 70.3,
-              "scripts": [
-                {
-                  "invoker": "SchedulerPostTaskCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 7106.70000000298,
-                  "executionStart": 7106.70000000298,
-                  "duration": 120.09999999403954
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "SchedulerPostTaskCallback"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.3
-        },
-        {
-          "caseName": "scheduler_postTask",
-          "unsupported": false,
-          "durationWallMs": 152.5,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "scheduler_postTask",
-              "eventTimeStamp": 7341.5,
-              "listenerNow": 7341.5
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 7373.5999999940395,
-              "duration": 120.20000000298023,
+              "startTime": 7084.20000000298,
+              "duration": 120.19999998807907,
               "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "SchedulerPostTaskCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 7373.5999999940395,
-                  "executionStart": 7373.5999999940395,
+                  "startTime": 7084.20000000298,
+                  "executionStart": 7084.20000000298,
                   "duration": 120
                 }
               ]
@@ -1217,7 +1177,7 @@
         {
           "caseName": "scheduler_postTask",
           "unsupported": false,
-          "durationWallMs": 152.5,
+          "durationWallMs": 151.5,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1225,24 +1185,24 @@
           "activations": [
             {
               "toolName": "scheduler_postTask",
-              "eventTimeStamp": 7607.5999999940395,
-              "listenerNow": 7607.5999999940395
+              "eventTimeStamp": 7320.20000000298,
+              "listenerNow": 7320.20000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 7639.70000000298,
-              "duration": 120.19999998807907,
-              "blockingDuration": 70.3,
+              "startTime": 7351.20000000298,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "SchedulerPostTaskCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 7639.70000000298,
-                  "executionStart": 7639.70000000298,
-                  "duration": 120
+                  "startTime": 7351.20000000298,
+                  "executionStart": 7351.20000000298,
+                  "duration": 120.09999999403954
                 }
               ]
             }
@@ -1251,13 +1211,13 @@
             "SchedulerPostTaskCallback"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.3
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.2
         },
         {
           "caseName": "scheduler_postTask",
           "unsupported": false,
-          "durationWallMs": 152.4,
+          "durationWallMs": 150.7,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1265,23 +1225,23 @@
           "activations": [
             {
               "toolName": "scheduler_postTask",
-              "eventTimeStamp": 7874.29999999702,
-              "listenerNow": 7874.29999999702
+              "eventTimeStamp": 7586.899999991059,
+              "listenerNow": 7586.899999991059
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 7906.399999991059,
-              "duration": 120.20000000298023,
+              "startTime": 7617.20000000298,
+              "duration": 120.19999998807907,
               "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "SchedulerPostTaskCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 7906.399999991059,
-                  "executionStart": 7906.399999991059,
+                  "startTime": 7617.20000000298,
+                  "executionStart": 7617.20000000298,
                   "duration": 120
                 }
               ]
@@ -1305,23 +1265,63 @@
           "activations": [
             {
               "toolName": "scheduler_postTask",
-              "eventTimeStamp": 8140.399999991059,
-              "listenerNow": 8140.399999991059
+              "eventTimeStamp": 7853.70000000298,
+              "listenerNow": 7853.70000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 8171.5,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70,
+              "startTime": 7884.70000000298,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "SchedulerPostTaskCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 8171.5,
-                  "executionStart": 8171.5,
+                  "startTime": 7884.70000000298,
+                  "executionStart": 7884.70000000298,
+                  "duration": 120.09999999403954
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "SchedulerPostTaskCallback"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "scheduler_postTask",
+          "unsupported": false,
+          "durationWallMs": 151.4,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "scheduler_postTask",
+              "eventTimeStamp": 8120.5,
+              "listenerNow": 8120.5
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 8151.5,
+              "duration": 120.09999999403954,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "SchedulerPostTaskCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 8151.5,
+                  "executionStart": 8151.5,
                   "duration": 120
                 }
               ]
@@ -1331,8 +1331,8 @@
             "SchedulerPostTaskCallback"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70
+          "maxLoafDurationMs": 120.1,
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -1348,13 +1348,13 @@
           "MessagePort.onmessage"
         ],
         "medianLoafDurationMs": 120.2,
-        "medianLoafBlockingMs": 70.2
+        "medianLoafBlockingMs": 70.1
       },
       "runs": [
         {
           "caseName": "message_channel",
           "unsupported": false,
-          "durationWallMs": 142.9,
+          "durationWallMs": 120.8,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1362,63 +1362,23 @@
           "activations": [
             {
               "toolName": "message_channel",
-              "eventTimeStamp": 8407.89999999106,
-              "listenerNow": 8407.89999999106
+              "eventTimeStamp": 8389,
+              "listenerNow": 8389
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 8430.20000000298,
-              "duration": 120.19999998807907,
-              "blockingDuration": 70.2,
+              "startTime": 8389,
+              "duration": 120.59999999403954,
+              "blockingDuration": 70.4,
               "scripts": [
                 {
                   "invoker": "MessagePort.onmessage",
                   "invokerType": "event-listener",
                   "sourceFunctionName": "",
-                  "startTime": 8430.20000000298,
-                  "executionStart": 8430.20000000298,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "MessagePort.onmessage"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "message_channel",
-          "unsupported": false,
-          "durationWallMs": 142.6,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "message_channel",
-              "eventTimeStamp": 8674.79999999702,
-              "listenerNow": 8674.79999999702
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 8696.79999999702,
-              "duration": 120.29999999701977,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "MessagePort.onmessage",
-                  "invokerType": "event-listener",
-                  "sourceFunctionName": "",
-                  "startTime": 8696.89999999106,
-                  "executionStart": 8696.89999999106,
+                  "startTime": 8389.09999999404,
+                  "executionStart": 8389.09999999404,
                   "duration": 120.1000000089407
                 }
               ]
@@ -1428,13 +1388,13 @@
             "MessagePort.onmessage"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafDurationMs": 120.6,
+          "maxLoafBlockingMs": 70.4
         },
         {
           "caseName": "message_channel",
           "unsupported": false,
-          "durationWallMs": 142.4,
+          "durationWallMs": 120.2,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1442,23 +1402,23 @@
           "activations": [
             {
               "toolName": "message_channel",
-              "eventTimeStamp": 8940.70000000298,
-              "listenerNow": 8940.70000000298
+              "eventTimeStamp": 8620.70000000298,
+              "listenerNow": 8620.70000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 8962.79999999702,
-              "duration": 120.09999999403954,
-              "blockingDuration": 70.2,
+              "startTime": 8620.70000000298,
+              "duration": 120.19999998807907,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "MessagePort.onmessage",
                   "invokerType": "event-listener",
                   "sourceFunctionName": "",
-                  "startTime": 8962.79999999702,
-                  "executionStart": 8962.79999999702,
+                  "startTime": 8620.70000000298,
+                  "executionStart": 8620.70000000298,
                   "duration": 120
                 }
               ]
@@ -1468,13 +1428,13 @@
             "MessagePort.onmessage"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "message_channel",
           "unsupported": false,
-          "durationWallMs": 142.2,
+          "durationWallMs": 120.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1482,24 +1442,24 @@
           "activations": [
             {
               "toolName": "message_channel",
-              "eventTimeStamp": 9208.29999999702,
-              "listenerNow": 9208.29999999702
+              "eventTimeStamp": 8854.09999999404,
+              "listenerNow": 8854.09999999404
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 9230,
-              "duration": 120.29999999701977,
-              "blockingDuration": 70.2,
+              "startTime": 8854.09999999404,
+              "duration": 120.20000000298023,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "MessagePort.onmessage",
                   "invokerType": "event-listener",
                   "sourceFunctionName": "",
-                  "startTime": 9230,
-                  "executionStart": 9230,
-                  "duration": 120.09999999403954
+                  "startTime": 8854.09999999404,
+                  "executionStart": 8854.09999999404,
+                  "duration": 120
                 }
               ]
             }
@@ -1508,13 +1468,13 @@
             "MessagePort.onmessage"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "message_channel",
           "unsupported": false,
-          "durationWallMs": 142.5,
+          "durationWallMs": 120.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1522,23 +1482,23 @@
           "activations": [
             {
               "toolName": "message_channel",
-              "eventTimeStamp": 9474.09999999404,
-              "listenerNow": 9474.09999999404
+              "eventTimeStamp": 9087.79999999702,
+              "listenerNow": 9087.79999999702
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 9496.20000000298,
-              "duration": 120.19999998807907,
+              "startTime": 9087.79999999702,
+              "duration": 120.20000000298023,
               "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "MessagePort.onmessage",
                   "invokerType": "event-listener",
                   "sourceFunctionName": "",
-                  "startTime": 9496.20000000298,
-                  "executionStart": 9496.20000000298,
+                  "startTime": 9087.79999999702,
+                  "executionStart": 9087.79999999702,
                   "duration": 120.09999999403954
                 }
               ]
@@ -1550,6 +1510,46 @@
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.2,
           "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "message_channel",
+          "unsupported": false,
+          "durationWallMs": 120.3,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "message_channel",
+              "eventTimeStamp": 9320.79999999702,
+              "listenerNow": 9320.79999999702
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 9320.89999999106,
+              "duration": 120.20000000298023,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "MessagePort.onmessage",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "startTime": 9320.89999999106,
+                  "executionStart": 9320.89999999106,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "MessagePort.onmessage"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -1564,13 +1564,93 @@
         "observedLoafInvokers": [
           "FrameRequestCallback"
         ],
-        "medianLoafDurationMs": 120.2,
+        "medianLoafDurationMs": 120.3,
         "medianLoafBlockingMs": 70.2
       },
       "runs": [
         {
           "caseName": "request_animation_frame",
           "unsupported": false,
+          "durationWallMs": 120.5,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "request_animation_frame",
+              "eventTimeStamp": 9554.29999999702,
+              "listenerNow": 9554.39999999106
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 9554.29999999702,
+              "duration": 120.40000000596046,
+              "blockingDuration": 70.4,
+              "scripts": [
+                {
+                  "invoker": "FrameRequestCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 9554.5,
+                  "executionStart": 9554.5,
+                  "duration": 120.09999999403954
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "FrameRequestCallback"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.4,
+          "maxLoafBlockingMs": 70.4
+        },
+        {
+          "caseName": "request_animation_frame",
+          "unsupported": false,
+          "durationWallMs": 120.5,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "request_animation_frame",
+              "eventTimeStamp": 9770.70000000298,
+              "listenerNow": 9770.79999999702
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 9770.70000000298,
+              "duration": 120.19999998807907,
+              "blockingDuration": 70.2,
+              "scripts": [
+                {
+                  "invoker": "FrameRequestCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "startTime": 9770.79999999702,
+                  "executionStart": 9770.79999999702,
+                  "duration": 120.09999999403954
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "FrameRequestCallback"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.2
+        },
+        {
+          "caseName": "request_animation_frame",
+          "unsupported": false,
           "durationWallMs": 120.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
@@ -1579,24 +1659,24 @@
           "activations": [
             {
               "toolName": "request_animation_frame",
-              "eventTimeStamp": 9739,
-              "listenerNow": 9739
+              "eventTimeStamp": 9987.29999999702,
+              "listenerNow": 9987.29999999702
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 9739,
+              "startTime": 9987.29999999702,
               "duration": 120.29999999701977,
-              "blockingDuration": 70.3,
+              "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "FrameRequestCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 9739.09999999404,
-                  "executionStart": 9739.09999999404,
-                  "duration": 120.1000000089407
+                  "startTime": 9987.5,
+                  "executionStart": 9987.5,
+                  "duration": 120
                 }
               ]
             }
@@ -1606,7 +1686,7 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.3
+          "maxLoafBlockingMs": 70.2
         },
         {
           "caseName": "request_animation_frame",
@@ -1619,23 +1699,23 @@
           "activations": [
             {
               "toolName": "request_animation_frame",
-              "eventTimeStamp": 9957.59999999404,
-              "listenerNow": 9957.59999999404
+              "eventTimeStamp": 10204.20000000298,
+              "listenerNow": 10204.20000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 9957.59999999404,
-              "duration": 120.20000000298023,
+              "startTime": 10204.09999999404,
+              "duration": 120.29999999701977,
               "blockingDuration": 70.2,
               "scripts": [
                 {
                   "invoker": "FrameRequestCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 9957.79999999702,
-                  "executionStart": 9957.79999999702,
+                  "startTime": 10204.29999999702,
+                  "executionStart": 10204.29999999702,
                   "duration": 120
                 }
               ]
@@ -1645,48 +1725,8 @@
             "FrameRequestCallback"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
+          "maxLoafDurationMs": 120.3,
           "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "request_animation_frame",
-          "unsupported": false,
-          "durationWallMs": 120.2,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "request_animation_frame",
-              "eventTimeStamp": 10173.59999999404,
-              "listenerNow": 10173.59999999404
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 10173.59999999404,
-              "duration": 120,
-              "blockingDuration": 70,
-              "scripts": [
-                {
-                  "invoker": "FrameRequestCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 10173.59999999404,
-                  "executionStart": 10173.59999999404,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "FrameRequestCallback"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120,
-          "maxLoafBlockingMs": 70
         },
         {
           "caseName": "request_animation_frame",
@@ -1699,23 +1739,23 @@
           "activations": [
             {
               "toolName": "request_animation_frame",
-              "eventTimeStamp": 10390.79999999702,
-              "listenerNow": 10390.79999999702
+              "eventTimeStamp": 10420.39999999106,
+              "listenerNow": 10420.39999999106
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 10390.79999999702,
+              "startTime": 10420.39999999106,
               "duration": 120.20000000298023,
-              "blockingDuration": 70.2,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "FrameRequestCallback",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "",
-                  "startTime": 10390.89999999106,
-                  "executionStart": 10390.89999999106,
+                  "startTime": 10420.5,
+                  "executionStart": 10420.5,
                   "duration": 120
                 }
               ]
@@ -1726,47 +1766,7 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70.2
-        },
-        {
-          "caseName": "request_animation_frame",
-          "unsupported": false,
-          "durationWallMs": 120.5,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "request_animation_frame",
-              "eventTimeStamp": 10607.5,
-              "listenerNow": 10607.5
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 10607.39999999106,
-              "duration": 120.30000001192093,
-              "blockingDuration": 70.2,
-              "scripts": [
-                {
-                  "invoker": "FrameRequestCallback",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "",
-                  "startTime": 10607.59999999404,
-                  "executionStart": 10607.59999999404,
-                  "duration": 120.1000000089407
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "FrameRequestCallback"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -1781,14 +1781,14 @@
         "observedLoafInvokers": [
           "TimerHandler:setTimeout"
         ],
-        "medianLoafDurationMs": 120.2,
-        "medianLoafBlockingMs": 70
+        "medianLoafDurationMs": 120.3,
+        "medianLoafBlockingMs": 70.1
       },
       "runs": [
         {
           "caseName": "overlap_unrelated_timer",
           "unsupported": false,
-          "durationWallMs": 182.5,
+          "durationWallMs": 182.3,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1796,23 +1796,23 @@
           "activations": [
             {
               "toolName": "overlap_tool_a_idle_wait",
-              "eventTimeStamp": 10823.89999999106,
-              "listenerNow": 10823.89999999106
+              "eventTimeStamp": 10637.20000000298,
+              "listenerNow": 10637.20000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 10849.39999999106,
+              "startTime": 10663.39999999106,
               "duration": 120.30000001192093,
-              "blockingDuration": 70.2,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "unrelatedPageTimer",
-                  "startTime": 10849.39999999106,
-                  "executionStart": 10849.39999999106,
+                  "startTime": 10663.39999999106,
+                  "executionStart": 10663.39999999106,
                   "duration": 120.1000000089407
                 }
               ]
@@ -1823,12 +1823,12 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.3,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "overlap_unrelated_timer",
           "unsupported": false,
-          "durationWallMs": 183.1,
+          "durationWallMs": 181.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1836,14 +1836,94 @@
           "activations": [
             {
               "toolName": "overlap_tool_a_idle_wait",
-              "eventTimeStamp": 11124.5,
-              "listenerNow": 11124.5
+              "eventTimeStamp": 10937,
+              "listenerNow": 10937
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 11151.59999999404,
+              "startTime": 10963,
+              "duration": 120.20000000298023,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "unrelatedPageTimer",
+                  "startTime": 10963,
+                  "executionStart": 10963,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.2,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "overlap_unrelated_timer",
+          "unsupported": false,
+          "durationWallMs": 181.9,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "overlap_tool_a_idle_wait",
+              "eventTimeStamp": 11237.39999999106,
+              "listenerNow": 11237.39999999106
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 11263.39999999106,
+              "duration": 120.30000001192093,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "unrelatedPageTimer",
+                  "startTime": 11263.39999999106,
+                  "executionStart": 11263.39999999106,
+                  "duration": 120
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "overlap_unrelated_timer",
+          "unsupported": false,
+          "durationWallMs": 181.6,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "overlap_tool_a_idle_wait",
+              "eventTimeStamp": 11536.89999999106,
+              "listenerNow": 11536.89999999106
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 11563,
               "duration": 120.20000000298023,
               "blockingDuration": 70.2,
               "scripts": [
@@ -1851,8 +1931,8 @@
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "unrelatedPageTimer",
-                  "startTime": 11151.59999999404,
-                  "executionStart": 11151.59999999404,
+                  "startTime": 11563,
+                  "executionStart": 11563,
                   "duration": 120
                 }
               ]
@@ -1868,7 +1948,7 @@
         {
           "caseName": "overlap_unrelated_timer",
           "unsupported": false,
-          "durationWallMs": 182.9,
+          "durationWallMs": 181.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -1876,23 +1956,23 @@
           "activations": [
             {
               "toolName": "overlap_tool_a_idle_wait",
-              "eventTimeStamp": 11424.70000000298,
-              "listenerNow": 11424.70000000298
+              "eventTimeStamp": 11837,
+              "listenerNow": 11837
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 11451.70000000298,
-              "duration": 120.09999999403954,
-              "blockingDuration": 70,
+              "startTime": 11863.09999999404,
+              "duration": 120.29999999701977,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "unrelatedPageTimer",
-                  "startTime": 11451.70000000298,
-                  "executionStart": 11451.70000000298,
+                  "startTime": 11863.09999999404,
+                  "executionStart": 11863.09999999404,
                   "duration": 120
                 }
               ]
@@ -1902,88 +1982,8 @@
             "TimerHandler:setTimeout"
           ],
           "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
-        },
-        {
-          "caseName": "overlap_unrelated_timer",
-          "unsupported": false,
-          "durationWallMs": 181.5,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "overlap_tool_a_idle_wait",
-              "eventTimeStamp": 11724.5,
-              "listenerNow": 11724.59999999404
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 11751.59999999404,
-              "duration": 120.20000000298023,
-              "blockingDuration": 70,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "unrelatedPageTimer",
-                  "startTime": 11751.59999999404,
-                  "executionStart": 11751.59999999404,
-                  "duration": 120.1000000089407
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.2,
-          "maxLoafBlockingMs": 70
-        },
-        {
-          "caseName": "overlap_unrelated_timer",
-          "unsupported": false,
-          "durationWallMs": 183.3,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "overlap_tool_a_idle_wait",
-              "eventTimeStamp": 12024.29999999702,
-              "listenerNow": 12024.29999999702
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 12049.39999999106,
-              "duration": 120.1000000089407,
-              "blockingDuration": 70,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "unrelatedPageTimer",
-                  "startTime": 12049.39999999106,
-                  "executionStart": 12049.39999999106,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
+          "maxLoafDurationMs": 120.3,
+          "maxLoafBlockingMs": 70.1
         }
       ]
     },
@@ -1999,13 +1999,13 @@
           "TimerHandler:setTimeout"
         ],
         "medianLoafDurationMs": 120.1,
-        "medianLoafBlockingMs": 70
+        "medianLoafBlockingMs": 70.1
       },
       "runs": [
         {
           "caseName": "overlap_cross_resolved_promise",
           "unsupported": false,
-          "durationWallMs": 156.7,
+          "durationWallMs": 156.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -2013,23 +2013,23 @@
           "activations": [
             {
               "toolName": "overlap_cross_resolved_promise",
-              "eventTimeStamp": 12324.89999999106,
-              "listenerNow": 12325
+              "eventTimeStamp": 12137.29999999702,
+              "listenerNow": 12137.29999999702
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 12361.09999999404,
+              "startTime": 12173.39999999106,
               "duration": 120.1000000089407,
-              "blockingDuration": 70,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "externalNonToolResolver",
-                  "startTime": 12361.09999999404,
-                  "executionStart": 12361.09999999404,
+                  "startTime": 12173.39999999106,
+                  "executionStart": 12173.39999999106,
                   "duration": 120
                 }
               ]
@@ -2040,12 +2040,12 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "overlap_cross_resolved_promise",
           "unsupported": false,
-          "durationWallMs": 157.4,
+          "durationWallMs": 155.5,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -2053,23 +2053,23 @@
           "activations": [
             {
               "toolName": "overlap_cross_resolved_promise",
-              "eventTimeStamp": 12607.59999999404,
-              "listenerNow": 12607.59999999404
+              "eventTimeStamp": 12404.39999999106,
+              "listenerNow": 12404.39999999106
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 12644.70000000298,
+              "startTime": 12439.5,
               "duration": 120.09999999403954,
-              "blockingDuration": 70.2,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "externalNonToolResolver",
-                  "startTime": 12644.70000000298,
-                  "executionStart": 12644.70000000298,
+                  "startTime": 12439.5,
+                  "executionStart": 12439.5,
                   "duration": 120
                 }
               ]
@@ -2080,12 +2080,12 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70.2
+          "maxLoafBlockingMs": 70.1
         },
         {
           "caseName": "overlap_cross_resolved_promise",
           "unsupported": false,
-          "durationWallMs": 157.4,
+          "durationWallMs": 156.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -2093,14 +2093,54 @@
           "activations": [
             {
               "toolName": "overlap_cross_resolved_promise",
-              "eventTimeStamp": 12891,
-              "listenerNow": 12891
+              "eventTimeStamp": 12670.09999999404,
+              "listenerNow": 12670.20000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 12928,
+              "startTime": 12706.09999999404,
+              "duration": 120.40000000596046,
+              "blockingDuration": 70.1,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "externalNonToolResolver",
+                  "startTime": 12706.20000000298,
+                  "executionStart": 12706.20000000298,
+                  "duration": 120.09999999403954
+                }
+              ]
+            }
+          ],
+          "allInvokers": [
+            "TimerHandler:setTimeout"
+          ],
+          "hasToolExecuteCallback": false,
+          "maxLoafDurationMs": 120.4,
+          "maxLoafBlockingMs": 70.1
+        },
+        {
+          "caseName": "overlap_cross_resolved_promise",
+          "unsupported": false,
+          "durationWallMs": 156.2,
+          "deliveredEventCount": 0,
+          "positiveIdEventCount": 0,
+          "deliveredEvents": [],
+          "activationCount": 1,
+          "activations": [
+            {
+              "toolName": "overlap_cross_resolved_promise",
+              "eventTimeStamp": 12936.70000000298,
+              "listenerNow": 12936.70000000298
+            }
+          ],
+          "loafCount": 1,
+          "loafs": [
+            {
+              "startTime": 12972.79999999702,
               "duration": 120.20000000298023,
               "blockingDuration": 70.2,
               "scripts": [
@@ -2108,8 +2148,8 @@
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "externalNonToolResolver",
-                  "startTime": 12928.09999999404,
-                  "executionStart": 12928.09999999404,
+                  "startTime": 12972.79999999702,
+                  "executionStart": 12972.79999999702,
                   "duration": 120
                 }
               ]
@@ -2125,7 +2165,7 @@
         {
           "caseName": "overlap_cross_resolved_promise",
           "unsupported": false,
-          "durationWallMs": 157.3,
+          "durationWallMs": 156.4,
           "deliveredEventCount": 0,
           "positiveIdEventCount": 0,
           "deliveredEvents": [],
@@ -2133,23 +2173,23 @@
           "activations": [
             {
               "toolName": "overlap_cross_resolved_promise",
-              "eventTimeStamp": 13174.5,
-              "listenerNow": 13174.5
+              "eventTimeStamp": 13186.70000000298,
+              "listenerNow": 13186.70000000298
             }
           ],
           "loafCount": 1,
           "loafs": [
             {
-              "startTime": 13211.5,
-              "duration": 120.09999999403954,
-              "blockingDuration": 70,
+              "startTime": 13222.59999999404,
+              "duration": 120.1000000089407,
+              "blockingDuration": 70.1,
               "scripts": [
                 {
                   "invoker": "TimerHandler:setTimeout",
                   "invokerType": "user-callback",
                   "sourceFunctionName": "externalNonToolResolver",
-                  "startTime": 13211.5,
-                  "executionStart": 13211.5,
+                  "startTime": 13222.59999999404,
+                  "executionStart": 13222.59999999404,
                   "duration": 120
                 }
               ]
@@ -2160,47 +2200,7 @@
           ],
           "hasToolExecuteCallback": false,
           "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
-        },
-        {
-          "caseName": "overlap_cross_resolved_promise",
-          "unsupported": false,
-          "durationWallMs": 157.3,
-          "deliveredEventCount": 0,
-          "positiveIdEventCount": 0,
-          "deliveredEvents": [],
-          "activationCount": 1,
-          "activations": [
-            {
-              "toolName": "overlap_cross_resolved_promise",
-              "eventTimeStamp": 13439.89999999106,
-              "listenerNow": 13439.89999999106
-            }
-          ],
-          "loafCount": 1,
-          "loafs": [
-            {
-              "startTime": 13477,
-              "duration": 120.09999999403954,
-              "blockingDuration": 70,
-              "scripts": [
-                {
-                  "invoker": "TimerHandler:setTimeout",
-                  "invokerType": "user-callback",
-                  "sourceFunctionName": "externalNonToolResolver",
-                  "startTime": 13477,
-                  "executionStart": 13477,
-                  "duration": 120
-                }
-              ]
-            }
-          ],
-          "allInvokers": [
-            "TimerHandler:setTimeout"
-          ],
-          "hasToolExecuteCallback": false,
-          "maxLoafDurationMs": 120.1,
-          "maxLoafBlockingMs": 70
+          "maxLoafBlockingMs": 70.1
         }
       ]
     }

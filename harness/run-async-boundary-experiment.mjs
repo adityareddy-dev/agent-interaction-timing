@@ -160,7 +160,7 @@ if (document.modelContext) {
       ch.port2.close();
       resolve({ ok: true });
     };
-    setTimeout(() => ch.port2.postMessage('go'), 20);
+    ch.port2.postMessage('go');
   }));
 
   register('request_animation_frame', () => new Promise((resolve) => {

@@ -1,0 +1,325 @@
+{
+  "measuredAtUtc": "2026-12-02T20:38:36.507Z",
+  "sourceIssue": "https://github.com/webmachinelearning/webmcp/issues/402",
+  "site": "https://craftquantities.com",
+  "mode": "read-only-production-probe",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.91",
+    "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "pages": [
+    {
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.91",
+        "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "url": "https://craftquantities.com/developers/webmcp/",
+      "pageSummary": {
+        "title": "WebMCP Tools for Construction Calculators | Craft Quantities",
+        "url": "https://craftquantities.com/developers/webmcp/",
+        "domContentLoadedMs": 539.6,
+        "loadMs": 551.4,
+        "totalPageLoafsDuringLoad": 3
+      },
+      "firstToolsAtMs": 832.8,
+      "finalToolCount": 8,
+      "finalToolsStabilizedAtMs": 832.8,
+      "registrationTimeline": [
+        {
+          "perfNowMs": 832.8,
+          "readyState": "complete",
+          "toolCount": 8,
+          "toolNames": [
+            "add_to_my_project",
+            "get_citation",
+            "get_my_project_summary",
+            "get_page_summary",
+            "list_tools_here",
+            "open_page",
+            "search_site",
+            "set_preferences"
+          ]
+        }
+      ],
+      "toolsSample": [
+        {
+          "name": "add_to_my_project",
+          "description": "Adds to the open project in My Project (kept in this browser): with no calculator named, what this page shows now — a ca",
+          "readOnlyHint": false,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_citation",
+          "description": "The site's calculator data as a published dataset: its title, version and date, the DOI (and the concept DOI for every v",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_my_project_summary",
+          "description": "The project open in My Project (kept in this browser): its name, how many lines and areas, and every quantity summed by ",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_page_summary",
+          "description": "What the open page is and holds: its title, heading, description, opening paragraph, section headings with anchors, cite",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "list_tools_here",
+          "description": "Every WebMCP tool registered in this tab now — the site-wide ones and the open page's own — with what each does and whet",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "open_page",
+          "description": "Opens one of the site's own pages in this tab, as a link click does (a calculator, a takeoff, a planner, My Project, a g",
+          "readOnlyHint": false,
+          "requiredArgs": [
+            "path"
+          ]
+        },
+        {
+          "name": "search_site",
+          "description": "Searches the whole site — construction calculators, whole-job takeoffs (bills of materials), how-to guides, glossary ter",
+          "readOnlyHint": true,
+          "requiredArgs": [
+            "query"
+          ]
+        },
+        {
+          "name": "set_preferences",
+          "description": "Sets the reader's preferences as the header's controls do: the unit system (metric or US customary — every calculator an",
+          "readOnlyHint": false,
+          "requiredArgs": []
+        }
+      ],
+      "toolExecutions": [
+        {
+          "toolName": "get_citation",
+          "readOnlyHint": true,
+          "ok": true,
+          "err": null,
+          "outputBytes": 200,
+          "wallDurationMs": 116.1,
+          "paintSettleMs": 25.4,
+          "deliveredEventTimingCount": 0,
+          "positiveIdEventTimingCount": 0,
+          "toolActivatedFired": true,
+          "toolActivatedFromInvokeMs": 0.4,
+          "toolActivatedVsResolveMs": -115.7,
+          "loafCount": 0,
+          "loafInvokers": [],
+          "maxLoafMs": null,
+          "maxLoafBlockingMs": null
+        },
+        {
+          "toolName": "get_my_project_summary",
+          "readOnlyHint": true,
+          "ok": true,
+          "err": null,
+          "outputBytes": 200,
+          "wallDurationMs": 472.1,
+          "paintSettleMs": 22.4,
+          "deliveredEventTimingCount": 0,
+          "positiveIdEventTimingCount": 0,
+          "toolActivatedFired": true,
+          "toolActivatedFromInvokeMs": 4.5,
+          "toolActivatedVsResolveMs": -467.6,
+          "loafCount": 0,
+          "loafInvokers": [],
+          "maxLoafMs": null,
+          "maxLoafBlockingMs": null
+        }
+      ]
+    },
+    {
+      "version": {
+        "protocolVersion": "1.3",
+        "product": "Chrome/158.0.8127.91",
+        "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "jsVersion": "15.8.62.31"
+      },
+      "url": "https://craftquantities.com/calculators/materials-quantities/concrete-calculator/",
+      "pageSummary": {
+        "title": "Concrete Calculator | Craft Quantities",
+        "url": "https://craftquantities.com/calculators/materials-quantities/concrete-calculator/",
+        "domContentLoadedMs": 750.3,
+        "loadMs": 754.2,
+        "totalPageLoafsDuringLoad": 3
+      },
+      "firstToolsAtMs": 881.4,
+      "finalToolCount": 19,
+      "finalToolsStabilizedAtMs": 1492.9,
+      "registrationTimeline": [
+        {
+          "perfNowMs": 881.4,
+          "readyState": "complete",
+          "toolCount": 8,
+          "toolNames": [
+            "add_to_my_project",
+            "get_citation",
+            "get_my_project_summary",
+            "get_page_summary",
+            "list_tools_here",
+            "open_page",
+            "search_site",
+            "set_preferences"
+          ]
+        },
+        {
+          "perfNowMs": 1492.9,
+          "readyState": "complete",
+          "toolCount": 19,
+          "toolNames": [
+            "add_to_my_project",
+            "download_calculation",
+            "get_calculator_method",
+            "get_calculator_share_link",
+            "get_citation",
+            "get_my_project_summary",
+            "get_page_summary",
+            "list_tools_here",
+            "open_page",
+            "pin_calculator_result",
+            "print_calculation",
+            "read_calculator_comparison",
+            "read_calculator_inputs",
+            "read_current_result",
+            "run_calculator",
+            "search_site",
+            "set_calculator_comparison",
+            "set_calculator_inputs",
+            "set_preferences"
+          ]
+        }
+      ],
+      "toolsSample": [
+        {
+          "name": "add_to_my_project",
+          "description": "Adds to the open project in My Project (kept in this browser): with no calculator named, what this page shows now — a ca",
+          "readOnlyHint": false,
+          "requiredArgs": []
+        },
+        {
+          "name": "download_calculation",
+          "description": "Presses the Concrete Calculator page's own download: the PDF calculation sheet (inputs, answer, breakdown, sources, a li",
+          "readOnlyHint": false,
+          "requiredArgs": [
+            "format"
+          ]
+        },
+        {
+          "name": "get_calculator_method",
+          "description": "The Concrete Calculator page's method: its formulas (each linked to the site's formula library), the method steps and th",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_calculator_share_link",
+          "description": "The Concrete Calculator page's own share link — it opens the page on these inputs, unit system and market (and the A/B c",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_citation",
+          "description": "The site's calculator data as a published dataset: its title, version and date, the DOI (and the concept DOI for every v",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_my_project_summary",
+          "description": "The project open in My Project (kept in this browser): its name, how many lines and areas, and every quantity summed by ",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "get_page_summary",
+          "description": "What the open page is and holds: its title, heading, description, opening paragraph, section headings with anchors, cite",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "list_tools_here",
+          "description": "Every WebMCP tool registered in this tab now — the site-wide ones and the open page's own — with what each does and whet",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        },
+        {
+          "name": "open_page",
+          "description": "Opens one of the site's own pages in this tab, as a link click does (a calculator, a takeoff, a planner, My Project, a g",
+          "readOnlyHint": false,
+          "requiredArgs": [
+            "path"
+          ]
+        },
+        {
+          "name": "pin_calculator_result",
+          "description": "Presses the Concrete Calculator page's own Pin this result (or unpins it): the answer is frozen on screen and, as the in",
+          "readOnlyHint": false,
+          "requiredArgs": [
+            "pinned"
+          ]
+        },
+        {
+          "name": "print_calculation",
+          "description": "Presses the Concrete Calculator page's own Print calculation: the browser's print dialog opens on the calculation sheet ",
+          "readOnlyHint": false,
+          "requiredArgs": []
+        },
+        {
+          "name": "read_calculator_comparison",
+          "description": "What the Concrete Calculator page is comparing now: the pinned answer and how far the live one has moved, and the open A",
+          "readOnlyHint": true,
+          "requiredArgs": []
+        }
+      ],
+      "toolExecutions": [
+        {
+          "toolName": "get_calculator_method",
+          "readOnlyHint": true,
+          "ok": true,
+          "err": null,
+          "outputBytes": 200,
+          "wallDurationMs": 2.6,
+          "paintSettleMs": 26.7,
+          "deliveredEventTimingCount": 0,
+          "positiveIdEventTimingCount": 0,
+          "toolActivatedFired": true,
+          "toolActivatedFromInvokeMs": 1.9,
+          "toolActivatedVsResolveMs": -0.7,
+          "loafCount": 0,
+          "loafInvokers": [],
+          "maxLoafMs": null,
+          "maxLoafBlockingMs": null
+        },
+        {
+          "toolName": "get_calculator_share_link",
+          "readOnlyHint": true,
+          "ok": true,
+          "err": null,
+          "outputBytes": 200,
+          "wallDurationMs": 1.1,
+          "paintSettleMs": 18.4,
+          "deliveredEventTimingCount": 0,
+          "positiveIdEventTimingCount": 0,
+          "toolActivatedFired": true,
+          "toolActivatedFromInvokeMs": 0.4,
+          "toolActivatedVsResolveMs": -0.7,
+          "loafCount": 0,
+          "loafInvokers": [],
+          "maxLoafMs": null,
+          "maxLoafBlockingMs": null
+        }
+      ]
+    }
+  ]
+}

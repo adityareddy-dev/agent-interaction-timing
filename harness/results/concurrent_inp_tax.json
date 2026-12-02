@@ -1,0 +1,1379 @@
+{
+  "measuredAtUtc": "2026-12-02T20:38:13.317Z",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.91",
+    "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "trialsPerScenario": 5,
+  "scenarios": {
+    "baseline_idle_click": {
+      "summary": {
+        "trials": 5,
+        "inpReportedCount": 5,
+        "inpValueMs": {
+          "n": 5,
+          "min": 24,
+          "median": 24,
+          "p95": 24,
+          "max": 24
+        },
+        "inputDelayMs": {
+          "n": 5,
+          "min": 0.2,
+          "median": 0.3,
+          "p95": 0.4,
+          "max": 0.4
+        },
+        "processingDurationMs": {
+          "n": 5,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "presentationDelayMs": {
+          "n": 5,
+          "min": 23.6,
+          "median": 23.7,
+          "p95": 23.7,
+          "max": 23.8
+        },
+        "eventTimingClickDurationMs": {
+          "n": 5,
+          "min": 24,
+          "median": 24,
+          "p95": 24,
+          "max": 24
+        },
+        "eventTimingInputDelayMs": {
+          "n": 5,
+          "min": 0.4,
+          "median": 0.4,
+          "p95": 0.5,
+          "max": 0.5
+        },
+        "interactionTargetsObserved": [],
+        "longestScriptInvokersObserved": [],
+        "ratingsObserved": [
+          "good"
+        ]
+      },
+      "runs": [
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "baseline_idle_click",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 648.7,
+            "handlerEntry": 649.2,
+            "handlerDelayMs": 0.5,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 648.7,
+            "processingStart": 649.2,
+            "processingEnd": 669.2,
+            "duration": 24,
+            "inputDelay": 0.5,
+            "interactionId": 4612,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 24,
+            "rating": "good",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 0.2,
+            "processingDuration": 0,
+            "presentationDelay": 23.8,
+            "longestScriptInvoker": null,
+            "longestScriptInvokerType": null,
+            "longestScriptSubpart": null,
+            "longestScriptDuration": null,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 24,
+              "browser.web_vital.rating": "good",
+              "browser.web_vital.inp.input_delay": 0.2,
+              "browser.web_vital.inp.processing_duration": 0,
+              "browser.web_vital.inp.presentation_delay": 23.8,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 672.7000000029802
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 32.3,
+              "duration": 61.5,
+              "blockingDuration": 0,
+              "scripts": []
+            }
+          ],
+          "allLoafInvokers": []
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "baseline_idle_click",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 632,
+            "handlerEntry": 632.6,
+            "handlerDelayMs": 0.6,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 632,
+            "processingStart": 632.5,
+            "processingEnd": 652.7,
+            "duration": 24,
+            "inputDelay": 0.5,
+            "interactionId": 1735,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 24,
+            "rating": "good",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 0.4,
+            "processingDuration": 0,
+            "presentationDelay": 23.6,
+            "longestScriptInvoker": null,
+            "longestScriptInvokerType": null,
+            "longestScriptSubpart": null,
+            "longestScriptDuration": null,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 24,
+              "browser.web_vital.rating": "good",
+              "browser.web_vital.inp.input_delay": 0.4,
+              "browser.web_vital.inp.processing_duration": 0,
+              "browser.web_vital.inp.presentation_delay": 23.6,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 655.9000000059605
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 31.7,
+              "duration": 55.8,
+              "blockingDuration": 0,
+              "scripts": []
+            }
+          ],
+          "allLoafInvokers": []
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "baseline_idle_click",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 633.2,
+            "handlerEntry": 633.8,
+            "handlerDelayMs": 0.6,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 633.2,
+            "processingStart": 633.6,
+            "processingEnd": 653.9,
+            "duration": 24,
+            "inputDelay": 0.4,
+            "interactionId": 8200,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 24,
+            "rating": "good",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 0.3,
+            "processingDuration": 0,
+            "presentationDelay": 23.7,
+            "longestScriptInvoker": null,
+            "longestScriptInvokerType": null,
+            "longestScriptSubpart": null,
+            "longestScriptDuration": null,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 24,
+              "browser.web_vital.rating": "good",
+              "browser.web_vital.inp.input_delay": 0.3,
+              "browser.web_vital.inp.processing_duration": 0,
+              "browser.web_vital.inp.presentation_delay": 23.7,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 657.0999999940395
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 35,
+              "duration": 53.8,
+              "blockingDuration": 0,
+              "scripts": []
+            }
+          ],
+          "allLoafInvokers": []
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "baseline_idle_click",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 632.8,
+            "handlerEntry": 633.3,
+            "handlerDelayMs": 0.5,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 632.8,
+            "processingStart": 633.2,
+            "processingEnd": 653.4,
+            "duration": 24,
+            "inputDelay": 0.4,
+            "interactionId": 2051,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 24,
+            "rating": "good",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 0.4,
+            "processingDuration": 0,
+            "presentationDelay": 23.6,
+            "longestScriptInvoker": null,
+            "longestScriptInvokerType": null,
+            "longestScriptSubpart": null,
+            "longestScriptDuration": null,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 24,
+              "browser.web_vital.rating": "good",
+              "browser.web_vital.inp.input_delay": 0.4,
+              "browser.web_vital.inp.processing_duration": 0,
+              "browser.web_vital.inp.presentation_delay": 23.6,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 656.6000000089407
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 31.4,
+              "duration": 58.2,
+              "blockingDuration": 0,
+              "scripts": []
+            }
+          ],
+          "allLoafInvokers": []
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "baseline_idle_click",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 639.9,
+            "handlerEntry": 640.5,
+            "handlerDelayMs": 0.6,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 639.9,
+            "processingStart": 640.3,
+            "processingEnd": 660.5,
+            "duration": 24,
+            "inputDelay": 0.4,
+            "interactionId": 3656,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 24,
+            "rating": "good",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 0.3,
+            "processingDuration": 0,
+            "presentationDelay": 23.7,
+            "longestScriptInvoker": null,
+            "longestScriptInvokerType": null,
+            "longestScriptSubpart": null,
+            "longestScriptDuration": null,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 24,
+              "browser.web_vital.rating": "good",
+              "browser.web_vital.inp.input_delay": 0.3,
+              "browser.web_vital.inp.processing_duration": 0,
+              "browser.web_vital.inp.presentation_delay": 23.7,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 663.7999999970198
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 35,
+              "duration": 60,
+              "blockingDuration": 0,
+              "scripts": []
+            }
+          ],
+          "allLoafInvokers": []
+        }
+      ]
+    },
+    "click_during_sync_webmcp_260ms": {
+      "summary": {
+        "trials": 5,
+        "inpReportedCount": 5,
+        "inpValueMs": {
+          "n": 5,
+          "min": 248,
+          "median": 248,
+          "p95": 248,
+          "max": 248
+        },
+        "inputDelayMs": {
+          "n": 5,
+          "min": 224.5,
+          "median": 224.7,
+          "p95": 224.9,
+          "max": 225.3
+        },
+        "processingDurationMs": {
+          "n": 5,
+          "min": 20.3,
+          "median": 20.4,
+          "p95": 20.5,
+          "max": 20.5
+        },
+        "presentationDelayMs": {
+          "n": 5,
+          "min": 2.4,
+          "median": 2.8,
+          "p95": 3.1,
+          "max": 3.1
+        },
+        "eventTimingClickDurationMs": {
+          "n": 5,
+          "min": 248,
+          "median": 248,
+          "p95": 248,
+          "max": 248
+        },
+        "eventTimingInputDelayMs": {
+          "n": 5,
+          "min": 224.5,
+          "median": 224.9,
+          "p95": 225.1,
+          "max": 225.3
+        },
+        "interactionTargetsObserved": [
+          "#fast-btn"
+        ],
+        "longestScriptInvokersObserved": [
+          "ToolExecuteCallback"
+        ],
+        "ratingsObserved": [
+          "needs-improvement"
+        ]
+      },
+      "runs": [
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_sync_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 676.4,
+            "handlerEntry": 901.2,
+            "handlerDelayMs": 224.8,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 676.4,
+            "processingStart": 901.1,
+            "processingEnd": 921.2,
+            "duration": 248,
+            "inputDelay": 224.7,
+            "interactionId": 3728,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 224.6,
+            "processingDuration": 20.3,
+            "presentationDelay": 3.1,
+            "longestScriptInvoker": "ToolExecuteCallback",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.09999999403954,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 224.6,
+              "browser.web_vital.inp.processing_duration": 20.3,
+              "browser.web_vital.inp.presentation_delay": 3.1,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 924.2999999970198,
+              "browser.web_vital.inp.longest_script.invoker": "ToolExecuteCallback",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "execute",
+              "browser.web_vital.inp.longest_script.duration": 260.09999999403954,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.20000000298023,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 32.9,
+              "duration": 59.1,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 640.3,
+              "duration": 281.2,
+              "blockingDuration": 210.3,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "execute",
+                  "duration": 260.1
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.1
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "ToolExecuteCallback",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_sync_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 674,
+            "handlerEntry": 899.1,
+            "handlerDelayMs": 225.1,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 674,
+            "processingStart": 898.9,
+            "processingEnd": 919.2,
+            "duration": 248,
+            "inputDelay": 224.9,
+            "interactionId": 2333,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": "#fast-btn",
+            "interactionType": "pointer",
+            "inputDelay": 224.7,
+            "processingDuration": 20.5,
+            "presentationDelay": 2.8,
+            "longestScriptInvoker": "ToolExecuteCallback",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 224.7,
+              "browser.web_vital.inp.processing_duration": 20.5,
+              "browser.web_vital.inp.presentation_delay": 2.8,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": "#fast-btn",
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 922,
+              "browser.web_vital.inp.longest_script.invoker": "ToolExecuteCallback",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "execute",
+              "browser.web_vital.inp.longest_script.duration": 260,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.20000000298023,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 31.2,
+              "duration": 59.7,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 638.1,
+              "duration": 281.4,
+              "blockingDuration": 210.3,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "execute",
+                  "duration": 260
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.3
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "ToolExecuteCallback",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_sync_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 674.1,
+            "handlerEntry": 899.5,
+            "handlerDelayMs": 225.4,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 674.1,
+            "processingStart": 899.4,
+            "processingEnd": 919.5,
+            "duration": 248,
+            "inputDelay": 225.3,
+            "interactionId": 6943,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 225.3,
+            "processingDuration": 20.3,
+            "presentationDelay": 2.4,
+            "longestScriptInvoker": "ToolExecuteCallback",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.09999999403954,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 225.3,
+              "browser.web_vital.inp.processing_duration": 20.3,
+              "browser.web_vital.inp.presentation_delay": 2.4,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 921.9000000059605,
+              "browser.web_vital.inp.longest_script.invoker": "ToolExecuteCallback",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "execute",
+              "browser.web_vital.inp.longest_script.duration": 260.09999999403954,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.8999999910593,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 33.1,
+              "duration": 60.5,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 638.7,
+              "duration": 281.1,
+              "blockingDuration": 210.3,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "execute",
+                  "duration": 260.1
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.1
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "ToolExecuteCallback",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_sync_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 674.4,
+            "handlerEntry": 899,
+            "handlerDelayMs": 224.6,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 674.4,
+            "processingStart": 898.9,
+            "processingEnd": 919.1,
+            "duration": 248,
+            "inputDelay": 224.5,
+            "interactionId": 264,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 224.5,
+            "processingDuration": 20.4,
+            "presentationDelay": 3.1,
+            "longestScriptInvoker": "ToolExecuteCallback",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 224.5,
+              "browser.web_vital.inp.processing_duration": 20.4,
+              "browser.web_vital.inp.presentation_delay": 3.1,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 922.2000000029802,
+              "browser.web_vital.inp.longest_script.invoker": "ToolExecuteCallback",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "execute",
+              "browser.web_vital.inp.longest_script.duration": 260,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.09999999403954,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 33.1,
+              "duration": 65.8,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 638.3,
+              "duration": 281,
+              "blockingDuration": 210.1,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "execute",
+                  "duration": 260
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.2
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "ToolExecuteCallback",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_sync_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 674.2,
+            "handlerEntry": 899.4,
+            "handlerDelayMs": 225.2,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 674.2,
+            "processingStart": 899.3,
+            "processingEnd": 919.5,
+            "duration": 248,
+            "inputDelay": 225.1,
+            "interactionId": 8007,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 224.9,
+            "processingDuration": 20.5,
+            "presentationDelay": 2.6,
+            "longestScriptInvoker": "ToolExecuteCallback",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.1000000089407,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 224.9,
+              "browser.web_vital.inp.processing_duration": 20.5,
+              "browser.web_vital.inp.presentation_delay": 2.6,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 922.0999999940395,
+              "browser.web_vital.inp.longest_script.invoker": "ToolExecuteCallback",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "execute",
+              "browser.web_vital.inp.longest_script.duration": 260.1000000089407,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.6000000089407,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 31.8,
+              "duration": 62.7,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 638.6,
+              "duration": 281.2,
+              "blockingDuration": 210.3,
+              "scripts": [
+                {
+                  "invoker": "ToolExecuteCallback",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "execute",
+                  "duration": 260.1
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.2
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "ToolExecuteCallback",
+            "BUTTON#fast-btn.onclick"
+          ]
+        }
+      ]
+    },
+    "click_during_async_webmcp_260ms": {
+      "summary": {
+        "trials": 5,
+        "inpReportedCount": 5,
+        "inpValueMs": {
+          "n": 5,
+          "min": 248,
+          "median": 248,
+          "p95": 248,
+          "max": 248
+        },
+        "inputDelayMs": {
+          "n": 5,
+          "min": 225.2,
+          "median": 225.2,
+          "p95": 225.3,
+          "max": 225.7
+        },
+        "processingDurationMs": {
+          "n": 5,
+          "min": 20.2,
+          "median": 20.3,
+          "p95": 20.3,
+          "max": 20.3
+        },
+        "presentationDelayMs": {
+          "n": 5,
+          "min": 2,
+          "median": 2.5,
+          "p95": 2.5,
+          "max": 2.6
+        },
+        "eventTimingClickDurationMs": {
+          "n": 5,
+          "min": 248,
+          "median": 248,
+          "p95": 248,
+          "max": 248
+        },
+        "eventTimingInputDelayMs": {
+          "n": 5,
+          "min": 225.2,
+          "median": 225.4,
+          "p95": 225.4,
+          "max": 225.7
+        },
+        "interactionTargetsObserved": [],
+        "longestScriptInvokersObserved": [
+          "TimerHandler:setTimeout"
+        ],
+        "ratingsObserved": [
+          "needs-improvement"
+        ]
+      },
+      "runs": [
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_async_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 732.8,
+            "handlerEntry": 958.7,
+            "handlerDelayMs": 225.9,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 732.8,
+            "processingStart": 958.5,
+            "processingEnd": 978.7,
+            "duration": 248,
+            "inputDelay": 225.7,
+            "interactionId": 652,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 225.7,
+            "processingDuration": 20.3,
+            "presentationDelay": 2,
+            "longestScriptInvoker": "TimerHandler:setTimeout",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.19999998807907,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 225.7,
+              "browser.web_vital.inp.processing_duration": 20.3,
+              "browser.web_vital.inp.presentation_delay": 2,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 980.7000000029802,
+              "browser.web_vital.inp.longest_script.invoker": "TimerHandler:setTimeout",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "",
+              "browser.web_vital.inp.longest_script.duration": 260.19999998807907,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 225.29999999701977,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 31.5,
+              "duration": 61.6,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 697.8,
+              "duration": 281.1,
+              "blockingDuration": 210.3,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "duration": 260.2
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.2
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "TimerHandler:setTimeout",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_async_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 734.1,
+            "handlerEntry": 959.4,
+            "handlerDelayMs": 225.3,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 734.1,
+            "processingStart": 959.3,
+            "processingEnd": 979.4,
+            "duration": 248,
+            "inputDelay": 225.2,
+            "interactionId": 1274,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 225.2,
+            "processingDuration": 20.3,
+            "presentationDelay": 2.5,
+            "longestScriptInvoker": "TimerHandler:setTimeout",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.09999999403954,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 225.2,
+              "browser.web_vital.inp.processing_duration": 20.3,
+              "browser.web_vital.inp.presentation_delay": 2.5,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 981.9000000059605,
+              "browser.web_vital.inp.longest_script.invoker": "TimerHandler:setTimeout",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "",
+              "browser.web_vital.inp.longest_script.duration": 260.09999999403954,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.79999999701977,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 32.3,
+              "duration": 60.4,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 698.6,
+              "duration": 281.1,
+              "blockingDuration": 210.2,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "duration": 260.1
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.1
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "TimerHandler:setTimeout",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_async_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 726.9,
+            "handlerEntry": 952.4,
+            "handlerDelayMs": 225.5,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 726.9,
+            "processingStart": 952.3,
+            "processingEnd": 972.4,
+            "duration": 248,
+            "inputDelay": 225.4,
+            "interactionId": 9508,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 225.3,
+            "processingDuration": 20.3,
+            "presentationDelay": 2.4,
+            "longestScriptInvoker": "TimerHandler:setTimeout",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.19999998807907,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 225.3,
+              "browser.web_vital.inp.processing_duration": 20.3,
+              "browser.web_vital.inp.presentation_delay": 2.4,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 974.7999999970198,
+              "browser.web_vital.inp.longest_script.invoker": "TimerHandler:setTimeout",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "",
+              "browser.web_vital.inp.longest_script.duration": 260.19999998807907,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.8999999910593,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 32.2,
+              "duration": 61.7,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 691.5,
+              "duration": 281.1,
+              "blockingDuration": 210.4,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "duration": 260.2
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.1
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "TimerHandler:setTimeout",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_async_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 737,
+            "handlerEntry": 962.4,
+            "handlerDelayMs": 225.4,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 737,
+            "processingStart": 962.4,
+            "processingEnd": 982.4,
+            "duration": 248,
+            "inputDelay": 225.4,
+            "interactionId": 9477,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 225.2,
+            "processingDuration": 20.3,
+            "presentationDelay": 2.5,
+            "longestScriptInvoker": "TimerHandler:setTimeout",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.20000000298023,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 225.2,
+              "browser.web_vital.inp.processing_duration": 20.3,
+              "browser.web_vital.inp.presentation_delay": 2.5,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 984.9000000059605,
+              "browser.web_vital.inp.longest_script.invoker": "TimerHandler:setTimeout",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "",
+              "browser.web_vital.inp.longest_script.duration": 260.20000000298023,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.8999999910593,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 34.1,
+              "duration": 56.8,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 701.6,
+              "duration": 281.1,
+              "blockingDuration": 210.2,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "duration": 260.2
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "TimerHandler:setTimeout",
+            "BUTTON#fast-btn.onclick"
+          ]
+        },
+        {
+          "version": {
+            "protocolVersion": "1.3",
+            "product": "Chrome/158.0.8127.91",
+            "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+            "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "jsVersion": "15.8.62.31"
+          },
+          "scenario": "click_during_async_webmcp_260ms",
+          "click": {
+            "isTrusted": true,
+            "timeStamp": 723.6,
+            "handlerEntry": 948.9,
+            "handlerDelayMs": 225.3,
+            "handlerDurationMs": 20
+          },
+          "maxClickEventTiming": {
+            "name": "click",
+            "startTime": 723.6,
+            "processingStart": 948.8,
+            "processingEnd": 968.9,
+            "duration": 248,
+            "inputDelay": 225.2,
+            "interactionId": 4742,
+            "target": "fast-btn"
+          },
+          "latestInp": {
+            "value": 248,
+            "rating": "needs-improvement",
+            "interactionTarget": null,
+            "interactionType": "pointer",
+            "inputDelay": 225.2,
+            "processingDuration": 20.2,
+            "presentationDelay": 2.6,
+            "longestScriptInvoker": "TimerHandler:setTimeout",
+            "longestScriptInvokerType": "user-callback",
+            "longestScriptSubpart": "input-delay",
+            "longestScriptDuration": 260.20000000298023,
+            "otel013Attributes": {
+              "browser.web_vital.name": "INP",
+              "browser.web_vital.value": 248,
+              "browser.web_vital.rating": "needs-improvement",
+              "browser.web_vital.inp.input_delay": 225.2,
+              "browser.web_vital.inp.processing_duration": 20.2,
+              "browser.web_vital.inp.presentation_delay": 2.6,
+              "browser.web_vital.inp.load_state": "complete",
+              "browser.web_vital.inp.interaction_target": null,
+              "browser.web_vital.inp.interaction_type": "pointer",
+              "browser.web_vital.inp.next_paint_time": 971.5,
+              "browser.web_vital.inp.longest_script.invoker": "TimerHandler:setTimeout",
+              "browser.web_vital.inp.longest_script.invoker_type": "user-callback",
+              "browser.web_vital.inp.longest_script.source_function_name": "",
+              "browser.web_vital.inp.longest_script.duration": 260.20000000298023,
+              "browser.web_vital.inp.longest_script.intersecting_duration": 224.79999999701977,
+              "browser.web_vital.inp.longest_script.subpart": "input-delay"
+            }
+          },
+          "loafs": [
+            {
+              "startTime": 39.4,
+              "duration": 50.1,
+              "blockingDuration": 0,
+              "scripts": []
+            },
+            {
+              "startTime": 688.1,
+              "duration": 281.1,
+              "blockingDuration": 210.2,
+              "scripts": [
+                {
+                  "invoker": "TimerHandler:setTimeout",
+                  "invokerType": "user-callback",
+                  "sourceFunctionName": "",
+                  "duration": 260.2
+                },
+                {
+                  "invoker": "BUTTON#fast-btn.onclick",
+                  "invokerType": "event-listener",
+                  "sourceFunctionName": "",
+                  "duration": 20.1
+                }
+              ]
+            }
+          ],
+          "allLoafInvokers": [
+            "TimerHandler:setTimeout",
+            "BUTTON#fast-btn.onclick"
+          ]
+        }
+      ]
+    }
+  }
+}
