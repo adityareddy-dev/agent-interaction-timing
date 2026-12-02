@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent-interaction-timing · Live Empirical Traces &amp; Browser Matrix</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 720px; font-size: 0.96rem; }
+    .header-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.45rem 0.78rem;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.4rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+    }
+    .kpi-val { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.7rem;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] .tab.active { color: #042f2e; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 { margin: 0 0 0.45rem; font-size: 1.12rem; }
+    .card p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.92rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      text-align: left;
+      padding: 0.62rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 205px 1fr 125px;
+      gap: 0.75rem;
+      align-items: center;
+      margin: 0.65rem 0;
+      font-size: 0.86rem;
+    }
+    .bar-track {
+      position: relative;
+      height: 24px;
+      background: var(--surface-alt);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #ef4444;
+    }
+    .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-top: 0.65rem; }
+    .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    @media (max-width: 680px) {
+      .timeline-row { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>agent-interaction-timing</h1>
+        <p class="subtitle">
+          Reproducible live browser traces across Blink (Chrome <code>158.0.8127.38</code> / <code>158.0.8127.91</code>),
+          Gecko (Firefox <code>157.0</code>), and WebKit (<code>27.2</code>) measuring automated DOM clicks,
+          imperative and declarative WebMCP tool calls, <code>ontoolactivated</code> timing, and Long Animation Frame (LoAF) attribution.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="https://github.com/adityareddy-dev/agent-interaction-timing">GitHub Repo</a>
+        <a class="btn" href="https://github.com/adityareddy-dev/agent-interaction-timing/tree/main/harness/results">Raw JSON Traces</a>
+        <button class="btn" id="theme-toggle" type="button">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Key Verified Measurements">
+      <div class="kpi">
+        <div class="kpi-val">208 ms</div>
+        <div class="kpi-lbl">Automated DOM click Event Timing (<code>isTrusted = true</code>) across Chrome 158, Firefox 157, and WebKit 27.2 (<code>216 ms</code> standalone Chrome CDP control)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">0 / 60</div>
+        <div class="kpi-lbl">Event Timing entries emitted by WebMCP tool runs on Chrome <code>158</code> (20 sync, 20 async, 20 declarative)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">-201.1 ms</div>
+        <div class="kpi-lbl">Median <code>ontoolactivated</code> offset before async <code>executeTool()</code> resolves, with post-<code>await</code> LoAF losing <code>ToolExecuteCallback</code></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">4 / 4 (0% FP)</div>
+        <div class="kpi-lbl">Blinded 180 ms delay phases localized on Chrome <code>158.0.8127.91</code> with strict <code>actor = "unknown"</code> default and 0% actor misattribution</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Trace Datasets">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="engines">1. 3-Engine Matrix</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="webmcp">2. 60-Trial WebMCP &amp; LoAF Drop</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="blinded">3. 4-Phase Blinded Delay Probe</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="schema">4. Coarse Schema &amp; Links</button>
+    </nav>
+
+    <section id="panel-engines" class="panel active" role="tabpanel">
+      <div class="card">
+        <h2>Cross-Engine Event Timing &amp; LoAF Sweep (Dec 1, 2026)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/cross_browser_matrix.json"><code>cross_browser_matrix.json</code></a>
+          and <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/chrome158_empirical_report.json"><code>chrome158_empirical_report.json</code></a>.
+          All three engines exclude synthetic <code>dispatchEvent('click')</code> (<code>isTrusted = false</code>) and include automated browser clicks (<code>isTrusted = true</code>) in Event Timing, while only Chromium ships LoAF.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Browser Engine</th>
+                <th>Synthetic <code>dispatchEvent</code></th>
+                <th>Automated Slow Click (210 ms)</th>
+                <th><code>isTrusted</code></th>
+                <th><code>supportsLoaf</code></th>
+                <th><code>hasModelContext</code> (default flags)</th>
+              </tr>
+            </thead>
+            <tbody id="engine-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Chrome 158 Standalone 5-Control Benchmark</h2>
+        <p>
+          Run with <code>--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP</code>
+          (<code>npm run benchmark</code>).
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Control</th>
+                <th>Event Timing (<code>interactionId &gt; 0</code>)</th>
+                <th>LoAF Invoker</th>
+                <th>Default Actor Label</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A. Synthetic <code>dispatchEvent('click')</code> (210 ms)</td>
+                <td><span class="pill pill-accent">0 entries</span></td>
+                <td><code>BUTTON#btn-slow-promo.onclick</code></td>
+                <td><code>unknown</code></td>
+              </tr>
+              <tr>
+                <td>B1. Unattributed trusted click (55 ms)</td>
+                <td><span class="pill pill-ok">64 ms</span></td>
+                <td>Sub-blocking</td>
+                <td><code>unknown</code> (never assumed human)</td>
+              </tr>
+              <tr>
+                <td>B2. CDP <code>Input.dispatchMouseEvent</code> (210 ms)</td>
+                <td><span class="pill pill-warn">216 ms</span></td>
+                <td>Standard click handler</td>
+                <td><code>automation</code> (correlated harness turn)</td>
+              </tr>
+              <tr>
+                <td>C. Imperative WebMCP <code>executeTool</code> (240 ms)</td>
+                <td><span class="pill pill-danger">0 entries</span></td>
+                <td><code>ToolExecuteCallback</code> (<code>241 ms</code>, blocking <code>191 ms</code>)</td>
+                <td><code>agent</code> (native invoker)</td>
+              </tr>
+              <tr>
+                <td>D. Declarative <code>&lt;form toolautosubmit&gt;</code> (195 ms)</td>
+                <td><span class="pill pill-danger">0 entries</span></td>
+                <td><code>FORM#promo-form.onsubmit</code> (<code>196 ms</code>, <code>agentInvoked = true</code>)</td>
+                <td><code>agent</code> (native submit signal)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-webmcp" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>60-Trial Chrome 158 <code>ontoolactivated</code> &amp; Async LoAF Attribution Study</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/ontoolactivated_timing_experiment.json"><code>ontoolactivated_timing_experiment.json</code></a>
+          (<code>n = 20</code> per variant, Chrome <code>158.0.8127.38</code>). Across all 60 runs,
+          <code>ontoolactivated</code> fired <code>0.0 ms</code> median (<code>0.1 ms</code> p95) after synchronous handler return,
+          and crossing an async <code>setTimeout</code> dropped <code>ToolExecuteCallback</code> from LoAF completely.
+        </p>
+
+        <div class="timeline-row">
+          <div><strong>Sync imperative (200 ms)</strong><br><span style="color:var(--muted);font-size:0.78rem">0/20 Event Timing</span></div>
+          <div class="bar-track" title="Sync ToolExecuteCallback 0 to 200.1 ms, ontoolactivated at 200.1 ms">
+            <div class="bar-fill" style="left:0%;width:95%;background:#0f766e">ToolExecuteCallback (200.2 ms LoAF)</div>
+            <div class="marker" style="left:95%" title="ontoolactivated fired at 200.1 ms"></div>
+          </div>
+          <div><span class="pill pill-accent">200.1 ms</span></div>
+        </div>
+
+        <div class="timeline-row">
+          <div><strong>Async imperative (100+100 ms)</strong><br><span style="color:var(--muted);font-size:0.78rem">0/20 Event Timing</span></div>
+          <div class="bar-track" title="ontoolactivated at 0.1 ms, 100 ms await, TimerHandler:setTimeout LoAF 100.2 ms, resolve at 201.2 ms">
+            <div class="marker" style="left:1%" title="ontoolactivated fired at 0.1 ms (-201.1 ms before resolve)"></div>
+            <div class="bar-fill" style="left:48%;width:48%;background:#b45309">TimerHandler:setTimeout (100.2 ms)</div>
+          </div>
+          <div><span class="pill pill-danger">-201.1 ms</span></div>
+        </div>
+
+        <div class="timeline-row">
+          <div><strong>Declarative form (195 ms)</strong><br><span style="color:var(--muted);font-size:0.78rem">0/20 Event Timing</span></div>
+          <div class="bar-track" title="FORM#decl-form.onsubmit 0 to 195.2 ms, ontoolactivated at 195.2 ms">
+            <div class="bar-fill" style="left:0%;width:92%;background:#0284c7">FORM#decl-form.onsubmit (195.3 ms LoAF)</div>
+            <div class="marker" style="left:92%" title="ontoolactivated fired at 195.2 ms"></div>
+          </div>
+          <div><span class="pill pill-accent">195.2 ms</span></div>
+        </div>
+
+        <div class="legend">
+          <span><span class="swatch" style="background:#ef4444"></span>Red line = <code>document.modelContext.ontoolactivated</code> timestamp</span>
+          <span><span class="swatch" style="background:#0f766e"></span>Native WebMCP LoAF invoker</span>
+          <span><span class="swatch" style="background:#b45309"></span>Post-<code>await</code> LoAF invoker (WebMCP link lost)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Exact Trial Summaries (<code>n = 20</code> per variant)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>Event Timing</th>
+                <th><code>ontoolactivated</code> from Invoke</th>
+                <th><code>ontoolactivated</code> vs Async Resolve</th>
+                <th>Observed LoAF Invoker</th>
+                <th>LoAF Dur / Blocking (Median)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>executeTool_sync_200ms</code></td>
+                <td><code>0 / 20</code></td>
+                <td><code>200.1 ms</code> (p95 <code>200.3 ms</code>)</td>
+                <td>N/A (sync)</td>
+                <td><code>ToolExecuteCallback</code></td>
+                <td><code>200.2 ms</code> / <code>150.2 ms</code></td>
+              </tr>
+              <tr>
+                <td><code>executeTool_async_100ms_await_100ms_cpu</code></td>
+                <td><code>0 / 20</code></td>
+                <td><code>0.1 ms</code> (p95 <code>0.2 ms</code>)</td>
+                <td><span class="pill pill-danger">-201.1 ms</span> (resolve <code>201.2 ms</code>)</td>
+                <td><span class="pill pill-warn">TimerHandler:setTimeout</span></td>
+                <td><code>100.2 ms</code> / <code>50.1 ms</code></td>
+              </tr>
+              <tr>
+                <td><code>declarative_toolautosubmit_195ms</code></td>
+                <td><code>0 / 20</code></td>
+                <td><code>195.2 ms</code> (p95 <code>195.3 ms</code>)</td>
+                <td>N/A (sync, <code>agentInvoked</code> 20/20)</td>
+                <td><code>FORM#decl-form.onsubmit</code></td>
+                <td><code>195.3 ms</code> / <code>145.3 ms</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-blinded" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>4-Phase Blinded Planted-Delay Localization Probe (Chrome <code>158.0.8127.91</code>)</h2>
+        <p>
+          Implemented in <a href="https://github.com/nekuda-ai/WindTunnel/pull/42"><code>nekuda-ai/WindTunnel#42</code></a>.
+          A blind classifier receives only browser-observed Event Timing, LoAF invokers, and paint settle without knowing which phase held a 180 ms busy loop.
+          Crucially, where the platform drops origination (automated trusted clicks, async timer continuations, and rAF paint frames), the classifier reports <code>"unknown"</code> instead of guessing, achieving <strong>0% false-positive actor attribution</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Planted 180 ms Delay Trial</th>
+                <th>Event Timing</th>
+                <th>Max LoAF</th>
+                <th>LoAF Invoker</th>
+                <th>Blind Phase Verdict</th>
+                <th>Actor Guess</th>
+                <th>Localized</th>
+                <th>FP Actor</th>
+              </tr>
+            </thead>
+            <tbody id="blinded-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-schema" class="panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Privacy-Safe Coarse Actor Scope</h2>
+          <p>
+            Addresses <a href="https://github.com/w3c/charter-drafts/issues/955"><code>w3c/charter-drafts#955</code></a> by omitting <code>agentBrand</code>, <code>model</code>, and extension IDs from browser timing entries.
+          </p>
+          <pre>{
+  "actor": "human | agent | automation | unknown",
+  "default": "unknown",
+  "agentBrand": "omitted (no fingerprinting)",
+  "model": "omitted (no fingerprinting)",
+  "otel_alignment": "opentelemetry-browser#486 (INP attribution)"
+}</pre>
+        </div>
+
+        <div class="card">
+          <h2>Active Upstream Work &amp; Receipts</h2>
+          <ul style="margin:0;padding-left:1.1rem;font-size:0.9rem">
+            <li><a href="https://github.com/open-telemetry/opentelemetry-browser/pull/486">open-telemetry/opentelemetry-browser#486</a> (merged Dec 2, 2026: INP attribution attributes)</li>
+            <li><a href="https://github.com/w3c/charter-drafts/pull/956#issuecomment-7337024171">w3c/charter-drafts#956</a> (coarse non-fingerprinting charter scope comment)</li>
+            <li><a href="https://github.com/WICG/agent-interaction-measurement/issues/1#issuecomment-7337032228">WICG/agent-interaction-measurement#1</a> (attended vs. background data reply)</li>
+            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/683">GoogleChromeLabs/webmcp-tools#683</a> (<code>react-flightsearch</code> route-render completion fix)</li>
+            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/684">GoogleChromeLabs/webmcp-tools#684</a> (<code>webmcp-evals</code> page-side Event Timing, LoAF, paint settle)</li>
+            <li><a href="https://github.com/nekuda-ai/WindTunnel/pull/42">nekuda-ai/WindTunnel#42</a> (opt-in Playwright timing observer + 4-phase blinded delay probe)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Reproduce Locally</h2>
+        <pre>git clone https://github.com/adityareddy-dev/agent-interaction-timing.git
+cd agent-interaction-timing
+npm install
+npm test                # Unit tests (4-value actor model + OTel #486 draft)
+npm run test:wpt        # 7/7 tentative WPT subtests live on Chrome 158
+npm run repro           # 60-trial ontoolactivated and async LoAF experiment
+npm run repro:browsers  # Chrome 158, Firefox 157, and WebKit 27.2 sweep
+npm run benchmark       # 5-control Chrome 158 benchmark</pre>
+      </div>
+    </section>
+
+    <footer>
+      <span>Measured Dec 1 to Dec 2, 2026 · All values taken verbatim from committed JSON receipts.</span>
+      <span><a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/compatibility-matrix.md">Compatibility Matrix</a> · <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/chrome158-observations.md">Chrome 158 Notes</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const ENGINES = [
+      {
+        name: "Chrome 158.0.8127.38 (Blink)",
+        synthetic: "0 entries (isTrusted=false)",
+        slow: "208 ms Event Timing (210.7 ms LoAF)",
+        trusted: "true",
+        loaf: true,
+        mc: false,
+      },
+      {
+        name: "Firefox 157.0 (Gecko)",
+        synthetic: "0 entries (isTrusted=false)",
+        slow: "208 ms Event Timing / 208 ms INP",
+        trusted: "true",
+        loaf: false,
+        mc: false,
+      },
+      {
+        name: "WebKit 27.2 (Safari engine)",
+        synthetic: "0 entries (isTrusted=false)",
+        slow: "208 ms Event Timing / 208 ms INP",
+        trusted: "true",
+        loaf: false,
+        mc: false,
+      },
+    ];
+
+    const BLINDED = [
+      {
+        trial: "Automated DOM Click (180 ms)",
+        et: "200 ms",
+        loaf: "197.8 ms",
+        invoker: "BUTTON#dom-action.onclick",
+        phase: "dispatch_or_input_handler",
+        actor: "unknown",
+        ok: true,
+      },
+      {
+        trial: "WebMCP Sync Callback (180 ms)",
+        et: "null",
+        loaf: "180.6 ms",
+        invoker: "ToolExecuteCallback",
+        phase: "sync_callback",
+        actor: "agent",
+        ok: true,
+      },
+      {
+        trial: "WebMCP Async Post-Timer (180 ms)",
+        et: "null",
+        loaf: "180.6 ms",
+        invoker: "TimerHandler:setTimeout",
+        phase: "async_continuation_unattributed",
+        actor: "unknown",
+        ok: true,
+      },
+      {
+        trial: "WebMCP Pre-Paint rAF (180 ms)",
+        et: "null",
+        loaf: "193.7 ms",
+        invoker: "FrameRequestCallback",
+        phase: "pre_paint",
+        actor: "unknown",
+        ok: true,
+      },
+    ];
+
+    const engineTbody = document.getElementById("engine-tbody");
+    ENGINES.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${row.name}</strong></td>
+        <td><code>${row.synthetic}</code></td>
+        <td><span class="pill pill-warn">${row.slow}</span></td>
+        <td><code>${row.trusted}</code></td>
+        <td><span class="pill ${row.loaf ? "pill-ok" : "pill-danger"}">${row.loaf}</span></td>
+        <td><code>${row.mc}</code></td>
+      `;
+      engineTbody.appendChild(tr);
+    });
+
+    const blindedTbody = document.getElementById("blinded-tbody");
+    BLINDED.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${row.trial}</strong></td>
+        <td><code>${row.et}</code></td>
+        <td><code>${row.loaf}</code></td>
+        <td><code>${row.invoker}</code></td>
+        <td><code>${row.phase}</code></td>
+        <td><span class="pill ${row.actor === "agent" ? "pill-accent" : "pill-ok"}">${row.actor}</span></td>
+        <td><span class="pill pill-ok">${row.ok ? "YES" : "NO"}</span></td>
+        <td><span class="pill pill-ok">0%</span></td>
+      `;
+      blindedTbody.appendChild(tr);
+    });
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `panel-${target}`);
+        });
+      });
+    });
+
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "light" ? "Dark Mode" : "Light Mode";
+    });
+  </script>
+</body>
+</html>
