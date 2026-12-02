@@ -1,0 +1,1131 @@
+{
+  "generatedAt": "2026-12-02T21:17:26.388Z",
+  "summary": {
+    "targetsProbed": 12,
+    "reachableOk": 12,
+    "sitesWithWebMCP": 12,
+    "sitesWithDeclarativeForms": 2,
+    "sitesWithCdpRegisteredTools": 10,
+    "sitesDetectedByLegacyFuguNavigatorRegex": 3,
+    "sitesMissedByLegacyFuguNavigatorRegex": 9,
+    "sitesDetectedByProposedWebmcpMetric": 12,
+    "missedByLegacyFuguIds": [
+      "craftquantities_webmcp",
+      "craftquantities_concrete",
+      "webperf_snippets",
+      "gcl_react_flightsearch",
+      "gcl_french_bistro",
+      "gcl_pizza_maker",
+      "gcl_hotel_chain",
+      "gcl_ticket_booking",
+      "openforagents_demo"
+    ],
+    "readOnlyInvocationsRun": 4,
+    "readOnlyEventTimingTotal": 0
+  },
+  "sites": [
+    {
+      "id": "craftquantities_webmcp",
+      "url": "https://craftquantities.com/developers/webmcp/",
+      "finalUrl": "https://craftquantities.com/developers/webmcp/",
+      "category": "production",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "WebMCP Tools for Construction Calculators | Craft Quantities",
+      "domContentLoadedMs": 1969.5,
+      "loadMs": 1971,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": true,
+        "externalScriptsScanned": 36
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 8,
+        "declarativeTools": 0,
+        "imperativeTools": 8,
+        "readOnlyTools": 5,
+        "waveCount": 8,
+        "firstWaveMs": 2308.37,
+        "lastWaveMs": 2309.02,
+        "waves": [
+          {
+            "atMs": 2308.37,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "search_site"
+            ]
+          },
+          {
+            "atMs": 2308.51,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "open_page"
+            ]
+          },
+          {
+            "atMs": 2308.6,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "get_page_summary"
+            ]
+          },
+          {
+            "atMs": 2308.65,
+            "addedCount": 1,
+            "cumulativeTools": 4,
+            "sampleNames": [
+              "set_preferences"
+            ]
+          },
+          {
+            "atMs": 2308.72,
+            "addedCount": 1,
+            "cumulativeTools": 5,
+            "sampleNames": [
+              "list_tools_here"
+            ]
+          },
+          {
+            "atMs": 2308.87,
+            "addedCount": 1,
+            "cumulativeTools": 6,
+            "sampleNames": [
+              "get_citation"
+            ]
+          },
+          {
+            "atMs": 2308.96,
+            "addedCount": 1,
+            "cumulativeTools": 7,
+            "sampleNames": [
+              "add_to_my_project"
+            ]
+          },
+          {
+            "atMs": 2309.02,
+            "addedCount": 1,
+            "cumulativeTools": 8,
+            "sampleNames": [
+              "get_my_project_summary"
+            ]
+          }
+        ],
+        "toolNames": [
+          "search_site",
+          "open_page",
+          "get_page_summary",
+          "set_preferences",
+          "list_tools_here",
+          "get_citation",
+          "add_to_my_project",
+          "get_my_project_summary"
+        ]
+      },
+      "readOnlyInvocation": {
+        "toolName": "get_my_project_summary",
+        "invocationId": "94960F42BE803120107C57C4D10443E3",
+        "status": "Completed",
+        "invokeCallToRespondedMs": 323.34,
+        "invokedToRespondedMs": 313.21,
+        "ontoolactivatedOffsetFromStartMs": 7.6,
+        "ontoolactivatedOffsetVsRespondedMs": -316.3,
+        "eventTimingCount": 0,
+        "loafCount": 0,
+        "loafInvokers": []
+      }
+    },
+    {
+      "id": "craftquantities_concrete",
+      "url": "https://craftquantities.com/calculators/materials-quantities/concrete-calculator/",
+      "finalUrl": "https://craftquantities.com/calculators/materials-quantities/concrete-calculator/",
+      "category": "production",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Concrete Calculator | Craft Quantities",
+      "domContentLoadedMs": 459.5,
+      "loadMs": 460.8,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": false,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 60
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 19,
+        "declarativeTools": 0,
+        "imperativeTools": 19,
+        "readOnlyTools": 11,
+        "waveCount": 19,
+        "firstWaveMs": 1035.19,
+        "lastWaveMs": 2061.08,
+        "waves": [
+          {
+            "atMs": 1035.19,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "search_site"
+            ]
+          },
+          {
+            "atMs": 1035.26,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "open_page"
+            ]
+          },
+          {
+            "atMs": 1035.3,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "get_page_summary"
+            ]
+          },
+          {
+            "atMs": 1035.34,
+            "addedCount": 1,
+            "cumulativeTools": 4,
+            "sampleNames": [
+              "set_preferences"
+            ]
+          },
+          {
+            "atMs": 1035.39,
+            "addedCount": 1,
+            "cumulativeTools": 5,
+            "sampleNames": [
+              "list_tools_here"
+            ]
+          },
+          {
+            "atMs": 1035.42,
+            "addedCount": 1,
+            "cumulativeTools": 6,
+            "sampleNames": [
+              "get_citation"
+            ]
+          },
+          {
+            "atMs": 1035.47,
+            "addedCount": 1,
+            "cumulativeTools": 7,
+            "sampleNames": [
+              "add_to_my_project"
+            ]
+          },
+          {
+            "atMs": 1035.5,
+            "addedCount": 1,
+            "cumulativeTools": 8,
+            "sampleNames": [
+              "get_my_project_summary"
+            ]
+          },
+          {
+            "atMs": 2060.25,
+            "addedCount": 1,
+            "cumulativeTools": 9,
+            "sampleNames": [
+              "run_calculator"
+            ]
+          },
+          {
+            "atMs": 2060.39,
+            "addedCount": 1,
+            "cumulativeTools": 10,
+            "sampleNames": [
+              "read_current_result"
+            ]
+          },
+          {
+            "atMs": 2060.51,
+            "addedCount": 1,
+            "cumulativeTools": 11,
+            "sampleNames": [
+              "read_calculator_inputs"
+            ]
+          },
+          {
+            "atMs": 2060.69,
+            "addedCount": 1,
+            "cumulativeTools": 12,
+            "sampleNames": [
+              "set_calculator_inputs"
+            ]
+          },
+          {
+            "atMs": 2060.79,
+            "addedCount": 1,
+            "cumulativeTools": 13,
+            "sampleNames": [
+              "get_calculator_method"
+            ]
+          },
+          {
+            "atMs": 2060.88,
+            "addedCount": 1,
+            "cumulativeTools": 14,
+            "sampleNames": [
+              "pin_calculator_result"
+            ]
+          },
+          {
+            "atMs": 2060.91,
+            "addedCount": 1,
+            "cumulativeTools": 15,
+            "sampleNames": [
+              "read_calculator_comparison"
+            ]
+          },
+          {
+            "atMs": 2060.96,
+            "addedCount": 1,
+            "cumulativeTools": 16,
+            "sampleNames": [
+              "set_calculator_comparison"
+            ]
+          },
+          {
+            "atMs": 2061,
+            "addedCount": 1,
+            "cumulativeTools": 17,
+            "sampleNames": [
+              "get_calculator_share_link"
+            ]
+          },
+          {
+            "atMs": 2061.04,
+            "addedCount": 1,
+            "cumulativeTools": 18,
+            "sampleNames": [
+              "download_calculation"
+            ]
+          },
+          {
+            "atMs": 2061.08,
+            "addedCount": 1,
+            "cumulativeTools": 19,
+            "sampleNames": [
+              "print_calculation"
+            ]
+          }
+        ],
+        "toolNames": [
+          "search_site",
+          "open_page",
+          "get_page_summary",
+          "set_preferences",
+          "list_tools_here",
+          "get_citation",
+          "add_to_my_project",
+          "get_my_project_summary",
+          "run_calculator",
+          "read_current_result",
+          "read_calculator_inputs",
+          "set_calculator_inputs",
+          "get_calculator_method",
+          "pin_calculator_result",
+          "read_calculator_comparison",
+          "set_calculator_comparison",
+          "get_calculator_share_link",
+          "download_calculation",
+          "print_calculation"
+        ]
+      },
+      "readOnlyInvocation": {
+        "toolName": "get_calculator_method",
+        "invocationId": "48AA73093D388976A3A7F7BB8990FE84",
+        "status": "Completed",
+        "invokeCallToRespondedMs": 8.88,
+        "invokedToRespondedMs": 1.07,
+        "ontoolactivatedOffsetFromStartMs": 6.5,
+        "ontoolactivatedOffsetVsRespondedMs": -2.8,
+        "eventTimingCount": 0,
+        "loafCount": 0,
+        "loafInvokers": []
+      }
+    },
+    {
+      "id": "webperf_snippets",
+      "url": "https://webperf-snippets.net/",
+      "finalUrl": "https://webperf-snippets.net/",
+      "category": "production",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "WebPerf Snippets",
+      "domContentLoadedMs": 2660.4,
+      "loadMs": 2785.8,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": true,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 11
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 4,
+        "declarativeTools": 0,
+        "imperativeTools": 4,
+        "readOnlyTools": 4,
+        "waveCount": 4,
+        "firstWaveMs": 2959.61,
+        "lastWaveMs": 2968.49,
+        "waves": [
+          {
+            "atMs": 2959.61,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "list_snippets"
+            ]
+          },
+          {
+            "atMs": 2961.94,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "search_snippets"
+            ]
+          },
+          {
+            "atMs": 2964.39,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "get_snippet"
+            ]
+          },
+          {
+            "atMs": 2968.49,
+            "addedCount": 1,
+            "cumulativeTools": 4,
+            "sampleNames": [
+              "get_snippet_prompt"
+            ]
+          }
+        ],
+        "toolNames": [
+          "list_snippets",
+          "search_snippets",
+          "get_snippet",
+          "get_snippet_prompt"
+        ]
+      },
+      "readOnlyInvocation": {
+        "toolName": "list_snippets",
+        "invocationId": "CFF5D4CA33F31E8B648B616B3800ED7B",
+        "status": "Completed",
+        "invokeCallToRespondedMs": 373.41,
+        "invokedToRespondedMs": 372.61,
+        "ontoolactivatedOffsetFromStartMs": 0.5,
+        "ontoolactivatedOffsetVsRespondedMs": -373.4,
+        "eventTimingCount": 0,
+        "loafCount": 0,
+        "loafInvokers": []
+      }
+    },
+    {
+      "id": "gcl_react_flightsearch",
+      "url": "https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/",
+      "finalUrl": "https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/",
+      "category": "official_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "WebMCP Travel",
+      "domContentLoadedMs": 732.1,
+      "loadMs": 732.2,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 1
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 1,
+        "declarativeTools": 0,
+        "imperativeTools": 1,
+        "readOnlyTools": 0,
+        "waveCount": 1,
+        "firstWaveMs": 774.11,
+        "lastWaveMs": 774.11,
+        "waves": [
+          {
+            "atMs": 774.11,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "searchFlights"
+            ]
+          }
+        ],
+        "toolNames": [
+          "searchFlights"
+        ]
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "gcl_french_bistro",
+      "url": "https://googlechromelabs.github.io/webmcp-tools/demos/french-bistro/",
+      "finalUrl": "https://googlechromelabs.github.io/webmcp-tools/demos/french-bistro/",
+      "category": "official_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Le Petit Bistro | WebMCP declarative demo",
+      "domContentLoadedMs": 3810.2,
+      "loadMs": null,
+      "declarative": {
+        "formCount": 1,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 1,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 7,
+        "toolNames": [
+          "book_table_le_petit_bistro"
+        ]
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": true,
+        "externalScriptsScanned": 5
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 1,
+        "declarativeTools": 1,
+        "imperativeTools": 0,
+        "readOnlyTools": 0,
+        "waveCount": 1,
+        "firstWaveMs": 644.3,
+        "lastWaveMs": 644.3,
+        "waves": [
+          {
+            "atMs": 644.3,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "book_table_le_petit_bistro"
+            ]
+          }
+        ],
+        "toolNames": [
+          "book_table_le_petit_bistro"
+        ]
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "gcl_pizza_maker",
+      "url": "https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/",
+      "finalUrl": "https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/",
+      "category": "official_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "WebMCP zaMaker!",
+      "domContentLoadedMs": 2155.8,
+      "loadMs": 2155.9,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": true,
+        "externalScriptsScanned": 2
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 7,
+        "declarativeTools": 0,
+        "imperativeTools": 7,
+        "readOnlyTools": 0,
+        "waveCount": 7,
+        "firstWaveMs": 2159.44,
+        "lastWaveMs": 2160.03,
+        "waves": [
+          {
+            "atMs": 2159.44,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "set_pizza_size"
+            ]
+          },
+          {
+            "atMs": 2159.52,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "set_pizza_style"
+            ]
+          },
+          {
+            "atMs": 2159.63,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "toggle_layer"
+            ]
+          },
+          {
+            "atMs": 2159.73,
+            "addedCount": 1,
+            "cumulativeTools": 4,
+            "sampleNames": [
+              "add_topping"
+            ]
+          },
+          {
+            "atMs": 2159.82,
+            "addedCount": 1,
+            "cumulativeTools": 5,
+            "sampleNames": [
+              "remove_topping"
+            ]
+          },
+          {
+            "atMs": 2159.96,
+            "addedCount": 1,
+            "cumulativeTools": 6,
+            "sampleNames": [
+              "manage_pizza"
+            ]
+          },
+          {
+            "atMs": 2160.03,
+            "addedCount": 1,
+            "cumulativeTools": 7,
+            "sampleNames": [
+              "share_pizza"
+            ]
+          }
+        ],
+        "toolNames": [
+          "set_pizza_size",
+          "set_pizza_style",
+          "toggle_layer",
+          "add_topping",
+          "remove_topping",
+          "manage_pizza",
+          "share_pizza"
+        ]
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "gcl_hotel_chain",
+      "url": "https://googlechromelabs.github.io/webmcp-tools/demos/hotel-chain/",
+      "finalUrl": "https://googlechromelabs.github.io/webmcp-tools/demos/hotel-chain/",
+      "category": "official_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Hotel Chain",
+      "domContentLoadedMs": 2142.6,
+      "loadMs": 2142.7,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 1
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 3,
+        "declarativeTools": 0,
+        "imperativeTools": 3,
+        "readOnlyTools": 0,
+        "waveCount": 3,
+        "firstWaveMs": 2174.61,
+        "lastWaveMs": 2177.88,
+        "waves": [
+          {
+            "atMs": 2174.61,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "search_location"
+            ]
+          },
+          {
+            "atMs": 2174.82,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "lookup_amenity"
+            ]
+          },
+          {
+            "atMs": 2177.88,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "view_hotel"
+            ]
+          }
+        ],
+        "toolNames": [
+          "search_location",
+          "lookup_amenity",
+          "view_hotel"
+        ]
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "gcl_ticket_booking",
+      "url": "https://googlechromelabs.github.io/webmcp-tools/demos/ticket-booking/",
+      "finalUrl": "https://googlechromelabs.github.io/webmcp-tools/demos/ticket-booking/",
+      "category": "official_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Ticket Purchase Flow",
+      "domContentLoadedMs": 2156.9,
+      "loadMs": null,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 5
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 3,
+        "declarativeTools": 0,
+        "imperativeTools": 3,
+        "readOnlyTools": 0,
+        "waveCount": 3,
+        "firstWaveMs": 2163.35,
+        "lastWaveMs": 2163.49,
+        "waves": [
+          {
+            "atMs": 2163.35,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "update_location"
+            ]
+          },
+          {
+            "atMs": 2163.42,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "query_content"
+            ]
+          },
+          {
+            "atMs": 2163.49,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "select_showtime"
+            ]
+          }
+        ],
+        "toolNames": [
+          "update_location",
+          "query_content",
+          "select_showtime"
+        ]
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "flight_demo_declarative",
+      "url": "https://webmcp-flight-demo.netlify.app/declarative.html",
+      "finalUrl": "https://webmcp-flight-demo.netlify.app/declarative.html",
+      "category": "community_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Flight Booking (Declarative Form Version)",
+      "domContentLoadedMs": 1138,
+      "loadMs": 1139.8,
+      "declarative": {
+        "formCount": 1,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 1,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": [
+          "search_flights"
+        ]
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": true,
+        "navigatorModelContext": true,
+        "documentModelContext": false,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 1
+      },
+      "fuguApisRegexWouldDetect": true,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 1,
+        "declarativeTools": 1,
+        "imperativeTools": 0,
+        "readOnlyTools": 0,
+        "waveCount": 1,
+        "firstWaveMs": 1138.84,
+        "lastWaveMs": 1138.84,
+        "waves": [
+          {
+            "atMs": 1138.84,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "search_flights"
+            ]
+          }
+        ],
+        "toolNames": [
+          "search_flights"
+        ]
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "flight_demo_imperative",
+      "url": "https://webmcp-flight-demo.netlify.app/",
+      "finalUrl": "https://webmcp-flight-demo.netlify.app/",
+      "category": "community_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Flight Booking",
+      "domContentLoadedMs": 1409,
+      "loadMs": 1410.5,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": true,
+        "navigatorModelContext": true,
+        "documentModelContext": false,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 1
+      },
+      "fuguApisRegexWouldDetect": true,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 0,
+        "declarativeTools": 0,
+        "imperativeTools": 0,
+        "readOnlyTools": 0,
+        "waveCount": 0,
+        "firstWaveMs": null,
+        "lastWaveMs": null,
+        "waves": [],
+        "toolNames": []
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "h3manth_webmcp",
+      "url": "https://h3manth.com/ai/webmcp/",
+      "finalUrl": "https://h3manth.com/ai/webmcp/",
+      "category": "community_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "WebMCP Bridge — Connect MCP Servers to Browser AI Agents",
+      "domContentLoadedMs": 2722.9,
+      "loadMs": 2724.6,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": true,
+        "navigatorModelContext": true,
+        "documentModelContext": false,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": true,
+        "externalScriptsScanned": 1
+      },
+      "fuguApisRegexWouldDetect": true,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 0,
+        "declarativeTools": 0,
+        "imperativeTools": 0,
+        "readOnlyTools": 0,
+        "waveCount": 0,
+        "firstWaveMs": null,
+        "lastWaveMs": null,
+        "waves": [],
+        "toolNames": []
+      },
+      "readOnlyInvocation": null
+    },
+    {
+      "id": "openforagents_demo",
+      "url": "https://demo.openforagents.com/",
+      "finalUrl": "https://demo.openforagents.com/",
+      "category": "community_demo",
+      "reachable": true,
+      "httpStatus": 200,
+      "title": "Open for Agents Demo",
+      "domContentLoadedMs": 2599.1,
+      "loadMs": 2639.2,
+      "declarative": {
+        "formCount": 0,
+        "autosubmitCount": 0,
+        "withDescriptionCount": 0,
+        "paramTitleCount": 0,
+        "paramDescriptionCount": 0,
+        "toolNames": []
+      },
+      "jsRefs": {
+        "legacyFuguNavigatorDot": false,
+        "navigatorModelContext": false,
+        "documentModelContext": true,
+        "windowToolManager": false,
+        "registerTool": true,
+        "ontoolactivated": false,
+        "externalScriptsScanned": 10
+      },
+      "fuguApisRegexWouldDetect": false,
+      "proposedWebmcpMetricWouldDetect": true,
+      "cdpTools": {
+        "totalTools": 12,
+        "declarativeTools": 0,
+        "imperativeTools": 12,
+        "readOnlyTools": 11,
+        "waveCount": 12,
+        "firstWaveMs": 2606.5,
+        "lastWaveMs": 2622.6,
+        "waves": [
+          {
+            "atMs": 2606.5,
+            "addedCount": 1,
+            "cumulativeTools": 1,
+            "sampleNames": [
+              "get_site_info_api"
+            ]
+          },
+          {
+            "atMs": 2615.96,
+            "addedCount": 1,
+            "cumulativeTools": 2,
+            "sampleNames": [
+              "list_post_types_api"
+            ]
+          },
+          {
+            "atMs": 2617.13,
+            "addedCount": 1,
+            "cumulativeTools": 3,
+            "sampleNames": [
+              "get_navigation_api"
+            ]
+          },
+          {
+            "atMs": 2620.45,
+            "addedCount": 1,
+            "cumulativeTools": 4,
+            "sampleNames": [
+              "list_posts_api"
+            ]
+          },
+          {
+            "atMs": 2621.03,
+            "addedCount": 1,
+            "cumulativeTools": 5,
+            "sampleNames": [
+              "search_posts_api"
+            ]
+          },
+          {
+            "atMs": 2621.34,
+            "addedCount": 1,
+            "cumulativeTools": 6,
+            "sampleNames": [
+              "get_post_api"
+            ]
+          },
+          {
+            "atMs": 2622.02,
+            "addedCount": 1,
+            "cumulativeTools": 7,
+            "sampleNames": [
+              "get_terms_api"
+            ]
+          },
+          {
+            "atMs": 2622.17,
+            "addedCount": 1,
+            "cumulativeTools": 8,
+            "sampleNames": [
+              "woo_search_products_api"
+            ]
+          },
+          {
+            "atMs": 2622.29,
+            "addedCount": 1,
+            "cumulativeTools": 9,
+            "sampleNames": [
+              "woo_get_product_api"
+            ]
+          },
+          {
+            "atMs": 2622.49,
+            "addedCount": 1,
+            "cumulativeTools": 10,
+            "sampleNames": [
+              "woo_get_product_categories_api"
+            ]
+          },
+          {
+            "atMs": 2622.53,
+            "addedCount": 1,
+            "cumulativeTools": 11,
+            "sampleNames": [
+              "browse_products_api"
+            ]
+          },
+          {
+            "atMs": 2622.6,
+            "addedCount": 1,
+            "cumulativeTools": 12,
+            "sampleNames": [
+              "woo_inspect_cart"
+            ]
+          }
+        ],
+        "toolNames": [
+          "get_site_info_api",
+          "list_post_types_api",
+          "get_navigation_api",
+          "list_posts_api",
+          "search_posts_api",
+          "get_post_api",
+          "get_terms_api",
+          "woo_search_products_api",
+          "woo_get_product_api",
+          "woo_get_product_categories_api",
+          "browse_products_api",
+          "woo_inspect_cart"
+        ]
+      },
+      "readOnlyInvocation": {
+        "toolName": "get_site_info_api",
+        "invocationId": "63F246E6EE24789199D41D232F5A098A",
+        "status": "Completed",
+        "invokeCallToRespondedMs": 807.9,
+        "invokedToRespondedMs": 797.38,
+        "ontoolactivatedOffsetFromStartMs": 10.5,
+        "ontoolactivatedOffsetVsRespondedMs": -799.6,
+        "eventTimingCount": 0,
+        "loafCount": 0,
+        "loafInvokers": []
+      }
+    }
+  ]
+}

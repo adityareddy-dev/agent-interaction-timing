@@ -23,9 +23,18 @@ Measured December 1 to 2, 2026 with `--enable-features=WebMCPTesting --enable-bl
 
 Measured on live Chrome `158.0.8127.91` ([concurrent_inp_tax.json](harness/results/concurrent_inp_tax.json), `n = 5` per scenario): clicking the exact same fast `20 ms` button (`#fast-btn`) jumps from **`24 ms` (`good`, `0.3 ms` `inputDelay`)** when idle to **`248 ms` (`needs-improvement`, `224.7 ms` / `225.2 ms` `inputDelay`)** when landing during a `260 ms` WebMCP tool. During a synchronous tool, `web-vitals` and OTel Browser `0.13.0` blame `ToolExecuteCallback` (`execute`); during an async post-`await` tool, both blame `TimerHandler:setTimeout` (`""`).
 
-### Live Production WebMCP Probe (`npm run repro:prod`, `craftquantities.com`)
+### Live Production WebMCP Probe & 12-Site Census (`npm run repro:prod`, `npm run repro:census`)
 
-Read-only Chrome `158.0.8127.91` check ([production_craftquantities_probe.json](harness/results/production_craftquantities_probe.json), linked on [webmcp #402](https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497)): on `/calculators/materials-quantities/concrete-calculator/`, `window.load` finished at `754.2 ms`, Wave 1 registered `8` tools at `881.4 ms`, and Wave 2 settled all `19` page tools at `1,492.9 ms`. Read-only production calls (`get_citation` `116.1 ms`, `get_my_project_summary` `472.1 ms`) emitted `0` Event Timing entries while `ontoolactivated` fired `115.7 ms` and `467.6 ms` before promise resolution.
+Read-only Chrome `158.0.8127.91` probe on `craftquantities.com` ([production_craftquantities_probe.json](harness/results/production_craftquantities_probe.json), linked on [webmcp #402](https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497)): on `/calculators/materials-quantities/concrete-calculator/`, `window.load` finished at `754.2 ms`, Wave 1 registered `8` tools at `881.4 ms`, and Wave 2 settled all `19` page tools at `1,492.9 ms`. Read-only production calls (`get_citation` `116.1 ms`, `get_my_project_summary` `472.1 ms`) emitted `0` Event Timing entries while `ontoolactivated` fired `115.7 ms` and `467.6 ms` before promise resolution.
+
+Expanding the read-only probe to **12 live public WebMCP pages** (`npm run repro:census` -> [webmcp_live_census.json](harness/results/webmcp_live_census.json): `craftquantities.com` x2, `webperf-snippets.net`, 5 official `GoogleChromeLabs/webmcp-tools` demos, `webmcp-flight-demo.netlify.app` x2, `h3manth.com/ai/webmcp/`, and `demo.openforagents.com`): all 12 loaded `HTTP 200` and 10 registered live tools in Chrome `158` via `WebMCP.toolsAdded`. Four read-only invocations across three independent production/WordPress stacks (`craftquantities.com` `get_my_project_summary` `323.3 ms` / `-316.3 ms`, `get_calculator_method` `8.9 ms` / `-2.8 ms`, `webperf-snippets.net` `list_snippets` `373.4 ms` / `-373.4 ms`, and `demo.openforagents.com` `get_site_info_api` `807.9 ms` / `-799.6 ms`) all emitted **`0` Event Timing entries**. Legacy `navigator.modelContext` regex detection matched only `3/12` pages (`1/10` working Chrome 158 pages), whereas checking declarative `<form toolname>` plus `document.modelContext`, optional chaining, and `window.toolManager` detected `12/12`.
+
+### Live CDP `WebMCP` <-> `devtools.timeline` Correlator (`npm run repro:cdp-correlate`)
+
+Running real browser-initiated `WebMCP.invokeTool` alongside `Tracing.start` (`devtools.timeline`) on Chrome `158.0.8127.91` ([cdp_webmcp_correlator.json](harness/results/cdp_webmcp_correlator.json), 6 cases at `120 ms` CPU) confirmed two live trace facts:
+
+- **Zero `invocationId` in `devtools.timeline` (`0 / 6`):** Chrome's CDP `WebMCP` domain assigns a unique `invocationId` to every invocation (`WebMCP.toolInvoked` / `WebMCP.toolResponded`), yet `AnimationFrame::Script::Execute` in `devtools.timeline` never carries it. Declarative `<form toolname toolautosubmit>` appears as `FORM#decl-form.onsubmit`, and all `4/4` async schedulers drop `ToolExecuteCallback`.
+- **Sync `WebMCP.toolInvoked -> toolResponded` IPC skew (`0.09–0.22 ms` for `120 ms` sync tools):** For synchronous imperative (`imp_sync_120`: `124.06 ms` call-to-response) and declarative (`decl_sync_120`: `123.99 ms`) tools, `WebMCP.toolInvoked` is flushed right before `WebMCP.toolResponded` (`0.22 ms` and `0.09 ms` apart), meaning harnesses measuring `toolResponded - toolInvoked` under-report synchronous `120 ms` tools as sub-millisecond.
 
 ### Async-Boundary & Concurrency Matrix (`npm run repro:async`, 50 trials on Chrome `158.0.8127.91`)
 
@@ -55,7 +64,9 @@ npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
 npm run repro:async     # Runs 50 live Chrome 158 trials across 10 async-boundary and concurrency cases -> JSON trace
 npm run repro:inp-tax   # Runs concurrent human INP tax (24 ms -> 248 ms) with web-vitals + OTel 0.13.0 mapping
-npm run repro:prod      # Runs read-only production WebMCP probe on craftquantities.com -> JSON trace
+npm run repro:prod          # Runs read-only production WebMCP probe on craftquantities.com -> JSON trace
+npm run repro:census        # Runs 12-site live public WebMCP census on Chrome 158 -> webmcp_live_census.json
+npm run repro:cdp-correlate # Runs real CDP WebMCP.invokeTool + devtools.timeline correlator -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces

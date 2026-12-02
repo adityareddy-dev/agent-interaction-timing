@@ -86,3 +86,18 @@ if (const auto& id = script->TraceToolId(); id && !ctx.ShouldFilterDebugAnnotati
 - **Overlapping and nested calls:** Because `sampled_dispatch` latches on the first JS dispatch inside an outer script entry, a non-tool page callback that later invokes Tool B does not retroactively acquire Tool B's token, and an unrelated timer running while Tool A is pending stays unlinked.
 - **Cross-resolved Promises:** V8 captures continuation-preserved embedder data when `.then()` registers the reaction (`promise-misc.tq:303-317`) and restores it when running the microtask (`builtins-microtask-queue-gen.cc:164-194`). Leaving `kPromiseResolve` / `kPromiseReject` unannotated avoids misattributing Tool A's reaction to an external resolver B.
 - **Relation to `w3c/long-animation-frames #3` and `#47`:** Eriko Kurimoto's `#47` (`PerformanceScriptTiming.stackTrace`, ~7 ms mid-execution stack sample inside 50 ms LoAFs) identifies synchronous functions inside a `setTimeout` wrapper on the active call stack, while trace-only `ScriptToolContext` linkage captures cross-task scheduling ancestry back to the originating `ToolInvocationToken`.
+
+## Live Chrome `158.0.8127.91` CDP + `devtools.timeline` Verification
+
+Confirmed live via `npm run repro:cdp-correlate` ([cdp_webmcp_correlator.json](../harness/results/cdp_webmcp_correlator.json)), invoking all 6 cases through Chrome's real browser-side CDP `WebMCP.invokeTool` with `Tracing.start` (`devtools.timeline`) enabled:
+
+| Case (`120 ms` CPU) | `invokeTool -> toolResponded` | `toolInvoked -> toolResponded` | `EventTiming` | `AnimationFrame::Script::Execute` invoker (`devtools.timeline`) | `invocationId` in trace |
+|---|---:|---:|---:|---|---|
+| `imp_sync_120` | `124.06 ms` | **`0.22 ms`** | `0` | `ToolExecuteCallback` (`execute`) | `false` |
+| `decl_sync_120` (`<form toolautosubmit>`) | `123.99 ms` | **`0.09 ms`** | `0` | `FORM#decl-form` / `submit` (`EVENT_HANDLER`) | `false` |
+| `imp_settimeout_120` | `148.28 ms` | `147.41 ms` | `0` | `TimerHandler:setTimeout` (`""`) | `false` |
+| `imp_posttask_120` | `149.02 ms` | `146.93 ms` | `0` | `SchedulerPostTaskCallback` (`""`) | `false` |
+| `imp_messagechannel_120` | `122.39 ms` | `120.40 ms` | `0` | `MessagePort` / `message` (`""`) | `false` |
+| `imp_raf_120` | `123.53 ms` | `122.50 ms` | `0` | `FrameRequestCallback` (`""`) | `false` |
+
+Even with both CDP `WebMCP` and `devtools.timeline` active, `0 / 6` trace captures contain the CDP `invocationId`, declarative forms show no tool attribution in `devtools.timeline`, and synchronous tools flush `WebMCP.toolInvoked` right before `WebMCP.toolResponded` (`0.09–0.22 ms`), confirming why Blink's internal `ScriptToolContext` -> `AnimationFrame::Script::Execute` debug annotation is needed for accurate DevTools and Lighthouse attribution.

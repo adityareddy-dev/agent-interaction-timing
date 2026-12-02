@@ -1,0 +1,542 @@
+{
+  "generatedAt": "2026-12-02T21:16:13.005Z",
+  "chrome": {
+    "product": "Chrome/158.0.8127.91",
+    "revision": "@c5a71dfdfc36ad35a0903e86a428da00c64661d8",
+    "jsVersion": "15.8.62.31"
+  },
+  "busyCpuMs": 120,
+  "registeredToolsViaCdp": [
+    {
+      "name": "imp_sync_120",
+      "kind": "imperative",
+      "backendNodeId": null,
+      "hasStackTrace": true,
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "imp_settimeout_120",
+      "kind": "imperative",
+      "backendNodeId": null,
+      "hasStackTrace": true,
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "imp_posttask_120",
+      "kind": "imperative",
+      "backendNodeId": null,
+      "hasStackTrace": true,
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "imp_messagechannel_120",
+      "kind": "imperative",
+      "backendNodeId": null,
+      "hasStackTrace": true,
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "imp_raf_120",
+      "kind": "imperative",
+      "backendNodeId": null,
+      "hasStackTrace": true,
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "decl_sync_120",
+      "kind": "declarative",
+      "backendNodeId": 2,
+      "hasStackTrace": false,
+      "annotations": {
+        "autosubmit": true
+      }
+    }
+  ],
+  "summary": {
+    "casesRun": 6,
+    "allCdpInvocationsCompleted": true,
+    "totalEventTimingEntries": 0,
+    "asyncCasesDroppingToolExecuteInvoker": 4,
+    "asyncCasesTotal": 4,
+    "casesWithInvocationIdInDevtoolsTrace": 0
+  },
+  "results": [
+    {
+      "toolName": "imp_sync_120",
+      "kind": "imperative_sync",
+      "expectedBlinkLayer": "same_task",
+      "cdp": {
+        "invocationId": "CDFC6BF803AEB142A0F4BD191FDAADB5",
+        "status": "Completed",
+        "invokeCallToInvokedMs": 123.84,
+        "invokeCallToRespondedMs": 124.06,
+        "invokedToRespondedMs": 0.22,
+        "toolInvokedReceived": true,
+        "toolRespondedReceived": true
+      },
+      "ontoolactivated": {
+        "toolName": "imp_sync_120",
+        "offsetFromStartMs": 123.4,
+        "offsetVsRespondedMs": -4
+      },
+      "eventTimingCount": 0,
+      "eventTimingEntries": [],
+      "loafCount": 1,
+      "loafs": [
+        {
+          "startTime": 738.2,
+          "duration": 124,
+          "blockingDuration": 73.8,
+          "scripts": [
+            {
+              "invoker": "ToolExecuteCallback",
+              "invokerType": "user-callback",
+              "sourceFunctionName": "execute",
+              "duration": 120.8
+            }
+          ]
+        }
+      ],
+      "loafRetainedToolExecuteCallback": true,
+      "devtoolsTimeline": {
+        "totalTraceEvents": 387,
+        "scriptExecuteTraceCount": 2,
+        "scriptExecuteSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "",
+                "invoker_type": "USER_CALLBACK",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "ToolExecuteCallback",
+                "source_location_char_position": 2274,
+                "source_location_function_name": "execute",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          },
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {}
+          }
+        ],
+        "invocationIdPresentInTrace": false,
+        "webmcpRelatedTraceEventCount": 1,
+        "webmcpRelatedTraceSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "",
+                "invoker_type": "USER_CALLBACK",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "ToolExecuteCallback",
+                "source_location_char_position": 2274,
+                "source_location_function_name": "execute",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "toolName": "decl_sync_120",
+      "kind": "declarative_form",
+      "expectedBlinkLayer": "same_task",
+      "cdp": {
+        "invocationId": "6D2D069FDEFE8865EDE561A2D301E816",
+        "status": "Completed",
+        "invokeCallToInvokedMs": 123.9,
+        "invokeCallToRespondedMs": 123.99,
+        "invokedToRespondedMs": 0.09,
+        "toolInvokedReceived": true,
+        "toolRespondedReceived": true
+      },
+      "ontoolactivated": {
+        "toolName": "decl_sync_120",
+        "offsetFromStartMs": 123.5,
+        "offsetVsRespondedMs": -1
+      },
+      "eventTimingCount": 0,
+      "eventTimingEntries": [],
+      "loafCount": 1,
+      "loafs": [
+        {
+          "startTime": 1124.6,
+          "duration": 123.5,
+          "blockingDuration": 73.4,
+          "scripts": [
+            {
+              "invoker": "FORM#decl-form.onsubmit",
+              "invokerType": "event-listener",
+              "sourceFunctionName": "",
+              "duration": 120.4
+            }
+          ]
+        }
+      ],
+      "loafRetainedToolExecuteCallback": false,
+      "devtoolsTimeline": {
+        "totalTraceEvents": 470,
+        "scriptExecuteTraceCount": 2,
+        "scriptExecuteSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "FORM#decl-form",
+                "invoker_type": "EVENT_HANDLER",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "submit",
+                "source_location_char_position": 1473,
+                "source_location_function_name": "",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          },
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {}
+          }
+        ],
+        "invocationIdPresentInTrace": false,
+        "webmcpRelatedTraceEventCount": 0,
+        "webmcpRelatedTraceSample": []
+      }
+    },
+    {
+      "toolName": "imp_settimeout_120",
+      "kind": "async_setTimeout",
+      "expectedBlinkLayer": "layer2_dom_timer_probe_order",
+      "cdp": {
+        "invocationId": "72E7425751C48D4D59C05DE7868CE154",
+        "status": "Completed",
+        "invokeCallToInvokedMs": 0.86,
+        "invokeCallToRespondedMs": 148.28,
+        "invokedToRespondedMs": 147.41,
+        "toolInvokedReceived": true,
+        "toolRespondedReceived": true
+      },
+      "ontoolactivated": {
+        "toolName": "imp_settimeout_120",
+        "offsetFromStartMs": 0.9,
+        "offsetVsRespondedMs": -148
+      },
+      "eventTimingCount": 0,
+      "eventTimingEntries": [],
+      "loafCount": 1,
+      "loafs": [
+        {
+          "startTime": 1546.5,
+          "duration": 120.7,
+          "blockingDuration": 70.7,
+          "scripts": [
+            {
+              "invoker": "TimerHandler:setTimeout",
+              "invokerType": "user-callback",
+              "sourceFunctionName": "",
+              "duration": 120.1
+            }
+          ]
+        }
+      ],
+      "loafRetainedToolExecuteCallback": false,
+      "devtoolsTimeline": {
+        "totalTraceEvents": 282,
+        "scriptExecuteTraceCount": 2,
+        "scriptExecuteSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "",
+                "invoker_type": "USER_CALLBACK",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "TimerHandler:setTimeout",
+                "source_location_char_position": 2721,
+                "source_location_function_name": "",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          },
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {}
+          }
+        ],
+        "invocationIdPresentInTrace": false,
+        "webmcpRelatedTraceEventCount": 0,
+        "webmcpRelatedTraceSample": []
+      }
+    },
+    {
+      "toolName": "imp_posttask_120",
+      "kind": "async_scheduler_postTask",
+      "expectedBlinkLayer": "layer1_monitor_missing_query",
+      "cdp": {
+        "invocationId": "4E7F211C95429C748ADAD323147A8081",
+        "status": "Completed",
+        "invokeCallToInvokedMs": 2.09,
+        "invokeCallToRespondedMs": 149.02,
+        "invokedToRespondedMs": 146.93,
+        "toolInvokedReceived": true,
+        "toolRespondedReceived": true
+      },
+      "ontoolactivated": {
+        "toolName": "imp_posttask_120",
+        "offsetFromStartMs": 2,
+        "offsetVsRespondedMs": -147.9
+      },
+      "eventTimingCount": 0,
+      "eventTimingEntries": [],
+      "loafCount": 1,
+      "loafs": [
+        {
+          "startTime": 1941.8,
+          "duration": 120.2,
+          "blockingDuration": 70.2,
+          "scripts": [
+            {
+              "invoker": "SchedulerPostTaskCallback",
+              "invokerType": "user-callback",
+              "sourceFunctionName": "",
+              "duration": 120
+            }
+          ]
+        }
+      ],
+      "loafRetainedToolExecuteCallback": false,
+      "devtoolsTimeline": {
+        "totalTraceEvents": 4003,
+        "scriptExecuteTraceCount": 2,
+        "scriptExecuteSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "",
+                "invoker_type": "USER_CALLBACK",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "SchedulerPostTaskCallback",
+                "source_location_char_position": 3184,
+                "source_location_function_name": "",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          },
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {}
+          }
+        ],
+        "invocationIdPresentInTrace": false,
+        "webmcpRelatedTraceEventCount": 0,
+        "webmcpRelatedTraceSample": []
+      }
+    },
+    {
+      "toolName": "imp_messagechannel_120",
+      "kind": "async_messageChannel",
+      "expectedBlinkLayer": "layer1_monitor_missing_query",
+      "cdp": {
+        "invocationId": "3DA30DFB69749E5747737BCD82708D0C",
+        "status": "Completed",
+        "invokeCallToInvokedMs": 1.98,
+        "invokeCallToRespondedMs": 122.39,
+        "invokedToRespondedMs": 120.4,
+        "toolInvokedReceived": true,
+        "toolRespondedReceived": true
+      },
+      "ontoolactivated": {
+        "toolName": "imp_messagechannel_120",
+        "offsetFromStartMs": 2,
+        "offsetVsRespondedMs": -121.1
+      },
+      "eventTimingCount": 0,
+      "eventTimingEntries": [],
+      "loafCount": 1,
+      "loafs": [
+        {
+          "startTime": 2313.8,
+          "duration": 120.6,
+          "blockingDuration": 70.5,
+          "scripts": [
+            {
+              "invoker": "MessagePort.onmessage",
+              "invokerType": "event-listener",
+              "sourceFunctionName": "",
+              "duration": 120.1
+            }
+          ]
+        }
+      ],
+      "loafRetainedToolExecuteCallback": false,
+      "devtoolsTimeline": {
+        "totalTraceEvents": 746,
+        "scriptExecuteTraceCount": 2,
+        "scriptExecuteSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "MessagePort",
+                "invoker_type": "EVENT_HANDLER",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "message",
+                "source_location_char_position": 3721,
+                "source_location_function_name": "",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          },
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {}
+          }
+        ],
+        "invocationIdPresentInTrace": false,
+        "webmcpRelatedTraceEventCount": 0,
+        "webmcpRelatedTraceSample": []
+      }
+    },
+    {
+      "toolName": "imp_raf_120",
+      "kind": "async_requestAnimationFrame",
+      "expectedBlinkLayer": "layer1_monitor_missing_query",
+      "cdp": {
+        "invocationId": "AD1A504692E19D1BB2D20765AC8D5242",
+        "status": "Completed",
+        "invokeCallToInvokedMs": 1.03,
+        "invokeCallToRespondedMs": 123.53,
+        "invokedToRespondedMs": 122.5,
+        "toolInvokedReceived": true,
+        "toolRespondedReceived": true
+      },
+      "ontoolactivated": {
+        "toolName": "imp_raf_120",
+        "offsetFromStartMs": 0.8,
+        "offsetVsRespondedMs": -123.8
+      },
+      "eventTimingCount": 0,
+      "eventTimingEntries": [],
+      "loafCount": 1,
+      "loafs": [
+        {
+          "startTime": 2683.6,
+          "duration": 120.4,
+          "blockingDuration": 70.3,
+          "scripts": [
+            {
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "sourceFunctionName": "",
+              "duration": 120
+            }
+          ]
+        }
+      ],
+      "loafRetainedToolExecuteCallback": false,
+      "devtoolsTimeline": {
+        "totalTraceEvents": 302,
+        "scriptExecuteTraceCount": 2,
+        "scriptExecuteSample": [
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {
+              "animation_frame_script_timing_info": {
+                "class_like_name": "",
+                "invoker_type": "USER_CALLBACK",
+                "layout_duration_ms": 0,
+                "pause_duration_ms": 0,
+                "property_like_name": "FrameRequestCallback",
+                "source_location_char_position": 4263,
+                "source_location_function_name": "",
+                "source_location_url": "http://127.0.0.1:54621/",
+                "style_duration_ms": 0,
+                "third_party_technology": "NONE"
+              }
+            }
+          },
+          {
+            "name": "AnimationFrame::Script::Execute",
+            "cat": "devtools.timeline",
+            "durMs": null,
+            "args": {}
+          }
+        ],
+        "invocationIdPresentInTrace": false,
+        "webmcpRelatedTraceEventCount": 0,
+        "webmcpRelatedTraceSample": []
+      }
+    }
+  ]
+}
