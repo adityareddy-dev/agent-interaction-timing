@@ -101,3 +101,27 @@ Confirmed live via `npm run repro:cdp-correlate` ([cdp_webmcp_correlator.json](.
 | `imp_raf_120` | `123.53 ms` | `122.50 ms` | `0` | `FrameRequestCallback` (`""`) | `false` |
 
 Even with both CDP `WebMCP` and `devtools.timeline` active, `0 / 6` trace captures contain the CDP `invocationId`, declarative forms show no tool attribution in `devtools.timeline`, and synchronous tools flush `WebMCP.toolInvoked` right before `WebMCP.toolResponded` (`0.09–0.22 ms`), confirming why Blink's internal `ScriptToolContext` -> `AnimationFrame::Script::Execute` debug annotation is needed for accurate DevTools and Lighthouse attribution.
+
+## 3. Chromium `159` to `main` Regression: Navigation-Associated `ModelContext` Drops Non-Rendering LoAFs and Zeroes `blockingDuration`
+
+Verified December 3, 2026 across 50 live trials (`npm run repro:loaf-159`, [`harness/results/chromium159_loaf_regression.json`](../harness/results/chromium159_loaf_regression.json)) comparing Chrome `158.0.8127.91` against Chromium `159.0.8154.6` with `--enable-features=WebMCPTesting --enable-experimental-web-platform-features`, and line-verified against Chromium `main` (`4f7a0a5aee7f`):
+
+1. **Regressing commit ([`c4c0950cf8`](https://github.com/chromium/chromium/commit/c4c0950cf8), CL `8628070`, November 3, 2026, *"WebMCP: Make ModelContextHost navigation-associated"*):** `ModelContext::ModelContext` (`third_party/blink/renderer/core/script_tools/model_context.cc:387-390` on `main`) switched `model_context_host_remote_` and `model_context_receiver_` from standalone pipes on `task_runner_` (`TaskType::kUserInteraction`) to navigation-associated Mojo endpoints on `GetRemoteNavigationAssociatedInterfaces()`.
+2. **Unattributed IPC dispatch (`LocalFrame* == nullptr`):** `ChannelAssociatedGroupController::Accept` (`ipc/ipc_mojo_bootstrap.cc:1117-1120` on `main`) dispatches channel-associated messages onto `proxy_task_runner_.get()` when `!endpoint->was_bound_off_sequence()` rather than a frame-attributed `FrameSchedulerImpl` task queue. Because `ModelContext::ExecuteScriptTool` (`model_context.cc:1105`) runs `ExecuteTool(...)` directly on that task, completion enters `AnimationFrameTimingMonitor::DidProcessTask` (`animation_frame_timing_monitor.cc:288` on `main`) with `LocalFrame* frame = nullptr`.
+3. **Two LoAF breakages on `main` (`4f7a0a5aee7f`):**
+   - **Non-rendering `executeTool()` drops LoAF (`0/5`):** When `execute()` does not schedule a rendering update, `animation_frame_timing_monitor.cc:505` (`if (!frame || (task_duration < kLongAnimationFrameDuration)) return;`, line `528` on `159.0.8154.6`) drops the LoAF completely, while `LongTask` still fires (`5/5` at `300 ms`) via `task_attributed_window_` at lines `434-447` (fallback `439-444`).
+   - **DOM-updating `executeTool()` reports `blockingDuration: 0` (`5/5`):** When `execute()` mutates the DOM, line `472` enters `State::kPendingFrame` and emits a `300.6 ms` `ToolExecuteCallback` LoAF (`renderStart: 663.2 ms`), but lines `473-474` (`if (frame || did_see_ui_events) AddTaskInterval(start_time, end_time);`, formerly `ApplyTaskDuration` in `159.0.8154.6`) skip task-interval accounting and report `blockingDuration: 0` (vs `250.5 ms` median in Chrome `158`).
+4. **Control contrast (DevTools CDP `WebMCP.invokeTool`):** `LocalFrameMojoHandler::InvokeScriptToolForInspector` (`third_party/blink/renderer/core/frame/local_frame_mojo_handler.cc:1072` on `main`) explicitly posts onto `frame_->GetTaskRunner(TaskType::kInternalInspector)`, so CDP `WebMCP.invokeTool` continues emitting full `ToolExecuteCallback` LoAFs in Chromium `159.0.8154.6` both without DOM changes (`5/5`, `300.2 ms`, `blockingDuration: 250.1 ms`, `renderStart: 0`) and with DOM changes (`5/5`, `300.8 ms`, `blockingDuration: 250.7 ms`).
+
+| Case (`300 ms` CPU, `N = 5`) | Browser | LongTask | LoAF | Median LoAF (ms) | Median `blockingDuration` (ms) | `blockingDuration > 0` | Median `renderStart` (ms) |
+| --- | --- | :---: | :---: | ---: | ---: | :---: | ---: |
+| `executeTool()` no DOM update | Chrome `158.0.8127.91` | `5/5` | `5/5` | `300.2` | `250.2` | `5/5` | `0` |
+| `executeTool()` no DOM update | Chromium `159.0.8154.6` | `5/5` | **`0/5`** | `none` | `none` | **`0/5`** | `none` |
+| `executeTool()` + DOM update | Chrome `158.0.8127.91` | `5/5` | `5/5` | `300.6` | `250.5` | `5/5` | `664.4` |
+| `executeTool()` + DOM update | Chromium `159.0.8154.6` | `5/5` | `5/5` | `300.6` | **`0`** | **`0/5`** | `663.2` |
+| CDP `WebMCP.invokeTool` no DOM update | Chrome `158.0.8127.91` | `5/5` | `5/5` | `300.2` | `250.1` | `5/5` | `0` |
+| CDP `WebMCP.invokeTool` no DOM update | Chromium `159.0.8154.6` | `5/5` | `5/5` | `300.2` | `250.1` | `5/5` | `0` |
+| CDP `WebMCP.invokeTool` + DOM update | Chrome `158.0.8127.91` | `5/5` | `5/5` | `300.7` | `250.5` | `5/5` | `661.8` |
+| CDP `WebMCP.invokeTool` + DOM update | Chromium `159.0.8154.6` | `5/5` | `5/5` | `300.8` | `250.7` | `5/5` | `661.4` |
+| `setTimeout` control (no DOM update) | Chrome `158.0.8127.91` | `5/5` | `5/5` | `300.3` | `250.3` | `5/5` | `0` |
+| `setTimeout` control (no DOM update) | Chromium `159.0.8154.6` | `5/5` | `5/5` | `300.3` | `250.3` | `5/5` | `0` |

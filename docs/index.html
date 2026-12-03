@@ -520,7 +520,7 @@
         <p>
           Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/production_craftquantities_probe.json"><code>production_craftquantities_probe.json</code></a>
           (read-only Chrome <code>158.0.8127.91</code> probe linked on <a href="https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497"><code>webmcp#402</code></a>).
-          On <code>concrete-calculator</code>, <code>window.load</code> finished at <code>754.2 ms</code>, Wave 1 registered <code>8</code> global tools at <code>881.4 ms</code>, and Wave 2 registered all <code>19</code> page tools at <code>1,492.9 ms</code>. Read-only calls reproduced the async <code>ontoolactivated</code> gap in production with zero Event Timing entries.
+          On <code>concrete-calculator</code>, <code>window.load</code> finished at <code>754.2 ms</code>, Wave 1 registered <code>8</code> global tools at <code>881.4 ms</code>, and Wave 2 registered all <code>19</code> page tools at <code>1,492.9 ms</code>. Read-only calls reproduced the async <code>ontoolactivated</code> gap in production with zero Event Timing entries. On December 3, operator <code>@Axelima</code> independently replicated these measurements across <code>90</code> page kinds (<code>270</code> cold loads, ~<code>400</code> calls, <code>0</code> Event Timing entries) and shipped a live fix cutting post-resolve registration races from <code>36/42</code> to <code>1/42</code> and calculator-to-calculator navigation from <code>8 s</code> failure (<code>3/3</code>) to ~<code>0.2 s</code> (<a href="https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7374115335">reply</a>).
         </p>
         <div class="table-wrap">
           <table>
@@ -592,6 +592,48 @@
             <tbody id="async-tbody"></tbody>
           </table>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>Chromium 158 vs 159 <code>ModelContext</code> LoAF Regression (<code>npm run repro:loaf-159</code>, 50 Trials)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/chromium159_loaf_regression.json"><code>chromium159_loaf_regression.json</code></a>
+          (<code>N = 5</code> per cell, <code>300 ms</code> CPU under <code>--enable-features=WebMCPTesting --enable-experimental-web-platform-features</code>).
+          Switching <code>ModelContextHost</code> and <code>ModelContext</code> to navigation-associated Mojo (<a href="https://github.com/chromium/chromium/commit/c4c0950cf8"><code>c4c0950cf8</code></a>, CL <code>8628070</code>, still unfixed on Chromium <code>main</code> at <code>4f7a0a5aee7f</code>) dispatches <code>ModelContext::ExecuteScriptTool</code> on <code>proxy_task_runner_</code> with <code>LocalFrame* == nullptr</code>, dropping non-rendering LoAFs (<code>0/5</code>, while <code>longtask</code> still fires <code>5/5</code>) and zeroing <code>blockingDuration</code> (<code>0 ms</code> in <code>5/5</code> runs) on DOM-updating LoAFs. DevTools CDP <code>WebMCP.invokeTool</code> still posts to <code>TaskType::kInternalInspector</code> and reports full ~<code>250 ms</code> <code>blockingDuration</code>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case (<code>300 ms</code> CPU, <code>N = 5</code>)</th>
+                <th>Browser</th>
+                <th>LongTask</th>
+                <th>LoAF</th>
+                <th>Median LoAF</th>
+                <th>Median <code>blockingDuration</code></th>
+                <th>Median <code>renderStart</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>executeTool()</code> no DOM update</td><td>Chrome <code>158.0.8127.91</code></td><td><code>5/5</code></td><td><code>5/5</code></td><td><code>300.2 ms</code></td><td><code>250.2 ms</code></td><td><code>0</code></td></tr>
+              <tr><td><code>executeTool()</code> no DOM update</td><td>Chromium <code>159.0.8154.6</code></td><td><code>5/5</code></td><td><span class="pill pill-danger">0/5</span></td><td><code>none</code></td><td><span class="pill pill-danger">none</span></td><td><code>none</code></td></tr>
+              <tr><td><code>executeTool()</code> + DOM update</td><td>Chrome <code>158.0.8127.91</code></td><td><code>5/5</code></td><td><code>5/5</code></td><td><code>300.6 ms</code></td><td><code>250.5 ms</code></td><td><code>664.4 ms</code></td></tr>
+              <tr><td><code>executeTool()</code> + DOM update</td><td>Chromium <code>159.0.8154.6</code></td><td><code>5/5</code></td><td><code>5/5</code></td><td><code>300.6 ms</code></td><td><span class="pill pill-danger">0 ms (0/5 &gt; 0)</span></td><td><code>663.2 ms</code></td></tr>
+              <tr><td>CDP <code>WebMCP.invokeTool</code> no DOM update</td><td>Chromium <code>159.0.8154.6</code></td><td><code>5/5</code></td><td><code>5/5</code></td><td><code>300.2 ms</code></td><td><code>250.1 ms</code></td><td><code>0</code></td></tr>
+              <tr><td>CDP <code>WebMCP.invokeTool</code> + DOM update</td><td>Chromium <code>159.0.8154.6</code></td><td><code>5/5</code></td><td><code>5/5</code></td><td><code>300.8 ms</code></td><td><code>250.7 ms</code></td><td><code>661.4 ms</code></td></tr>
+              <tr><td><code>setTimeout</code> control (no DOM update)</td><td>Chromium <code>159.0.8154.6</code></td><td><code>5/5</code></td><td><code>5/5</code></td><td><code>300.3 ms</code></td><td><code>250.3 ms</code></td><td><code>0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Chromium 159 <code>waitForToolsUntil()</code> Lifecycle Benchmark (<code>npm run repro:wait-for-tools</code>)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/wait_for_tools_until_benchmark.json"><code>wait_for_tools_until_benchmark.json</code></a>
+          (Chromium <code>159.0.8154.6</code> with <code>--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil</code>, <code>N = 5</code> trials).
+          Unsettled holds trigger Blink's <code>10 s</code> console warning at <code>10,005.37 ms</code> (rejected holds settle cleanly with <code>0</code> warnings), confirming live activation. Yet during a 2-wave hydration hold, <code>getTools()</code> still leaked partial Wave 1 (<code>2/5</code> tools) in <code>5/5</code> runs and CDP <code>WebMCP.toolsAdded</code> fired before settle (<code>5/5</code>). On a <code>search_flights</code> &rarr; <code>list_flights</code> SPA transition, <code>ontoolactivated</code> fired <code>-92.2 ms</code> median before resolve (<code>0</code> Event Timing entries), and immediate <code>list_flights</code> after <code>waitForToolsUntil()</code> settled still returned <code>0</code> visible flights (<code>5/5</code>) across a <code>105.5 ms</code> median (<code>101.8&ndash;107.4 ms</code>) post-settle DOM paint gap before returning all <code>12</code> rows (<code>5/5</code>).
+        </p>
       </div>
 
       <div class="card">
@@ -688,11 +730,12 @@
             <li><a href="https://github.com/open-telemetry/opentelemetry-browser/pull/486">open-telemetry/opentelemetry-browser#486</a> (merged &amp; shipped Dec 2 in <code>0.13.0</code>: INP attribution attributes)</li>
             <li><a href="https://github.com/w3c/charter-drafts/pull/956#issuecomment-7337024171">w3c/charter-drafts#956</a> &amp; <a href="https://github.com/w3c/charter-drafts/pull/958#issuecomment-7357480435">#958</a> (coarse charter scope + empirical <code>isTrusted</code> reply)</li>
             <li><a href="https://github.com/WICG/agent-interaction-measurement/issues/1#issuecomment-7337032228">WICG/agent-interaction-measurement#1</a> &amp; <a href="https://github.com/WICG/agent-interaction-measurement/issues/2">#2</a> (attended vs. background + Event Timing/LoAF proof)</li>
-            <li><a href="https://github.com/webmachinelearning/webmcp/issues/126#issuecomment-7339866057">webmachinelearning/webmcp#126</a> &amp; <a href="https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7358140497">#402</a> (60-trial lifecycle + live <code>craftquantities.com</code> probe)</li>
-            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/683">GoogleChromeLabs/webmcp-tools#683</a> &amp; <a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/684">#684</a> (<code>react-flightsearch</code> settle fix + <code>webmcp-evals</code> page timing)</li>
+            <li><a href="https://github.com/webmachinelearning/webmcp/issues/126#issuecomment-7339866057">webmachinelearning/webmcp#126</a> &amp; <a href="https://github.com/webmachinelearning/webmcp/issues/402#issuecomment-7374115335">#402</a> (60-trial lifecycle + live <code>craftquantities.com</code> probe replicated across 270 loads &amp; fixed live)</li>
+            <li><a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/683">GoogleChromeLabs/webmcp-tools#683</a>, <a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/684">#684</a> &amp; <a href="https://github.com/GoogleChromeLabs/webmcp-tools/pull/685">#685</a> (<code>react-flightsearch</code> settle fix, <code>webmcp-evals</code> page timing, <code>webmcp-skills</code> UI sync)</li>
+            <li><a href="https://github.com/nucliweb/webperf-snippets/pull/506">nucliweb/webperf-snippets#506</a> (<code>WebMCP-Interaction-Timing</code> observer snippet + Chromium 159 Playwright e2e suite)</li>
             <li><a href="https://github.com/nekuda-ai/WindTunnel/pull/42">nekuda-ai/WindTunnel#42</a> (opt-in Playwright timing + <code>invocation_path</code> + 4-phase blinded delay probe)</li>
-            <li><a href="https://github.com/HTTPArchive/custom-metrics/pull/216">HTTPArchive/custom-metrics#216</a> (<code>dist/webmcp.js</code>: declarative forms, <code>document.modelContext</code>, optional chaining, runtime)</li>
-            <li><a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/blink-task-attribution-audit.md">Blink 158 5-Scheduler C++ Audit &amp; Trace-Only Patch Sketch</a></li>
+            <li><a href="https://github.com/HTTPArchive/custom-metrics/pull/216">HTTPArchive/custom-metrics#216</a> &amp; <a href="https://github.com/HTTPArchive/custom-metrics/pull/217">#217</a> (<code>document.modelContext</code> update cited verbatim by Chrome DevRel &amp; approved)</li>
+            <li><a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/blink-task-attribution-audit.md">Blink 158/159 C++ Audit, Trace-Only Patch Sketch &amp; Chromium 159 LoAF Regression</a></li>
           </ul>
         </div>
       </div>
@@ -716,13 +759,15 @@ npm run repro:inp-tax       # CDP click INP (24 ms -> 248 ms, reproduced OTel 0.
 npm run repro:prod          # Read-only production craftquantities.com WebMCP timing probe
 npm run repro:census        # 12-site live public WebMCP census on Chrome 158
 npm run repro:cdp-correlate # Real CDP WebMCP.invokeTool + devtools.timeline correlator
+npm run repro:loaf-159      # 50-trial Chrome 158 vs Chromium 159 ModelContext LoAF regression check
+npm run repro:wait-for-tools # Chromium 159 waitForToolsUntil() hydration, SPA paint-gap, and 10 s warning benchmark
 npm run repro:browsers      # Chrome 158, Firefox 157, and WebKit 27.2 sweep
 npm run benchmark           # Matched Chrome 158 controls benchmark</pre>
       </div>
     </section>
 
     <footer>
-      <span>Measured Dec 1 to Dec 2, 2026 · All values taken verbatim from committed JSON receipts.</span>
+      <span>Measured Dec 1 to Dec 3, 2026 · All values taken verbatim from committed JSON receipts.</span>
       <span><a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/compatibility-matrix.md">Compatibility Matrix</a> · <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/docs/chrome158-observations.md">Chrome 158 Notes</a></span>
     </footer>
   </div>

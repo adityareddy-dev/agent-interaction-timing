@@ -1,0 +1,2007 @@
+{
+  "measuredAtUtc": "2026-12-03T19:36:51.602Z",
+  "flags": [
+    "--enable-features=WebMCPTesting",
+    "--enable-experimental-web-platform-features"
+  ],
+  "trialsPerCase": 5,
+  "browsers": {
+    "chrome158": {
+      "label": "chrome158",
+      "version": "158.0.8127.91",
+      "cases": {
+        "executeTool_nodom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.1,
+              "median": 300.2,
+              "max": 300.2
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250,
+              "median": 250.2,
+              "max": 250.2
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 366.4,
+                "duration": 300.2,
+                "blockingDuration": 250.2,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 366.4,
+                  "duration": 300.2,
+                  "blockingDuration": 250.2,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 362,
+                "duration": 300.1,
+                "blockingDuration": 250,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 362,
+                  "duration": 300.1,
+                  "blockingDuration": 250,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.1,
+                "duration": 300.2,
+                "blockingDuration": 250.2,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.1
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.1,
+                  "duration": 300.2,
+                  "blockingDuration": 250.2,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 369,
+                "duration": 300.2,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 369,
+                  "duration": 300.2,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 364.1,
+                "duration": 300.2,
+                "blockingDuration": 250.2,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 364.1,
+                  "duration": 300.2,
+                  "blockingDuration": 250.2,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "executeTool_dom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.5,
+              "median": 300.6,
+              "max": 300.9
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250.4,
+              "median": 250.5,
+              "max": 250.9
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 662.1,
+              "median": 664.4,
+              "max": 666.4
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 365.9,
+                "duration": 300.6,
+                "blockingDuration": 250.5,
+                "renderStart": 666.4,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 365.9,
+                  "duration": 300.6,
+                  "blockingDuration": 250.5,
+                  "renderStart": 666.4,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 363.9,
+                "duration": 300.6,
+                "blockingDuration": 250.6,
+                "renderStart": 664.3,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 363.9,
+                  "duration": 300.6,
+                  "blockingDuration": 250.6,
+                  "renderStart": 664.3,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 363.6,
+                "duration": 300.9,
+                "blockingDuration": 250.9,
+                "renderStart": 664.4,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 363.6,
+                  "duration": 300.9,
+                  "blockingDuration": 250.9,
+                  "renderStart": 664.4,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.8,
+                "duration": 300.5,
+                "blockingDuration": 250.4,
+                "renderStart": 662.1,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.8,
+                  "duration": 300.5,
+                  "blockingDuration": 250.4,
+                  "renderStart": 662.1,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 365.2,
+                "duration": 300.5,
+                "blockingDuration": 250.5,
+                "renderStart": 665.5,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 365.2,
+                  "duration": 300.5,
+                  "blockingDuration": 250.5,
+                  "renderStart": 665.5,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cdp_invokeTool_nodom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300.2,
+              "max": 300.2
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250,
+              "median": 250.1,
+              "max": 250.2
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 359.3,
+                "duration": 300.2,
+                "blockingDuration": 250.2,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.1
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 359.3,
+                  "duration": 300.2,
+                  "blockingDuration": 250.2,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.7,
+                "duration": 300.2,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.7,
+                  "duration": 300.2,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.4,
+                "duration": 300.2,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.4,
+                  "duration": 300.2,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 358.1,
+                "duration": 300,
+                "blockingDuration": 250,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 358.1,
+                  "duration": 300,
+                  "blockingDuration": 250,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.6,
+                "duration": 300.1,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.6,
+                  "duration": 300.1,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cdp_invokeTool_dom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.5,
+              "median": 300.7,
+              "max": 300.7
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250.5,
+              "median": 250.5,
+              "max": 250.6
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 659.7,
+              "median": 661.8,
+              "max": 665.8
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.9,
+                "duration": 300.6,
+                "blockingDuration": 250.5,
+                "renderStart": 662.3,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.9,
+                  "duration": 300.6,
+                  "blockingDuration": 250.5,
+                  "renderStart": 662.3,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 359.5,
+                "duration": 300.5,
+                "blockingDuration": 250.5,
+                "renderStart": 659.7,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.1
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 359.5,
+                  "duration": 300.5,
+                  "blockingDuration": 250.5,
+                  "renderStart": 659.7,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.2,
+                "duration": 300.7,
+                "blockingDuration": 250.6,
+                "renderStart": 661.8,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.2,
+                  "duration": 300.7,
+                  "blockingDuration": 250.6,
+                  "renderStart": 661.8,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.1,
+                "duration": 300.7,
+                "blockingDuration": 250.6,
+                "renderStart": 660.7,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.1,
+                  "duration": 300.7,
+                  "blockingDuration": 250.6,
+                  "renderStart": 660.7,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 365.3,
+                "duration": 300.7,
+                "blockingDuration": 250.5,
+                "renderStart": 665.8,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 365.3,
+                  "duration": 300.7,
+                  "blockingDuration": 250.5,
+                  "renderStart": 665.8,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "control_setTimeout_nodom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.2,
+              "median": 300.3,
+              "max": 300.4
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250.2,
+              "median": 250.3,
+              "max": 250.4
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 384.4,
+                "duration": 300.2,
+                "blockingDuration": 250.2,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 384.4,
+                  "duration": 300.2,
+                  "blockingDuration": 250.2,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 383.7,
+                "duration": 300.2,
+                "blockingDuration": 250.3,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 383.7,
+                  "duration": 300.2,
+                  "blockingDuration": 250.3,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 384.8,
+                "duration": 300.3,
+                "blockingDuration": 250.4,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 384.8,
+                  "duration": 300.3,
+                  "blockingDuration": 250.4,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 379.1,
+                "duration": 300.3,
+                "blockingDuration": 250.3,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 379.1,
+                  "duration": 300.3,
+                  "blockingDuration": 250.3,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 386.1,
+                "duration": 300.4,
+                "blockingDuration": 250.3,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 386.1,
+                  "duration": 300.4,
+                  "blockingDuration": 250.3,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "chromium159": {
+      "label": "chromium159",
+      "version": "159.0.8154.6",
+      "cases": {
+        "executeTool_nodom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 0,
+            "blockingPositiveHits": 0,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": null,
+            "blockingDurationMs": null,
+            "renderStartMs": null
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 0,
+              "matchingLoaf": null,
+              "rawLoafs": []
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 0,
+              "matchingLoaf": null,
+              "rawLoafs": []
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 0,
+              "matchingLoaf": null,
+              "rawLoafs": []
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 0,
+              "matchingLoaf": null,
+              "rawLoafs": []
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 0,
+              "matchingLoaf": null,
+              "rawLoafs": []
+            }
+          ]
+        },
+        "executeTool_dom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 0,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.5,
+              "median": 300.6,
+              "max": 300.7
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 660.1,
+              "median": 663.2,
+              "max": 664.7
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 364.2,
+                "duration": 300.6,
+                "blockingDuration": 0,
+                "renderStart": 664.7,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 364.2,
+                  "duration": 300.6,
+                  "blockingDuration": 0,
+                  "renderStart": 664.7,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.5,
+                "duration": 300.6,
+                "blockingDuration": 0,
+                "renderStart": 662,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.5,
+                  "duration": 300.6,
+                  "blockingDuration": 0,
+                  "renderStart": 662,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 362.7,
+                "duration": 300.7,
+                "blockingDuration": 0,
+                "renderStart": 663.2,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 362.7,
+                  "duration": 300.7,
+                  "blockingDuration": 0,
+                  "renderStart": 663.2,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 363.1,
+                "duration": 300.6,
+                "blockingDuration": 0,
+                "renderStart": 663.6,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 363.1,
+                  "duration": 300.6,
+                  "blockingDuration": 0,
+                  "renderStart": 663.6,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 359.7,
+                "duration": 300.5,
+                "blockingDuration": 0,
+                "renderStart": 660.1,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.2
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 359.7,
+                  "duration": 300.5,
+                  "blockingDuration": 0,
+                  "renderStart": 660.1,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cdp_invokeTool_nodom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300.2,
+              "max": 300.2
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250.1,
+              "median": 250.1,
+              "max": 250.3
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 366.1,
+                "duration": 300.2,
+                "blockingDuration": 250.3,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.1
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 366.1,
+                  "duration": 300.2,
+                  "blockingDuration": 250.3,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 364.9,
+                "duration": 300.2,
+                "blockingDuration": 250.2,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 364.9,
+                  "duration": 300.2,
+                  "blockingDuration": 250.2,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.2,
+                "duration": 300,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.1
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.2,
+                  "duration": 300,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.7,
+                "duration": 300.2,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.7,
+                  "duration": 300.2,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 361.1,
+                "duration": 300.2,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 361.1,
+                  "duration": 300.2,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cdp_invokeTool_dom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.7,
+              "median": 300.8,
+              "max": 300.8
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250.5,
+              "median": 250.7,
+              "max": 250.7
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 660.9,
+              "median": 661.4,
+              "max": 663
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.9,
+                "duration": 300.8,
+                "blockingDuration": 250.6,
+                "renderStart": 661.5,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.9,
+                  "duration": 300.8,
+                  "blockingDuration": 250.6,
+                  "renderStart": 661.5,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.7,
+                "duration": 300.8,
+                "blockingDuration": 250.7,
+                "renderStart": 661.3,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.7,
+                  "duration": 300.8,
+                  "blockingDuration": 250.7,
+                  "renderStart": 661.3,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 362.3,
+                "duration": 300.8,
+                "blockingDuration": 250.7,
+                "renderStart": 663,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 362.3,
+                  "duration": 300.8,
+                  "blockingDuration": 250.7,
+                  "renderStart": 663,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.9,
+                "duration": 300.7,
+                "blockingDuration": 250.5,
+                "renderStart": 661.4,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.9,
+                  "duration": 300.7,
+                  "blockingDuration": 250.5,
+                  "renderStart": 661.4,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 360.3,
+                "duration": 300.8,
+                "blockingDuration": 250.7,
+                "renderStart": 660.9,
+                "scripts": [
+                  {
+                    "invoker": "ToolExecuteCallback",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "execute",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 360.3,
+                  "duration": 300.8,
+                  "blockingDuration": 250.7,
+                  "renderStart": 660.9,
+                  "scripts": [
+                    {
+                      "invoker": "ToolExecuteCallback",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "execute",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "control_setTimeout_nodom_300ms": {
+          "summary": {
+            "trials": 5,
+            "longtaskHits": 5,
+            "loafHits": 5,
+            "blockingPositiveHits": 5,
+            "longtaskMs": {
+              "n": 5,
+              "min": 300,
+              "median": 300,
+              "max": 300
+            },
+            "loafDurationMs": {
+              "n": 5,
+              "min": 300.1,
+              "median": 300.3,
+              "max": 300.4
+            },
+            "blockingDurationMs": {
+              "n": 5,
+              "min": 250.1,
+              "median": 250.3,
+              "max": 250.5
+            },
+            "renderStartMs": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 384.7,
+                "duration": 300.3,
+                "blockingDuration": 250.3,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 384.7,
+                  "duration": 300.3,
+                  "blockingDuration": 250.3,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 378.8,
+                "duration": 300.1,
+                "blockingDuration": 250.1,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.1
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 378.8,
+                  "duration": 300.1,
+                  "blockingDuration": 250.1,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 381.4,
+                "duration": 300.4,
+                "blockingDuration": 250.4,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.4
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 381.4,
+                  "duration": 300.4,
+                  "blockingDuration": 250.4,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.4
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 379.7,
+                "duration": 300.3,
+                "blockingDuration": 250.3,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.3
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 379.7,
+                  "duration": 300.3,
+                  "blockingDuration": 250.3,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "longtaskCount": 1,
+              "maxLongtaskMs": 300,
+              "loafCount": 1,
+              "matchingLoaf": {
+                "startTime": 380,
+                "duration": 300.4,
+                "blockingDuration": 250.5,
+                "renderStart": 0,
+                "scripts": [
+                  {
+                    "invoker": "TimerHandler:setTimeout",
+                    "invokerType": "user-callback",
+                    "sourceFunctionName": "",
+                    "duration": 300.5
+                  }
+                ]
+              },
+              "rawLoafs": [
+                {
+                  "startTime": 380,
+                  "duration": 300.4,
+                  "blockingDuration": 250.5,
+                  "renderStart": 0,
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "sourceFunctionName": "",
+                      "duration": 300.5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

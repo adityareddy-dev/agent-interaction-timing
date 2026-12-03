@@ -1,0 +1,584 @@
+{
+  "measuredAtUtc": "2026-12-03T19:37:20.642Z",
+  "browserVersion": "159.0.8154.6",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil",
+    "--enable-experimental-web-platform-features"
+  ],
+  "trialsPerScenario": 5,
+  "hydration": {
+    "summary": {
+      "hasWaitForToolsUntil": true,
+      "dclToolCount": {
+        "n": 5,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "loadToolCount": {
+        "n": 5,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "midHoldWave1ToolCount": {
+        "n": 5,
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "postHoldSettledToolCount": {
+        "n": 5,
+        "min": 5,
+        "median": 5,
+        "max": 5
+      },
+      "getToolsReturnedPartialWhileHoldPending": 5,
+      "cdpToolsAddedEmittedBeforeHoldSettled": 5,
+      "warningCount": 0
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "state": {
+          "hasWaitForToolsUntil": true,
+          "snapshots": [
+            {
+              "label": "domcontentloaded",
+              "timeMs": 12.6,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "load",
+              "timeMs": 14.5,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "during_hold_after_wave1",
+              "timeMs": 166.2,
+              "toolCount": 2,
+              "toolNames": [
+                "global_help",
+                "global_nav"
+              ]
+            },
+            {
+              "label": "after_hold_settled",
+              "timeMs": 376.4,
+              "toolCount": 5,
+              "toolNames": [
+                "global_help",
+                "global_nav",
+                "page_calc",
+                "page_export",
+                "page_quote"
+              ]
+            }
+          ],
+          "holdResolvedAtMs": 376.4,
+          "dclAtMs": 12.4,
+          "loadAtMs": 14.5
+        },
+        "cdpToolWaves": [
+          {
+            "elapsedMs": 172.13,
+            "names": [
+              "global_help"
+            ]
+          },
+          {
+            "elapsedMs": 172.15,
+            "names": [
+              "global_nav"
+            ]
+          },
+          {
+            "elapsedMs": 384.14,
+            "names": [
+              "page_calc"
+            ]
+          },
+          {
+            "elapsedMs": 384.15,
+            "names": [
+              "page_quote"
+            ]
+          },
+          {
+            "elapsedMs": 384.15,
+            "names": [
+              "page_export"
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "trial": 2,
+        "state": {
+          "hasWaitForToolsUntil": true,
+          "snapshots": [
+            {
+              "label": "domcontentloaded",
+              "timeMs": 6.1,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "load",
+              "timeMs": 6.3,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "during_hold_after_wave1",
+              "timeMs": 157.9,
+              "toolCount": 2,
+              "toolNames": [
+                "global_help",
+                "global_nav"
+              ]
+            },
+            {
+              "label": "after_hold_settled",
+              "timeMs": 367.8,
+              "toolCount": 5,
+              "toolNames": [
+                "global_help",
+                "global_nav",
+                "page_calc",
+                "page_export",
+                "page_quote"
+              ]
+            }
+          ],
+          "holdResolvedAtMs": 367.8,
+          "dclAtMs": 6.1,
+          "loadAtMs": 6.3
+        },
+        "cdpToolWaves": [
+          {
+            "elapsedMs": 163.23,
+            "names": [
+              "global_help"
+            ]
+          },
+          {
+            "elapsedMs": 163.24,
+            "names": [
+              "global_nav"
+            ]
+          },
+          {
+            "elapsedMs": 373.31,
+            "names": [
+              "page_calc"
+            ]
+          },
+          {
+            "elapsedMs": 373.34,
+            "names": [
+              "page_quote"
+            ]
+          },
+          {
+            "elapsedMs": 373.36,
+            "names": [
+              "page_export"
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "trial": 3,
+        "state": {
+          "hasWaitForToolsUntil": true,
+          "snapshots": [
+            {
+              "label": "domcontentloaded",
+              "timeMs": 4.3,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "load",
+              "timeMs": 4.5,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "during_hold_after_wave1",
+              "timeMs": 156.8,
+              "toolCount": 2,
+              "toolNames": [
+                "global_help",
+                "global_nav"
+              ]
+            },
+            {
+              "label": "after_hold_settled",
+              "timeMs": 366.5,
+              "toolCount": 5,
+              "toolNames": [
+                "global_help",
+                "global_nav",
+                "page_calc",
+                "page_export",
+                "page_quote"
+              ]
+            }
+          ],
+          "holdResolvedAtMs": 366.5,
+          "dclAtMs": 4.3,
+          "loadAtMs": 4.5
+        },
+        "cdpToolWaves": [
+          {
+            "elapsedMs": 158.42,
+            "names": [
+              "global_help"
+            ]
+          },
+          {
+            "elapsedMs": 158.43,
+            "names": [
+              "global_nav"
+            ]
+          },
+          {
+            "elapsedMs": 368.04,
+            "names": [
+              "page_calc"
+            ]
+          },
+          {
+            "elapsedMs": 368.09,
+            "names": [
+              "page_quote"
+            ]
+          },
+          {
+            "elapsedMs": 368.1,
+            "names": [
+              "page_export"
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "trial": 4,
+        "state": {
+          "hasWaitForToolsUntil": true,
+          "snapshots": [
+            {
+              "label": "domcontentloaded",
+              "timeMs": 5,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "load",
+              "timeMs": 5.3,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "during_hold_after_wave1",
+              "timeMs": 157.3,
+              "toolCount": 2,
+              "toolNames": [
+                "global_help",
+                "global_nav"
+              ]
+            },
+            {
+              "label": "after_hold_settled",
+              "timeMs": 366.7,
+              "toolCount": 5,
+              "toolNames": [
+                "global_help",
+                "global_nav",
+                "page_calc",
+                "page_export",
+                "page_quote"
+              ]
+            }
+          ],
+          "holdResolvedAtMs": 366.7,
+          "dclAtMs": 5,
+          "loadAtMs": 5.3
+        },
+        "cdpToolWaves": [
+          {
+            "elapsedMs": 158.82,
+            "names": [
+              "global_help"
+            ]
+          },
+          {
+            "elapsedMs": 158.83,
+            "names": [
+              "global_nav"
+            ]
+          },
+          {
+            "elapsedMs": 368.31,
+            "names": [
+              "page_calc"
+            ]
+          },
+          {
+            "elapsedMs": 368.31,
+            "names": [
+              "page_quote"
+            ]
+          },
+          {
+            "elapsedMs": 368.31,
+            "names": [
+              "page_export"
+            ]
+          }
+        ],
+        "warnings": []
+      },
+      {
+        "trial": 5,
+        "state": {
+          "hasWaitForToolsUntil": true,
+          "snapshots": [
+            {
+              "label": "domcontentloaded",
+              "timeMs": 3.9,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "load",
+              "timeMs": 4.1,
+              "toolCount": 0,
+              "toolNames": []
+            },
+            {
+              "label": "during_hold_after_wave1",
+              "timeMs": 155.6,
+              "toolCount": 2,
+              "toolNames": [
+                "global_help",
+                "global_nav"
+              ]
+            },
+            {
+              "label": "after_hold_settled",
+              "timeMs": 365.9,
+              "toolCount": 5,
+              "toolNames": [
+                "global_help",
+                "global_nav",
+                "page_calc",
+                "page_export",
+                "page_quote"
+              ]
+            }
+          ],
+          "holdResolvedAtMs": 365.9,
+          "dclAtMs": 3.9,
+          "loadAtMs": 4.1
+        },
+        "cdpToolWaves": [
+          {
+            "elapsedMs": 157.34,
+            "names": [
+              "global_help"
+            ]
+          },
+          {
+            "elapsedMs": 157.35,
+            "names": [
+              "global_nav"
+            ]
+          },
+          {
+            "elapsedMs": 367.82,
+            "names": [
+              "page_calc"
+            ]
+          },
+          {
+            "elapsedMs": 367.83,
+            "names": [
+              "page_quote"
+            ]
+          },
+          {
+            "elapsedMs": 367.83,
+            "names": [
+              "page_export"
+            ]
+          }
+        ],
+        "warnings": []
+      }
+    ]
+  },
+  "spaTransition": {
+    "summary": {
+      "trials": 5,
+      "midHoldGetToolsReturnedStaleRouteOnly": 5,
+      "immediateListFlightsReturnedZeroVisible": 5,
+      "settledListFlightsReturnedAll12": 5,
+      "postSettlePaintGapMs": {
+        "n": 5,
+        "min": 101.8,
+        "median": 105.5,
+        "max": 107.4
+      },
+      "searchActivationDeltaMs": {
+        "n": 5,
+        "min": -96,
+        "median": -92.2,
+        "max": -91.9
+      },
+      "totalEventTimingEntries": 0
+    },
+    "runs": [
+      {
+        "trial": 1,
+        "toolMidHoldSnapshot": {
+          "timeMs": 247,
+          "names": [
+            "search_flights"
+          ]
+        },
+        "routeToolsReadyAtMs": 302.5,
+        "searchResolvedAtMs": 306.7,
+        "uiPaintedAtMs": 406.4,
+        "postSettlePaintGapMs": 103.9,
+        "searchActivationDeltaMs": -96,
+        "immediateListFlightsResult": {
+          "visible": false,
+          "count": 0,
+          "requestId": null
+        },
+        "settledListFlightsResult": {
+          "visible": true,
+          "count": 12,
+          "requestId": "req-42"
+        },
+        "eventTimingCount": 0
+      },
+      {
+        "trial": 2,
+        "toolMidHoldSnapshot": {
+          "timeMs": 246.1,
+          "names": [
+            "search_flights"
+          ]
+        },
+        "routeToolsReadyAtMs": 301.5,
+        "searchResolvedAtMs": 301.8,
+        "uiPaintedAtMs": 407,
+        "postSettlePaintGapMs": 105.5,
+        "searchActivationDeltaMs": -91.9,
+        "immediateListFlightsResult": {
+          "visible": false,
+          "count": 0,
+          "requestId": null
+        },
+        "settledListFlightsResult": {
+          "visible": true,
+          "count": 12,
+          "requestId": "req-42"
+        },
+        "eventTimingCount": 0
+      },
+      {
+        "trial": 3,
+        "toolMidHoldSnapshot": {
+          "timeMs": 246.4,
+          "names": [
+            "search_flights"
+          ]
+        },
+        "routeToolsReadyAtMs": 302,
+        "searchResolvedAtMs": 302.3,
+        "uiPaintedAtMs": 408.4,
+        "postSettlePaintGapMs": 106.4,
+        "searchActivationDeltaMs": -92.2,
+        "immediateListFlightsResult": {
+          "visible": false,
+          "count": 0,
+          "requestId": null
+        },
+        "settledListFlightsResult": {
+          "visible": true,
+          "count": 12,
+          "requestId": "req-42"
+        },
+        "eventTimingCount": 0
+      },
+      {
+        "trial": 4,
+        "toolMidHoldSnapshot": {
+          "timeMs": 244.1,
+          "names": [
+            "search_flights"
+          ]
+        },
+        "routeToolsReadyAtMs": 299.6,
+        "searchResolvedAtMs": 299.8,
+        "uiPaintedAtMs": 407,
+        "postSettlePaintGapMs": 107.4,
+        "searchActivationDeltaMs": -91.9,
+        "immediateListFlightsResult": {
+          "visible": false,
+          "count": 0,
+          "requestId": null
+        },
+        "settledListFlightsResult": {
+          "visible": true,
+          "count": 12,
+          "requestId": "req-42"
+        },
+        "eventTimingCount": 0
+      },
+      {
+        "trial": 5,
+        "toolMidHoldSnapshot": {
+          "timeMs": 247.7,
+          "names": [
+            "search_flights"
+          ]
+        },
+        "routeToolsReadyAtMs": 303.5,
+        "searchResolvedAtMs": 304.3,
+        "uiPaintedAtMs": 405.3,
+        "postSettlePaintGapMs": 101.8,
+        "searchActivationDeltaMs": -92.8,
+        "immediateListFlightsResult": {
+          "visible": false,
+          "count": 0,
+          "requestId": null
+        },
+        "settledListFlightsResult": {
+          "visible": true,
+          "count": 12,
+          "requestId": "req-42"
+        },
+        "eventTimingCount": 0
+      }
+    ]
+  },
+  "promiseSemantics": {
+    "rejectedHoldWarnings": [],
+    "unsettledHoldWarningFired": true,
+    "unsettledHoldWarningDelayMs": 10005.37,
+    "unsettledHoldWarnings": [
+      "WebMCP: This page's tools have not been ready for 10 seconds, waiting on a promise passed to waitForToolsUntil(). Agents delay using the page until its tools are ready, and may stop waiting before then."
+    ]
+  }
+}
