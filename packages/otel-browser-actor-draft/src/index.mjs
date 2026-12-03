@@ -29,27 +29,20 @@ export const CANONICAL_ACTORS = Object.freeze([
 
 /**
  * Classify interaction actor strictly from browser-established or explicit signals.
+ * nativeActorSignal must identify the caller of this specific interaction.
+ * A LoAF invoker identifies script execution. agentInvoked belongs to a separate submit event.
  * Strict default is `unknown` (`unattributed`). Never guesses `human` from `isTrusted`.
  */
 export function classifyOtelInteractionActor(signals = {}) {
   const {
-    loafInvoker = null,
-    submitAgentInvoked = false,
     nativeActorSignal = null,
     automationMarker = false,
     controlledHumanHarness = false,
   } = signals;
 
-  if (nativeActorSignal && CANONICAL_ACTORS.includes(nativeActorSignal)) {
+  if (CANONICAL_ACTORS.includes(nativeActorSignal)) {
     return {
       actor: nativeActorSignal,
-      provenance: 'native-browser-signal',
-    };
-  }
-
-  if (loafInvoker === 'ToolExecuteCallback' || submitAgentInvoked === true) {
-    return {
-      actor: 'agent',
       provenance: 'native-browser-signal',
     };
   }
@@ -88,24 +81,20 @@ export function buildOtelWebVitalAttributesWithActor(
     includeAgentLoafBlockingDuration = false,
   } = options;
 
-  const loafInvoker =
-    signals.loafInvoker ??
-    existingAttributes[ATTR_WEB_VITAL_INP_LONGEST_SCRIPT_INVOKER] ??
-    null;
-
-  const classification = classifyOtelInteractionActor({
-    ...signals,
-    loafInvoker,
-  });
+  const classification = classifyOtelInteractionActor(signals);
 
   const out = {
     ...existingAttributes,
     [ATTR_BROWSER_INTERACTION_ACTOR]: classification.actor,
     [ATTR_BROWSER_INTERACTION_ACTOR_PROVENANCE]: classification.provenance,
   };
+  // Reapply the current opt-ins even when composing onto a previously enriched map.
+  delete out[ATTR_BROWSER_AGENT_TOOL_NAME];
+  delete out[ATTR_BROWSER_AGENT_LOAF_BLOCKING_DURATION];
+  delete out.toolArgs;
 
   if (
-    includeToolName &&
+    includeToolName === true &&
     classification.actor === 'agent' &&
     typeof signals.toolName === 'string' &&
     signals.toolName.trim().length > 0
@@ -114,7 +103,7 @@ export function buildOtelWebVitalAttributesWithActor(
   }
 
   if (
-    includeAgentLoafBlockingDuration &&
+    includeAgentLoafBlockingDuration === true &&
     classification.actor === 'agent' &&
     typeof signals.loafBlockingDuration === 'number' &&
     Number.isFinite(signals.loafBlockingDuration) &&

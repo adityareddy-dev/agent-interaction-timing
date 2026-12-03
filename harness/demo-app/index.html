@@ -267,7 +267,9 @@
   .span-bar:hover { filter: brightness(1.12); z-index: 5; }
   .span-bar.selected { box-shadow: 0 0 0 1.5px var(--text), 0 0 0 3px var(--bg); z-index: 6; }
   .span-human { background: var(--green); color: #042419; }
-  .span-cdp   { background: var(--hatch-amber); color: #1c1202; }
+  .span-unknown { background: var(--text-2); color: var(--bg); }
+  .span-agent { background: var(--blue); }
+  .span-automation { background: var(--hatch-amber); color: #1c1202; }
   .span-loaf  { background: var(--blue); display: flex; padding: 0; }
   .loaf-head  { height: 100%; background: var(--blue); flex-shrink: 0; }
   .loaf-block { height: 100%; background: var(--hatch-red); flex: 1; }
@@ -421,7 +423,7 @@
   <div class="takeaway-strip">
     <div class="takeaway-left">
       <span class="takeaway-badge">Summary</span>
-      <span id="takeaway-text">Click "▶ Run Proof (A–E)" to separate Human Web Vitals from Agentic Web Vitals (automation clicks, WebMCP LoAF latency, and IntentLock consent telemetry).</span>
+      <span id="takeaway-text">Click "▶ Run Proof (A–E)" to compare click INP, WebMCP frame duration, and consent decisions.</span>
     </div>
     <div class="mode-switch" title="Switch between clean executive summary and full DevTools inspector">
       <button class="mbtn active" id="mode-devtools">DevTools</button>
@@ -452,8 +454,8 @@
         <span class="m-tag tag-good" id="tag-human-inp">HUMAN</span>
       </div>
       <div class="m-val-row">
-        <span class="m-val" id="kpi-human-inp">0 ms</span>
-        <span class="m-sub">browser.web_vital.actor.type = human</span>
+        <span class="m-val" id="kpi-human-inp">N/A</span>
+        <span class="m-sub">browser.interaction.actor = human</span>
       </div>
       <div class="cwv-bar">
         <div class="cwv-g"></div><div class="cwv-a"></div><div class="cwv-r"></div>
@@ -463,7 +465,7 @@
 
     <div class="mcell">
       <div class="m-top">
-        <span class="m-label">Agentic Web Vitals (LoAF)</span>
+        <span class="m-label">WebMCP tool frames (LoAF)</span>
         <span class="m-tag tag-blue" id="tag-agent-loaf">0 FRAMES</span>
       </div>
       <div class="m-val-row">
@@ -499,7 +501,8 @@
         <span class="pane-title">Synchronized Browser Attribution Timeline</span>
         <div class="legend">
           <span class="leg-item"><span class="sw" style="background:var(--green)"></span>Human INP</span>
-          <span class="leg-item"><span class="sw" style="background:var(--amber)"></span>CDP Agent Click</span>
+          <span class="leg-item"><span class="sw" style="background:var(--amber)"></span>Automation INP</span>
+          <span class="leg-item"><span class="sw" style="background:var(--text-2)"></span>Unknown INP</span>
           <span class="leg-item"><span class="sw" style="background:var(--blue)"></span>WebMCP Tool</span>
           <span class="leg-item"><span class="sw" style="background:var(--red)"></span>LoAF Blocking / T-25 Block</span>
         </div>
@@ -596,7 +599,7 @@
             <div class="fx-title">Pro Observability Plan</div>
             <div class="fx-sub" id="cart-state">Total: $499.00 · Promo: None</div>
           </div>
-          <button class="tbtn standalone" id="btn-human">Human Click (55ms)</button>
+          <button class="tbtn standalone" id="btn-human">Fast Click (55ms)</button>
         </div>
         <form id="promo-form" toolname="apply_promo_form" tooldescription="Apply promo code via declarative WebMCP form" toolautosubmit class="fixture-item">
           <input class="fx-input" name="code" id="promo-code" value="WEBMCP20" toolparamdescription="Promo code" />
@@ -724,16 +727,14 @@
       if (rec.name === 'browser.web_vital.interaction' && a['browser.event.name'] === 'click') {
         const dur = a['browser.web_vital.value'] || 0;
         const actor = a['browser.interaction.actor'] || ACTOR_TYPES.UNKNOWN;
-        const isAuto = actor === ACTOR_TYPES.AUTOMATION;
-        const isHuman = actor === ACTOR_TYPES.HUMAN;
         const shortTgt = String(a['browser.web_vital.attribution.interaction_target'] || 'click').replace(/^[A-Z]+#/, '#');
         pushTimelineItem({
           track: 'et',
           startMs: Math.max(0, nowPerf - dur),
           durationMs: dur,
-          label: isAuto ? `Automation · ${dur}ms` : (isHuman ? `Human · ${dur}ms` : `Unknown · ${dur}ms`),
+          label: `${actor} · ${dur}ms`,
           fullLabel: `${shortTgt} · ${dur}ms (actor=${actor})`,
-          kind: isAuto ? 'cdp' : 'human',
+          kind: actor,
           record: rec,
         });
       } else if (rec.name === 'browser.agent.tool_frame') {
@@ -831,7 +832,7 @@
   document.getElementById('btn-human').addEventListener('click', (ev) => {
     burnCpu(55);
     window.__DEMO_STATE__.clicks.push({ button: 'btn-human', isTrusted: ev.isTrusted });
-    setStatus(`Human click dispatched (isTrusted=${ev.isTrusted}, 55 ms CPU).`);
+    setStatus(`Fast button clicked (isTrusted=${ev.isTrusted}, 55 ms CPU).`);
   });
 
   document.getElementById('btn-slow-promo').addEventListener('click', (ev) => {
@@ -981,7 +982,7 @@
       const sel = ev.id === window.__DEMO_STATE__.selectedItemId;
       if (ev.track === 'et') {
         const bar = document.createElement('div');
-        bar.className = `span-bar ${ev.kind === 'cdp' ? 'span-cdp' : 'span-human'}${sel ? ' selected' : ''}`;
+        bar.className = `span-bar span-${ev.kind}${sel ? ' selected' : ''}`;
         bar.style.left = `${toPct(ev.startMs)}%`;
         bar.style.width = `${Math.max(wPct(ev.durationMs), 16)}%`;
         bar.textContent = ev.label;
@@ -1086,11 +1087,11 @@
       const a = ev.record.attributes || {};
       const tr = document.createElement('tr');
       if (ev.id === window.__DEMO_STATE__.selectedItemId) tr.classList.add('selected');
-      const actor = a['browser.web_vital.actor.type'] || a['browser.agent.consent.source'] || 'browser';
+      const actor = a['browser.interaction.actor'] || a['browser.agent.consent.source'] || ACTOR_TYPES.UNKNOWN;
       const metricVal = a['browser.agent.consent.decision']
         ? `<span class="m-tag ${a['browser.agent.consent.decision'] === 'blocked' ? 'tag-bad' : 'tag-good'}">${a['browser.agent.consent.decision'].toUpperCase()}</span>`
         : `${a['browser.web_vital.value']} ms`;
-      const prov = a['browser.agent.script.invoker'] || a['browser.agent.consent.reason'] || a['browser.web_vital.actor.provenance'] || '—';
+      const prov = a['browser.agent.script.invoker'] || a['browser.agent.consent.reason'] || a['browser.interaction.actor.provenance'] || '—';
       const target = a['browser.agent.tool.name'] || a['browser.web_vital.attribution.interaction_target'] || '—';
       tr.innerHTML = `
         <td style="font-weight:600">${ev.record.name}</td>
@@ -1122,15 +1123,14 @@
     rawTag.textContent = rawMax > 500 ? 'POOR' : (rawMax > 200 ? 'NEEDS WORK' : 'GOOD');
     rawTag.className = `m-tag ${rawMax > 500 ? 'tag-bad' : (rawMax > 200 ? 'tag-warn' : 'tag-good')}`;
 
-    // Metric Cell 2: Controlled Human / Unattributed INP
-    const nonAutoInp = sum.humanMaxInpMs || sum.unknownMaxInpMs;
-    document.getElementById('kpi-human-inp').textContent = `${nonAutoInp} ms`;
-    document.getElementById('pin-human-inp').style.left = `${cwvPosPct(nonAutoInp)}%`;
+    // Metric Cell 2: Human INP
+    document.getElementById('kpi-human-inp').textContent = sum.humanInpCount ? `${sum.humanMaxInpMs} ms` : 'N/A';
+    document.getElementById('pin-human-inp').style.left = `${cwvPosPct(sum.humanMaxInpMs)}%`;
 
-    // Metric Cell 3: Agent WebMCP LoAF Blocking
-    const maxLoaf = Math.round(sum.agentWebMcpMaxLoafMs);
+    // Metric Cell 3: WebMCP LoAF Blocking
+    const maxLoaf = Math.round(sum.webMcpMaxLoafMs);
     document.getElementById('kpi-agent-ms').textContent = `${maxLoaf} ms`;
-    document.getElementById('tag-agent-loaf').textContent = `${sum.agentWebMcpLoafCount} FRAMES`;
+    document.getElementById('tag-agent-loaf').textContent = `${sum.webMcpLoafCount} FRAMES`;
     const maxBlk = Math.max(0, maxLoaf - 50);
     document.getElementById('kpi-agent-sub').textContent = maxLoaf
       ? `${maxBlk} ms blocking · Auto INP ${sum.automationMaxInpMs} ms · ${sum.attributionCoverage.coveragePct}% attr`
@@ -1153,17 +1153,18 @@
     // Track subtitles
     const etCount = window.__DEMO_STATE__.rawEventTiming.filter(e => e.interactionId > 0).length;
     document.getElementById('trk-et-sub').textContent = `${etCount} trusted entries`;
-    document.getElementById('trk-loaf-sub').textContent = `${sum.agentWebMcpLoafCount} agent LoAF frames`;
-    document.getElementById('trk-mc-sub').textContent = `${sum.agentWebMcpLoafCount} tool calls traced`;
+    document.getElementById('trk-loaf-sub').textContent = `${sum.webMcpLoafCount} WebMCP frames`;
+    document.getElementById('trk-mc-sub').textContent = `${sum.webMcpLoafCount} tool frames traced`;
     document.getElementById('trk-lock-sub').textContent = `${blocks} blocked · ${allows} allowed`;
 
     // Live plain-English executive takeaway (neutral observed-behavior framing)
     const parts = [];
-    if (nonAutoInp > 0) parts.push(`Controlled click INP: ${nonAutoInp} ms`);
+    if (sum.humanInpCount) parts.push(`Human INP: ${sum.humanMaxInpMs} ms`);
+    if (sum.unknownInpCount) parts.push(`Unattributed INP: ${sum.unknownMaxInpMs} ms`);
     if (sum.automationMaxInpMs > 0) {
       parts.push(`Correlated CDP click: ${sum.automationMaxInpMs} ms`);
     }
-    if (maxLoaf > 0) parts.push(`WebMCP LoAF: ${maxLoaf} ms (0 Event Timing entries)`);
+    if (maxLoaf > 0) parts.push(`WebMCP LoAF: ${maxLoaf} ms`);
     if (sum.attributionCoverage.total > 0) {
       parts.push(`Attribution coverage: ${sum.attributionCoverage.coveragePct}% (${sum.attributionCoverage.unknown} unknown)`);
     }

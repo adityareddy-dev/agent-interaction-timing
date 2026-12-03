@@ -37,11 +37,10 @@ export function classifyLoafScript(script, activeToolWindow = null) {
   const invoker = String(script.invoker || '');
   const invokerType = String(script.invokerType || '');
 
-  // Observed on Chrome 158.0.8127.38:
-  // document.modelContext.executeTool() emits LoAF script invoker === "ToolExecuteCallback"
-  if (invoker === 'ToolExecuteCallback' || invoker.includes('ToolExecuteCallback')) {
+  // Page-script executeTool() produces this invoker too. The detail identifies the path.
+  if (invoker === 'ToolExecuteCallback') {
     return {
-      actorType: ACTOR_TYPES.AGENT,
+      actorType: ACTOR_TYPES.UNKNOWN,
       actorDetail: ACTOR_DETAILS.WEBMCP_IMPERATIVE,
       reason: 'loaf-tool-execute-callback',
       toolName: activeToolWindow?.toolName || null,
@@ -59,7 +58,7 @@ export function classifyLoafScript(script, activeToolWindow = null) {
     invoker.toLowerCase().includes('.onsubmit')
   ) {
     return {
-      actorType: ACTOR_TYPES.AGENT,
+      actorType: ACTOR_TYPES.UNKNOWN,
       actorDetail: ACTOR_DETAILS.WEBMCP_DECLARATIVE,
       reason: 'declarative-submit-agent-invoked',
       toolName: activeToolWindow.toolName || null,
@@ -227,7 +226,16 @@ export class AgentInteractionTiming {
     return win;
   }
 
-  _resolveEventTimingActor(startTime, duration) {
+  _resolveEventTimingActor(entry, duration) {
+    // Accept an explicit native signal only on the measured interaction entry.
+    if (Object.values(ACTOR_TYPES).includes(entry.nativeActorSignal)) {
+      return {
+        actorType: entry.nativeActorSignal,
+        actorDetail: entry.nativeActorSignal,
+        provenanceMode: 'native-browser-signal',
+      };
+    }
+    const startTime = entry.startTime ?? 0;
     const autoWin = overlapsWindow(startTime, duration, this.automationWindows, 50);
     if (autoWin) {
       return {
@@ -255,12 +263,11 @@ export class AgentInteractionTiming {
   }
 
   processEventTimingEntry(entry) {
-    const startTime = entry.startTime ?? 0;
     const duration = entry.duration ?? 0;
     const interactionId = entry.interactionId ?? 0;
     if (interactionId === 0) return null;
 
-    const resolved = this._resolveEventTimingActor(startTime, duration);
+    const resolved = this._resolveEventTimingActor(entry, duration);
     const target = entry.target
       ? `${entry.target.tagName || ''}${entry.target.id ? '#' + entry.target.id : ''}`
       : null;
@@ -293,18 +300,17 @@ export class AgentInteractionTiming {
 
     for (const script of scripts) {
       const cls = classifyLoafScript(script, activeTool);
-      if (cls.actorType === ACTOR_TYPES.AGENT) {
+      if (cls.actorDetail !== ACTOR_DETAILS.UNATTRIBUTED) {
         return this.emit(buildOtelRecord({
           eventName: 'browser.agent.tool_frame',
           actorType: cls.actorType,
           actorDetail: cls.actorDetail,
-          metricName: 'AGENT_LOAF',
+          metricName: 'WEBMCP_LOAF',
           valueMs: duration,
           blockingDurationMs: blockingDuration,
           toolName: cls.toolName || activeTool?.toolName || 'unknown',
           invoker: cls.invoker,
           sourceURL: script.sourceURL || null,
-          provenanceMode: cls.reason,
           extraAttributes: {
             'browser.agent.script.duration': Math.round(script.duration ?? 0),
             'browser.agent.script.function': script.sourceFunctionName || undefined,
@@ -318,9 +324,8 @@ export class AgentInteractionTiming {
   processInPMetric(metric) {
     const entries = metric.entries || [];
     const first = entries[0] || {};
-    const startTime = first.startTime ?? 0;
     const duration = metric.value ?? first.duration ?? 0;
-    const resolved = this._resolveEventTimingActor(startTime, duration);
+    const resolved = this._resolveEventTimingActor(first, duration);
 
     return this.emit(buildOtelRecord({
       eventName: 'browser.web_vital',
@@ -330,7 +335,7 @@ export class AgentInteractionTiming {
       valueMs: metric.value,
       interactionId: first.interactionId || 0,
       targetSelector: metric.attribution?.interactionTarget || null,
-      provenanceMode: resolved.provenanceMode === 'unattributed' ? 'web-vitals-unattributed' : resolved.provenanceMode,
+      provenanceMode: resolved.provenanceMode,
       extraAttributes: {
         'browser.web_vital.rating': metric.rating,
         'browser.web_vital.attribution.input_delay': metric.attribution?.inputDelay,
@@ -355,12 +360,9 @@ export class AgentInteractionTiming {
       mc.ontoolcancel = (ev) => {
         this.emit(buildOtelRecord({
           eventName: 'browser.agent.tool_cancel',
-          actorType: ACTOR_TYPES.AGENT,
-          actorDetail: ACTOR_DETAILS.WEBMCP_IMPERATIVE,
           metricName: 'AGENT_TOOL_CANCEL',
           valueMs: 0,
           toolName: ev?.toolName || 'unknown',
-          provenanceMode: 'native-modelcontext-event',
         }));
         if (typeof this._prevOnToolCancel === 'function') this._prevOnToolCancel(ev);
       };
@@ -430,18 +432,24 @@ export class AgentInteractionTiming {
       r => r.attributes['browser.web_vital.name'] === metric && r.attributes['browser.interaction.actor'] === actor
     );
     const humanInps = byMetricAndActor('INP', ACTOR_TYPES.HUMAN);
+    const agentInps = byMetricAndActor('INP', ACTOR_TYPES.AGENT);
     const unknownInps = byMetricAndActor('INP', ACTOR_TYPES.UNKNOWN);
     const autoInps = byMetricAndActor('INP', ACTOR_TYPES.AUTOMATION);
-    const agentLoafs = byMetricAndActor('AGENT_LOAF', ACTOR_TYPES.AGENT);
+    const toolFrames = this.records.filter(r => r.name === 'browser.agent.tool_frame');
+    const agentLoafs = toolFrames.filter(r => r.attributes['browser.interaction.actor'] === ACTOR_TYPES.AGENT);
     const maxVal = (arr) => arr.length ? Math.max(...arr.map(x => x.attributes['browser.web_vital.value'])) : 0;
     return {
       totalRecords: this.records.length,
       humanInpCount: humanInps.length,
       humanMaxInpMs: maxVal(humanInps),
+      agentInpCount: agentInps.length,
+      agentMaxInpMs: maxVal(agentInps),
       unknownInpCount: unknownInps.length,
       unknownMaxInpMs: maxVal(unknownInps),
       automationInpCount: autoInps.length,
       automationMaxInpMs: maxVal(autoInps),
+      webMcpLoafCount: toolFrames.length,
+      webMcpMaxLoafMs: maxVal(toolFrames),
       agentWebMcpLoafCount: agentLoafs.length,
       agentWebMcpMaxLoafMs: maxVal(agentLoafs),
       attributionCoverage: this.getAttributionCoverage(),

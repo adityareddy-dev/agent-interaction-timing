@@ -219,7 +219,10 @@ try {
   assert.equal(controlEOut.spoofBlocked, true, 'IntentLock must block T-25 spoofed readOnlyHint on checkout.submitOrder');
   assert.equal(controlEOut.okPromoAllowed, true, 'IntentLock must allow initial benign promo');
   assert.equal(controlEOut.rugPullBlocked, true, 'IntentLock must block post-grant schema rug-pull');
-  assert.ok(finalSummary.summary.agentWebMcpLoafCount >= 2, 'AgentInteractionTiming must attribute both imperative and declarative WebMCP LoAFs');
+  const toolFrames = finalSummary.otelRecords.filter(r => r.name === 'browser.agent.tool_frame');
+  const paths = toolFrames.map(r => r.attributes['browser.interaction.actor.detail']);
+  assert.ok(paths.includes('webmcp.imperative') && paths.includes('webmcp.declarative'), 'Both WebMCP execution paths must be recorded');
+  assert.ok(toolFrames.every(r => r.attributes['browser.interaction.actor'] === 'unknown'), 'Tool execution alone must leave the caller unknown');
   assert.ok(finalSummary.summary.unknownInpCount >= 2, 'Both unmarked CDP clicks must stay labeled actor=unknown by default');
   assert.ok(finalSummary.summary.automationInpCount >= 1, 'Marked CDP click must be labeled actor=automation');
 

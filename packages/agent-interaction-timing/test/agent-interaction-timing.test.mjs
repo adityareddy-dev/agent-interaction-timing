@@ -6,6 +6,7 @@ import {
   AgentInteractionTiming,
   classifyLoafScript,
 } from '../src/index.mjs';
+import { attachFaroAdapter } from '../src/faro-adapter.mjs';
 
 test('defaults unattributed LoAF scripts to unknown instead of assuming human', () => {
   const res = classifyLoafScript({ invoker: 'BUTTON#buy.onclick', invokerType: 'event-listener', duration: 90 });
@@ -13,23 +14,23 @@ test('defaults unattributed LoAF scripts to unknown instead of assuming human', 
   assert.equal(res.actorDetail, ACTOR_DETAILS.UNATTRIBUTED);
 });
 
-test('classifies Chrome 158 imperative WebMCP ToolExecuteCallback in LoAF as agent', () => {
+test('recognizes the imperative WebMCP execution path with an unknown caller', () => {
   const res = classifyLoafScript(
     { invoker: 'ToolExecuteCallback', invokerType: 'user-callback', duration: 220 },
     { toolName: 'apply_promo', mode: 'imperative', startTime: 2200 }
   );
-  assert.equal(res.actorType, ACTOR_TYPES.AGENT);
+  assert.equal(res.actorType, ACTOR_TYPES.UNKNOWN);
   assert.equal(res.actorDetail, ACTOR_DETAILS.WEBMCP_IMPERATIVE);
   assert.equal(res.toolName, 'apply_promo');
   assert.equal(res.reason, 'loaf-tool-execute-callback');
 });
 
-test('classifies Chrome 158 declarative WebMCP form onsubmit in LoAF as agent', () => {
+test('recognizes the declarative WebMCP execution path with an unknown caller', () => {
   const res = classifyLoafScript(
     { invoker: 'FORM#promo-form.onsubmit', invokerType: 'event-listener', duration: 195 },
     { toolName: 'apply_promo_form', mode: 'declarative', startTime: 580 }
   );
-  assert.equal(res.actorType, ACTOR_TYPES.AGENT);
+  assert.equal(res.actorType, ACTOR_TYPES.UNKNOWN);
   assert.equal(res.actorDetail, ACTOR_DETAILS.WEBMCP_DECLARATIVE);
   assert.equal(res.toolName, 'apply_promo_form');
 });
@@ -76,7 +77,7 @@ test('defaults unattributed EventTiming clicks to unknown and reports honest att
     startTime: 3000, duration: 221, blockingDuration: 171,
     scripts: [{ invoker: 'ToolExecuteCallback', invokerType: 'user-callback', sourceFunctionName: 'execute', duration: 220 }],
   });
-  assert.equal(loafRec.attributes['browser.interaction.actor'], ACTOR_TYPES.AGENT);
+  assert.equal(loafRec.attributes['browser.interaction.actor'], ACTOR_TYPES.UNKNOWN);
   assert.equal(loafRec.attributes['browser.agent.tool.name'], 'apply_promo');
   assert.equal(loafRec.attributes['browser.agent.loaf.blocking_duration'], 171);
 
@@ -84,9 +85,66 @@ test('defaults unattributed EventTiming clicks to unknown and reports honest att
   assert.equal(summary.unknownMaxInpMs, 64);
   assert.equal(summary.humanMaxInpMs, 56);
   assert.equal(summary.automationMaxInpMs, 168);
-  assert.equal(summary.agentWebMcpMaxLoafMs, 221);
+  assert.equal(summary.webMcpMaxLoafMs, 221);
   assert.equal(summary.attributionCoverage.total, 4);
-  assert.equal(summary.attributionCoverage.attributed, 3);
-  assert.equal(summary.attributionCoverage.unknown, 1);
-  assert.equal(summary.attributionCoverage.coveragePct, 75);
+  assert.equal(summary.attributionCoverage.attributed, 2);
+  assert.equal(summary.attributionCoverage.unknown, 2);
+  assert.equal(summary.attributionCoverage.coveragePct, 50);
+});
+
+test('concurrent WebMCP frames stay separate from click actors in INP, coverage and Faro', () => {
+  const inst = new AgentInteractionTiming();
+  const measurements = [];
+  attachFaroAdapter(inst, {
+    pushMeasurement: ({ values }) => measurements.push(values),
+    pushEvent: () => {},
+  });
+
+  const script = { invoker: 'ToolExecuteCallback', invokerType: 'user-callback' };
+  const click = { name: 'click', interactionId: 1, startTime: 1000, duration: 248 };
+  const metric = {
+    value: 248, entries: [click],
+    attribution: { longestScript: { entry: script }, inputDelay: 224.7 },
+  };
+  const assertCaller = (record, actor, provenance) => {
+    assert.equal(record.attributes['browser.interaction.actor'], actor);
+    assert.equal(record.attributes['browser.interaction.actor.provenance'], provenance);
+  };
+
+  assertCaller(inst.processInPMetric(metric), 'unknown', 'unattributed');
+  inst.humanWindows.push({ turnId: 'human', startTime: 980, endTime: 1260 });
+  assertCaller(inst.processInPMetric(metric), 'human', 'controlled-harness');
+  const frame = inst.processLoafEntry({ startTime: 965, duration: 260, scripts: [script] });
+  assertCaller(frame, 'unknown', 'unattributed');
+  assert.equal(frame.attributes['browser.interaction.actor.detail'], 'webmcp.imperative');
+
+  inst.automationWindows.push({ turnId: 'cdp', startTime: 980, endTime: 1260 });
+  assertCaller(inst.processInPMetric(metric), 'automation', 'correlation-marker');
+  inst.recordToolActivation('apply_promo_form', 'declarative', 2000);
+  const form = inst.processLoafEntry({
+    startTime: 2000, duration: 195, scripts: [{ invoker: 'FORM#promo.onsubmit' }],
+  });
+  assertCaller(form, 'unknown', 'unattributed');
+  assert.equal(form.attributes['browser.interaction.actor.detail'], 'webmcp.declarative');
+  const summary = inst.getSummary();
+  assert.equal(summary.webMcpLoafCount, 2);
+  assert.equal(summary.webMcpMaxLoafMs, 260);
+  assert.equal(summary.agentWebMcpLoafCount, 0);
+  assert.equal(summary.unknownInpCount, 1);
+  assert.deepEqual(summary.attributionCoverage.byActor, { human: 1, agent: 0, automation: 1, unknown: 3 });
+  assert.deepEqual(measurements, [
+    { unknown_inp_ms: 248 }, { human_inp_ms: 248 }, { webmcp_loaf_ms: 260 },
+    { automation_inp_ms: 248 }, { webmcp_loaf_ms: 195 },
+  ]);
+});
+
+test('an explicit native signal on the click entry applies to its Event Timing and INP records', () => {
+  const inst = new AgentInteractionTiming();
+  inst.automationWindows.push({ turnId: 'cdp', startTime: 980, endTime: 1260 });
+  const click = { name: 'click', interactionId: 1, startTime: 1000, duration: 248, nativeActorSignal: 'agent' };
+  const metric = { value: 248, entries: [click] };
+  for (const record of [inst.processEventTimingEntry(click), inst.processInPMetric(metric)]) {
+    assert.equal(record.attributes['browser.interaction.actor'], 'agent');
+    assert.equal(record.attributes['browser.interaction.actor.provenance'], 'native-browser-signal');
+  }
 });

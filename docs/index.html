@@ -245,7 +245,7 @@
     <section class="kpis" aria-label="Key Verified Measurements">
       <div class="kpi">
         <div class="kpi-val">24 ms → 248 ms</div>
-        <div class="kpi-lbl">Same 20 ms button INP (<code>good</code> → <code>needs-improvement</code>) when clicked during sync vs async 260 ms WebMCP tools (<code>225 ms</code> <code>inputDelay</code>; async blames <code>TimerHandler:setTimeout</code>)</div>
+        <div class="kpi-lbl">Median INP for CDP clicks on the same 20 ms button, first idle and then during a 260 ms WebMCP tool</div>
       </div>
       <div class="kpi">
         <div class="kpi-val">0 / 110 + Prod</div>
@@ -256,8 +256,8 @@
         <div class="kpi-lbl"><code>ToolExecuteCallback</code> preserved across microtasks vs dropped across all 5 macrotask/scheduler boundaries (verified in Blink <code>158</code> C++ source + trace-only patch sketch)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-val">4 / 4 (0% FP)</div>
-        <div class="kpi-lbl">Blinded 180 ms delay phases localized on Chrome <code>158.0.8127.91</code> (<code>WindTunnel #42</code>) with explicit <code>invocation_path</code> and <code>0%</code> actor misattribution</div>
+        <div class="kpi-val">4 / 4</div>
+        <div class="kpi-lbl">Blinded 180 ms delay phases localized on Chrome <code>158.0.8127.91</code> (<code>WindTunnel #42</code>)</div>
       </div>
     </section>
 
@@ -297,7 +297,7 @@
         <h2>Chrome 158.0.8127.91 Matched Controls Benchmark</h2>
         <p>
           Run with <code>--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP</code>
-          (<code>npm run benchmark</code>). Headless pointer controls use CDP <code>Input.dispatchMouseEvent</code> and are labeled honestly as CDP clicks rather than physical human clicks. Control C calls <code>document.modelContext.executeTool()</code> directly from page JavaScript to show <code>ToolExecuteCallback</code> identifies the WebMCP execution path rather than caller identity alone.
+          (<code>npm run benchmark</code>). Headless pointer controls use CDP <code>Input.dispatchMouseEvent</code> to send clicks. In Control C, page JavaScript calls <code>document.modelContext.executeTool()</code> and produces the same <code>ToolExecuteCallback</code> invoker.
         </p>
         <div class="table-wrap">
           <table>
@@ -306,7 +306,7 @@
                 <th>Control</th>
                 <th>Event Timing (<code>interactionId &gt; 0</code>)</th>
                 <th>LoAF Invoker</th>
-                <th>Default Actor Label</th>
+                <th>Caller under the current actor model</th>
               </tr>
             </thead>
             <tbody>
@@ -326,7 +326,7 @@
                 <td>B1b. Matched unmarked CDP click (210 ms)</td>
                 <td><span class="pill pill-warn">216 ms</span></td>
                 <td>Standard click handler</td>
-                <td><code>unknown</code> (identical Event Timing to B2)</td>
+                <td><code>unknown</code> (unmarked click)</td>
               </tr>
               <tr>
                 <td>B2. Matched marked CDP click (210 ms)</td>
@@ -337,14 +337,14 @@
               <tr>
                 <td>C. Page-script imperative WebMCP <code>executeTool</code> (240 ms)</td>
                 <td><span class="pill pill-danger">0 entries</span></td>
-                <td><code>ToolExecuteCallback</code> (<code>240.8 ms</code>, blocking <code>190.8 ms</code>)</td>
-                <td><code>agent</code> (native execution path, even from page JS)</td>
+                <td><code>ToolExecuteCallback</code> (<code>241 ms</code> frame, <code>191 ms</code> blocking)</td>
+                <td><code>unknown</code> (imperative WebMCP path)</td>
               </tr>
               <tr>
                 <td>D. Declarative <code>&lt;form toolautosubmit&gt;</code> (195 ms)</td>
                 <td><span class="pill pill-danger">0 entries</span></td>
-                <td><code>FORM#promo-form.onsubmit</code> (<code>196 ms</code>, <code>agentInvoked = true</code>)</td>
-                <td><code>agent</code> (native submit signal)</td>
+                <td><code>FORM#promo-form.onsubmit</code> (<code>197 ms</code> frame, <code>agentInvoked = true</code> on submit)</td>
+                <td><code>unknown</code> (declarative WebMCP path)</td>
               </tr>
             </tbody>
           </table>
@@ -397,10 +397,10 @@
       </div>
 
       <div class="card">
-        <h2>Concurrent Human INP Tax (<code>npm run repro:inp-tax</code>, <code>web-vitals</code> + OTel <code>0.13.0</code>)</h2>
+        <h2>Concurrent INP Tax (<code>npm run repro:inp-tax</code>)</h2>
         <p>
           Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/concurrent_inp_tax.json"><code>concurrent_inp_tax.json</code></a>
-          (<code>n = 5</code> per scenario on Chrome <code>158.0.8127.91</code>). Clicking the exact same <code>20 ms</code> button during a <code>260 ms</code> WebMCP tool pushes INP from <code>24 ms</code> (<code>good</code>) to <code>248 ms</code> (<code>needs-improvement</code>) via <code>225 ms</code> of <code>inputDelay</code>. On async tools, <code>web-vitals</code> and OTel Browser <code>0.13.0</code> blame <code>TimerHandler:setTimeout</code> with an empty function name.
+          (five trials per scenario on Chrome <code>158.0.8127.91</code>). The harness sends CDP clicks to a <code>20 ms</code> button and measures INP with <code>web-vitals/attribution</code>. A local function reproduces the INP attribute mapping from OTel Browser <code>0.13.0</code> (<code>@opentelemetry/browser-instrumentation</code>). Median INP rose from <code>24 ms</code> when idle to <code>248 ms</code> during a <code>260 ms</code> WebMCP tool. The mapped invoker identifies the script delaying the click.
         </p>
         <div class="table-wrap">
           <table>
@@ -409,7 +409,7 @@
                 <th>Scenario (20 ms Fast Button)</th>
                 <th>Median INP</th>
                 <th>Median <code>inputDelay</code></th>
-                <th><code>web-vitals</code> / OTel <code>0.13.0</code> Invoker</th>
+                <th>Longest script invoker (reproduced OTel mapping)</th>
                 <th>Rating</th>
               </tr>
             </thead>
@@ -645,7 +645,7 @@
         <p>
           Implemented in <a href="https://github.com/nekuda-ai/WindTunnel/pull/42"><code>nekuda-ai/WindTunnel#42</code></a>.
           A blind classifier receives only browser-observed Event Timing, LoAF invokers, and paint settle without knowing which phase held a 180 ms busy loop.
-          Crucially, where the platform drops origination (automated trusted clicks, async timer continuations, and rAF paint frames), the classifier reports <code>"unknown"</code> instead of guessing, achieving <strong>0% false-positive actor attribution</strong>.
+          The probe labeled the synchronous WebMCP callback as <code>agent</code>. All four callers are <code>unknown</code> under the current interaction-bound rule.
         </p>
         <div class="table-wrap">
           <table>
@@ -656,9 +656,8 @@
                 <th>Max LoAF</th>
                 <th>LoAF Invoker</th>
                 <th>Blind Phase Verdict</th>
-                <th>Actor Guess</th>
+                <th>Caller under the current model</th>
                 <th>Localized</th>
-                <th>FP Actor</th>
               </tr>
             </thead>
             <tbody id="blinded-tbody"></tbody>
@@ -707,7 +706,7 @@ npm test                    # Unit tests (4-value actor model + OTel #486 draft)
 npm run test:wpt            # 7/7 tentative WPT subtests live on Chrome 158
 npm run repro               # 60-trial ontoolactivated and async LoAF experiment
 npm run repro:async         # 10-case (50-trial) async-boundary and concurrency LoAF matrix
-npm run repro:inp-tax       # Concurrent human INP tax (24 ms -> 248 ms, OTel 0.13.0 mapping)
+npm run repro:inp-tax       # CDP click INP (24 ms -> 248 ms, reproduced OTel 0.13.0 mapping)
 npm run repro:prod          # Read-only production craftquantities.com WebMCP timing probe
 npm run repro:census        # 12-site live public WebMCP census on Chrome 158
 npm run repro:cdp-correlate # Real CDP WebMCP.invokeTool + devtools.timeline correlator
@@ -727,7 +726,7 @@ npm run benchmark           # Matched Chrome 158 controls benchmark</pre>
       {
         name: "Chrome 158.0.8127.38 (Blink)",
         synthetic: "0 entries (isTrusted=false)",
-        slow: "208 ms Event Timing (210.7 ms LoAF)",
+        slow: "208 ms Event Timing / 72 ms saved INP (earlier click)",
         trusted: "true",
         loaf: true,
         mc: false,
@@ -766,7 +765,7 @@ npm run benchmark           # Matched Chrome 158 controls benchmark</pre>
         loaf: "180.6 ms",
         invoker: "ToolExecuteCallback",
         phase: "sync_callback",
-        actor: "agent",
+        actor: "unknown",
         ok: true,
       },
       {
@@ -838,9 +837,8 @@ npm run benchmark           # Matched Chrome 158 controls benchmark</pre>
         <td><code>${row.loaf}</code></td>
         <td><code>${row.invoker}</code></td>
         <td><code>${row.phase}</code></td>
-        <td><span class="pill ${row.actor === "agent" ? "pill-accent" : "pill-ok"}">${row.actor}</span></td>
+        <td><span class="pill pill-ok">${row.actor}</span></td>
         <td><span class="pill pill-ok">${row.ok ? "YES" : "NO"}</span></td>
-        <td><span class="pill pill-ok">0%</span></td>
       `;
       blindedTbody.appendChild(tr);
     });

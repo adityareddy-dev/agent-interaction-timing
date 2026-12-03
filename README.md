@@ -14,14 +14,14 @@ Measured December 1 to 2, 2026 with `--enable-features=WebMCPTesting --enable-bl
 |---|---|---|---|---|
 | **Synthetic `dispatchEvent('click')`** (`210 ms`) | 0 / 0 entries | `BUTTON#btn-slow-promo.onclick` | N/A | `isTrusted = false`, excluded by Event Timing (matches spec). |
 | **Unmarked CDP click** (`55 ms` / matched `210 ms`) | 1 entry (`64 ms` / `216 ms`) | Sub-blocking / click handler | N/A | Labeled `actor = unknown` by default (headless runs test CDP, never assumed human). |
-| **Matched marked CDP click** (`210 ms`) | 1 entry (`208 ms`) | Standard click handler | N/A | `isTrusted = true`, identical Event Timing to unmarked `210 ms` click; enters `web-vitals` INP. |
+| **Matched marked CDP click** (`210 ms`) | 1 entry (`208 ms`) | Standard click handler | N/A | `isTrusted = true` for both marked and unmarked CDP clicks. The saved INP remained at the earlier unmarked click's `216 ms`. |
 | **Page-script imperative `executeTool()` sync** (`200 ms`) | **0 / 0 entries** (0/20) | `ToolExecuteCallback` (`200.2 ms` dur, `150.1 ms` blk) | **`200.1 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | Invisible to Event Timing/INP; `ToolExecuteCallback` identifies the WebMCP path even from page JS. |
 | **Imperative `executeTool()` async** (`100 ms await` + `100 ms` CPU) | **0 / 0 entries** (0/20) | **`TimerHandler:setTimeout`** (`100.2 ms` dur, `50.2 ms` blk) | **`0.1 ms` from invoke** (`0.0 ms` after sync yield, `-202.1 ms` before resolve) | **Async continuation loses `"ToolExecuteCallback"` in LoAF**, leaving no browser-established WebMCP link. |
 | **Declarative `<form toolautosubmit>` sync** (`195 ms`) | **0 / 0 entries** (0/20) | `FORM#decl-form.onsubmit` (`195.3 ms` dur, `145.3 ms` blk) | **`195.2 ms` from invoke** (`0.0 ms` after sync return, p95 `0.1 ms`) | `SubmitEvent.agentInvoked === true` (20/20), but LoAF entry carries no agent marker. |
 
-### Concurrent Human INP Tax (`npm run repro:inp-tax`, `web-vitals` + OTel Browser `0.13.0`)
+### Concurrent INP Tax (`npm run repro:inp-tax`)
 
-Measured on live Chrome `158.0.8127.91` ([concurrent_inp_tax.json](harness/results/concurrent_inp_tax.json), `n = 5` per scenario): clicking the exact same fast `20 ms` button (`#fast-btn`) jumps from **`24 ms` (`good`, `0.3 ms` `inputDelay`)** when idle to **`248 ms` (`needs-improvement`, `224.7 ms` / `225.2 ms` `inputDelay`)** when landing during a `260 ms` WebMCP tool. During a synchronous tool, `web-vitals` and OTel Browser `0.13.0` blame `ToolExecuteCallback` (`execute`); during an async post-`await` tool, both blame `TimerHandler:setTimeout` (`""`).
+The harness sends CDP clicks to the same `20 ms` button in Chrome `158.0.8127.91`. It runs `web-vitals/attribution`. A local function reproduces the INP attribute mapping from OTel Browser `0.13.0` (`@opentelemetry/browser-instrumentation`). Across five trials per scenario, median INP rose from **24 ms** when idle to **248 ms** during a `260 ms` WebMCP tool. Median input delay rose from `0.3 ms` to `224.7 ms` for the synchronous tool and `225.2 ms` for the async tool. The longest script was `ToolExecuteCallback` for the synchronous tool and `TimerHandler:setTimeout` after `await`. [Saved CDP click measurements](harness/results/concurrent_inp_tax.json)
 
 ### Live Production WebMCP Probe & 12-Site Census (`npm run repro:prod`, `npm run repro:census`)
 
@@ -47,9 +47,11 @@ Read the full breakdown of observed behavior, spec anchors, and open questions i
 Because CDP clicks set `isTrusted === true` and enter Event Timing, client-side instrumentation cannot prove a click came from a person without a browser-established signal. The reference instrumentation uses four canonical actor values with **`unknown` as the strict default**:
 
 - `human` (only when explicitly established by a native browser signal or controlled test harness)
-- `agent` (native WebMCP `ToolExecuteCallback` or `SubmitEvent.agentInvoked === true`)
+- `agent` (only when a native browser signal identifies an agent as the caller of that specific interaction)
 - `automation` (explicit automation/CDP correlation marker)
 - `unknown` (strict default for all unattributed Event Timing and LoAF entries)
+
+`ToolExecuteCallback` identifies the WebMCP execution path, including calls from page JavaScript. `SubmitEvent.agentInvoked` describes a form submission. Neither supplies the caller of an INP click.
 
 Every summary also reports `attributionCoverage` (`attributed`, `unknown`, `coveragePct`) so dashboards never hide unattributed traffic.
 
@@ -59,11 +61,11 @@ Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at t
 
 ```bash
 npm install
-npm test                # 15 unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
+npm test                # Unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
 npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158 (7/7 subtests)
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
 npm run repro:async     # Runs 50 live Chrome 158 trials across 10 async-boundary and concurrency cases -> JSON trace
-npm run repro:inp-tax   # Runs concurrent human INP tax (24 ms -> 248 ms) with web-vitals + OTel 0.13.0 mapping
+npm run repro:inp-tax   # Measures CDP click INP (24 ms -> 248 ms) with web-vitals and the reproduced OTel 0.13.0 mapping
 npm run repro:prod          # Runs read-only production WebMCP probe on craftquantities.com -> JSON trace
 npm run repro:census        # Runs 12-site live public WebMCP census on Chrome 158 -> webmcp_live_census.json
 npm run repro:cdp-correlate # Runs real CDP WebMCP.invokeTool + devtools.timeline correlator -> JSON trace
@@ -78,7 +80,7 @@ npm run demo            # Serves interactive workbench at http://127.0.0.1:4158/
 
 Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cross_browser_matrix.json)) and `npm run repro:softnavs` ([soft_nav_comparison.json](harness/results/soft_nav_comparison.json)) across Blink, Gecko, and WebKit confirmed three interop facts:
 
-- **All 3 engines (`Chrome 158.0.8127.38`, `Firefox 157.0`, `WebKit 27.2`)** ship `PerformanceEventTiming` with `interactionId` and record automated clicks (`210 ms` handler) as `isTrusted = true` -> **`208 ms` (`needs-improvement`)** in `web-vitals` INP, while excluding synthetic `dispatchEvent('click')` (`isTrusted = false`, `0` entries).
+- **Chrome 158, Firefox 157, and WebKit 27.2** each recorded a trusted `208 ms` Event Timing entry for the automated click with a `210 ms` handler. Firefox and WebKit also reported `208 ms` INP in `web-vitals`. Chrome's saved INP sequence recorded only the earlier `72 ms` click. All three excluded the synthetic `dispatchEvent('click')` from Event Timing.
 - **Only Chromium ships Long Animation Frames (`LoAF`) today** (`Firefox 157.0` and `WebKit 27.2` report `supportsLoaf = false`), meaning LoAF-only attribution cannot serve as a cross-browser substitute for native interaction origination.
 - **Soft Navigations cross-SDK guard divergence (`reportSoftNavs: true`):** On Chrome 158 (`--enable-features=SoftNavigationHeuristics`), `web-vitals` 6.2.3 emits real soft-navigation LCP/FCP/CLS for `/checkout-route`. On Firefox 157 and WebKit 27.2 (no `soft-navigation` API), `web-vitals` returns `navigationId: 0` and keeps `navigationURL` on the initial landing URL after `history.pushState`. Guarding both fields (as in OpenTelemetry Browser `#512`) emits `0` placeholder zeros and `0` stale URLs; omitting those guards (as in Grafana Faro `#2370`) emits `navigation_id: "0"` and stale landing URLs on every non-Chromium measurement.
 

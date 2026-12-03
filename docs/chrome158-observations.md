@@ -1,6 +1,6 @@
 # Chrome 158 Empirical Observations & Open Spec Questions
 
-All measurements below were collected live on **Google Chrome `158.0.8127.38`** (`--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP`) on December 1, 2026 using `npm run repro` (60 trials across 3 WebMCP variants), `npm run benchmark` (Controls A-E), and `npm run test:wpt` (6/6 tentative WPT subtests).
+The original measurements were collected live on **Google Chrome `158.0.8127.38`** (`--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP`) on December 1, 2026 using `npm run repro` (60 trials across 3 WebMCP variants), `npm run benchmark` (Controls A-E), and `npm run test:wpt` (6/6 tentative WPT subtests).
 
 This document separates **observed browser behavior**, **existing spec references**, and **open questions** for browser and telemetry maintainers.
 
@@ -16,7 +16,7 @@ This document separates **observed browser behavior**, **existing spec reference
 ### Observation B: Imperative and Declarative WebMCP Tool Calls Produce Zero Event Timing Entries
 - **Observed:** Across **60/60 trials** (`20` imperative sync, `20` imperative async, `20` declarative `<form toolautosubmit>`), `PerformanceEventTiming` emitted **0 entries** with `interactionId > 0`, and `web-vitals` `onINP()` did not change.
 - **Spec reference:** This matches Event Timing by design because `document.modelContext.executeTool()` and declarative form auto-submission do not dispatch pointer or keyboard input events.
-- **Implication for RUM:** Sites that expose WebMCP tools have zero INP visibility into slow agent tool calls today unless they separately observe Long Animation Frames (`LoAF`) or future browser agent-interaction entries.
+- **Implication for RUM:** A tool can delay a separate click that does enter INP. In the December 2 run on Chrome `158.0.8127.91`, median INP for CDP clicks rose from `24 ms` when idle to `248 ms` during a synchronous tool. The click's longest script was `ToolExecuteCallback`. Control C also produced that invoker when page JavaScript called `executeTool()`. Both observations identify the execution path and leave the click's caller unattributed without a separate signal. [Concurrent click measurements](../harness/results/concurrent_inp_tax.json) · [Control C](../harness/results/chrome158_empirical_report.json)
 
 ### Observation C: `document.modelContext.ontoolactivated` Fires Immediately After Synchronous Handler Return (`0.0 ms` Median Delta)
 - **Observed (`n = 20` per variant via `npm run repro`):**
@@ -41,7 +41,7 @@ For downstream RUM and OpenTelemetry Browser semantic conventions (as a clean fo
 
 | Attribute | Type | Values | Notes |
 |---|---|---|---|
-| `browser.interaction.actor` | string | `human`, `agent`, `automation`, `unknown` | Default is `unknown`. Never infer `human` from `isTrusted === true` alone. |
+| `browser.interaction.actor` | string | `human`, `agent`, `automation`, `unknown` | Default is `unknown`. An `agent` label requires a native signal bound to the interaction. |
 | `browser.interaction.actor.provenance` | string | `native-browser-signal`, `correlation-marker`, `controlled-harness`, `unattributed` | Allows dashboards to report attribution coverage honestly beside every metric. |
 | `browser.agent.tool.name` | string (opt-in) | Registered tool name | Never record tool arguments, descriptions, results, or user text. |
 | `browser.agent.loaf.blocking_duration` | double (opt-in) | Milliseconds | Recorded only when LoAF and causal attribution are both available. |
@@ -50,7 +50,7 @@ For downstream RUM and OpenTelemetry Browser semantic conventions (as a clean fo
 
 ## 3. Open Questions for Spec & Browser Maintainers
 
-1. **Event Timing boundary:** Should INP remain scoped to person-originated pointer, tap, and keyboard interactions, while WebMCP and agent turns emit separate origin-scoped interaction timing entries?
+1. **Event Timing boundary:** Should INP remain scoped to pointer, tap, and keyboard interactions, while WebMCP and agent turns emit separate origin-scoped interaction timing entries?
 2. **`ontoolactivated` timestamp semantics:** In Chrome 158, `ontoolactivated` fires `0.0 ms` after synchronous handler return (`200.1 ms` after invocation on a `200 ms` sync tool, `0.1 ms` on an async tool). Is that firing point intended, and which timestamp should RUM tools treat as tool start?
 3. **Async LoAF attribution:** Since post-`await` tool work loses `"ToolExecuteCallback"` in LoAF and declarative `<form toolautosubmit>` emits a normal `.onsubmit` invoker, is browser-managed causal propagation into LoAF the smallest missing link?
 4. **Trusted automation input:** When a browser automation client dispatches trusted input (`isTrusted === true`), should Event Timing keep emitting it with a browser-established origination field, or keep automation outside Event Timing interactions?

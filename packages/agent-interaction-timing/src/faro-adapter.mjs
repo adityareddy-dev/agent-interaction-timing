@@ -32,11 +32,15 @@ export function attachFaroAdapter(instrumentation, faroApi) {
     const val = attrs['browser.web_vital.value'];
     if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return;
 
-    const actor = attrs['browser.interaction.actor'] || ACTOR_TYPES.UNKNOWN;
-    let metricKey = 'unknown_inp_ms';
-    if (actor === ACTOR_TYPES.HUMAN) metricKey = 'human_inp_ms';
-    else if (actor === ACTOR_TYPES.AUTOMATION) metricKey = 'automation_inp_ms';
-    else if (actor === ACTOR_TYPES.AGENT) metricKey = 'agent_webmcp_loaf_ms';
+    let metricKey;
+    if (record.name === 'browser.agent.tool_frame') {
+      metricKey = 'webmcp_loaf_ms';
+    } else if (attrs['browser.web_vital.name'] === 'INP') {
+      const actor = attrs['browser.interaction.actor'];
+      metricKey = Object.values(ACTOR_TYPES).includes(actor) ? `${actor}_inp_ms` : 'unknown_inp_ms';
+    } else {
+      return;
+    }
 
     faroApi.pushMeasurement({
       type: 'agent_interaction_timing',
