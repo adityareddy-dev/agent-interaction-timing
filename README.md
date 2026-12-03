@@ -1,6 +1,6 @@
 # agent-interaction-timing
 
-Empirical reproduction harness, tentative Web Platform Tests (WPT), and living cross-browser/RUM compatibility matrix measuring how **Chrome `158.0.8127.38`** (`WebMCP` + `Event Timing` + `LoAF`) behaves across human, browser-automation, and WebMCP agent interactions.
+Empirical reproduction harness, local Chrome 158 checks, and living cross-browser/RUM compatibility matrix measuring how **Chrome `158.0.8127.38`** (`WebMCP` + `Event Timing` + `LoAF`) behaves across human, browser-automation, and WebMCP agent interactions.
 
 **Interactive Trace Viewer:** [adityareddy.dev/agent-interaction-timing](https://adityareddy.dev/agent-interaction-timing/)
 
@@ -62,7 +62,7 @@ Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at t
 ```bash
 npm install
 npm test                # Unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
-npm run test:wpt        # Runs all 3 tentative WPT HTML files live in Chrome 158 (7/7 subtests)
+npm run test:wpt        # Runs 3 local Chrome 158 harness files (7 subtests)
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
 npm run repro:async     # Runs 50 live Chrome 158 trials across 10 async-boundary and concurrency cases -> JSON trace
 npm run repro:inp-tax   # Measures CDP click INP (24 ms -> 248 ms) with web-vitals and the reproduced OTel 0.13.0 mapping
@@ -75,6 +75,8 @@ npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817
 npm run benchmark       # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
 npm run demo            # Serves interactive workbench at http://127.0.0.1:4158/
 ```
+
+Upstream WebMCP tests cover declarative `agentInvoked`, the `toolactivated` lifecycle, and `NotFoundError` for stale tool handles over HTTPS. See the [upstream WebMCP suite](https://github.com/web-platform-tests/wpt/tree/master/webmcp). The upstream PR for [w3c/event-timing#171](https://github.com/w3c/event-timing/issues/171) is [web-platform-tests/wpt#63735](https://github.com/web-platform-tests/wpt/pull/63735).
 
 ## Cross-Engine Summary (Measured Dec 1, 2026)
 
@@ -92,9 +94,9 @@ Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cr
 - `harness/run-cross-browser-matrix.mjs` - Cross-engine Blink / Gecko / WebKit Event Timing and LoAF sweep (`npm run repro:browsers`).
 - `harness/run-soft-nav-fixture.mjs` - 3-engine Soft Navigations cross-SDK comparison fixture with before/after guard verification (`npm run repro:softnavs`).
 - `harness/replay-web-vitals-attribution.mjs` - Reusable `web-vitals` `v6.2.3` vs. `main` INP attribution replay script (`npm run replay:inp`).
-- `harness/run-wpt.mjs` - Standalone Chrome 158 runner for the tentative WPT files (`npm run test:wpt`, 7/7 subtests).
+- `harness/run-wpt.mjs` - Serves the local Chrome 158 checks over loopback HTTP with testharness and testdriver shims.
 - `harness/run-chrome158-benchmark.mjs` - End-to-end Chrome 158 + `web-vitals/attribution` benchmark (`npm run benchmark`).
-- `wpt/event-timing/` & `wpt/webmcp/` - Tentative W3C Web Platform Tests (`testharness.js`).
+- `wpt/event-timing/` & `wpt/webmcp/` - Local Chrome 158 harness checks. The `consequential-consent-isolation` file tests a client-side SHA-256 helper that fingerprints tool registrations independently of any browser consent decision.
 - `packages/agent-interaction-timing/` - Reference observer (`human`, `agent`, `automation`, `unknown`) and Grafana Faro adapter.
 - `packages/otel-browser-actor-draft/` - Experimental OpenTelemetry Browser actor attribution prototype composing with `browser.web_vital.inp.*` (`#486`).
 - `packages/intent-lock/` - Separate experimental extension policy prototype (held out of core timing scope).

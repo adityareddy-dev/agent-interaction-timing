@@ -699,11 +699,17 @@
 
       <div class="card">
         <h2>Reproduce Locally</h2>
+        <p>
+          The local Chrome 158 harness serves the <code>wpt/</code> files over loopback HTTP with testharness and testdriver shims.
+          <code>consequential-consent-isolation</code> checks a client-side SHA-256 helper that fingerprints tool registrations independently of any browser consent decision.
+          The <a href="https://github.com/web-platform-tests/wpt/tree/master/webmcp">upstream WebMCP suite</a> covers declarative <code>agentInvoked</code>, the <code>toolactivated</code> lifecycle, and <code>NotFoundError</code> for stale tool handles over HTTPS.
+          The upstream PR for <a href="https://github.com/w3c/event-timing/issues/171">w3c/event-timing#171</a> is <a href="https://github.com/web-platform-tests/wpt/pull/63735">web-platform-tests/wpt#63735</a>.
+        </p>
         <pre>git clone https://github.com/adityareddy-dev/agent-interaction-timing.git
 cd agent-interaction-timing
 npm install
 npm test                    # Unit tests (4-value actor model + OTel #486 draft)
-npm run test:wpt            # 7/7 tentative WPT subtests live on Chrome 158
+npm run test:wpt            # Runs 3 local Chrome 158 harness files (7 subtests)
 npm run repro               # 60-trial ontoolactivated and async LoAF experiment
 npm run repro:async         # 10-case (50-trial) async-boundary and concurrency LoAF matrix
 npm run repro:inp-tax       # CDP click INP (24 ms -> 248 ms, reproduced OTel 0.13.0 mapping)

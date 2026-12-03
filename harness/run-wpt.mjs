@@ -1,7 +1,7 @@
 /**
- * Standalone Chrome 158 runner for the 3 tentative WPT HTML files in `wpt/`.
- * Provides a minimal `testharness.js` + CDP `test_driver.click` shim so anyone
- * can verify all 7 tentative WPT subtests locally with `npm run test:wpt`.
+ * Local Chrome 158 runner for the HTML checks in `wpt/`. It serves loopback
+ * HTTP with testharness and CDP-backed testdriver shims. Upstream WPT uses
+ * its own HTTPS harness for the WebMCP tests.
  */
 
 import http from 'node:http';
@@ -120,6 +120,7 @@ const srv = http.createServer((req, res) => {
   fs.createReadStream(abs).pipe(res);
 });
 
+console.log('Local Chrome 158 checks on loopback HTTP with testharness and testdriver shims');
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
 const port = srv.address().port;
 const cdpPort = 9710 + Math.floor(Math.random() * 180);
@@ -176,7 +177,7 @@ const evalVal = async (expression) => {
 
 let totalPass = 0;
 let totalFail = 0;
-const report = [];
+let incompleteFiles = 0;
 
 try {
   const ver = await send('Browser.getVersion', {});
@@ -184,8 +185,10 @@ try {
   await send('WebMCP.enable', {});
 
   for (const rel of WPT_FILES) {
-    await send('Page.navigate', { url: `http://127.0.0.1:${port}/${rel}` });
+    const url = `http://127.0.0.1:${port}/${rel}`;
+    await send('Page.navigate', { url });
     const start = Date.now();
+    let state;
     while (Date.now() - start < 15000) {
       const clickReq = await evalVal(`window.__PENDING_CLICK__ ? { x: window.__PENDING_CLICK__.x, y: window.__PENDING_CLICK__.y } : null`);
       if (clickReq) {
@@ -193,21 +196,27 @@ try {
         await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: clickReq.x, y: clickReq.y, button: 'left', clickCount: 1 });
         await evalVal(`if (window.__PENDING_CLICK__) { const fn = window.__PENDING_CLICK__.resolve; window.__PENDING_CLICK__ = null; fn(); }`);
       }
-      const done = await evalVal(`Boolean(window.__WPT_DONE__)`);
-      if (done) break;
+      state = await evalVal(`location.href === ${JSON.stringify(url)} ? {
+        done: window.__WPT_DONE__ === true, results: window.__WPT_RESULTS__ || []
+      } : null`);
+      if (state?.done) break;
       await new Promise((r) => setTimeout(r, 80));
     }
-    const results = await evalVal(`window.__WPT_RESULTS__ || []`);
+    const results = state?.results ?? [];
+    if (!state?.done || results.length === 0) {
+      incompleteFiles++;
+      const reason = state?.done ? 'no subtest results' : 'timed out waiting for completion';
+      console.log(`FAIL | ${rel} | ${reason}`);
+    }
     for (const r of results) {
       if (r.status === 'PASS') totalPass++;
       else totalFail++;
       console.log(`${r.status} | ${rel} | ${r.name}${r.message ? ' -> ' + r.message : ''}`);
     }
-    report.push({ file: rel, results });
   }
 
-  console.log(`\nWPT SUMMARY (${ver.result?.product || 'Chrome'}): ${totalPass} passed, ${totalFail} failed`);
-  if (totalFail > 0 || totalPass === 0) process.exitCode = 1;
+  console.log(`\nLocal WPT summary (${ver.result?.product || 'Chrome'}): ${totalPass} subtests passed, ${totalFail} subtests failed, ${incompleteFiles} incomplete files`);
+  if (totalFail > 0 || incompleteFiles > 0) process.exitCode = 1;
 } finally {
   ws.close();
   proc.kill();
