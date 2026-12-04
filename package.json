@@ -15,6 +15,7 @@
     "repro:cdp-correlate": "node harness/run-cdp-webmcp-correlator.mjs",
     "repro:loaf-159": "node harness/run-chromium159-loaf-regression.mjs",
     "repro:wait-for-tools": "node harness/run-wait-for-tools-until.mjs",
+    "repro:event-timing-order": "node harness/run-event-timing-order.mjs",
     "repro:census": "node harness/run-webmcp-census.mjs",
     "repro:browsers": "node harness/run-cross-browser-matrix.mjs",
     "repro:softnavs": "node harness/run-soft-nav-fixture.mjs",

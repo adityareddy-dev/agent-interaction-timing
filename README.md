@@ -45,6 +45,14 @@ Measured on live Chromium `159.0.8154.6` with `--enable-features=WebMCP,WebMCPTe
 - **Discovery still leaks partial/stale lists to page & CDP callers:** With an inline head-stub `waitForToolsUntil(promise)` active before `DOMContentLoaded`, `document.modelContext.getTools()` returned `0` at `DCL`, `0` at `load`, partial Wave 1 (`2/5` tools) while the hold was still pending (`5/5`), and `5` after settle, while CDP `WebMCP.toolsAdded` emitted both waves immediately (`5/5`).
 - **Post-settle UI paint gap remains after `waitForToolsUntil()` resolves:** On a `search_flights` -> `list_flights` SPA transition, `ontoolactivated` fired `-92.2 ms` median before async resolve (`0` Event Timing entries across all `15` calls), and calling `list_flights` right after `waitForToolsUntil` settled and `search_flights` resolved returned `0` visible rows (`5/5`) across a `105.5 ms` median (`101.8–107.4 ms`) post-settle DOM paint gap before returning all `12` visible rows (`5/5`).
 
+### Cross-Engine Event Timing Reporting Order & Blocked-Pan Matrix (`npm run repro:event-timing-order`)
+
+Measured December 4, 2026 across **Chromium `159.0.8154.6`**, **Firefox `157.0`**, and **WebKit `27.2`** ([event_timing_order_and_pan.json](harness/results/event_timing_order_and_pan.json)):
+
+- **`w3c/event-timing#164` (`held-key`):** Chromium `159.0.8154.6` (`cbAt: 156.6 ms`, IDs `8219`, `8226`, `8233`) and Firefox `157.0` (`cbAt: 188 ms`, IDs `6928`, `6935`, `6942`) deliver `keydown 'a'` immediately while `'a'` stays held with `interactionId`s in dispatch order. WebKit `27.2` holds `keydown 'a'` `412 ms` until `keyup 'a'` (`cbAt: 477 ms`, same batch `5`) and assigns IDs on release out of dispatch order (`click: 3001`, `'b': 3008`, `'a': 3015`).
+- **`w3c/event-timing#164` (`held-pointer`):** Both Chromium `159.0.8154.6` (`485.4 ms`, `333.8 ms` after `keyup 'k'`) and Firefox `157.0` (`448 ms`, `312 ms` after `keyup 'k'`) head-of-line block completed `'k'` entries behind pending `pointerdown` until `pointerup`. WebKit `27.2` delivers `'k'` immediately at `161 ms` while the pointer stays held and buffers only `pointerdown` until `453 ms`.
+- **`w3c/event-timing#169` (`blocked-pan` vs `idle-pan`, `N = 5` trials each on Chromium `159.0.8154.6`, passive listeners + `touch-action: pan-y` + `350 ms` busy task):** All `5/5` `idle-pan` trials scrolled, fired `pointercancel`, and kept `interactionId: 0` (`24 ms` median duration, vs `5/5` nonzero `interactionId` on `idle-tap`). All `5/5` `blocked-pan` trials also scrolled (`scrollMoved: 5/5`) yet fired `0/5` `pointercancel`, received nonzero `interactionId`s (`5/5`), and reported `304 ms` duration (`287.7 ms` median `inputDelay`, `0.1 ms` `processing`). Switching to `processingEnd - startTime` still leaves `287.9 ms` median (`287.4–288.4 ms`).
+
 ### Live CDP `WebMCP` <-> `devtools.timeline` Correlator (`npm run repro:cdp-correlate`)
 
 Running real browser-initiated `WebMCP.invokeTool` alongside `Tracing.start` (`devtools.timeline`) on Chrome `158.0.8127.91` ([cdp_webmcp_correlator.json](harness/results/cdp_webmcp_correlator.json), 6 cases at `120 ms` CPU) confirmed two live trace facts:
@@ -87,6 +95,7 @@ npm run repro:census        # Runs 12-site live public WebMCP census on Chrome 1
 npm run repro:cdp-correlate # Runs real CDP WebMCP.invokeTool + devtools.timeline correlator -> JSON trace
 npm run repro:loaf-159      # Runs 50-trial Chrome 158 vs Chromium 159 ModelContext LoAF regression check -> JSON trace
 npm run repro:wait-for-tools # Runs Chromium 159 waitForToolsUntil() hydration, SPA paint-gap, and 10 s warning benchmark -> JSON trace
+npm run repro:event-timing-order # Runs 3-engine Event Timing #164 reporting-order and Chromium 159 #169 blocked-pan benchmark -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces

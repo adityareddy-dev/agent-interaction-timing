@@ -1,0 +1,796 @@
+{
+  "measuredAtUtc": "2026-12-04T22:03:24.110Z",
+  "platform": "darwin-arm64",
+  "touchSwipeTrialsPerCase": 5,
+  "note": "Part A (#164) runs across Playwright Chromium, Firefox, and WebKit using public keyboard/mouse APIs. Part B (#169) runs on Chromium via CDP Input.dispatchTouchEvent because Playwright public touchscreen exposes tap only.",
+  "reportingOrder164": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "heldKey": {
+        "sentinel": "observed",
+        "keydownA": {
+          "name": "keydown",
+          "startTimeMs": 57.4,
+          "cbAtMs": 156.6,
+          "durationMs": 80,
+          "interactionId": 8219,
+          "batchIndex": 2
+        },
+        "clickOrPointerUp": {
+          "name": "click",
+          "startTimeMs": 305.5,
+          "cbAtMs": 357.3,
+          "durationMs": 40,
+          "interactionId": 8226,
+          "batchIndex": 6
+        },
+        "keydownB": {
+          "name": "keydown",
+          "startTimeMs": 375.3,
+          "cbAtMs": 477.6,
+          "durationMs": 64,
+          "interactionId": 8233,
+          "batchIndex": 9
+        },
+        "keyupB": {
+          "name": "keyup",
+          "startTimeMs": 441,
+          "cbAtMs": 514.1,
+          "durationMs": 40,
+          "interactionId": 8233,
+          "batchIndex": 11
+        },
+        "keyupA": {
+          "name": "keyup",
+          "startTimeMs": 477.6,
+          "cbAtMs": 523.6,
+          "durationMs": 40,
+          "interactionId": 8219,
+          "batchIndex": 12
+        },
+        "keydownADeliveredBeforeKeyupA": true,
+        "keydownADeliveredWithKeyupA": false,
+        "keydownAHoldDelayMs": 99.2,
+        "interactionIdsInDispatchOrder": true
+      },
+      "heldPointer": {
+        "checkpointAtMs": 441.5,
+        "pointerupDomAtMs": 443.1,
+        "pointerdown": {
+          "name": "pointerdown",
+          "startTimeMs": 12.6,
+          "cbAtMs": 485.4,
+          "durationMs": 56,
+          "interactionId": 3308,
+          "batchIndex": 4
+        },
+        "keydownK": {
+          "name": "keydown",
+          "startTimeMs": 86,
+          "cbAtMs": 485.4,
+          "durationMs": 64,
+          "interactionId": 3301,
+          "batchIndex": 4
+        },
+        "keyupK": {
+          "name": "keyup",
+          "startTimeMs": 151.4,
+          "cbAtMs": 485.4,
+          "durationMs": 40,
+          "interactionId": 3301,
+          "batchIndex": 4
+        },
+        "pointerup": {
+          "name": "pointerup",
+          "startTimeMs": 442.8,
+          "cbAtMs": 485.4,
+          "durationMs": 40,
+          "interactionId": 3308,
+          "batchIndex": 4
+        },
+        "keyKDeliveredWhilePointerHeld": false,
+        "keyKBlockedUntilPointerUp": true,
+        "keyKDelayAfterKeyupDomMs": 333.8
+      }
+    },
+    "firefox": {
+      "version": "157.0",
+      "heldKey": {
+        "sentinel": "observed",
+        "keydownA": {
+          "name": "keydown",
+          "startTimeMs": 119,
+          "cbAtMs": 188,
+          "durationMs": 72,
+          "interactionId": 6928,
+          "batchIndex": 1
+        },
+        "clickOrPointerUp": {
+          "name": "click",
+          "startTimeMs": 325,
+          "cbAtMs": 362,
+          "durationMs": 40,
+          "interactionId": 6935,
+          "batchIndex": 2
+        },
+        "keydownB": {
+          "name": "keydown",
+          "startTimeMs": 373,
+          "cbAtMs": 440,
+          "durationMs": 64,
+          "interactionId": 6942,
+          "batchIndex": 3
+        },
+        "keyupB": {
+          "name": "keyup",
+          "startTimeMs": 440,
+          "cbAtMs": 476,
+          "durationMs": 32,
+          "interactionId": 6942,
+          "batchIndex": 4
+        },
+        "keyupA": {
+          "name": "keyup",
+          "startTimeMs": 476,
+          "cbAtMs": 512,
+          "durationMs": 32,
+          "interactionId": 6928,
+          "batchIndex": 5
+        },
+        "keydownADeliveredBeforeKeyupA": true,
+        "keydownADeliveredWithKeyupA": false,
+        "keydownAHoldDelayMs": 69,
+        "interactionIdsInDispatchOrder": true
+      },
+      "heldPointer": {
+        "checkpointAtMs": 409,
+        "pointerupDomAtMs": 412,
+        "pointerdown": {
+          "name": "pointerdown",
+          "startTimeMs": 20,
+          "cbAtMs": 448,
+          "durationMs": 40,
+          "interactionId": 5314,
+          "batchIndex": 1
+        },
+        "keydownK": {
+          "name": "keydown",
+          "startTimeMs": 70,
+          "cbAtMs": 448,
+          "durationMs": 64,
+          "interactionId": 5307,
+          "batchIndex": 1
+        },
+        "keyupK": {
+          "name": "keyup",
+          "startTimeMs": 136,
+          "cbAtMs": 448,
+          "durationMs": 32,
+          "interactionId": 5307,
+          "batchIndex": 1
+        },
+        "pointerup": {
+          "name": "pointerup",
+          "startTimeMs": 412,
+          "cbAtMs": 448,
+          "durationMs": 32,
+          "interactionId": 5314,
+          "batchIndex": 1
+        },
+        "keyKDeliveredWhilePointerHeld": false,
+        "keyKBlockedUntilPointerUp": true,
+        "keyKDelayAfterKeyupDomMs": 312
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "heldKey": {
+        "sentinel": "observed",
+        "keydownA": {
+          "name": "keydown",
+          "startTimeMs": 65,
+          "cbAtMs": 477,
+          "durationMs": 72,
+          "interactionId": 3015,
+          "batchIndex": 5
+        },
+        "clickOrPointerUp": {
+          "name": "click",
+          "startTimeMs": 296,
+          "cbAtMs": 332,
+          "durationMs": 40,
+          "interactionId": 3001,
+          "batchIndex": 3
+        },
+        "keydownB": {
+          "name": "keydown",
+          "startTimeMs": 340,
+          "cbAtMs": 477,
+          "durationMs": 64,
+          "interactionId": 3008,
+          "batchIndex": 4
+        },
+        "keyupB": {
+          "name": "keyup",
+          "startTimeMs": 405,
+          "cbAtMs": 477,
+          "durationMs": 32,
+          "interactionId": 3008,
+          "batchIndex": 4
+        },
+        "keyupA": {
+          "name": "keyup",
+          "startTimeMs": 441,
+          "cbAtMs": 477,
+          "durationMs": 40,
+          "interactionId": 3015,
+          "batchIndex": 5
+        },
+        "keydownADeliveredBeforeKeyupA": false,
+        "keydownADeliveredWithKeyupA": true,
+        "keydownAHoldDelayMs": 412,
+        "interactionIdsInDispatchOrder": false
+      },
+      "heldPointer": {
+        "checkpointAtMs": 416,
+        "pointerupDomAtMs": 417,
+        "pointerdown": {
+          "name": "pointerdown",
+          "startTimeMs": 10,
+          "cbAtMs": 453,
+          "durationMs": 40,
+          "interactionId": 6161,
+          "batchIndex": 3
+        },
+        "keydownK": {
+          "name": "keydown",
+          "startTimeMs": 60,
+          "cbAtMs": 161,
+          "durationMs": 64,
+          "interactionId": 6154,
+          "batchIndex": 2
+        },
+        "keyupK": {
+          "name": "keyup",
+          "startTimeMs": 125,
+          "cbAtMs": 161,
+          "durationMs": 40,
+          "interactionId": 6154,
+          "batchIndex": 2
+        },
+        "pointerup": {
+          "name": "pointerup",
+          "startTimeMs": 417,
+          "cbAtMs": 453,
+          "durationMs": 40,
+          "interactionId": 6161,
+          "batchIndex": 3
+        },
+        "keyKDeliveredWhilePointerHeld": true,
+        "keyKBlockedUntilPointerUp": false,
+        "keyKDelayAfterKeyupDomMs": 36
+      }
+    }
+  },
+  "blockedPan169": {
+    "browser": "Chromium 159.0.8154.6",
+    "heldTouch": {
+      "downDeliveredBeforeRelease": false,
+      "pointerdown": {
+        "name": "pointerdown",
+        "startTimeMs": 10.5,
+        "cbAtMs": 1656.4,
+        "durationMs": 56,
+        "interactionId": 1675,
+        "batchIndex": 1
+      },
+      "bufferedMs": 1645.9
+    },
+    "cases": {
+      "idle-tap": {
+        "summary": {
+          "trials": 5,
+          "scrollMovedCount": 0,
+          "matchingCancelCount": 0,
+          "nonzeroInteractionIdCount": 5,
+          "interactionIds": [
+            9593,
+            3477,
+            5832,
+            4119,
+            5753
+          ],
+          "durationMs": {
+            "n": 5,
+            "min": 16,
+            "median": 24,
+            "max": 24
+          },
+          "inputDelayMs": {
+            "n": 5,
+            "min": 4.2,
+            "median": 5.3,
+            "max": 6.4
+          },
+          "processingMs": {
+            "n": 5,
+            "min": 0.3,
+            "median": 0.3,
+            "max": 0.4
+          },
+          "proposedFallbackMs": {
+            "n": 5,
+            "min": 4.5,
+            "median": 5.7,
+            "max": 6.7
+          }
+        },
+        "runs": [
+          {
+            "trial": 1,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 171.2,
+              "durationMs": 16,
+              "interactionId": 9593,
+              "processingStartMs": 175.9,
+              "processingEndMs": 176.2
+            },
+            "inputDelayMs": 4.7,
+            "processingMs": 0.3,
+            "proposedFallbackMs": 5
+          },
+          {
+            "trial": 2,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 170.5,
+              "durationMs": 24,
+              "interactionId": 3477,
+              "processingStartMs": 175.9,
+              "processingEndMs": 176.2
+            },
+            "inputDelayMs": 5.4,
+            "processingMs": 0.3,
+            "proposedFallbackMs": 5.7
+          },
+          {
+            "trial": 3,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 171.3,
+              "durationMs": 24,
+              "interactionId": 5832,
+              "processingStartMs": 177.7,
+              "processingEndMs": 178
+            },
+            "inputDelayMs": 6.4,
+            "processingMs": 0.3,
+            "proposedFallbackMs": 6.7
+          },
+          {
+            "trial": 4,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 166.8,
+              "durationMs": 24,
+              "interactionId": 4119,
+              "processingStartMs": 171,
+              "processingEndMs": 171.3
+            },
+            "inputDelayMs": 4.2,
+            "processingMs": 0.3,
+            "proposedFallbackMs": 4.5
+          },
+          {
+            "trial": 5,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 168.3,
+              "durationMs": 24,
+              "interactionId": 5753,
+              "processingStartMs": 173.6,
+              "processingEndMs": 174
+            },
+            "inputDelayMs": 5.3,
+            "processingMs": 0.4,
+            "proposedFallbackMs": 5.7
+          }
+        ]
+      },
+      "idle-pan": {
+        "summary": {
+          "trials": 5,
+          "scrollMovedCount": 5,
+          "matchingCancelCount": 5,
+          "nonzeroInteractionIdCount": 0,
+          "interactionIds": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "durationMs": {
+            "n": 5,
+            "min": 16,
+            "median": 24,
+            "max": 24
+          },
+          "inputDelayMs": {
+            "n": 5,
+            "min": 3.6,
+            "median": 5,
+            "max": 5.6
+          },
+          "processingMs": {
+            "n": 5,
+            "min": 0.3,
+            "median": 0.4,
+            "max": 0.4
+          },
+          "proposedFallbackMs": {
+            "n": 5,
+            "min": 4,
+            "median": 5.4,
+            "max": 6
+          }
+        },
+        "runs": [
+          {
+            "trial": 1,
+            "scrollMoved": true,
+            "maxScrollY": 1483,
+            "matchingCancel": true,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 174.7,
+              "durationMs": 16,
+              "interactionId": 0,
+              "processingStartMs": 178.3,
+              "processingEndMs": 178.7
+            },
+            "inputDelayMs": 3.6,
+            "processingMs": 0.4,
+            "proposedFallbackMs": 4
+          },
+          {
+            "trial": 2,
+            "scrollMoved": true,
+            "maxScrollY": 1439,
+            "matchingCancel": true,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 172.9,
+              "durationMs": 24,
+              "interactionId": 0,
+              "processingStartMs": 178.5,
+              "processingEndMs": 178.9
+            },
+            "inputDelayMs": 5.6,
+            "processingMs": 0.4,
+            "proposedFallbackMs": 6
+          },
+          {
+            "trial": 3,
+            "scrollMoved": true,
+            "maxScrollY": 1450,
+            "matchingCancel": true,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 167.3,
+              "durationMs": 24,
+              "interactionId": 0,
+              "processingStartMs": 172.7,
+              "processingEndMs": 173
+            },
+            "inputDelayMs": 5.4,
+            "processingMs": 0.3,
+            "proposedFallbackMs": 5.7
+          },
+          {
+            "trial": 4,
+            "scrollMoved": true,
+            "maxScrollY": 1504,
+            "matchingCancel": true,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 167.5,
+              "durationMs": 24,
+              "interactionId": 0,
+              "processingStartMs": 172.5,
+              "processingEndMs": 172.9
+            },
+            "inputDelayMs": 5,
+            "processingMs": 0.4,
+            "proposedFallbackMs": 5.4
+          },
+          {
+            "trial": 5,
+            "scrollMoved": true,
+            "maxScrollY": 1532,
+            "matchingCancel": true,
+            "inputStartedDuringTaskAndDispatchedAfter": false,
+            "pointerdown": {
+              "startTimeMs": 174.3,
+              "durationMs": 24,
+              "interactionId": 0,
+              "processingStartMs": 179.2,
+              "processingEndMs": 179.6
+            },
+            "inputDelayMs": 4.9,
+            "processingMs": 0.4,
+            "proposedFallbackMs": 5.3
+          }
+        ]
+      },
+      "blocked-tap": {
+        "summary": {
+          "trials": 5,
+          "scrollMovedCount": 0,
+          "matchingCancelCount": 0,
+          "nonzeroInteractionIdCount": 5,
+          "interactionIds": [
+            9270,
+            5636,
+            8763,
+            5286,
+            547
+          ],
+          "durationMs": {
+            "n": 5,
+            "min": 304,
+            "median": 304,
+            "max": 320
+          },
+          "inputDelayMs": {
+            "n": 5,
+            "min": 285.7,
+            "median": 287.6,
+            "max": 304.5
+          },
+          "processingMs": {
+            "n": 5,
+            "min": 0.1,
+            "median": 0.1,
+            "max": 0.3
+          },
+          "proposedFallbackMs": {
+            "n": 5,
+            "min": 285.9,
+            "median": 287.7,
+            "max": 304.8
+          }
+        },
+        "runs": [
+          {
+            "trial": 1,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 171.1,
+              "durationMs": 304,
+              "interactionId": 9270,
+              "processingStartMs": 456.8,
+              "processingEndMs": 457
+            },
+            "inputDelayMs": 285.7,
+            "processingMs": 0.2,
+            "proposedFallbackMs": 285.9
+          },
+          {
+            "trial": 2,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 170.6,
+              "durationMs": 304,
+              "interactionId": 5636,
+              "processingStartMs": 457,
+              "processingEndMs": 457.1
+            },
+            "inputDelayMs": 286.4,
+            "processingMs": 0.1,
+            "proposedFallbackMs": 286.5
+          },
+          {
+            "trial": 3,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 156.6,
+              "durationMs": 320,
+              "interactionId": 8763,
+              "processingStartMs": 461.1,
+              "processingEndMs": 461.4
+            },
+            "inputDelayMs": 304.5,
+            "processingMs": 0.3,
+            "proposedFallbackMs": 304.8
+          },
+          {
+            "trial": 4,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 175.2,
+              "durationMs": 304,
+              "interactionId": 5286,
+              "processingStartMs": 464.3,
+              "processingEndMs": 464.4
+            },
+            "inputDelayMs": 289.1,
+            "processingMs": 0.1,
+            "proposedFallbackMs": 289.2
+          },
+          {
+            "trial": 5,
+            "scrollMoved": false,
+            "maxScrollY": 0,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 169.9,
+              "durationMs": 304,
+              "interactionId": 547,
+              "processingStartMs": 457.5,
+              "processingEndMs": 457.6
+            },
+            "inputDelayMs": 287.6,
+            "processingMs": 0.1,
+            "proposedFallbackMs": 287.7
+          }
+        ]
+      },
+      "blocked-pan": {
+        "summary": {
+          "trials": 5,
+          "scrollMovedCount": 5,
+          "matchingCancelCount": 0,
+          "nonzeroInteractionIdCount": 5,
+          "interactionIds": [
+            6342,
+            1063,
+            1243,
+            2984,
+            4297
+          ],
+          "durationMs": {
+            "n": 5,
+            "min": 304,
+            "median": 304,
+            "max": 304
+          },
+          "inputDelayMs": {
+            "n": 5,
+            "min": 287.3,
+            "median": 287.7,
+            "max": 288.2
+          },
+          "processingMs": {
+            "n": 5,
+            "min": 0.1,
+            "median": 0.1,
+            "max": 0.2
+          },
+          "proposedFallbackMs": {
+            "n": 5,
+            "min": 287.4,
+            "median": 287.9,
+            "max": 288.4
+          }
+        },
+        "runs": [
+          {
+            "trial": 1,
+            "scrollMoved": true,
+            "maxScrollY": 1379,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 171.8,
+              "durationMs": 304,
+              "interactionId": 6342,
+              "processingStartMs": 460,
+              "processingEndMs": 460.2
+            },
+            "inputDelayMs": 288.2,
+            "processingMs": 0.2,
+            "proposedFallbackMs": 288.4
+          },
+          {
+            "trial": 2,
+            "scrollMoved": true,
+            "maxScrollY": 1371,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 168.8,
+              "durationMs": 304,
+              "interactionId": 1063,
+              "processingStartMs": 456.1,
+              "processingEndMs": 456.2
+            },
+            "inputDelayMs": 287.3,
+            "processingMs": 0.1,
+            "proposedFallbackMs": 287.4
+          },
+          {
+            "trial": 3,
+            "scrollMoved": true,
+            "maxScrollY": 1362,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 164.1,
+              "durationMs": 304,
+              "interactionId": 1243,
+              "processingStartMs": 452.1,
+              "processingEndMs": 452.2
+            },
+            "inputDelayMs": 288,
+            "processingMs": 0.1,
+            "proposedFallbackMs": 288.1
+          },
+          {
+            "trial": 4,
+            "scrollMoved": true,
+            "maxScrollY": 1392,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 169.4,
+              "durationMs": 304,
+              "interactionId": 2984,
+              "processingStartMs": 457.1,
+              "processingEndMs": 457.3
+            },
+            "inputDelayMs": 287.7,
+            "processingMs": 0.2,
+            "proposedFallbackMs": 287.9
+          },
+          {
+            "trial": 5,
+            "scrollMoved": true,
+            "maxScrollY": 1371,
+            "matchingCancel": false,
+            "inputStartedDuringTaskAndDispatchedAfter": true,
+            "pointerdown": {
+              "startTimeMs": 170,
+              "durationMs": 304,
+              "interactionId": 4297,
+              "processingStartMs": 457.6,
+              "processingEndMs": 457.7
+            },
+            "inputDelayMs": 287.6,
+            "processingMs": 0.1,
+            "proposedFallbackMs": 287.7
+          }
+        ]
+      }
+    }
+  }
+}
