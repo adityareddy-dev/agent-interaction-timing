@@ -31,7 +31,7 @@ Expanding the read-only probe to **12 live public WebMCP pages** (`npm run repro
 
 ### Chromium `158` vs `159` `ModelContext` LoAF Regression (`npm run repro:loaf-159`)
 
-Running `50` live trials (`N = 5` per cell, [chromium159_loaf_regression.json](harness/results/chromium159_loaf_regression.json)) comparing Chrome `158.0.8127.91` against Chromium `159.0.8154.6` under `--enable-features=WebMCPTesting --enable-experimental-web-platform-features` reproduces a Blink regression introduced by Chromium commit [`c4c0950cf8`](https://github.com/chromium/chromium/commit/c4c0950cf8) (still present on Chromium `main` at `4f7a0a5aee7f`):
+Running `50` live trials (`N = 5` per cell, [chromium159_loaf_regression.json](harness/results/chromium159_loaf_regression.json)) comparing Chrome `158.0.8127.91` against Chromium `159.0.8154.6` under `--enable-features=WebMCPTesting --enable-experimental-web-platform-features` reproduces a Blink regression introduced by Chromium commit [`c4c0950cf8`](https://github.com/chromium/chromium/commit/c4c0950cf8) (still present on Chromium `main` at `4f7a0a5aee7f`, filed as [Chromium issue 593642231](https://issues.chromium.org/issues/593642231)):
 
 - **Non-rendering `document.modelContext.executeTool()` (`300 ms` CPU, no DOM change):** Chrome `158` emits `5/5` `ToolExecuteCallback` LoAFs (`300.2 ms` median, `250.2 ms` `blockingDuration`, `renderStart: 0`). Chromium `159` drops LoAF completely (`0/5`) while `longtask` still fires (`5/5` at `300 ms`).
 - **DOM-updating `document.modelContext.executeTool()` (`300 ms` CPU + DOM change):** Chromium `159` emits `5/5` `ToolExecuteCallback` LoAFs (`300.6 ms` median, `renderStart: 663.2 ms`), but reports `blockingDuration: 0` in `5/5` runs (vs `250.5 ms` in Chrome `158`).
