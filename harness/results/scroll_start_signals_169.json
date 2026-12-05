@@ -1,0 +1,3777 @@
+{
+  "measuredAtUtc": "2026-12-05T20:49:25.292Z",
+  "platform": "darwin-arm64",
+  "trialsPerCell": 5,
+  "blockMs": 350,
+  "note": "Touch input via CDP Input.dispatchTouchEvent (Chromium-family only). All listeners are capture-phase and passive. html has touch-action: pan-y.",
+  "browsers": {
+    "chromium-playwright": {
+      "version": "159.0.8154.6",
+      "cells": {
+        "pointer / idle-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 0,
+            "scrolled": 5,
+            "pointercancelFired": 5,
+            "pointerupFired": 0,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "touchstartCancelableFalse": 0,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 1,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 1,
+              "median": 2.1,
+              "max": 13.5
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 22.3,
+              "median": 22.7,
+              "max": 24
+            },
+            "pointerdownInteractionIdNonzero": 0,
+            "pointerdownDurationMs": {
+              "n": 1,
+              "min": 16,
+              "median": 16,
+              "max": 16
+            },
+            "sequences": {
+              "pointerdown > pointercancel": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": false,
+              "maxScrollY": 1439,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 192.3,
+                "dispatchedAt": 205.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 210.9,
+                "dispatchedAt": 211.3,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 214.7,
+                "dispatchedAt": 215.6,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 192.3,
+                  "processingStart": 205.3,
+                  "duration": 16,
+                  "interactionId": 0
+                },
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": false,
+              "maxScrollY": 1435,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 156.1,
+                "dispatchedAt": 158.2,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 175.4,
+                "dispatchedAt": 175.6,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 178.7,
+                "dispatchedAt": 178.8,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": false,
+              "maxScrollY": 1422,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 150.9,
+                "dispatchedAt": 152.7,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 169.8,
+                "dispatchedAt": 170,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 173,
+                "dispatchedAt": 173.3,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": false,
+              "maxScrollY": 1449,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 161.9,
+                "dispatchedAt": 164,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 181.6,
+                "dispatchedAt": 181.7,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 185.8,
+                "dispatchedAt": 185.9,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": false,
+              "maxScrollY": 1467,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 151.7,
+                "dispatchedAt": 152.7,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 170.3,
+                "dispatchedAt": 170.4,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 173.9,
+                "dispatchedAt": 174,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer / blocked-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 5,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 0,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.8,
+              "median": 285.2,
+              "max": 285.5
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 287.9,
+              "median": 288.8,
+              "max": 289.1
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > pointerup": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 1370,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 2,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 150.9,
+                "dispatchedAt": 436,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 257.8,
+                "dispatchedAt": 438.5,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 438.9,
+                "dispatchedAt": 438.9,
+                "scrollY": 394
+              },
+              "task": {
+                "start": 85.1,
+                "end": 435.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 150.9,
+                  "processingStart": 435.8,
+                  "duration": 288,
+                  "interactionId": 8410
+                },
+                "pointerup": {
+                  "startTime": 257.8,
+                  "duration": 184,
+                  "interactionId": 8410
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 1380,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 161.4,
+                "dispatchedAt": 446.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 269.5,
+                "dispatchedAt": 447,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 450.5,
+                "dispatchedAt": 450.5,
+                "scrollY": 394
+              },
+              "task": {
+                "start": 96.2,
+                "end": 446.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 161.4,
+                  "processingStart": 446.8,
+                  "duration": 288,
+                  "interactionId": 3374
+                },
+                "pointerup": {
+                  "startTime": 269.5,
+                  "duration": 184,
+                  "interactionId": 3374
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 1419,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 166.5,
+                "dispatchedAt": 451.3,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 273.4,
+                "dispatchedAt": 451.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 454.4,
+                "dispatchedAt": 454.4,
+                "scrollY": 397
+              },
+              "task": {
+                "start": 100.4,
+                "end": 450.4
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 166.5,
+                  "processingStart": 451.1,
+                  "duration": 288,
+                  "interactionId": 4887
+                },
+                "pointerup": {
+                  "startTime": 273.4,
+                  "duration": 184,
+                  "interactionId": 4887
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 1460,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 150.9,
+                "dispatchedAt": 436.3,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 259.9,
+                "dispatchedAt": 436.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 439.7,
+                "dispatchedAt": 439.7,
+                "scrollY": 400
+              },
+              "task": {
+                "start": 85.5,
+                "end": 435.5
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 150.9,
+                  "processingStart": 436.1,
+                  "duration": 288,
+                  "interactionId": 5722
+                },
+                "pointerup": {
+                  "startTime": 259.9,
+                  "duration": 176,
+                  "interactionId": 5722
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 1432,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 151.4,
+                "dispatchedAt": 436.6,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 259.5,
+                "dispatchedAt": 436.7,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 440.4,
+                "dispatchedAt": 440.5,
+                "scrollY": 398
+              },
+              "task": {
+                "start": 85.8,
+                "end": 435.8
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 151.4,
+                  "processingStart": 436.5,
+                  "duration": 288,
+                  "interactionId": 9736
+                },
+                "pointerup": {
+                  "startTime": 259.5,
+                  "duration": 184,
+                  "interactionId": 9736
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer / blocked-tap": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 0,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 0,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.9,
+              "median": 285.3,
+              "max": 286.2
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > pointerup > click": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 162.9,
+                "dispatchedAt": 449.1,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 180.8,
+                "dispatchedAt": 449.2,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 98.2,
+                "end": 448.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 162.9,
+                  "processingStart": 449,
+                  "duration": 288,
+                  "interactionId": 1022
+                },
+                "pointerup": {
+                  "startTime": 180.8,
+                  "duration": 272,
+                  "interactionId": 1022
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 164.1,
+                "dispatchedAt": 449.1,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 181.1,
+                "dispatchedAt": 449.2,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 98.4,
+                "end": 448.4
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 164.1,
+                  "processingStart": 449,
+                  "duration": 288,
+                  "interactionId": 1590
+                },
+                "pointerup": {
+                  "startTime": 181.1,
+                  "duration": 272,
+                  "interactionId": 1590
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 155.5,
+                "dispatchedAt": 440.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 172.6,
+                "dispatchedAt": 440.8,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 89.9,
+                "end": 439.9
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 155.5,
+                  "processingStart": 440.6,
+                  "duration": 288,
+                  "interactionId": 8492
+                },
+                "pointerup": {
+                  "startTime": 172.6,
+                  "duration": 272,
+                  "interactionId": 8492
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 161.1,
+                "dispatchedAt": 446,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 180.1,
+                "dispatchedAt": 446,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 95.2,
+                "end": 445.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 161.1,
+                  "processingStart": 445.8,
+                  "duration": 288,
+                  "interactionId": 8921
+                },
+                "pointerup": {
+                  "startTime": 180.1,
+                  "duration": 264,
+                  "interactionId": 8921
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 153.9,
+                "dispatchedAt": 439.3,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 172.9,
+                "dispatchedAt": 439.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 88.5,
+                "end": 438.5
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 153.9,
+                  "processingStart": 439.2,
+                  "duration": 288,
+                  "interactionId": 611
+                },
+                "pointerup": {
+                  "startTime": 172.9,
+                  "duration": 264,
+                  "interactionId": 611
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer+touch / idle-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 0,
+            "scrolled": 5,
+            "pointercancelFired": 5,
+            "pointerupFired": 0,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "touchstartCancelableFalse": 5,
+            "anyTouchmoveCancelableFalse": 5,
+            "pointerdownTimeStampEqualsStartTime": 0,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 1.1,
+              "median": 1.5,
+              "max": 1.8
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 22.3,
+              "median": 22.5,
+              "max": 24
+            },
+            "pointerdownInteractionIdNonzero": 0,
+            "pointerdownDurationMs": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "sequences": {
+              "pointerdown > touchstart > pointercancel > touchend": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": false,
+              "maxScrollY": 1431,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 164.1,
+                "dispatchedAt": 165.2,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 182.7,
+                "dispatchedAt": 182.8,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 164.1,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 186.6,
+                "dispatchedAt": 186.6,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": false,
+              "maxScrollY": 1454,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 165.9,
+                "dispatchedAt": 167.6,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 185.1,
+                "dispatchedAt": 185.2,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 165.9,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 188.7,
+                "dispatchedAt": 188.8,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": false,
+              "maxScrollY": 1440,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 151,
+                "dispatchedAt": 152.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 170.5,
+                "dispatchedAt": 170.7,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 151,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 174.9,
+                "dispatchedAt": 175,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": false,
+              "maxScrollY": 1421,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 152.2,
+                "dispatchedAt": 153.3,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 170.8,
+                "dispatchedAt": 171,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 152.2,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 174.5,
+                "dispatchedAt": 174.6,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": false,
+              "maxScrollY": 1431,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 153.4,
+                "dispatchedAt": 154.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 172.9,
+                "dispatchedAt": 173,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 153.4,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 175.6,
+                "dispatchedAt": 175.7,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer+touch / blocked-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 5,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 5,
+            "anyTouchmoveCancelableFalse": 5,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.5,
+              "median": 284.9,
+              "max": 285.3
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 287.9,
+              "median": 288.5,
+              "max": 289.3
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > touchstart > pointerup > touchend": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 1399,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 164.2,
+                "dispatchedAt": 448.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 271.2,
+                "dispatchedAt": 449.1,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 164.2,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 453.2,
+                "dispatchedAt": 453.2,
+                "scrollY": 396
+              },
+              "task": {
+                "start": 98.2,
+                "end": 448.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 164.2,
+                  "processingStart": 448.8,
+                  "duration": 288,
+                  "interactionId": 9211
+                },
+                "pointerup": {
+                  "startTime": 271.2,
+                  "duration": 184,
+                  "interactionId": 9211
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 164.2,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 1375,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 165.6,
+                "dispatchedAt": 450.5,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 272.5,
+                "dispatchedAt": 450.6,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 165.6,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 453.4,
+                "dispatchedAt": 453.5,
+                "scrollY": 394
+              },
+              "task": {
+                "start": 99.5,
+                "end": 449.5
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 165.6,
+                  "processingStart": 450.2,
+                  "duration": 288,
+                  "interactionId": 3069
+                },
+                "pointerup": {
+                  "startTime": 272.5,
+                  "duration": 184,
+                  "interactionId": 3069
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 165.6,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 1432,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 164.1,
+                "dispatchedAt": 449.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 273,
+                "dispatchedAt": 449.5,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 164.1,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 453.3,
+                "dispatchedAt": 453.4,
+                "scrollY": 398
+              },
+              "task": {
+                "start": 98.6,
+                "end": 448.6
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 164.1,
+                  "processingStart": 449.3,
+                  "duration": 288,
+                  "interactionId": 7367
+                },
+                "pointerup": {
+                  "startTime": 273,
+                  "duration": 184,
+                  "interactionId": 7367
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 164.1,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 1419,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 166.9,
+                "dispatchedAt": 451.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 273.9,
+                "dispatchedAt": 451.6,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 166.9,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 455.2,
+                "dispatchedAt": 455.3,
+                "scrollY": 397
+              },
+              "task": {
+                "start": 100.2,
+                "end": 450.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 166.9,
+                  "processingStart": 451.2,
+                  "duration": 288,
+                  "interactionId": 4159
+                },
+                "pointerup": {
+                  "startTime": 273.9,
+                  "duration": 184,
+                  "interactionId": 4159
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 166.9,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 1446,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 153,
+                "dispatchedAt": 438,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 260,
+                "dispatchedAt": 438.1,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 153,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 441.4,
+                "dispatchedAt": 441.5,
+                "scrollY": 399
+              },
+              "task": {
+                "start": 87.1,
+                "end": 437.1
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 153,
+                  "processingStart": 437.9,
+                  "duration": 288,
+                  "interactionId": 7965
+                },
+                "pointerup": {
+                  "startTime": 260,
+                  "duration": 184,
+                  "interactionId": 7965
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 153,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            }
+          ]
+        },
+        "pointer+touch / blocked-tap": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 0,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 5,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.2,
+              "median": 284.9,
+              "max": 286.3
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > touchstart > pointerup > touchend > click": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 162.7,
+                "dispatchedAt": 447.6,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 179.6,
+                "dispatchedAt": 447.8,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 162.7,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 96.8,
+                "end": 446.9
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 162.7,
+                  "processingStart": 447.5,
+                  "duration": 288,
+                  "interactionId": 9304
+                },
+                "pointerup": {
+                  "startTime": 179.6,
+                  "duration": 272,
+                  "interactionId": 9304
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 162.7,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 151.8,
+                "dispatchedAt": 436,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 169.7,
+                "dispatchedAt": 436.2,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 151.8,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 85.3,
+                "end": 435.3
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 151.8,
+                  "processingStart": 435.9,
+                  "duration": 288,
+                  "interactionId": 1020
+                },
+                "pointerup": {
+                  "startTime": 169.7,
+                  "duration": 264,
+                  "interactionId": 1020
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 151.8,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 161.8,
+                "dispatchedAt": 446.5,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 179.7,
+                "dispatchedAt": 446.6,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 161.8,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 95.6,
+                "end": 445.6
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 161.8,
+                  "processingStart": 446.3,
+                  "duration": 288,
+                  "interactionId": 1018
+                },
+                "pointerup": {
+                  "startTime": 179.7,
+                  "duration": 264,
+                  "interactionId": 1018
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 161.8,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 149.6,
+                "dispatchedAt": 435.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 167.5,
+                "dispatchedAt": 436.1,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 149.6,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 85,
+                "end": 435
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 149.6,
+                  "processingStart": 435.8,
+                  "duration": 288,
+                  "interactionId": 1250
+                },
+                "pointerup": {
+                  "startTime": 167.5,
+                  "duration": 272,
+                  "interactionId": 1250
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 149.6,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 163.1,
+                "dispatchedAt": 448.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 182,
+                "dispatchedAt": 448.5,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 163.1,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 97.6,
+                "end": 447.7
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 163.1,
+                  "processingStart": 448.3,
+                  "duration": 288,
+                  "interactionId": 4593
+                },
+                "pointerup": {
+                  "startTime": 182,
+                  "duration": 264,
+                  "interactionId": 4593
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 163.1,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "chrome-stable": {
+      "version": "158.0.8127.108",
+      "cells": {
+        "pointer / idle-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 0,
+            "scrolled": 5,
+            "pointercancelFired": 5,
+            "pointerupFired": 0,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "touchstartCancelableFalse": 0,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 1,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 1.7,
+              "median": 2.1,
+              "max": 13.4
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 21.7,
+              "median": 22.6,
+              "max": 24.3
+            },
+            "pointerdownInteractionIdNonzero": 0,
+            "pointerdownDurationMs": {
+              "n": 1,
+              "min": 16,
+              "median": 16,
+              "max": 16
+            },
+            "sequences": {
+              "pointerdown > pointercancel": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": false,
+              "maxScrollY": 1467,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 176.4,
+                "dispatchedAt": 189.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 195.5,
+                "dispatchedAt": 196.1,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 200.1,
+                "dispatchedAt": 200.7,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 176.4,
+                  "processingStart": 189.5,
+                  "duration": 16,
+                  "interactionId": 0
+                },
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": false,
+              "maxScrollY": 1445,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 159.3,
+                "dispatchedAt": 165.1,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 178.3,
+                "dispatchedAt": 178.5,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 180.9,
+                "dispatchedAt": 181,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": false,
+              "maxScrollY": 1417,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 161.6,
+                "dispatchedAt": 163.5,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 181,
+                "dispatchedAt": 181.2,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 184.4,
+                "dispatchedAt": 184.5,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": false,
+              "maxScrollY": 1459,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 165.3,
+                "dispatchedAt": 167,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 184,
+                "dispatchedAt": 184.2,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 187.5,
+                "dispatchedAt": 187.7,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": false,
+              "maxScrollY": 1458,
+              "sequence": [
+                "pointerdown",
+                "pointercancel"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 151.9,
+                "dispatchedAt": 154,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 170.4,
+                "dispatchedAt": 170.5,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 174.3,
+                "dispatchedAt": 174.5,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer / blocked-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 5,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 0,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.7,
+              "median": 285.7,
+              "max": 286.2
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 288,
+              "median": 289.1,
+              "max": 290.3
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > pointerup": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 1373,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 164.5,
+                "dispatchedAt": 449.2,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 272.5,
+                "dispatchedAt": 449.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 452.5,
+                "dispatchedAt": 452.6,
+                "scrollY": 394
+              },
+              "task": {
+                "start": 98.3,
+                "end": 448.4
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 164.5,
+                  "processingStart": 449.1,
+                  "duration": 288,
+                  "interactionId": 6617
+                },
+                "pointerup": {
+                  "startTime": 272.5,
+                  "duration": 184,
+                  "interactionId": 6617
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 1460,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 165.6,
+                "dispatchedAt": 451.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 273.6,
+                "dispatchedAt": 451.8,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 455.8,
+                "dispatchedAt": 455.9,
+                "scrollY": 400
+              },
+              "task": {
+                "start": 100.8,
+                "end": 450.8
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 165.6,
+                  "processingStart": 451.6,
+                  "duration": 288,
+                  "interactionId": 4892
+                },
+                "pointerup": {
+                  "startTime": 273.6,
+                  "duration": 184,
+                  "interactionId": 4892
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 1390,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 163.8,
+                "dispatchedAt": 449.5,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 272.8,
+                "dispatchedAt": 449.6,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 453.6,
+                "dispatchedAt": 453.6,
+                "scrollY": 395
+              },
+              "task": {
+                "start": 98.6,
+                "end": 448.6
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 163.8,
+                  "processingStart": 449.3,
+                  "duration": 288,
+                  "interactionId": 4286
+                },
+                "pointerup": {
+                  "startTime": 272.8,
+                  "duration": 184,
+                  "interactionId": 4286
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 1460,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 158.5,
+                "dispatchedAt": 444.2,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 266.4,
+                "dispatchedAt": 444.3,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 447.5,
+                "dispatchedAt": 447.6,
+                "scrollY": 400
+              },
+              "task": {
+                "start": 93.4,
+                "end": 443.4
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 158.5,
+                  "processingStart": 444.1,
+                  "duration": 288,
+                  "interactionId": 9497
+                },
+                "pointerup": {
+                  "startTime": 266.4,
+                  "duration": 184,
+                  "interactionId": 9497
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 1373,
+              "sequence": [
+                "pointerdown",
+                "pointerup"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 0,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 158.1,
+                "dispatchedAt": 442.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 266.1,
+                "dispatchedAt": 442.9,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": {
+                "timeStamp": 446,
+                "dispatchedAt": 446.1,
+                "scrollY": 394
+              },
+              "task": {
+                "start": 92,
+                "end": 442
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 158.1,
+                  "processingStart": 442.7,
+                  "duration": 288,
+                  "interactionId": 6524
+                },
+                "pointerup": {
+                  "startTime": 266.1,
+                  "duration": 184,
+                  "interactionId": 6524
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer / blocked-tap": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 0,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 0,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.4,
+              "median": 285,
+              "max": 296.3
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 296
+            },
+            "sequences": {
+              "pointerdown > pointerup > click": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 162.4,
+                "dispatchedAt": 458.7,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 180.4,
+                "dispatchedAt": 458.8,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 97.7,
+                "end": 447.7
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 162.4,
+                  "processingStart": 458.5,
+                  "duration": 296,
+                  "interactionId": 1704
+                },
+                "pointerup": {
+                  "startTime": 180.4,
+                  "duration": 280,
+                  "interactionId": 1704
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 150.1,
+                "dispatchedAt": 435.5,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 169.1,
+                "dispatchedAt": 435.6,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 84.7,
+                "end": 434.7
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 150.1,
+                  "processingStart": 435.4,
+                  "duration": 288,
+                  "interactionId": 7962
+                },
+                "pointerup": {
+                  "startTime": 169.1,
+                  "duration": 264,
+                  "interactionId": 7962
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 165.6,
+                "dispatchedAt": 450.6,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 182.5,
+                "dispatchedAt": 450.7,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 99.7,
+                "end": 449.7
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 165.6,
+                  "processingStart": 450.5,
+                  "duration": 288,
+                  "interactionId": 5004
+                },
+                "pointerup": {
+                  "startTime": 182.5,
+                  "duration": 272,
+                  "interactionId": 5004
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 164.1,
+                "dispatchedAt": 448.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 181.1,
+                "dispatchedAt": 448.8,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 98,
+                "end": 448
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 164.1,
+                  "processingStart": 448.7,
+                  "duration": 288,
+                  "interactionId": 6051
+                },
+                "pointerup": {
+                  "startTime": 181.1,
+                  "duration": 264,
+                  "interactionId": 6051
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "pointerup",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 168.4,
+                "dispatchedAt": 452.8,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 186.4,
+                "dispatchedAt": 452.9,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": null,
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 102.1,
+                "end": 452.1
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 168.4,
+                  "processingStart": 452.7,
+                  "duration": 288,
+                  "interactionId": 3527
+                },
+                "pointerup": {
+                  "startTime": 186.4,
+                  "duration": 264,
+                  "interactionId": 3527
+                },
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer+touch / idle-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 0,
+            "scrolled": 5,
+            "pointercancelFired": 5,
+            "pointerupFired": 0,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "touchstartCancelableFalse": 5,
+            "anyTouchmoveCancelableFalse": 5,
+            "pointerdownTimeStampEqualsStartTime": 0,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 1.4,
+              "median": 1.8,
+              "max": 2.6
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 22.8,
+              "median": 23.2,
+              "max": 23.7
+            },
+            "pointerdownInteractionIdNonzero": 0,
+            "pointerdownDurationMs": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "sequences": {
+              "pointerdown > touchstart > pointercancel > touchend": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": false,
+              "maxScrollY": 1418,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 162.2,
+                "dispatchedAt": 163.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 181.3,
+                "dispatchedAt": 181.4,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 162.2,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 185.9,
+                "dispatchedAt": 185.9,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": false,
+              "maxScrollY": 1483,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 162.9,
+                "dispatchedAt": 165.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 182.8,
+                "dispatchedAt": 182.9,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 162.9,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 185.8,
+                "dispatchedAt": 185.9,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": false,
+              "maxScrollY": 1444,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 161.6,
+                "dispatchedAt": 164.2,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 180.9,
+                "dispatchedAt": 181,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 161.6,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 184.7,
+                "dispatchedAt": 184.9,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": false,
+              "maxScrollY": 1436,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 166.2,
+                "dispatchedAt": 168,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 185.3,
+                "dispatchedAt": 185.3,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 166.2,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 189.3,
+                "dispatchedAt": 189.4,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": false,
+              "maxScrollY": 1454,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 5,
+                "scroll": 44
+              },
+              "pointerdown": {
+                "timeStamp": 166,
+                "dispatchedAt": 167.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": null,
+              "pointercancel": {
+                "timeStamp": 184.9,
+                "dispatchedAt": 184.9,
+                "scrollYAtDispatch": 0
+              },
+              "touchstart": {
+                "timeStamp": 166,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 188.7,
+                "dispatchedAt": 188.8,
+                "scrollY": 30
+              },
+              "task": null,
+              "eventTiming": {
+                "pointerdown": null,
+                "pointerup": null,
+                "pointercancel": null,
+                "touchstart": null
+              }
+            }
+          ]
+        },
+        "pointer+touch / blocked-pan": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 5,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 5,
+            "anyTouchmoveCancelableFalse": 5,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 285,
+              "median": 285.2,
+              "max": 287.1
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 5,
+              "min": 288.6,
+              "median": 288.8,
+              "max": 291.1
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > touchstart > pointerup > touchend": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 1419,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 167.2,
+                "dispatchedAt": 452.2,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 274.2,
+                "dispatchedAt": 452.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 167.2,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 455.9,
+                "dispatchedAt": 455.9,
+                "scrollY": 397
+              },
+              "task": {
+                "start": 101.2,
+                "end": 451.3
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 167.2,
+                  "processingStart": 452,
+                  "duration": 288,
+                  "interactionId": 254
+                },
+                "pointerup": {
+                  "startTime": 274.2,
+                  "duration": 184,
+                  "interactionId": 254
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 167.2,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 1451,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 152,
+                "dispatchedAt": 437.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 261,
+                "dispatchedAt": 437.5,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 152,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 443,
+                "dispatchedAt": 443.1,
+                "scrollY": 399
+              },
+              "task": {
+                "start": 86.5,
+                "end": 436.5
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 152,
+                  "processingStart": 437.2,
+                  "duration": 288,
+                  "interactionId": 365
+                },
+                "pointerup": {
+                  "startTime": 261,
+                  "duration": 184,
+                  "interactionId": 365
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 152,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 1460,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 162.8,
+                "dispatchedAt": 449.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 271.8,
+                "dispatchedAt": 450,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 162.8,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 453.7,
+                "dispatchedAt": 453.7,
+                "scrollY": 400
+              },
+              "task": {
+                "start": 99.1,
+                "end": 449.1
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 162.8,
+                  "processingStart": 449.8,
+                  "duration": 288,
+                  "interactionId": 6470
+                },
+                "pointerup": {
+                  "startTime": 271.8,
+                  "duration": 184,
+                  "interactionId": 6470
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 162.8,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 1428,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 157.2,
+                "dispatchedAt": 442.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 264.2,
+                "dispatchedAt": 442.5,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 157.2,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 445.7,
+                "dispatchedAt": 445.8,
+                "scrollY": 398
+              },
+              "task": {
+                "start": 91.7,
+                "end": 441.7
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 157.2,
+                  "processingStart": 442.3,
+                  "duration": 288,
+                  "interactionId": 2003
+                },
+                "pointerup": {
+                  "startTime": 264.2,
+                  "duration": 184,
+                  "interactionId": 2003
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 157.2,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 1419,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+              ],
+              "counts": {
+                "pointermove": 1,
+                "touchmove": 1,
+                "scroll": 39
+              },
+              "pointerdown": {
+                "timeStamp": 161.7,
+                "dispatchedAt": 446.7,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 268.7,
+                "dispatchedAt": 446.8,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 161.7,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [
+                false
+              ],
+              "firstScroll": {
+                "timeStamp": 450.5,
+                "dispatchedAt": 450.5,
+                "scrollY": 397
+              },
+              "task": {
+                "start": 95.8,
+                "end": 445.8
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 161.7,
+                  "processingStart": 446.5,
+                  "duration": 288,
+                  "interactionId": 7332
+                },
+                "pointerup": {
+                  "startTime": 268.7,
+                  "duration": 184,
+                  "interactionId": 7332
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 161.7,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            }
+          ]
+        },
+        "pointer+touch / blocked-tap": {
+          "summary": {
+            "trials": 5,
+            "inputDuringTask": 5,
+            "scrolled": 0,
+            "pointercancelFired": 0,
+            "pointerupFired": 5,
+            "scrolledBeforePointerdownDispatch": 0,
+            "scrollYAtPointerdownDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "scrollYAtPointerupDispatch": {
+              "n": 5,
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "touchstartCancelableFalse": 5,
+            "anyTouchmoveCancelableFalse": 0,
+            "pointerdownTimeStampEqualsStartTime": 5,
+            "pointerdownDispatchLagMs": {
+              "n": 5,
+              "min": 284.2,
+              "median": 285,
+              "max": 286.3
+            },
+            "firstScrollDispatchMinusPointerdownTimeStampMs": {
+              "n": 0,
+              "min": null,
+              "median": null,
+              "max": null
+            },
+            "pointerdownInteractionIdNonzero": 5,
+            "pointerdownDurationMs": {
+              "n": 5,
+              "min": 288,
+              "median": 288,
+              "max": 288
+            },
+            "sequences": {
+              "pointerdown > touchstart > pointerup > touchend > click": 5
+            }
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 165.8,
+                "dispatchedAt": 450,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 183.8,
+                "dispatchedAt": 450.1,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 165.8,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 99.2,
+                "end": 449.2
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 165.8,
+                  "processingStart": 449.8,
+                  "duration": 288,
+                  "interactionId": 4045
+                },
+                "pointerup": {
+                  "startTime": 183.8,
+                  "duration": 264,
+                  "interactionId": 4045
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 165.8,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 2,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 176.3,
+                "dispatchedAt": 462.6,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 194.2,
+                "dispatchedAt": 462.6,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 176.3,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 111.5,
+                "end": 461.5
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 176.3,
+                  "processingStart": 462.5,
+                  "duration": 288,
+                  "interactionId": 1189
+                },
+                "pointerup": {
+                  "startTime": 194.2,
+                  "duration": 272,
+                  "interactionId": 1189
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 176.3,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 3,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 162.7,
+                "dispatchedAt": 447.9,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 180.7,
+                "dispatchedAt": 448,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 162.7,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 97,
+                "end": 447
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 162.7,
+                  "processingStart": 447.8,
+                  "duration": 288,
+                  "interactionId": 4323
+                },
+                "pointerup": {
+                  "startTime": 180.7,
+                  "duration": 264,
+                  "interactionId": 4323
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 162.7,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 4,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 165.4,
+                "dispatchedAt": 450.3,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 182.4,
+                "dispatchedAt": 450.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 165.4,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 99.4,
+                "end": 449.4
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 165.4,
+                  "processingStart": 450.1,
+                  "duration": 288,
+                  "interactionId": 1938
+                },
+                "pointerup": {
+                  "startTime": 182.4,
+                  "duration": 264,
+                  "interactionId": 1938
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 165.4,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            },
+            {
+              "trial": 5,
+              "inputDuringTask": true,
+              "maxScrollY": 0,
+              "sequence": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+              ],
+              "counts": {
+                "pointermove": 0,
+                "touchmove": 0,
+                "scroll": 0
+              },
+              "pointerdown": {
+                "timeStamp": 162.4,
+                "dispatchedAt": 447.4,
+                "scrollYAtDispatch": 0,
+                "cancelable": true
+              },
+              "pointerup": {
+                "timeStamp": 179.4,
+                "dispatchedAt": 447.4,
+                "scrollYAtDispatch": 0
+              },
+              "pointercancel": null,
+              "touchstart": {
+                "timeStamp": 162.4,
+                "cancelable": false,
+                "scrollYAtDispatch": 0
+              },
+              "touchmoveCancelable": [],
+              "firstScroll": null,
+              "task": {
+                "start": 96.6,
+                "end": 446.6
+              },
+              "eventTiming": {
+                "pointerdown": {
+                  "startTime": 162.4,
+                  "processingStart": 447.2,
+                  "duration": 288,
+                  "interactionId": 5511
+                },
+                "pointerup": {
+                  "startTime": 179.4,
+                  "duration": 272,
+                  "interactionId": 5511
+                },
+                "pointercancel": null,
+                "touchstart": {
+                  "startTime": 162.4,
+                  "duration": 288,
+                  "cancelable": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

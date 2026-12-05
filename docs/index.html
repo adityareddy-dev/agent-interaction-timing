@@ -646,6 +646,15 @@
       </div>
 
       <div class="card">
+        <h2>Event Timing <code>#169</code> Scroll-Start Signals (<code>npm run repro:scroll-start-169</code>)</h2>
+        <p>
+          Source: <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/main/harness/results/scroll_start_signals_169.json"><code>scroll_start_signals_169.json</code></a>
+          (Chrome <code>158.0.8127.108</code> and Chromium <code>159.0.8154.6</code>, <code>N = 5</code> per cell, pointer-only and pointer plus passive touch listeners, Dec 5, 2026).
+          A touch pan that starts during a <code>350 ms</code> main-thread task dispatches <code>pointerdown &gt; pointerup</code> with no <code>pointercancel</code> and no <code>click</code> (<code>20/20</code> per browser), while an idle pan fires <code>pointercancel</code> and a blocked tap fires <code>click</code>. <code>window.scrollY</code> read inside the <code>pointerdown</code> and <code>pointerup</code> listeners is <code>0</code>, yet the first <code>scroll</code> event after the task already reports <code>394&ndash;400 px</code> (vs <code>30 px</code> idle). <code>pointerdown.timeStamp</code> matches the Event Timing <code>startTime</code>, and <code>pointerup.timeStamp - pointerdown.timeStamp</code> is <code>106.9&ndash;109.0 ms</code> (vs <code>16.9&ndash;19.0 ms</code> on a blocked tap), with both events sharing one nonzero <code>interactionId</code> and <code>288 ms</code> <code>pointerdown</code> duration.
+        </p>
+      </div>
+
+      <div class="card">
         <h2>Exact Trial Summaries (<code>n = 20</code> per variant)</h2>
         <div class="table-wrap">
           <table>
@@ -771,6 +780,7 @@ npm run repro:cdp-correlate # Real CDP WebMCP.invokeTool + devtools.timeline cor
 npm run repro:loaf-159      # 50-trial Chrome 158 vs Chromium 159 ModelContext LoAF regression check
 npm run repro:wait-for-tools # Chromium 159 waitForToolsUntil() hydration, SPA paint-gap, and 10 s warning benchmark
 npm run repro:event-timing-order # 3-engine Event Timing #164 reporting-order and Chromium 159 #169 blocked-pan benchmark
+npm run repro:scroll-start-169   # #169 scroll-start signals on Chrome 158 and Chromium 159
 npm run repro:browsers      # Chrome 158, Firefox 157, and WebKit 27.2 sweep
 npm run benchmark           # Matched Chrome 158 controls benchmark</pre>
       </div>

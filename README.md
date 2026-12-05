@@ -53,6 +53,15 @@ Measured December 4, 2026 across **Chromium `159.0.8154.6`**, **Firefox `157.0`*
 - **`w3c/event-timing#164` (`held-pointer`):** Both Chromium `159.0.8154.6` (`485.4 ms`, `333.8 ms` after `keyup 'k'`) and Firefox `157.0` (`448 ms`, `312 ms` after `keyup 'k'`) head-of-line block completed `'k'` entries behind pending `pointerdown` until `pointerup`. WebKit `27.2` delivers `'k'` immediately at `161 ms` while the pointer stays held and buffers only `pointerdown` until `453 ms`.
 - **`w3c/event-timing#169` (`blocked-pan` vs `idle-pan`, `N = 5` trials each on Chromium `159.0.8154.6`, passive listeners + `touch-action: pan-y` + `350 ms` busy task):** All `5/5` `idle-pan` trials scrolled, fired `pointercancel`, and kept `interactionId: 0` (`24 ms` median duration, vs `5/5` nonzero `interactionId` on `idle-tap`). All `5/5` `blocked-pan` trials also scrolled (`scrollMoved: 5/5`) yet fired `0/5` `pointercancel`, received nonzero `interactionId`s (`5/5`), and reported `304 ms` duration (`287.7 ms` median `inputDelay`, `0.1 ms` `processing`). Switching to `processingEnd - startTime` still leaves `287.9 ms` median (`287.4–288.4 ms`).
 
+### Event Timing `#169` Scroll-Start Signals (`npm run repro:scroll-start-169`)
+
+Measured December 5, 2026 on **Chrome `158.0.8127.108`** and **Chromium `159.0.8154.6`** (`N = 5` per cell, two listener variants: pointer-only and pointer plus passive touch listeners, [scroll_start_signals_169.json](harness/results/scroll_start_signals_169.json)). Asks which page-observable signals show that a composited scroll started before `pointerdown` was dispatched:
+
+- **`blocked-pan` never fires `pointercancel`:** In every `blocked-pan` trial on both browsers and both variants (`20/20` per browser), the trusted sequence is `pointerdown > pointerup` (plus `touchstart`/`touchend` when touch listeners exist), with no `pointercancel` and no `click`. `idle-pan` fires `pointerdown > pointercancel` (`20/20`) and `blocked-tap` fires `pointerdown > pointerup > click` (`20/20`).
+- **The scroll had already happened, but the page cannot see it at dispatch:** `window.scrollY` read inside the `pointerdown` and `pointerup` listeners is `0` in every `blocked-pan` trial, yet the first `scroll` event after the task already reports `scrollY` of `394–400 px` (vs `30 px` on `idle-pan`), and the page ends at `1,370–1,460 px`.
+- **`event.timeStamp` carries the input time, not the scroll start:** `pointerdown.timeStamp` matches the Event Timing `startTime` in every blocked trial. `pointerdown` and `pointerup` dispatch within `0.0–2.5 ms` of each other after the task, while `pointerup.timeStamp - pointerdown.timeStamp` is `106.9–109.0 ms` (the swipe length) vs `16.9–19.0 ms` on `blocked-tap`. Both events share one nonzero `interactionId`, and `pointerdown` reports `288 ms` duration.
+- **Touch-only signals do not separate the cases:** With passive touch listeners, `touchstart.cancelable` is `false` in all three cases.
+
 ### Live CDP `WebMCP` <-> `devtools.timeline` Correlator (`npm run repro:cdp-correlate`)
 
 Running real browser-initiated `WebMCP.invokeTool` alongside `Tracing.start` (`devtools.timeline`) on Chrome `158.0.8127.91` ([cdp_webmcp_correlator.json](harness/results/cdp_webmcp_correlator.json), 6 cases at `120 ms` CPU) confirmed two live trace facts:
@@ -96,6 +105,7 @@ npm run repro:cdp-correlate # Runs real CDP WebMCP.invokeTool + devtools.timelin
 npm run repro:loaf-159      # Runs 50-trial Chrome 158 vs Chromium 159 ModelContext LoAF regression check -> JSON trace
 npm run repro:wait-for-tools # Runs Chromium 159 waitForToolsUntil() hydration, SPA paint-gap, and 10 s warning benchmark -> JSON trace
 npm run repro:event-timing-order # Runs 3-engine Event Timing #164 reporting-order and Chromium 159 #169 blocked-pan benchmark -> JSON trace
+npm run repro:scroll-start-169   # Records pointer/touch/scroll sequences, scrollY at dispatch, and timeStamps for #169 on Chrome 158 and Chromium 159 -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces
