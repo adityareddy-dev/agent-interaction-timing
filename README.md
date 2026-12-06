@@ -62,6 +62,15 @@ Measured December 5, 2026 on **Chrome `158.0.8127.108`** and **Chromium `159.0.8
 - **`event.timeStamp` carries the input time, not the scroll start:** `pointerdown.timeStamp` matches the Event Timing `startTime` in every blocked trial. `pointerdown` and `pointerup` dispatch within `0.0–2.5 ms` of each other after the task, while `pointerup.timeStamp - pointerdown.timeStamp` is `106.9–109.0 ms` (the swipe length) vs `16.9–19.0 ms` on `blocked-tap`. Both events share one nonzero `interactionId`, and `pointerdown` reports `288 ms` duration.
 - **Touch-only signals do not separate the cases:** With passive touch listeners, `touchstart.cancelable` is `false` in all three cases.
 
+### Long Animation Frames `#52` `navigationId` Capture Timing (`npm run repro:loaf-nav-id`)
+
+Measured December 5, 2026 on **Chrome `158.0.8127.108`** and **Chromium `159.0.8154.6`** (`N = 5` trials per case per browser, `40` total trials, `--enable-blink-features=SoftNavigationHeuristics --enable-experimental-web-platform-features`, [loaf_navigation_id_52.json](harness/results/loaf_navigation_id_52.json)) for [`w3c/long-animation-frames#52`](https://github.com/w3c/long-animation-frames/issues/52):
+
+- **Pre-navigation presentation race (`prenav-presentation-race`, `10/10` across both browsers):** Frame 1 burns `75 ms`, inserts `<section elementtiming="case3-hero">`, and paints under `nav0` with no `history.pushState()` yet. A post-`requestAnimationFrame` `MessageChannel` task calls `history.pushState()` between Frame 1's `paintTime` and `presentationTime`. On the exact same Frame 1 `paintTime`, `click` Event Timing (`10/10`) and `PerformanceElementTiming` (`10/10`, using the `paint_timing.cc:375-377` snapshot) stay on `nav0`, while `PerformanceLongAnimationFrameTiming` and its `BUTTON#btn-case3.onclick` `PerformanceScriptTiming` jump to `nav1` (`10/10`), because `paint_timing.cc:529` and `:636` omit `navigation_id` when calling `WindowPerformance::QueueLongAnimationFrameTiming` (`window_performance.cc:1419` reads live `NavigationId().web_exposed_id` at presentation flush).
+- **Same-frame soft navigation (`same-frame-soft-nav`, `10/10`):** A click listener that burns `75 ms`, mounts DOM, and calls `pushState()` splits `click` Event Timing (`nav0`, `10/10`) from the enclosing LoAF and `BUTTON#btn-case1.onclick` script (`nav1`, `10/10`).
+- **Mid-frame `pushState()` (`mid-frame-late-pushstate`, `10/10`):** After Frame 1 paints under `nav0`, `script1` (`TimerHandler:setTimeout`) starts under `nav0`, calls `pushState()`, and `script2` (`FrameRequestCallback`) runs under `nav1` in the same frame. Both scripts and the LoAF entry receive `nav1` (`10/10`).
+- **Same-origin iframe descendant script (`same-origin-iframe-script`, `10/10`):** A child-defined `requestAnimationFrame` callback (`windowAttribution: "descendant"`) inside a same-origin iframe with its own distinct `navigationId` receives the top-level LoAF's `nav1` (`10/10`, `0/10` child `navigationId`) via `performance_long_animation_frame_timing.cc:115-117`.
+
 ### Live CDP `WebMCP` <-> `devtools.timeline` Correlator (`npm run repro:cdp-correlate`)
 
 Running real browser-initiated `WebMCP.invokeTool` alongside `Tracing.start` (`devtools.timeline`) on Chrome `158.0.8127.91` ([cdp_webmcp_correlator.json](harness/results/cdp_webmcp_correlator.json), 6 cases at `120 ms` CPU) confirmed two live trace facts:
@@ -106,6 +115,7 @@ npm run repro:loaf-159      # Runs 50-trial Chrome 158 vs Chromium 159 ModelCont
 npm run repro:wait-for-tools # Runs Chromium 159 waitForToolsUntil() hydration, SPA paint-gap, and 10 s warning benchmark -> JSON trace
 npm run repro:event-timing-order # Runs 3-engine Event Timing #164 reporting-order and Chromium 159 #169 blocked-pan benchmark -> JSON trace
 npm run repro:scroll-start-169   # Records pointer/touch/scroll sequences, scrollY at dispatch, and timeStamps for #169 on Chrome 158 and Chromium 159 -> JSON trace
+npm run repro:loaf-nav-id        # Measures LoAF & PerformanceScriptTiming navigationId capture timing across soft navigations for #52 on Chrome 158 and Chromium 159 -> JSON trace
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces

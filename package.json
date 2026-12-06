@@ -17,6 +17,7 @@
     "repro:wait-for-tools": "node harness/run-wait-for-tools-until.mjs",
     "repro:event-timing-order": "node harness/run-event-timing-order.mjs",
     "repro:scroll-start-169": "node harness/run-scroll-start-signals.mjs",
+    "repro:loaf-nav-id": "node harness/run-loaf-navigation-id.mjs",
     "repro:census": "node harness/run-webmcp-census.mjs",
     "repro:browsers": "node harness/run-cross-browser-matrix.mjs",
     "repro:softnavs": "node harness/run-soft-nav-fixture.mjs",

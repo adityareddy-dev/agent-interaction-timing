@@ -1,0 +1,2991 @@
+{
+  "measuredAtUtc": "2026-12-06T01:52:30.987Z",
+  "platform": "darwin-arm64",
+  "trialsPerCase": 5,
+  "flags": [
+    "--enable-blink-features=SoftNavigationHeuristics",
+    "--enable-experimental-web-platform-features"
+  ],
+  "browsers": {
+    "chrome-stable": {
+      "version": "158.0.8127.108",
+      "cases": {
+        "same-frame-soft-nav": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "clickEventNav0": 5,
+            "elementTimingNav1": 5,
+            "clickScriptAndLoafNav1": 5,
+            "clickNav0VsLoafNav1Split": 5
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 7580,
+              "nav1": 7587,
+              "childNav": null,
+              "marks": {
+                "clickStart": 379.2,
+                "pushStateAt": 454.9
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 360.2,
+                  "duration": 128,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 361.6,
+                  "duration": 128,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 361.6,
+                  "duration": 128,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 483.4,
+                  "presentationTime": 492,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 361.6,
+                  "paintTime": 483.4,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 361.7,
+                  "duration": 121.7,
+                  "renderStart": 455.4,
+                  "paintTime": 483.4,
+                  "presentationTime": 492,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 379.2,
+                      "duration": 75.7,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 4234,
+              "nav1": 4241,
+              "childNav": null,
+              "marks": {
+                "clickStart": 279.9,
+                "pushStateAt": 355.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 279.1,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 279.1,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 279.1,
+                  "duration": 96,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 376.7,
+                  "presentationTime": 380,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 279.1,
+                  "paintTime": 376.7,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 279.2,
+                  "duration": 97.5,
+                  "renderStart": 356,
+                  "paintTime": 376.7,
+                  "presentationTime": 380,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 279.9,
+                      "duration": 75.5,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 4424,
+              "nav1": 4431,
+              "childNav": null,
+              "marks": {
+                "clickStart": 280,
+                "pushStateAt": 355.3
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 279.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 279.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 279.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 377.5,
+                  "presentationTime": 384,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 279.4,
+                  "paintTime": 377.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 279.3,
+                  "duration": 98.2,
+                  "renderStart": 355.8,
+                  "paintTime": 377.5,
+                  "presentationTime": 384,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 280,
+                      "duration": 75.3,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 6965,
+              "nav1": 6972,
+              "childNav": null,
+              "marks": {
+                "clickStart": 260.4,
+                "pushStateAt": 335.7
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 259.5,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 259.5,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 259.5,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 357.3,
+                  "presentationTime": 364,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 259.5,
+                  "paintTime": 357.3,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 259.6,
+                  "duration": 97.7,
+                  "renderStart": 336.2,
+                  "paintTime": 357.3,
+                  "presentationTime": 364,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 260.3,
+                      "duration": 75.4,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 9823,
+              "nav1": 9830,
+              "childNav": null,
+              "marks": {
+                "clickStart": 266.6,
+                "pushStateAt": 341.9
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 265.7,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 265.8,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 265.8,
+                  "duration": 96,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 361,
+                  "presentationTime": 364,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 265.8,
+                  "paintTime": 361,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 265.9,
+                  "duration": 95.1,
+                  "renderStart": 342.4,
+                  "paintTime": 361,
+                  "presentationTime": 364,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 266.6,
+                      "duration": 75.3,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "mid-frame-late-pushstate": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "bothScriptsInSameLoaf": 5,
+            "script1StartedUnderNav0TaggedNav1": 5,
+            "script2StartedUnderNav1TaggedNav1": 5,
+            "frameLoafTaggedNav1": 5
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 8748,
+              "nav1": 8755,
+              "childNav": null,
+              "marks": {
+                "clickStart": 268.6,
+                "script1Start": 522.8,
+                "pushStateAt": 558.1,
+                "script2Start": 558.3
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 267.7,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 267.8,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 267.8,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 302.4,
+                  "presentationTime": 304,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 267.8,
+                  "paintTime": 302.4,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 522.6,
+                  "duration": 71.1,
+                  "renderStart": 558.3,
+                  "paintTime": 593.7,
+                  "presentationTime": 596,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 522.7,
+                      "duration": 35.6,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 558.3,
+                      "duration": 35,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 7592,
+              "nav1": 7599,
+              "childNav": null,
+              "marks": {
+                "clickStart": 277.4,
+                "script1Start": 533.3,
+                "pushStateAt": 568.5,
+                "script2Start": 568.7
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 276.5,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 276.5,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 276.5,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 311.6,
+                  "presentationTime": 316,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 276.5,
+                  "paintTime": 311.6,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 533.2,
+                  "duration": 70.6,
+                  "renderStart": 568.6,
+                  "paintTime": 603.8,
+                  "presentationTime": 608,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 533.3,
+                      "duration": 35.3,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 568.6,
+                      "duration": 35.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 2664,
+              "nav1": 2671,
+              "childNav": null,
+              "marks": {
+                "clickStart": 273.2,
+                "script1Start": 527.2,
+                "pushStateAt": 562.3,
+                "script2Start": 562.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 272.4,
+                  "duration": 32,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 272.4,
+                  "duration": 32,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 272.4,
+                  "duration": 32,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 305.9,
+                  "presentationTime": 312,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 272.4,
+                  "paintTime": 305.9,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 527.1,
+                  "duration": 70.3,
+                  "renderStart": 562.4,
+                  "paintTime": 597.4,
+                  "presentationTime": 600,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 527.2,
+                      "duration": 35.2,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 562.4,
+                      "duration": 35,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 3279,
+              "nav1": 3286,
+              "childNav": null,
+              "marks": {
+                "clickStart": 271.8,
+                "script1Start": 527.1,
+                "pushStateAt": 563.1,
+                "script2Start": 563.2
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 271,
+                  "duration": 32,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 271.1,
+                  "duration": 32,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 271.1,
+                  "duration": 32,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 305.1,
+                  "presentationTime": 308,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 271.1,
+                  "paintTime": 305.1,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 527,
+                  "duration": 71.3,
+                  "renderStart": 563.2,
+                  "paintTime": 598.3,
+                  "presentationTime": 600,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 527.1,
+                      "duration": 36,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 563.2,
+                      "duration": 35,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 2630,
+              "nav1": 2637,
+              "childNav": null,
+              "marks": {
+                "clickStart": 257.1,
+                "script1Start": 516.4,
+                "pushStateAt": 551.6,
+                "script2Start": 551.7
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 256.2,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 256.2,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 256.2,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 294.3,
+                  "presentationTime": 300,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 256.2,
+                  "paintTime": 294.3,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 516.2,
+                  "duration": 70.6,
+                  "renderStart": 551.7,
+                  "paintTime": 586.8,
+                  "presentationTime": 588,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 516.3,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 551.7,
+                      "duration": 35,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "prenav-presentation-race": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "pushStateBetweenPaintAndPresentation": 5,
+            "sameFramePaintTimeMatched": 5,
+            "elementTimingPreservedNav0": 5,
+            "clickEventNav0": 5,
+            "loafAndScriptMisattributedToNav1": 5,
+            "samePaintTimeElementNav0VsLoafNav1Split": 5
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "prenav-presentation-race",
+              "nav0": 9233,
+              "nav1": 9240,
+              "childNav": null,
+              "marks": {
+                "clickStart": 270,
+                "pushStateAt": 368.5
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 268.9,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 269,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 269,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 367.7,
+                  "presentationTime": 376,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 269,
+                  "paintTime": 367.7,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 269,
+                  "duration": 98.7,
+                  "renderStart": 345.6,
+                  "paintTime": 367.7,
+                  "presentationTime": 376,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 269.9,
+                      "duration": 75.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "prenav-presentation-race",
+              "nav0": 2227,
+              "nav1": 2234,
+              "childNav": null,
+              "marks": {
+                "clickStart": 265,
+                "pushStateAt": 363
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 264,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 264,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 264,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 362.3,
+                  "presentationTime": 368,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 264,
+                  "paintTime": 362.3,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 264,
+                  "duration": 98.3,
+                  "renderStart": 340.7,
+                  "paintTime": 362.3,
+                  "presentationTime": 368,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 265,
+                      "duration": 75.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "prenav-presentation-race",
+              "nav0": 8389,
+              "nav1": 8396,
+              "childNav": null,
+              "marks": {
+                "clickStart": 278,
+                "pushStateAt": 373.3
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 277.3,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 277.3,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 277.3,
+                  "duration": 96,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 372.7,
+                  "presentationTime": 376,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 277.3,
+                  "paintTime": 372.7,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 277.4,
+                  "duration": 95.3,
+                  "renderStart": 353.8,
+                  "paintTime": 372.7,
+                  "presentationTime": 376,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 278,
+                      "duration": 75.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "prenav-presentation-race",
+              "nav0": 919,
+              "nav1": 926,
+              "childNav": null,
+              "marks": {
+                "clickStart": 281.2,
+                "pushStateAt": 380.6
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 277.8,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 277.8,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 277.8,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 380,
+                  "presentationTime": 384,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 277.8,
+                  "paintTime": 380,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 280.4,
+                  "duration": 99.6,
+                  "renderStart": 357,
+                  "paintTime": 380,
+                  "presentationTime": 384,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 281.2,
+                      "duration": 75.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "prenav-presentation-race",
+              "nav0": 4191,
+              "nav1": 4198,
+              "childNav": null,
+              "marks": {
+                "clickStart": 273.3,
+                "pushStateAt": 370.1
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 272.5,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 272.5,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 272.5,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 369.4,
+                  "presentationTime": 376,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 272.5,
+                  "paintTime": 369.4,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 272.5,
+                  "duration": 96.9,
+                  "renderStart": 349.1,
+                  "paintTime": 369.4,
+                  "presentationTime": 376,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 273.2,
+                      "duration": 75.3,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "same-origin-iframe-script": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "descendantScriptObserved": 5,
+            "childIframeHadOwnDistinctNavId": 5,
+            "descendantScriptTaggedParentNav1NotChildNav": 5,
+            "descendantScriptTaggedChildNav": 0
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 5683,
+              "nav1": 5690,
+              "childNav": 5899,
+              "marks": {
+                "childInitialNavId": 5899,
+                "clickStart": 268.3,
+                "pushStateAt": 303.6
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 267.4,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 267.5,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 267.5,
+                  "duration": 96,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 364.3,
+                  "presentationTime": 368,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 267.5,
+                  "paintTime": 364.3,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 267.5,
+                  "duration": 96.8,
+                  "renderStart": 304.2,
+                  "paintTime": 364.3,
+                  "presentationTime": 368,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 268.2,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 324,
+                      "duration": 40.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 8497,
+              "nav1": 8504,
+              "childNav": 546,
+              "marks": {
+                "childInitialNavId": 546,
+                "clickStart": 273.3,
+                "pushStateAt": 308.6
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 272.7,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 272.7,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 272.7,
+                  "duration": 96,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 367.8,
+                  "presentationTime": 372,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 272.7,
+                  "paintTime": 367.8,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 272.7,
+                  "duration": 95.1,
+                  "renderStart": 309.1,
+                  "paintTime": 367.8,
+                  "presentationTime": 372,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 273.3,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 327.4,
+                      "duration": 40.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 1385,
+              "nav1": 1392,
+              "childNav": 9243,
+              "marks": {
+                "childInitialNavId": 9243,
+                "clickStart": 279.2,
+                "pushStateAt": 314.5
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 278.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 278.2,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 278.2,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 377.9,
+                  "presentationTime": 384,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 278.2,
+                  "paintTime": 377.9,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 278.4,
+                  "duration": 99.5,
+                  "renderStart": 315.2,
+                  "paintTime": 377.9,
+                  "presentationTime": 384,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 279.2,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 337.5,
+                      "duration": 40.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 7365,
+              "nav1": 7372,
+              "childNav": 2344,
+              "marks": {
+                "childInitialNavId": 2344,
+                "clickStart": 281,
+                "pushStateAt": 316.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 279.6,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 279.7,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 279.7,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 379.5,
+                  "presentationTime": 384,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 279.7,
+                  "paintTime": 379.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 279.7,
+                  "duration": 99.8,
+                  "renderStart": 317.2,
+                  "paintTime": 379.5,
+                  "presentationTime": 384,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 281,
+                      "duration": 35.5,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 339,
+                      "duration": 40.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 3701,
+              "nav1": 3708,
+              "childNav": 2496,
+              "marks": {
+                "childInitialNavId": 2496,
+                "clickStart": 266.3,
+                "pushStateAt": 301.6
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 265.6,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 265.6,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 265.6,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 364.3,
+                  "presentationTime": 368,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 265.6,
+                  "paintTime": 364.3,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 265.6,
+                  "duration": 98.7,
+                  "renderStart": 302.1,
+                  "paintTime": 364.3,
+                  "presentationTime": 368,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 266.3,
+                      "duration": 35.3,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 323.9,
+                      "duration": 40.3,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "chromium-playwright": {
+      "version": "159.0.8154.6",
+      "cases": {
+        "same-frame-soft-nav": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "clickEventNav0": 5,
+            "elementTimingNav1": 5,
+            "clickScriptAndLoafNav1": 5,
+            "clickNav0VsLoafNav1Split": 5
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 4280,
+              "nav1": 4287,
+              "childNav": null,
+              "marks": {
+                "clickStart": 380.8,
+                "pushStateAt": 456.5
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 372,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 372.7,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 372.7,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 480.2,
+                  "presentationTime": 484,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 372.7,
+                  "paintTime": 480.2,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 372.9,
+                  "duration": 107.3,
+                  "renderStart": 457.1,
+                  "paintTime": 480.2,
+                  "presentationTime": 484,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 380.8,
+                      "duration": 75.7,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 4217,
+              "nav1": 4224,
+              "childNav": null,
+              "marks": {
+                "clickStart": 284.4,
+                "pushStateAt": 359.8
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 283.2,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 283.3,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 283.3,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 394.2,
+                  "presentationTime": 400,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 283.3,
+                  "paintTime": 394.2,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 283.3,
+                  "duration": 110.9,
+                  "renderStart": 360.3,
+                  "paintTime": 394.2,
+                  "presentationTime": 400,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 284.4,
+                      "duration": 75.4,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 2465,
+              "nav1": 2472,
+              "childNav": null,
+              "marks": {
+                "clickStart": 269.1,
+                "pushStateAt": 344.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 268,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 268.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 268.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 373.5,
+                  "presentationTime": 380,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 268.1,
+                  "paintTime": 373.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 268.1,
+                  "duration": 105.4,
+                  "renderStart": 344.8,
+                  "paintTime": 373.5,
+                  "presentationTime": 380,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 269,
+                      "duration": 75.4,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 6708,
+              "nav1": 6715,
+              "childNav": null,
+              "marks": {
+                "clickStart": 268.4,
+                "pushStateAt": 343.9
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 267.5,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 267.6,
+                  "duration": 96,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 267.6,
+                  "duration": 96,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 364.6,
+                  "presentationTime": 368,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 267.6,
+                  "paintTime": 364.6,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 267.6,
+                  "duration": 97,
+                  "renderStart": 344.3,
+                  "paintTime": 364.6,
+                  "presentationTime": 368,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 268.4,
+                      "duration": 75.5,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "same-frame-soft-nav",
+              "nav0": 366,
+              "nav1": 373,
+              "childNav": null,
+              "marks": {
+                "clickStart": 275,
+                "pushStateAt": 350.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 274.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 274.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 274.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case1-hero",
+                  "paintTime": 378.3,
+                  "presentationTime": 384,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 274.4,
+                  "paintTime": 378.3,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 274.4,
+                  "duration": 103.9,
+                  "renderStart": 350.8,
+                  "paintTime": 378.3,
+                  "presentationTime": 384,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case1.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 275,
+                      "duration": 75.4,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "mid-frame-late-pushstate": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "bothScriptsInSameLoaf": 5,
+            "script1StartedUnderNav0TaggedNav1": 5,
+            "script2StartedUnderNav1TaggedNav1": 5,
+            "frameLoafTaggedNav1": 5
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 5604,
+              "nav1": 5611,
+              "childNav": null,
+              "marks": {
+                "clickStart": 272.3,
+                "script1Start": 531.6,
+                "pushStateAt": 567.2,
+                "script2Start": 567.5
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 271.4,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 271.4,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 271.4,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 309.8,
+                  "presentationTime": 316,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 271.4,
+                  "paintTime": 309.8,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 531.2,
+                  "duration": 71.4,
+                  "renderStart": 567.4,
+                  "paintTime": 602.6,
+                  "presentationTime": 604,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 531.5,
+                      "duration": 35.8,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 567.4,
+                      "duration": 35.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 3432,
+              "nav1": 3439,
+              "childNav": null,
+              "marks": {
+                "clickStart": 277.9,
+                "script1Start": 535,
+                "pushStateAt": 570.4,
+                "script2Start": 570.6
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 276.3,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 276.3,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 276.3,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 313.5,
+                  "presentationTime": 320,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 276.3,
+                  "paintTime": 313.5,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 534.8,
+                  "duration": 71,
+                  "renderStart": 570.6,
+                  "paintTime": 605.8,
+                  "presentationTime": 608,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 534.9,
+                      "duration": 35.7,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 570.6,
+                      "duration": 35,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 4234,
+              "nav1": 4241,
+              "childNav": null,
+              "marks": {
+                "clickStart": 264.8,
+                "script1Start": 526.6,
+                "pushStateAt": 561.8,
+                "script2Start": 562.1
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 264.1,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 264.1,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 264.1,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 304.4,
+                  "presentationTime": 308,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 264.1,
+                  "paintTime": 304.4,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 526.4,
+                  "duration": 70.7,
+                  "renderStart": 562,
+                  "paintTime": 597.1,
+                  "presentationTime": 600,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 526.5,
+                      "duration": 35.5,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 562,
+                      "duration": 35.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 3745,
+              "nav1": 3752,
+              "childNav": null,
+              "marks": {
+                "clickStart": 276.7,
+                "script1Start": 536.4,
+                "pushStateAt": 571.5,
+                "script2Start": 571.7
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 275.9,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 275.9,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 275.9,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 314.7,
+                  "presentationTime": 320,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 275.9,
+                  "paintTime": 314.7,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 536.3,
+                  "duration": 70.5,
+                  "renderStart": 571.6,
+                  "paintTime": 606.8,
+                  "presentationTime": 608,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 536.4,
+                      "duration": 35.2,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 571.6,
+                      "duration": 35.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "mid-frame-late-pushstate",
+              "nav0": 336,
+              "nav1": 343,
+              "childNav": null,
+              "marks": {
+                "clickStart": 279.4,
+                "script1Start": 538.8,
+                "pushStateAt": 573.9,
+                "script2Start": 574.1
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 278.6,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 278.6,
+                  "duration": 40,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 278.6,
+                  "duration": 40,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case2-hero",
+                  "paintTime": 317.1,
+                  "presentationTime": 320,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 278.6,
+                  "paintTime": 317.1,
+                  "nav": "nav0"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 538.6,
+                  "duration": 70.6,
+                  "renderStart": 574.1,
+                  "paintTime": 609.2,
+                  "presentationTime": 612,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "TimerHandler:setTimeout",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 538.7,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "self",
+                      "startTime": 574.1,
+                      "duration": 35,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "prenav-presentation-race": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "pushStateBetweenPaintAndPresentation": 5,
+            "sameFramePaintTimeMatched": 5,
+            "elementTimingPreservedNav0": 5,
+            "clickEventNav0": 5,
+            "loafAndScriptMisattributedToNav1": 5,
+            "samePaintTimeElementNav0VsLoafNav1Split": 5
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "prenav-presentation-race",
+              "nav0": 7132,
+              "nav1": 7139,
+              "childNav": null,
+              "marks": {
+                "clickStart": 270.8,
+                "pushStateAt": 368.8
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 270,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 270.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 270.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 367.8,
+                  "presentationTime": 380,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 270.1,
+                  "paintTime": 367.8,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 270,
+                  "duration": 97.8,
+                  "renderStart": 346.4,
+                  "paintTime": 367.8,
+                  "presentationTime": 380,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 270.8,
+                      "duration": 75.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "prenav-presentation-race",
+              "nav0": 2389,
+              "nav1": 2396,
+              "childNav": null,
+              "marks": {
+                "clickStart": 283,
+                "pushStateAt": 383
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 282.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 282.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 282.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 381.5,
+                  "presentationTime": 388,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 282.3,
+                  "paintTime": 381.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 282.3,
+                  "duration": 99.2,
+                  "renderStart": 358.6,
+                  "paintTime": 381.5,
+                  "presentationTime": 388,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 282.9,
+                      "duration": 75.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "prenav-presentation-race",
+              "nav0": 956,
+              "nav1": 963,
+              "childNav": null,
+              "marks": {
+                "clickStart": 273.1,
+                "pushStateAt": 376.7
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 272.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 272.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 272.1,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 376,
+                  "presentationTime": 384,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 272.1,
+                  "paintTime": 376,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 272.1,
+                  "duration": 103.9,
+                  "renderStart": 348.6,
+                  "paintTime": 376,
+                  "presentationTime": 384,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 273.1,
+                      "duration": 75.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "prenav-presentation-race",
+              "nav0": 9963,
+              "nav1": 9970,
+              "childNav": null,
+              "marks": {
+                "clickStart": 296.1,
+                "pushStateAt": 404.5
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 294.3,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 294.3,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 294.3,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 403.5,
+                  "presentationTime": 412,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 294.3,
+                  "paintTime": 403.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 294.4,
+                  "duration": 109.1,
+                  "renderStart": 371.9,
+                  "paintTime": 403.5,
+                  "presentationTime": 412,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 296,
+                      "duration": 75.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "prenav-presentation-race",
+              "nav0": 8830,
+              "nav1": 8837,
+              "childNav": null,
+              "marks": {
+                "clickStart": 267.9,
+                "pushStateAt": 365.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 267.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 267.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 267.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case3-hero",
+                  "paintTime": 364.8,
+                  "presentationTime": 372,
+                  "nav": "nav0"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 267.1,
+                  "paintTime": 364.8,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 267.1,
+                  "duration": 97.7,
+                  "renderStart": 343.4,
+                  "paintTime": 364.8,
+                  "presentationTime": 372,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case3.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 267.8,
+                      "duration": 75.3,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "same-origin-iframe-script": {
+          "summary": {
+            "trials": 5,
+            "softNavCommitted": 5,
+            "descendantScriptObserved": 5,
+            "childIframeHadOwnDistinctNavId": 5,
+            "descendantScriptTaggedParentNav1NotChildNav": 5,
+            "descendantScriptTaggedChildNav": 0
+          },
+          "runs": [
+            {
+              "trial": 1,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 1437,
+              "nav1": 1444,
+              "childNav": 233,
+              "marks": {
+                "childInitialNavId": 233,
+                "clickStart": 287.4,
+                "pushStateAt": 322.6
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 286.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 286.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 286.4,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 388.4,
+                  "presentationTime": 392,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 286.4,
+                  "paintTime": 388.4,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 286.4,
+                  "duration": 102,
+                  "renderStart": 323.7,
+                  "paintTime": 388.4,
+                  "presentationTime": 392,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 287.3,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 348,
+                      "duration": 40.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 2,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 2483,
+              "nav1": 2490,
+              "childNav": 4354,
+              "marks": {
+                "childInitialNavId": 4354,
+                "clickStart": 270.1,
+                "pushStateAt": 305.4
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 269.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 269.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 269.1,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 369.7,
+                  "presentationTime": 376,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 269.1,
+                  "paintTime": 369.7,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 269.1,
+                  "duration": 100.6,
+                  "renderStart": 305.7,
+                  "paintTime": 369.7,
+                  "presentationTime": 376,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 270.1,
+                      "duration": 35.3,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 329.2,
+                      "duration": 40.3,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 3,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 5249,
+              "nav1": 5256,
+              "childNav": 5860,
+              "marks": {
+                "childInitialNavId": 5860,
+                "clickStart": 282.5,
+                "pushStateAt": 317.7
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 281.7,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 281.7,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 281.7,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 381.5,
+                  "presentationTime": 388,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 281.7,
+                  "paintTime": 381.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 281.7,
+                  "duration": 99.8,
+                  "renderStart": 318.2,
+                  "paintTime": 381.5,
+                  "presentationTime": 388,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 282.4,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 341.2,
+                      "duration": 40.1,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 4,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 7596,
+              "nav1": 7603,
+              "childNav": 4737,
+              "marks": {
+                "childInitialNavId": 4737,
+                "clickStart": 277.5,
+                "pushStateAt": 312.8
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 276.6,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 276.6,
+                  "duration": 112,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 276.6,
+                  "duration": 112,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 383.1,
+                  "presentationTime": 388,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 276.6,
+                  "paintTime": 383.1,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 276.6,
+                  "duration": 106.5,
+                  "renderStart": 313.3,
+                  "paintTime": 383.1,
+                  "presentationTime": 388,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 277.5,
+                      "duration": 35.4,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 342.5,
+                      "duration": 40.2,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "trial": 5,
+              "caseName": "same-origin-iframe-script",
+              "nav0": 7743,
+              "nav1": 7750,
+              "childNav": 4222,
+              "marks": {
+                "childInitialNavId": 4222,
+                "clickStart": 291.3,
+                "pushStateAt": 326.5
+              },
+              "softNavCount": 1,
+              "clickEvents": [
+                {
+                  "name": "pointerdown",
+                  "startTime": 290.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "pointerup",
+                  "startTime": 290.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                },
+                {
+                  "name": "click",
+                  "startTime": 290.3,
+                  "duration": 104,
+                  "nav": "nav0"
+                }
+              ],
+              "elements": [
+                {
+                  "identifier": "case4-hero",
+                  "paintTime": 390.5,
+                  "presentationTime": 396,
+                  "nav": "nav1"
+                }
+              ],
+              "icps": [
+                {
+                  "startTime": 290.3,
+                  "paintTime": 390.5,
+                  "nav": "nav1"
+                }
+              ],
+              "loafs": [
+                {
+                  "startTime": 290.3,
+                  "duration": 100.2,
+                  "renderStart": 327,
+                  "paintTime": 390.5,
+                  "presentationTime": 396,
+                  "nav": "nav1",
+                  "scripts": [
+                    {
+                      "invoker": "BUTTON#btn-case4.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "startTime": 291.3,
+                      "duration": 35.2,
+                      "nav": "nav1"
+                    },
+                    {
+                      "invoker": "FrameRequestCallback",
+                      "invokerType": "user-callback",
+                      "windowAttribution": "descendant",
+                      "startTime": 350,
+                      "duration": 40.4,
+                      "nav": "nav1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
