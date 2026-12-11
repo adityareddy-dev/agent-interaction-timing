@@ -1,0 +1,268 @@
+{
+  "version": "Google Chrome 158.0.8127.109",
+  "node": "v26.14.0",
+  "consumer": "webmcpx@0.2.8",
+  "mode": "bundled polyfill",
+  "before": {
+    "revision": "d4ae8c418ac787dd38bdcd55d5ed6a0e12c7daf5",
+    "sha256": "63d3643c58c7b2686b02c95958f87a5cf49aa64892866eaa30c42320c5b4a8c2",
+    "rows": [
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 3.255,
+        "firstListMs": 3.347,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 3.377,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          175.866
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 4.035,
+        "firstListMs": 4.128,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 4.165,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          167.683
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 3.581,
+        "firstListMs": 3.655,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 3.685,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          165.071
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 3.521,
+        "firstListMs": 3.61,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 3.629,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          175.948
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 3.722,
+        "firstListMs": 3.79,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 3.815,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          165.011
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      }
+    ]
+  },
+  "after": {
+    "revision": "21d7437a93e736f1ccbde0825724bafcde8385aa",
+    "sha256": "aaf56426e5c29709971bc05b0d55cbe164d424137078ea753b8b7222b259c938",
+    "rows": [
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 27.681,
+        "firstListMs": 27.79,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 27.819,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          169.043
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 23.871,
+        "firstListMs": 23.946,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 23.968,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          169.828
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 32.616,
+        "firstListMs": 32.697,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 32.72,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          169.466
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 22.379,
+        "firstListMs": 22.449,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 22.468,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          165.465
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      },
+      {
+        "initial": [
+          "searchFlights"
+        ],
+        "replyMs": 22.495,
+        "firstListMs": 22.566,
+        "firstList": [
+          "searchFlights"
+        ],
+        "firstReadMs": 22.587,
+        "firstRead": {
+          "error": "Unknown tool \"listFlights\". Call open_page first, then use the tools it lists."
+        },
+        "notified": true,
+        "noticeMs": [
+          176.362
+        ],
+        "nextList": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "flights": 68
+      }
+    ]
+  }
+}
