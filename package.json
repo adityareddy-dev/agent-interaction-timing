@@ -23,7 +23,10 @@
     "repro:softnavs": "node harness/run-soft-nav-fixture.mjs",
     "replay:inp": "node harness/replay-web-vitals-attribution.mjs",
     "benchmark": "node harness/run-chrome158-benchmark.mjs",
-    "demo": "node harness/serve-demo.mjs"
+    "demo": "node harness/serve-demo.mjs",
+    "repro:instruction-grouping": "node harness/run-instruction-grouping.mjs",
+    "repro:lost-reply": "node harness/run-lost-reply.mjs",
+    "test:webmcp": "node --test harness/instruction-grouping.test.mjs harness/lost-reply.test.mjs"
   },
   "dependencies": {
     "web-vitals": "^6.2.3"

@@ -1,0 +1,3650 @@
+{
+  "chrome": "158.0.8127.109",
+  "results": [
+    {
+      "name": "spaced-sequential",
+      "calls": [
+        {
+          "id": "edit-1",
+          "instructionId": "A",
+          "name": "create",
+          "atMs": 0,
+          "doneAtMs": 10
+        },
+        {
+          "id": "edit-2",
+          "instructionId": "A",
+          "name": "update",
+          "atMs": 30,
+          "doneAtMs": 45
+        },
+        {
+          "id": "edit-3",
+          "instructionId": "B",
+          "name": "create",
+          "atMs": 240,
+          "doneAtMs": 250
+        },
+        {
+          "id": "edit-4",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 270,
+          "doneAtMs": 285
+        }
+      ],
+      "hostTimeline": [
+        {
+          "logicalAtMs": 10,
+          "id": "edit-1",
+          "instructionId": "A",
+          "dispatchedAtMs": 493.823958,
+          "invocation": {
+            "atMs": 495.184833,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "34358496388591FAB97ABBCBFA39B5A9",
+            "input": "{\"id\":\"edit-1\"}"
+          },
+          "response": {
+            "atMs": 504.786708,
+            "invocationId": "34358496388591FAB97ABBCBFA39B5A9",
+            "status": "Completed",
+            "output": {
+              "id": "edit-1"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 45,
+          "id": "edit-2",
+          "instructionId": "A",
+          "dispatchedAtMs": 523.965791,
+          "invocation": {
+            "atMs": 524.749916,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "6536AE002CD7FDBF567872A9CFB9A41D",
+            "input": "{\"id\":\"edit-2\"}"
+          },
+          "response": {
+            "atMs": 540.2505,
+            "invocationId": "6536AE002CD7FDBF567872A9CFB9A41D",
+            "status": "Completed",
+            "output": {
+              "id": "edit-2"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 250,
+          "id": "edit-3",
+          "instructionId": "B",
+          "dispatchedAtMs": 734.370125,
+          "invocation": {
+            "atMs": 735.170333,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "B164069186B228BE6A8E337743D8CC0E",
+            "input": "{\"id\":\"edit-3\"}"
+          },
+          "response": {
+            "atMs": 745.22975,
+            "invocationId": "B164069186B228BE6A8E337743D8CC0E",
+            "status": "Completed",
+            "output": {
+              "id": "edit-3"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 285,
+          "id": "edit-4",
+          "instructionId": "B",
+          "dispatchedAtMs": 763.315583,
+          "invocation": {
+            "atMs": 763.881708,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "B6E8338409C597593811578F6625E176",
+            "input": "{\"id\":\"edit-4\"}"
+          },
+          "response": {
+            "atMs": 779.932666,
+            "invocationId": "B6E8338409C597593811578F6625E176",
+            "status": "Completed",
+            "output": {
+              "id": "edit-4"
+            }
+          }
+        }
+      ],
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 17.200000047683716
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 27.300000071525574
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-2",
+          "name": "update",
+          "pageAtMs": 47.40000009536743
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-2",
+          "name": "update",
+          "pageAtMs": 63
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-3",
+          "name": "create",
+          "pageAtMs": 257.8000000715256
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-3",
+          "name": "create",
+          "pageAtMs": 268.10000002384186
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 286.7000000476837
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 302.7000000476837
+        }
+      ],
+      "beforeUndo": [
+        "edit-1",
+        "edit-2",
+        "edit-3",
+        "edit-4"
+      ],
+      "windows": [
+        {
+          "windowMs": 25,
+          "grouping": {
+            "time": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "name": [
+              "edit-2",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 100,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "edit-3",
+              "edit-4"
+            ],
+            "name": [
+              "edit-2",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 300,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-2",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "edit-2",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tight-sequential",
+      "calls": [
+        {
+          "id": "edit-1",
+          "instructionId": "A",
+          "name": "create",
+          "atMs": 0,
+          "doneAtMs": 10
+        },
+        {
+          "id": "edit-2",
+          "instructionId": "A",
+          "name": "create",
+          "atMs": 20,
+          "doneAtMs": 30
+        },
+        {
+          "id": "edit-3",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 40,
+          "doneAtMs": 50
+        },
+        {
+          "id": "edit-4",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 60,
+          "doneAtMs": 70
+        }
+      ],
+      "hostTimeline": [
+        {
+          "logicalAtMs": 10,
+          "id": "edit-1",
+          "instructionId": "A",
+          "dispatchedAtMs": 782.868791,
+          "invocation": {
+            "atMs": 783.302833,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "8EB99BBDF744BB4F1C02C6ECE7D45F2C",
+            "input": "{\"id\":\"edit-1\"}"
+          },
+          "response": {
+            "atMs": 794.178916,
+            "invocationId": "8EB99BBDF744BB4F1C02C6ECE7D45F2C",
+            "status": "Completed",
+            "output": {
+              "id": "edit-1"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 30,
+          "id": "edit-2",
+          "instructionId": "A",
+          "dispatchedAtMs": 803.25975,
+          "invocation": {
+            "atMs": 803.732458,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "6B7197B879948E022B9A6599476AF87D",
+            "input": "{\"id\":\"edit-2\"}"
+          },
+          "response": {
+            "atMs": 813.652708,
+            "invocationId": "6B7197B879948E022B9A6599476AF87D",
+            "status": "Completed",
+            "output": {
+              "id": "edit-2"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 50,
+          "id": "edit-3",
+          "instructionId": "B",
+          "dispatchedAtMs": 823.69725,
+          "invocation": {
+            "atMs": 824.120333,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "39B8554510DEDB17C0F42E45994E4B95",
+            "input": "{\"id\":\"edit-3\"}"
+          },
+          "response": {
+            "atMs": 833.982541,
+            "invocationId": "39B8554510DEDB17C0F42E45994E4B95",
+            "status": "Completed",
+            "output": {
+              "id": "edit-3"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 70,
+          "id": "edit-4",
+          "instructionId": "B",
+          "dispatchedAtMs": 843.064791,
+          "invocation": {
+            "atMs": 843.625583,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "D07AE03EF17CE915E591FA4963C667F0",
+            "input": "{\"id\":\"edit-4\"}"
+          },
+          "response": {
+            "atMs": 853.764208,
+            "invocationId": "D07AE03EF17CE915E591FA4963C667F0",
+            "status": "Completed",
+            "output": {
+              "id": "edit-4"
+            }
+          }
+        }
+      ],
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 306
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 317
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-2",
+          "name": "create",
+          "pageAtMs": 326.60000002384186
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-2",
+          "name": "create",
+          "pageAtMs": 336.5
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-3",
+          "name": "update",
+          "pageAtMs": 346.90000009536743
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-3",
+          "name": "update",
+          "pageAtMs": 356.90000009536743
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 366.3000000715256
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 376.60000002384186
+        }
+      ],
+      "beforeUndo": [
+        "edit-1",
+        "edit-2",
+        "edit-3",
+        "edit-4"
+      ],
+      "windows": [
+        {
+          "windowMs": 25,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-3",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 100,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-3",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 300,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-3",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "overlap",
+      "calls": [
+        {
+          "id": "edit-1",
+          "instructionId": "A",
+          "name": "create",
+          "atMs": 0,
+          "doneAtMs": 110
+        },
+        {
+          "id": "edit-2",
+          "instructionId": "B",
+          "name": "create",
+          "atMs": 20,
+          "doneAtMs": 65
+        },
+        {
+          "id": "edit-3",
+          "instructionId": "A",
+          "name": "update",
+          "atMs": 40,
+          "doneAtMs": 85
+        },
+        {
+          "id": "edit-4",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 60,
+          "doneAtMs": 75
+        }
+      ],
+      "hostTimeline": [
+        {
+          "logicalAtMs": 65,
+          "id": "edit-2",
+          "instructionId": "B",
+          "dispatchedAtMs": 877.584333,
+          "invocation": {
+            "atMs": 878.323208,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "158FB5755E0B3E6F7D14CAF4DD9F4296",
+            "input": "{\"id\":\"edit-2\"}"
+          },
+          "response": {
+            "atMs": 922.868916,
+            "invocationId": "158FB5755E0B3E6F7D14CAF4DD9F4296",
+            "status": "Completed",
+            "output": {
+              "id": "edit-2"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 75,
+          "id": "edit-4",
+          "instructionId": "B",
+          "dispatchedAtMs": 918.189916,
+          "invocation": {
+            "atMs": 918.660125,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "D7D5EDACFB931FE6D8B1027C1097E293",
+            "input": "{\"id\":\"edit-4\"}"
+          },
+          "response": {
+            "atMs": 933.625375,
+            "invocationId": "D7D5EDACFB931FE6D8B1027C1097E293",
+            "status": "Completed",
+            "output": {
+              "id": "edit-4"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 85,
+          "id": "edit-3",
+          "instructionId": "A",
+          "dispatchedAtMs": 898.981625,
+          "invocation": {
+            "atMs": 899.636208,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "13DA198F7F894DBAB2EB7745E9E164CC",
+            "input": "{\"id\":\"edit-3\"}"
+          },
+          "response": {
+            "atMs": 944.138,
+            "invocationId": "13DA198F7F894DBAB2EB7745E9E164CC",
+            "status": "Completed",
+            "output": {
+              "id": "edit-3"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 110,
+          "id": "edit-1",
+          "instructionId": "A",
+          "dispatchedAtMs": 857.861958,
+          "invocation": {
+            "atMs": 858.545791,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "413CEB811BFB572D78F72C6810498C50",
+            "input": "{\"id\":\"edit-1\"}"
+          },
+          "response": {
+            "atMs": 967.82675,
+            "invocationId": "413CEB811BFB572D78F72C6810498C50",
+            "status": "Completed",
+            "output": {
+              "id": "edit-1"
+            }
+          }
+        }
+      ],
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 381.10000002384186
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-2",
+          "name": "create",
+          "pageAtMs": 401
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-3",
+          "name": "update",
+          "pageAtMs": 422.40000009536743
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 441.5
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-2",
+          "name": "create",
+          "pageAtMs": 445.7000000476837
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 456.40000009536743
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-3",
+          "name": "update",
+          "pageAtMs": 467
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 490.7000000476837
+        }
+      ],
+      "beforeUndo": [
+        "edit-2",
+        "edit-4",
+        "edit-3",
+        "edit-1"
+      ],
+      "windows": [
+        {
+          "windowMs": 25,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-4",
+              "edit-3"
+            ],
+            "timeAndName": [
+              "edit-4",
+              "edit-3"
+            ],
+            "instructionId": [
+              "edit-2",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 100,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-4",
+              "edit-3"
+            ],
+            "timeAndName": [
+              "edit-4",
+              "edit-3"
+            ],
+            "instructionId": [
+              "edit-2",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 300,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [
+              "edit-4",
+              "edit-3"
+            ],
+            "timeAndName": [
+              "edit-4",
+              "edit-3"
+            ],
+            "instructionId": [
+              "edit-2",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "reused-name",
+      "calls": [
+        {
+          "id": "edit-1",
+          "instructionId": "A",
+          "name": "update",
+          "atMs": 0,
+          "doneAtMs": 5
+        },
+        {
+          "id": "edit-2",
+          "instructionId": "A",
+          "name": "update",
+          "atMs": 250,
+          "doneAtMs": 255
+        },
+        {
+          "id": "edit-3",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 270,
+          "doneAtMs": 275
+        },
+        {
+          "id": "edit-4",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 290,
+          "doneAtMs": 295
+        }
+      ],
+      "hostTimeline": [
+        {
+          "logicalAtMs": 5,
+          "id": "edit-1",
+          "instructionId": "A",
+          "dispatchedAtMs": 970.224833,
+          "invocation": {
+            "atMs": 970.649875,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "AF033C3BFF531A818C35303C7570285F",
+            "input": "{\"id\":\"edit-1\"}"
+          },
+          "response": {
+            "atMs": 975.95475,
+            "invocationId": "AF033C3BFF531A818C35303C7570285F",
+            "status": "Completed",
+            "output": {
+              "id": "edit-1"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 255,
+          "id": "edit-2",
+          "instructionId": "A",
+          "dispatchedAtMs": 1220.816375,
+          "invocation": {
+            "atMs": 1222.090541,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "1C6E04F1C2F4F49056D608BC70773B2F",
+            "input": "{\"id\":\"edit-2\"}"
+          },
+          "response": {
+            "atMs": 1226.164833,
+            "invocationId": "1C6E04F1C2F4F49056D608BC70773B2F",
+            "status": "Completed",
+            "output": {
+              "id": "edit-2"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 275,
+          "id": "edit-3",
+          "instructionId": "B",
+          "dispatchedAtMs": 1241.275166,
+          "invocation": {
+            "atMs": 1242.631083,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "032C04137365973599DC0146AFFF17A4",
+            "input": "{\"id\":\"edit-3\"}"
+          },
+          "response": {
+            "atMs": 1245.197083,
+            "invocationId": "032C04137365973599DC0146AFFF17A4",
+            "status": "Completed",
+            "output": {
+              "id": "edit-3"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 295,
+          "id": "edit-4",
+          "instructionId": "B",
+          "dispatchedAtMs": 1261.27875,
+          "invocation": {
+            "atMs": 1262.142541,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "FA2642866D30582353C9BE8B41F2E092",
+            "input": "{\"id\":\"edit-4\"}"
+          },
+          "response": {
+            "atMs": 1265.822458,
+            "invocationId": "FA2642866D30582353C9BE8B41F2E092",
+            "status": "Completed",
+            "output": {
+              "id": "edit-4"
+            }
+          }
+        }
+      ],
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "id": "edit-1",
+          "name": "update",
+          "pageAtMs": 493.40000009536743
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-1",
+          "name": "update",
+          "pageAtMs": 498.8000000715256
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-2",
+          "name": "update",
+          "pageAtMs": 744.6000000238419
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-2",
+          "name": "update",
+          "pageAtMs": 748.9000000953674
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-3",
+          "name": "update",
+          "pageAtMs": 765.1000000238419
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-3",
+          "name": "update",
+          "pageAtMs": 768
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 784.6000000238419
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 788.5
+        }
+      ],
+      "beforeUndo": [
+        "edit-1",
+        "edit-2",
+        "edit-3",
+        "edit-4"
+      ],
+      "windows": [
+        {
+          "windowMs": 25,
+          "grouping": {
+            "time": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "timeAndName": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "name": [],
+            "timeAndName": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "timeAndName": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 100,
+          "grouping": {
+            "time": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "timeAndName": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "name": [],
+            "timeAndName": [
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "timeAndName": {
+              "matches": 1,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 300,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [],
+            "name": [],
+            "timeAndName": [],
+            "instructionId": [
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "timeAndName": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "user-interruption",
+      "manualAtMs": 110,
+      "calls": [
+        {
+          "id": "edit-1",
+          "instructionId": "A",
+          "name": "create",
+          "atMs": 0,
+          "doneAtMs": 20
+        },
+        {
+          "id": "edit-2",
+          "instructionId": "A",
+          "name": "update",
+          "atMs": 40,
+          "doneAtMs": 160
+        },
+        {
+          "id": "edit-3",
+          "instructionId": "B",
+          "name": "create",
+          "atMs": 180,
+          "doneAtMs": 190
+        },
+        {
+          "id": "edit-4",
+          "instructionId": "B",
+          "name": "update",
+          "atMs": 205,
+          "doneAtMs": 220
+        }
+      ],
+      "hostTimeline": [
+        {
+          "logicalAtMs": 20,
+          "id": "edit-1",
+          "instructionId": "A",
+          "dispatchedAtMs": 1269.578083,
+          "invocation": {
+            "atMs": 1270.092458,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "2398E2EEFC10BCB74CB19A3301050726",
+            "input": "{\"id\":\"edit-1\"}"
+          },
+          "response": {
+            "atMs": 1290.418,
+            "invocationId": "2398E2EEFC10BCB74CB19A3301050726",
+            "status": "Completed",
+            "output": {
+              "id": "edit-1"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 160,
+          "id": "edit-2",
+          "instructionId": "A",
+          "dispatchedAtMs": 1309.858666,
+          "invocation": {
+            "atMs": 1310.728791,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "245EEEAC9054FC70D9DBB48D8983B303",
+            "input": "{\"id\":\"edit-2\"}"
+          },
+          "response": {
+            "atMs": 1449.402375,
+            "invocationId": "245EEEAC9054FC70D9DBB48D8983B303",
+            "status": "Completed",
+            "output": {
+              "id": "edit-2"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 190,
+          "id": "edit-3",
+          "instructionId": "B",
+          "dispatchedAtMs": 1450.57525,
+          "invocation": {
+            "atMs": 1451.195125,
+            "toolName": "create",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "1C0907BF60DDCF949CE7C8BEB070B5CC",
+            "input": "{\"id\":\"edit-3\"}"
+          },
+          "response": {
+            "atMs": 1460.116375,
+            "invocationId": "1C0907BF60DDCF949CE7C8BEB070B5CC",
+            "status": "Completed",
+            "output": {
+              "id": "edit-3"
+            }
+          }
+        },
+        {
+          "logicalAtMs": 220,
+          "id": "edit-4",
+          "instructionId": "B",
+          "dispatchedAtMs": 1475.294166,
+          "invocation": {
+            "atMs": 1476.218333,
+            "toolName": "update",
+            "frameId": "6E3F9831A12158D7E8BA114FE4436BFD",
+            "invocationId": "31D22640F68F1B61F0E2527FE7F6DF9F",
+            "input": "{\"id\":\"edit-4\"}"
+          },
+          "response": {
+            "atMs": 1492.588875,
+            "invocationId": "31D22640F68F1B61F0E2527FE7F6DF9F",
+            "status": "Completed",
+            "output": {
+              "id": "edit-4"
+            }
+          }
+        }
+      ],
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 792.8000000715256
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-1",
+          "name": "create",
+          "pageAtMs": 813.2000000476837
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-2",
+          "name": "update",
+          "pageAtMs": 833.2000000476837
+        },
+        {
+          "event": "manual-edit",
+          "isTrusted": true,
+          "pageAtMs": 935.3000000715256
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-2",
+          "name": "update",
+          "pageAtMs": 972.1000000238419
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-3",
+          "name": "create",
+          "pageAtMs": 973.8000000715256
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-3",
+          "name": "create",
+          "pageAtMs": 982.9000000953674
+        },
+        {
+          "event": "callback-started",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 998.9000000953674
+        },
+        {
+          "event": "callback-fulfilled",
+          "id": "edit-4",
+          "name": "update",
+          "pageAtMs": 1015.4000000953674
+        }
+      ],
+      "beforeUndo": [
+        "edit-1",
+        "manual-edit",
+        "edit-2",
+        "edit-3",
+        "edit-4"
+      ],
+      "windows": [
+        {
+          "windowMs": 25,
+          "grouping": {
+            "time": {
+              "matches": 1,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "manual-edit",
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "name": [
+              "manual-edit",
+              "edit-2",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "manual-edit",
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "manual-edit",
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 100,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "manual-edit",
+              "edit-3",
+              "edit-4"
+            ],
+            "name": [
+              "manual-edit",
+              "edit-2",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "manual-edit",
+              "edit-2",
+              "edit-3",
+              "edit-4"
+            ],
+            "instructionId": [
+              "manual-edit",
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        },
+        {
+          "windowMs": 300,
+          "grouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          },
+          "afterUndo": {
+            "time": [
+              "manual-edit"
+            ],
+            "name": [
+              "manual-edit",
+              "edit-2",
+              "edit-4"
+            ],
+            "timeAndName": [
+              "manual-edit",
+              "edit-2",
+              "edit-4"
+            ],
+            "instructionId": [
+              "manual-edit",
+              "edit-3",
+              "edit-4"
+            ]
+          },
+          "observedGrouping": {
+            "time": {
+              "matches": 2,
+              "separate": 0,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-1",
+                  "edit-4"
+                ],
+                [
+                  "edit-2",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2",
+                "edit-3",
+                "edit-4"
+              ]
+            },
+            "name": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "timeAndName": {
+              "matches": 0,
+              "separate": 2,
+              "falseMatches": [
+                [
+                  "edit-1",
+                  "edit-3"
+                ],
+                [
+                  "edit-2",
+                  "edit-4"
+                ]
+              ],
+              "missedMatches": [
+                [
+                  "edit-1",
+                  "edit-2"
+                ],
+                [
+                  "edit-3",
+                  "edit-4"
+                ]
+              ],
+              "undo": [
+                "edit-1",
+                "edit-3"
+              ]
+            },
+            "instructionId": {
+              "matches": 2,
+              "separate": 4,
+              "falseMatches": [],
+              "missedMatches": [],
+              "undo": [
+                "edit-1",
+                "edit-2"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,816 @@
+{
+  "chrome": "158.0.8127.109",
+  "faultBoundary": "after WebMCP.toolResponded, before fixture agent receives reply",
+  "results": [
+    {
+      "name": "delivered",
+      "attempts": [
+        {
+          "interactionId": "initial",
+          "toolName": "increment",
+          "input": {
+            "callId": "first",
+            "key": "operation-1",
+            "rejectBeforeEffect": false
+          },
+          "browser": {
+            "dispatchedAtMs": 516.110959,
+            "invocation": {
+              "atMs": 516.852125,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "CC8E93C0384BC07E70F2C3E4A27607C6",
+              "input": "{\"callId\":\"first\",\"key\":\"operation-1\",\"rejectBeforeEffect\":false}"
+            },
+            "response": {
+              "atMs": 516.87375,
+              "invocationId": "CC8E93C0384BC07E70F2C3E4A27607C6",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": false
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 517.232417,
+            "response": {
+              "atMs": 516.87375,
+              "invocationId": "CC8E93C0384BC07E70F2C3E4A27607C6",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": false
+              }
+            }
+          }
+        },
+        {
+          "interactionId": "initial",
+          "toolName": "read_counter",
+          "input": {
+            "callId": "read",
+            "key": "operation-1"
+          },
+          "browser": {
+            "dispatchedAtMs": 517.25225,
+            "invocation": {
+              "atMs": 517.608625,
+              "toolName": "read_counter",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "9EAC7AEA360F8BF3004B052F4C212295",
+              "input": "{\"callId\":\"read\",\"key\":\"operation-1\"}"
+            },
+            "response": {
+              "atMs": 517.613584,
+              "invocationId": "9EAC7AEA360F8BF3004B052F4C212295",
+              "status": "Completed",
+              "output": {
+                "counter": 1,
+                "applied": true
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 517.673709,
+            "response": {
+              "atMs": 517.613584,
+              "invocationId": "9EAC7AEA360F8BF3004B052F4C212295",
+              "status": "Completed",
+              "output": {
+                "counter": 1,
+                "applied": true
+              }
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "interactionId": "initial",
+          "agentTaskAssessment": "completed",
+          "userFeedback": "none"
+        }
+      ],
+      "displayedCounter": 1,
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 19.899999976158142
+        },
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 19.899999976158142,
+          "counter": 1
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 19.899999976158142,
+          "output": {
+            "applied": true,
+            "counter": 1,
+            "deduplicated": false
+          }
+        },
+        {
+          "event": "callback-started",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 20.899999976158142
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 20.899999976158142,
+          "output": {
+            "counter": 1,
+            "applied": true
+          }
+        }
+      ],
+      "effects": [
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 19.899999976158142,
+          "counter": 1
+        }
+      ]
+    },
+    {
+      "name": "lost-unconfirmed",
+      "attempts": [
+        {
+          "interactionId": "initial",
+          "toolName": "increment",
+          "input": {
+            "callId": "first",
+            "key": "operation-1",
+            "rejectBeforeEffect": false
+          },
+          "browser": {
+            "dispatchedAtMs": 519.63975,
+            "invocation": {
+              "atMs": 520.11575,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "E404D0A10ADC82C3013638D7B45AAAED",
+              "input": "{\"callId\":\"first\",\"key\":\"operation-1\",\"rejectBeforeEffect\":false}"
+            },
+            "response": {
+              "atMs": 520.121167,
+              "invocationId": "E404D0A10ADC82C3013638D7B45AAAED",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": false
+              }
+            }
+          },
+          "agent": {
+            "status": "unavailable",
+            "atMs": 520.172667
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "interactionId": "initial",
+          "agentTaskAssessment": "unknown",
+          "userFeedback": "none"
+        }
+      ],
+      "displayedCounter": 1,
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 23.300000071525574
+        },
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 23.300000071525574,
+          "counter": 1
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 23.300000071525574,
+          "output": {
+            "applied": true,
+            "counter": 1,
+            "deduplicated": false
+          }
+        }
+      ],
+      "effects": [
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 23.300000071525574,
+          "counter": 1
+        }
+      ]
+    },
+    {
+      "name": "lost-same-key-retry",
+      "attempts": [
+        {
+          "interactionId": "initial",
+          "toolName": "increment",
+          "input": {
+            "callId": "first",
+            "key": "operation-1",
+            "rejectBeforeEffect": false
+          },
+          "browser": {
+            "dispatchedAtMs": 521.199709,
+            "invocation": {
+              "atMs": 521.521167,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "D549925C7BA6A487A79A14BE0064DE74",
+              "input": "{\"callId\":\"first\",\"key\":\"operation-1\",\"rejectBeforeEffect\":false}"
+            },
+            "response": {
+              "atMs": 521.529459,
+              "invocationId": "D549925C7BA6A487A79A14BE0064DE74",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": false
+              }
+            }
+          },
+          "agent": {
+            "status": "unavailable",
+            "atMs": 521.583417
+          }
+        },
+        {
+          "interactionId": "recovery",
+          "toolName": "increment",
+          "input": {
+            "callId": "retry",
+            "key": "operation-1"
+          },
+          "browser": {
+            "dispatchedAtMs": 521.589375,
+            "invocation": {
+              "atMs": 521.831959,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "B6CAB6B8E5E97EA400C53EA82B7AF8DD",
+              "input": "{\"callId\":\"retry\",\"key\":\"operation-1\"}"
+            },
+            "response": {
+              "atMs": 521.8365,
+              "invocationId": "B6CAB6B8E5E97EA400C53EA82B7AF8DD",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": true
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 521.880042,
+            "response": {
+              "atMs": 521.8365,
+              "invocationId": "B6CAB6B8E5E97EA400C53EA82B7AF8DD",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": true
+              }
+            }
+          }
+        },
+        {
+          "interactionId": "recovery",
+          "toolName": "read_counter",
+          "input": {
+            "callId": "read",
+            "key": "operation-1"
+          },
+          "browser": {
+            "dispatchedAtMs": 521.883834,
+            "invocation": {
+              "atMs": 522.14175,
+              "toolName": "read_counter",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "6E9F5FC25620D46BCCD06E5040C8991F",
+              "input": "{\"callId\":\"read\",\"key\":\"operation-1\"}"
+            },
+            "response": {
+              "atMs": 522.146042,
+              "invocationId": "6E9F5FC25620D46BCCD06E5040C8991F",
+              "status": "Completed",
+              "output": {
+                "counter": 1,
+                "applied": true
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 522.185292,
+            "response": {
+              "atMs": 522.146042,
+              "invocationId": "6E9F5FC25620D46BCCD06E5040C8991F",
+              "status": "Completed",
+              "output": {
+                "counter": 1,
+                "applied": true
+              }
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "interactionId": "initial",
+          "agentTaskAssessment": "unknown",
+          "userFeedback": "none"
+        },
+        {
+          "interactionId": "recovery",
+          "agentTaskAssessment": "completed with difficulties",
+          "userFeedback": "none"
+        }
+      ],
+      "displayedCounter": 1,
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 24.800000071525574
+        },
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 24.800000071525574,
+          "counter": 1
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 24.800000071525574,
+          "output": {
+            "applied": true,
+            "counter": 1,
+            "deduplicated": false
+          }
+        },
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "retry",
+          "key": "operation-1",
+          "pageAtMs": 25.100000023841858
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "increment",
+          "callId": "retry",
+          "key": "operation-1",
+          "pageAtMs": 25.100000023841858,
+          "output": {
+            "applied": true,
+            "counter": 1,
+            "deduplicated": true
+          }
+        },
+        {
+          "event": "callback-started",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 25.5
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 25.5,
+          "output": {
+            "counter": 1,
+            "applied": true
+          }
+        }
+      ],
+      "effects": [
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 24.800000071525574,
+          "counter": 1
+        }
+      ]
+    },
+    {
+      "name": "lost-fresh-key-retry",
+      "attempts": [
+        {
+          "interactionId": "initial",
+          "toolName": "increment",
+          "input": {
+            "callId": "first",
+            "key": "operation-1",
+            "rejectBeforeEffect": false
+          },
+          "browser": {
+            "dispatchedAtMs": 523.180375,
+            "invocation": {
+              "atMs": 523.737584,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "574EB5EE8573C967D1EBB0E1F6079908",
+              "input": "{\"callId\":\"first\",\"key\":\"operation-1\",\"rejectBeforeEffect\":false}"
+            },
+            "response": {
+              "atMs": 523.741875,
+              "invocationId": "574EB5EE8573C967D1EBB0E1F6079908",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 1,
+                "deduplicated": false
+              }
+            }
+          },
+          "agent": {
+            "status": "unavailable",
+            "atMs": 523.779959
+          }
+        },
+        {
+          "interactionId": "recovery",
+          "toolName": "increment",
+          "input": {
+            "callId": "retry",
+            "key": "operation-2"
+          },
+          "browser": {
+            "dispatchedAtMs": 523.785334,
+            "invocation": {
+              "atMs": 524.138,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "CE1CDC9534C61C53C0C92E31D390476F",
+              "input": "{\"callId\":\"retry\",\"key\":\"operation-2\"}"
+            },
+            "response": {
+              "atMs": 524.142917,
+              "invocationId": "CE1CDC9534C61C53C0C92E31D390476F",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 2,
+                "deduplicated": false
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 524.180709,
+            "response": {
+              "atMs": 524.142917,
+              "invocationId": "CE1CDC9534C61C53C0C92E31D390476F",
+              "status": "Completed",
+              "output": {
+                "applied": true,
+                "counter": 2,
+                "deduplicated": false
+              }
+            }
+          }
+        },
+        {
+          "interactionId": "recovery",
+          "toolName": "read_counter",
+          "input": {
+            "callId": "read",
+            "key": "operation-1"
+          },
+          "browser": {
+            "dispatchedAtMs": 524.1845,
+            "invocation": {
+              "atMs": 524.472667,
+              "toolName": "read_counter",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "ABB2833682E6A6FAD2425499A9A8ED85",
+              "input": "{\"callId\":\"read\",\"key\":\"operation-1\"}"
+            },
+            "response": {
+              "atMs": 524.477375,
+              "invocationId": "ABB2833682E6A6FAD2425499A9A8ED85",
+              "status": "Completed",
+              "output": {
+                "counter": 2,
+                "applied": true
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 524.509667,
+            "response": {
+              "atMs": 524.477375,
+              "invocationId": "ABB2833682E6A6FAD2425499A9A8ED85",
+              "status": "Completed",
+              "output": {
+                "counter": 2,
+                "applied": true
+              }
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "interactionId": "initial",
+          "agentTaskAssessment": "unknown",
+          "userFeedback": "none"
+        },
+        {
+          "interactionId": "recovery",
+          "agentTaskAssessment": "failed",
+          "userFeedback": "none"
+        }
+      ],
+      "displayedCounter": 2,
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 27
+        },
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 27,
+          "counter": 1
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 27,
+          "output": {
+            "applied": true,
+            "counter": 1,
+            "deduplicated": false
+          }
+        },
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "retry",
+          "key": "operation-2",
+          "pageAtMs": 27.399999976158142
+        },
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "retry",
+          "key": "operation-2",
+          "pageAtMs": 27.399999976158142,
+          "counter": 2
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "increment",
+          "callId": "retry",
+          "key": "operation-2",
+          "pageAtMs": 27.399999976158142,
+          "output": {
+            "applied": true,
+            "counter": 2,
+            "deduplicated": false
+          }
+        },
+        {
+          "event": "callback-started",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 27.700000047683716
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 27.700000047683716,
+          "output": {
+            "counter": 2,
+            "applied": true
+          }
+        }
+      ],
+      "effects": [
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 27,
+          "counter": 1
+        },
+        {
+          "event": "effect-applied",
+          "toolName": "increment",
+          "callId": "retry",
+          "key": "operation-2",
+          "pageAtMs": 27.399999976158142,
+          "counter": 2
+        }
+      ]
+    },
+    {
+      "name": "callback-rejects-before-effect",
+      "attempts": [
+        {
+          "interactionId": "initial",
+          "toolName": "increment",
+          "input": {
+            "callId": "first",
+            "key": "operation-1",
+            "rejectBeforeEffect": true
+          },
+          "browser": {
+            "dispatchedAtMs": 525.456542,
+            "invocation": {
+              "atMs": 525.868042,
+              "toolName": "increment",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "BB887F36DAAE48C13783883FE0D69CD5",
+              "input": "{\"callId\":\"first\",\"key\":\"operation-1\",\"rejectBeforeEffect\":true}"
+            },
+            "response": {
+              "atMs": 525.872959,
+              "invocationId": "BB887F36DAAE48C13783883FE0D69CD5",
+              "status": "Error",
+              "errorText": "",
+              "exception": {
+                "type": "object",
+                "subtype": "error",
+                "className": "Error",
+                "description": "Error: Fixture rejection before increment\n    at http://127.0.0.1:49930/:46:41\n    at execute (http://127.0.0.1:49930/:34:26)",
+                "objectId": "-4189074883309075014.3.1"
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 525.920834,
+            "response": {
+              "atMs": 525.872959,
+              "invocationId": "BB887F36DAAE48C13783883FE0D69CD5",
+              "status": "Error",
+              "errorText": "",
+              "exception": {
+                "type": "object",
+                "subtype": "error",
+                "className": "Error",
+                "description": "Error: Fixture rejection before increment\n    at http://127.0.0.1:49930/:46:41\n    at execute (http://127.0.0.1:49930/:34:26)",
+                "objectId": "-4189074883309075014.3.1"
+              }
+            }
+          }
+        },
+        {
+          "interactionId": "initial",
+          "toolName": "read_counter",
+          "input": {
+            "callId": "read",
+            "key": "operation-1"
+          },
+          "browser": {
+            "dispatchedAtMs": 525.927834,
+            "invocation": {
+              "atMs": 526.169125,
+              "toolName": "read_counter",
+              "frameId": "CE25EDFD731E6E70946E36D9DB645CEF",
+              "invocationId": "F5E57B78724E43A87B8FAEF754614778",
+              "input": "{\"callId\":\"read\",\"key\":\"operation-1\"}"
+            },
+            "response": {
+              "atMs": 526.174209,
+              "invocationId": "F5E57B78724E43A87B8FAEF754614778",
+              "status": "Completed",
+              "output": {
+                "counter": 0,
+                "applied": false
+              }
+            }
+          },
+          "agent": {
+            "status": "delivered",
+            "atMs": 526.203625,
+            "response": {
+              "atMs": 526.174209,
+              "invocationId": "F5E57B78724E43A87B8FAEF754614778",
+              "status": "Completed",
+              "output": {
+                "counter": 0,
+                "applied": false
+              }
+            }
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "interactionId": "initial",
+          "agentTaskAssessment": "failed",
+          "userFeedback": "none"
+        }
+      ],
+      "displayedCounter": 0,
+      "pageTimeline": [
+        {
+          "event": "callback-started",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 29
+        },
+        {
+          "event": "callback-rejected",
+          "toolName": "increment",
+          "callId": "first",
+          "key": "operation-1",
+          "pageAtMs": 29.100000023841858,
+          "error": "Fixture rejection before increment"
+        },
+        {
+          "event": "callback-started",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 29.5
+        },
+        {
+          "event": "callback-fulfilled",
+          "toolName": "read_counter",
+          "callId": "read",
+          "key": "operation-1",
+          "pageAtMs": 29.5,
+          "output": {
+            "counter": 0,
+            "applied": false
+          }
+        }
+      ],
+      "effects": []
+    }
+  ]
+}
