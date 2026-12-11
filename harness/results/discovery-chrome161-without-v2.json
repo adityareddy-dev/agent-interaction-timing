@@ -1,0 +1,474 @@
+{
+  "browser": "161.0.8215.0",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "routes": [
+    {
+      "route": "document",
+      "support": {
+        "documentRegister": true,
+        "documentGetTools": true,
+        "documentHold": true,
+        "navigatorRegister": false,
+        "aliasOfDocument": false,
+        "toolManagerRegister": false,
+        "toolManagerHold": false,
+        "windowGetTools": false,
+        "toolSourceGlobal": "undefined",
+        "windowToolSource": "undefined",
+        "toolObserverGlobal": "undefined"
+      },
+      "result": "verified",
+      "snapshots": [
+        {
+          "label": "before-registration",
+          "hostAtMs": 26.101,
+          "external": [],
+          "registeringPage": {
+            "document": []
+          }
+        },
+        {
+          "label": "partial",
+          "hostAtMs": 29.455,
+          "external": [
+            "global_help",
+            "global_nav"
+          ],
+          "registeringPage": {
+            "document": [
+              "global_help",
+              "global_nav"
+            ]
+          }
+        },
+        {
+          "label": "consumer-timeout",
+          "hostAtMs": 180.709,
+          "external": [
+            "global_help",
+            "global_nav"
+          ],
+          "registeringPage": {
+            "document": [
+              "global_help",
+              "global_nav"
+            ]
+          }
+        },
+        {
+          "label": "complete",
+          "hostAtMs": 182.689,
+          "external": [
+            "global_help",
+            "global_nav",
+            "page_calc",
+            "page_export",
+            "page_quote"
+          ],
+          "registeringPage": {
+            "document": [
+              "global_help",
+              "global_nav",
+              "page_calc",
+              "page_export",
+              "page_quote"
+            ]
+          }
+        },
+        {
+          "label": "subsequent-update",
+          "hostAtMs": 197.035,
+          "external": [
+            "global_help",
+            "global_nav",
+            "page_calc",
+            "page_export",
+            "page_quote",
+            "page_update"
+          ],
+          "registeringPage": {
+            "document": [
+              "global_help",
+              "global_nav",
+              "page_calc",
+              "page_export",
+              "page_quote",
+              "page_update"
+            ]
+          }
+        }
+      ],
+      "deadline": {
+        "requestedMs": 150,
+        "elapsedMs": 150.056,
+        "fullBeforeRelease": null
+      },
+      "probe": {
+        "invocationId": "BABADD5084D8E63B7A609511D4A084E0",
+        "sentAtMs": 183.29,
+        "acknowledgedAtMs": 184.832
+      },
+      "probeResponse": {
+        "event": "toolResponded",
+        "atMs": 185.628,
+        "data": {
+          "invocationId": "BABADD5084D8E63B7A609511D4A084E0",
+          "status": "Completed",
+          "output": {
+            "ok": true,
+            "tool": "page_quote"
+          }
+        }
+      },
+      "pageEvents": [
+        {
+          "event": "native-hold-started",
+          "pageAtMs": 15.700000047683716
+        },
+        {
+          "event": "dom-content-loaded",
+          "pageAtMs": 16.300000071525574
+        },
+        {
+          "event": "load",
+          "pageAtMs": 16.5
+        },
+        {
+          "event": "registered",
+          "pageAtMs": 26.700000047683716,
+          "layer": "Global",
+          "names": [
+            "global_help",
+            "global_nav"
+          ]
+        },
+        {
+          "event": "registered",
+          "pageAtMs": 180.10000002384186,
+          "layer": "Page",
+          "names": [
+            "page_calc",
+            "page_quote",
+            "page_export"
+          ]
+        },
+        {
+          "event": "fixture-complete",
+          "pageAtMs": 180.10000002384186
+        },
+        {
+          "event": "callback",
+          "pageAtMs": 183,
+          "name": "page_quote"
+        },
+        {
+          "event": "registered",
+          "pageAtMs": 194.30000007152557,
+          "layer": "Update",
+          "names": [
+            "page_update"
+          ]
+        }
+      ],
+      "cdpEvents": [
+        {
+          "event": "toolsAdded",
+          "atMs": 29.307,
+          "data": {
+            "tools": [
+              {
+                "toolId": "47EB574574F6852CA1A3E563FC3F5BA4",
+                "name": "global_help",
+                "description": "Global tool global_help",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "BA49BC5072805B21B3164A06960782AF",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:56638/page?route=document",
+                      "lineNumber": 48,
+                      "columnNumber": 22
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "16",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 24
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 29.405,
+          "data": {
+            "tools": [
+              {
+                "toolId": "31FE4FE81D1F84F800CB9DD2592CEFB5",
+                "name": "global_nav",
+                "description": "Global tool global_nav",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "BA49BC5072805B21B3164A06960782AF",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:56638/page?route=document",
+                      "lineNumber": 48,
+                      "columnNumber": 22
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 182.423,
+          "data": {
+            "tools": [
+              {
+                "toolId": "C128050AC6A66AD9B1EA8C0B9783EB82",
+                "name": "page_calc",
+                "description": "Page tool page_calc",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "BA49BC5072805B21B3164A06960782AF",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:56638/page?route=document",
+                      "lineNumber": 48,
+                      "columnNumber": 22
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "19",
+                      "url": "",
+                      "lineNumber": 1,
+                      "columnNumber": 27
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 182.475,
+          "data": {
+            "tools": [
+              {
+                "toolId": "26AB7112D6D0C0C664FC38992C9E8F07",
+                "name": "page_quote",
+                "description": "Page tool page_quote",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "BA49BC5072805B21B3164A06960782AF",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:56638/page?route=document",
+                      "lineNumber": 48,
+                      "columnNumber": 22
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 182.574,
+          "data": {
+            "tools": [
+              {
+                "toolId": "1258B1D00870E1B35A9693CDA55811A0",
+                "name": "page_export",
+                "description": "Page tool page_export",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "BA49BC5072805B21B3164A06960782AF",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:56638/page?route=document",
+                      "lineNumber": 48,
+                      "columnNumber": 22
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 185.62,
+          "data": {
+            "frameId": "BA49BC5072805B21B3164A06960782AF",
+            "invocationId": "BABADD5084D8E63B7A609511D4A084E0",
+            "input": "{}",
+            "toolName": "page_quote",
+            "toolId": "26AB7112D6D0C0C664FC38992C9E8F07"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 185.628,
+          "data": {
+            "invocationId": "BABADD5084D8E63B7A609511D4A084E0",
+            "status": "Completed",
+            "output": {
+              "ok": true,
+              "tool": "page_quote"
+            }
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 196.88,
+          "data": {
+            "tools": [
+              {
+                "toolId": "59B5C7F1795D05DA737C7631112E9657",
+                "name": "page_update",
+                "description": "Update tool page_update",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "BA49BC5072805B21B3164A06960782AF",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:56638/page?route=document",
+                      "lineNumber": 48,
+                      "columnNumber": 22
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "21",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 21
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "route": "navigator",
+      "support": {
+        "documentRegister": true,
+        "documentGetTools": true,
+        "documentHold": true,
+        "navigatorRegister": false,
+        "aliasOfDocument": false,
+        "toolManagerRegister": false,
+        "toolManagerHold": false,
+        "windowGetTools": false,
+        "toolSourceGlobal": "undefined",
+        "windowToolSource": "undefined",
+        "toolObserverGlobal": "undefined"
+      },
+      "result": "registration unavailable"
+    },
+    {
+      "route": "toolManager",
+      "support": {
+        "documentRegister": true,
+        "documentGetTools": true,
+        "documentHold": true,
+        "navigatorRegister": false,
+        "aliasOfDocument": false,
+        "toolManagerRegister": false,
+        "toolManagerHold": false,
+        "windowGetTools": false,
+        "toolSourceGlobal": "undefined",
+        "windowToolSource": "undefined",
+        "toolObserverGlobal": "undefined"
+      },
+      "result": "registration unavailable"
+    }
+  ]
+}

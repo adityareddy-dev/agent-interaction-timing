@@ -1,0 +1,512 @@
+{
+  "browser": "161.0.8215.0",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP,WebMCPv2"
+  ],
+  "observationMs": 200,
+  "callbackWorkMs": 60,
+  "cases": [
+    {
+      "mode": "manual",
+      "result": "verified",
+      "call": {
+        "invocationId": "F17878FFF8C3DE715ECB37FD8B625327",
+        "sentAtMs": 13.851,
+        "acknowledgedAtMs": 17.387
+      },
+      "checkpoint": {
+        "hostAtMs": 231.93,
+        "observedAfterFillMs": 201.816,
+        "invokedAtCheckpoint": true,
+        "terminalAtCheckpoint": null,
+        "page": {
+          "value": "fixture-item",
+          "events": [
+            {
+              "event": "modelContext-toolactivated",
+              "pageAtMs": 17.299999952316284,
+              "toolName": "local_confirmation"
+            },
+            {
+              "event": "filled-observed",
+              "pageAtMs": 21.899999976158142,
+              "value": "fixture-item"
+            }
+          ]
+        }
+      },
+      "action": {
+        "type": "driver-confirmation-click",
+        "hostAtMs": 233.483
+      },
+      "terminal": {
+        "event": "toolResponded",
+        "atMs": 338.859,
+        "data": {
+          "invocationId": "F17878FFF8C3DE715ECB37FD8B625327",
+          "status": "Completed",
+          "output": {
+            "confirmed": "fixture-item"
+          }
+        }
+      },
+      "durations": {
+        "pageFillToSubmitMs": 252.4,
+        "pageSubmitToCallbackFulfilledMs": 62.8,
+        "hostDispatchToTerminalMs": 325.008
+      },
+      "finalPage": {
+        "value": "fixture-item",
+        "events": [
+          {
+            "event": "modelContext-toolactivated",
+            "pageAtMs": 17.299999952316284,
+            "toolName": "local_confirmation"
+          },
+          {
+            "event": "filled-observed",
+            "pageAtMs": 21.899999976158142,
+            "value": "fixture-item"
+          },
+          {
+            "event": "submit",
+            "pageAtMs": 274.2999999523163,
+            "agentInvoked": true,
+            "trusted": true,
+            "respondWith": true
+          },
+          {
+            "event": "callback-started",
+            "pageAtMs": 274.2999999523163
+          },
+          {
+            "event": "callback-fulfilled",
+            "pageAtMs": 337.09999990463257
+          }
+        ]
+      },
+      "cdpEvents": [
+        {
+          "event": "toolsAdded",
+          "atMs": 8.209,
+          "data": {
+            "tools": [
+              {
+                "toolId": "5910C046CCA3285F0C8148653D282F07",
+                "name": "local_confirmation",
+                "description": "Confirm a local test item",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "description": "Item"
+                    }
+                  },
+                  "required": [
+                    "item"
+                  ]
+                },
+                "frameId": "F20D3C6E477DDCD57AF673E3805A9E36",
+                "backendNodeId": 2
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 22.978,
+          "data": {
+            "frameId": "F20D3C6E477DDCD57AF673E3805A9E36",
+            "invocationId": "F17878FFF8C3DE715ECB37FD8B625327",
+            "input": "{\"item\":\"fixture-item\"}",
+            "toolName": "local_confirmation",
+            "toolId": "5910C046CCA3285F0C8148653D282F07"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 338.859,
+          "data": {
+            "invocationId": "F17878FFF8C3DE715ECB37FD8B625327",
+            "status": "Completed",
+            "output": {
+              "confirmed": "fixture-item"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "autosubmit",
+      "result": "verified",
+      "call": {
+        "invocationId": "4882863643627547593981B874F572CC",
+        "sentAtMs": 8.286,
+        "acknowledgedAtMs": 9.539
+      },
+      "checkpoint": null,
+      "action": null,
+      "terminal": {
+        "event": "toolResponded",
+        "atMs": 72.229,
+        "data": {
+          "invocationId": "4882863643627547593981B874F572CC",
+          "status": "Completed",
+          "output": {
+            "confirmed": "fixture-item"
+          }
+        }
+      },
+      "durations": {
+        "pageFillToSubmitMs": 0.1,
+        "pageSubmitToCallbackFulfilledMs": 62.3,
+        "hostDispatchToTerminalMs": 63.943
+      },
+      "finalPage": {
+        "value": "fixture-item",
+        "events": [
+          {
+            "event": "filled-observed",
+            "pageAtMs": 8.599999904632568,
+            "value": "fixture-item"
+          },
+          {
+            "event": "submit",
+            "pageAtMs": 8.699999928474426,
+            "agentInvoked": true,
+            "trusted": true,
+            "respondWith": true
+          },
+          {
+            "event": "callback-started",
+            "pageAtMs": 8.699999928474426
+          },
+          {
+            "event": "modelContext-toolactivated",
+            "pageAtMs": 8.699999928474426,
+            "toolName": "local_confirmation"
+          },
+          {
+            "event": "callback-fulfilled",
+            "pageAtMs": 71
+          }
+        ]
+      },
+      "cdpEvents": [
+        {
+          "event": "toolsAdded",
+          "atMs": 5.349,
+          "data": {
+            "tools": [
+              {
+                "toolId": "5CE6210EB4247EAB37BE72CD0C8DD62F",
+                "name": "local_confirmation",
+                "description": "Confirm a local test item",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "description": "Item"
+                    }
+                  },
+                  "required": [
+                    "item"
+                  ]
+                },
+                "annotations": {
+                  "autosubmit": true
+                },
+                "frameId": "C07FEFB281DDDA615154131FC1D4C808",
+                "backendNodeId": 2
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.507,
+          "data": {
+            "frameId": "C07FEFB281DDDA615154131FC1D4C808",
+            "invocationId": "4882863643627547593981B874F572CC",
+            "input": "{\"item\":\"fixture-item\"}",
+            "toolName": "local_confirmation",
+            "toolId": "5CE6210EB4247EAB37BE72CD0C8DD62F"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 72.229,
+          "data": {
+            "invocationId": "4882863643627547593981B874F572CC",
+            "status": "Completed",
+            "output": {
+              "confirmed": "fixture-item"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "cancel",
+      "result": "verified",
+      "call": {
+        "invocationId": "12AD4614CD878FC976C80A6AC66D68E6",
+        "sentAtMs": 6.704,
+        "acknowledgedAtMs": 7.774
+      },
+      "checkpoint": {
+        "hostAtMs": 216.364,
+        "observedAfterFillMs": 202.455,
+        "invokedAtCheckpoint": true,
+        "terminalAtCheckpoint": null,
+        "page": {
+          "value": "fixture-item",
+          "events": [
+            {
+              "event": "modelContext-toolactivated",
+              "pageAtMs": 7.099999904632568,
+              "toolName": "local_confirmation"
+            },
+            {
+              "event": "filled-observed",
+              "pageAtMs": 8.799999952316284,
+              "value": "fixture-item"
+            }
+          ]
+        }
+      },
+      "action": {
+        "type": "CDP cancellation",
+        "hostAtMs": 217.914
+      },
+      "terminal": {
+        "event": "toolResponded",
+        "atMs": 218.407,
+        "data": {
+          "invocationId": "12AD4614CD878FC976C80A6AC66D68E6",
+          "status": "Canceled",
+          "errorText": "Tool execution cancelled by abort signal"
+        }
+      },
+      "durations": {
+        "pageFillToSubmitMs": null,
+        "pageSubmitToCallbackFulfilledMs": null,
+        "hostDispatchToTerminalMs": 211.703
+      },
+      "finalPage": {
+        "value": "fixture-item",
+        "events": [
+          {
+            "event": "modelContext-toolactivated",
+            "pageAtMs": 7.099999904632568,
+            "toolName": "local_confirmation"
+          },
+          {
+            "event": "filled-observed",
+            "pageAtMs": 8.799999952316284,
+            "value": "fixture-item"
+          },
+          {
+            "event": "modelContext-toolcancel",
+            "pageAtMs": 217.39999997615814,
+            "toolName": "local_confirmation"
+          }
+        ]
+      },
+      "cdpEvents": [
+        {
+          "event": "toolsAdded",
+          "atMs": 4.148,
+          "data": {
+            "tools": [
+              {
+                "toolId": "7A6FB7823AFC7B9706B853AE9109F67F",
+                "name": "local_confirmation",
+                "description": "Confirm a local test item",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "description": "Item"
+                    }
+                  },
+                  "required": [
+                    "item"
+                  ]
+                },
+                "frameId": "6D1D0A5C802220AF89E38CE0B92026E4",
+                "backendNodeId": 2
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 8.568,
+          "data": {
+            "frameId": "6D1D0A5C802220AF89E38CE0B92026E4",
+            "invocationId": "12AD4614CD878FC976C80A6AC66D68E6",
+            "input": "{\"item\":\"fixture-item\"}",
+            "toolName": "local_confirmation",
+            "toolId": "7A6FB7823AFC7B9706B853AE9109F67F"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 218.407,
+          "data": {
+            "invocationId": "12AD4614CD878FC976C80A6AC66D68E6",
+            "status": "Canceled",
+            "errorText": "Tool execution cancelled by abort signal"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "unfinished",
+      "result": "verified",
+      "call": {
+        "invocationId": "1AC9AE9E0CB27A7C547611322E904ED8",
+        "sentAtMs": 7.533,
+        "acknowledgedAtMs": 8.691
+      },
+      "checkpoint": {
+        "hostAtMs": 218.514,
+        "observedAfterFillMs": 201.853,
+        "invokedAtCheckpoint": true,
+        "terminalAtCheckpoint": null,
+        "page": {
+          "value": "fixture-item",
+          "events": [
+            {
+              "event": "filled-observed",
+              "pageAtMs": 7.799999952316284,
+              "value": "fixture-item"
+            },
+            {
+              "event": "submit",
+              "pageAtMs": 7.799999952316284,
+              "agentInvoked": true,
+              "trusted": true,
+              "respondWith": true
+            },
+            {
+              "event": "callback-started",
+              "pageAtMs": 7.799999952316284
+            },
+            {
+              "event": "modelContext-toolactivated",
+              "pageAtMs": 7.899999976158142,
+              "toolName": "local_confirmation"
+            }
+          ]
+        }
+      },
+      "action": {
+        "type": "CDP cancellation after observation",
+        "hostAtMs": 219.634
+      },
+      "terminal": {
+        "event": "toolResponded",
+        "atMs": 219.93,
+        "data": {
+          "invocationId": "1AC9AE9E0CB27A7C547611322E904ED8",
+          "status": "Canceled",
+          "errorText": "Tool execution cancelled by abort signal"
+        }
+      },
+      "durations": {
+        "pageFillToSubmitMs": 0,
+        "pageSubmitToCallbackFulfilledMs": null,
+        "hostDispatchToTerminalMs": 212.397
+      },
+      "finalPage": {
+        "value": "fixture-item",
+        "events": [
+          {
+            "event": "filled-observed",
+            "pageAtMs": 7.799999952316284,
+            "value": "fixture-item"
+          },
+          {
+            "event": "submit",
+            "pageAtMs": 7.799999952316284,
+            "agentInvoked": true,
+            "trusted": true,
+            "respondWith": true
+          },
+          {
+            "event": "callback-started",
+            "pageAtMs": 7.799999952316284
+          },
+          {
+            "event": "modelContext-toolactivated",
+            "pageAtMs": 7.899999976158142,
+            "toolName": "local_confirmation"
+          },
+          {
+            "event": "modelContext-toolcancel",
+            "pageAtMs": 218.89999997615814,
+            "toolName": "local_confirmation"
+          }
+        ]
+      },
+      "cdpEvents": [
+        {
+          "event": "toolsAdded",
+          "atMs": 4.803,
+          "data": {
+            "tools": [
+              {
+                "toolId": "89346C8F7379581BD084388E50046397",
+                "name": "local_confirmation",
+                "description": "Confirm a local test item",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "description": "Item"
+                    }
+                  },
+                  "required": [
+                    "item"
+                  ]
+                },
+                "annotations": {
+                  "autosubmit": true
+                },
+                "frameId": "82359022A8DAF321B8C04E66327BDD14",
+                "backendNodeId": 2
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.672,
+          "data": {
+            "frameId": "82359022A8DAF321B8C04E66327BDD14",
+            "invocationId": "1AC9AE9E0CB27A7C547611322E904ED8",
+            "input": "{\"item\":\"fixture-item\"}",
+            "toolName": "local_confirmation",
+            "toolId": "89346C8F7379581BD084388E50046397"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 219.93,
+          "data": {
+            "invocationId": "1AC9AE9E0CB27A7C547611322E904ED8",
+            "status": "Canceled",
+            "errorText": "Tool execution cancelled by abort signal"
+          }
+        }
+      ]
+    }
+  ]
+}
