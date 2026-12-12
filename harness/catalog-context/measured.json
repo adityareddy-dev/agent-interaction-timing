@@ -1,0 +1,186 @@
+{
+  "chrome": "158.0.8127.108",
+  "node": "v24.22.3",
+  "component": "2025.8.8.1141",
+  "manifest": "1.20261108.2",
+  "features": [
+    "OptimizationHints",
+    "OnDeviceAiDefaultEnabled",
+    "OnDeviceModelConversationBackend"
+  ],
+  "readiness": {
+    "initial": "available",
+    "ready": "available"
+  },
+  "status": "measured",
+  "method": "LanguageModel.measureContextUsage",
+  "session": {
+    "contextUsageBefore": 0,
+    "contextUsageAfter": 0,
+    "contextWindow": 9216
+  },
+  "scriptedHostDelivery": {
+    "zero": {
+      "definitionCount": 0,
+      "definitionJsonBytes": 0
+    },
+    "fixed": {
+      "definitionCount": 12,
+      "definitionJsonBytes": 2238
+    },
+    "dynamic": {
+      "definitionCount": 16,
+      "definitionJsonBytes": 2996
+    },
+    "host-deferred": {
+      "definitionCount": 4,
+      "definitionJsonBytes": 753
+    }
+  },
+  "rows": [
+    {
+      "turn": 1,
+      "mode": "zero",
+      "promptDefinitionCount": 0,
+      "promptDefinitionJsonBytes": 2,
+      "promptUtf8Bytes": 75,
+      "measuredContextUsage": 25,
+      "contextUsageDifferenceFromZero": 0
+    },
+    {
+      "turn": 1,
+      "mode": "fixed",
+      "promptDefinitionCount": 12,
+      "promptDefinitionJsonBytes": 2238,
+      "promptUtf8Bytes": 2311,
+      "measuredContextUsage": 522,
+      "contextUsageDifferenceFromZero": 497
+    },
+    {
+      "turn": 1,
+      "mode": "dynamic",
+      "promptDefinitionCount": 4,
+      "promptDefinitionJsonBytes": 756,
+      "promptUtf8Bytes": 829,
+      "measuredContextUsage": 188,
+      "contextUsageDifferenceFromZero": 163
+    },
+    {
+      "turn": 1,
+      "mode": "host-deferred",
+      "promptDefinitionCount": 1,
+      "promptDefinitionJsonBytes": 191,
+      "promptUtf8Bytes": 264,
+      "measuredContextUsage": 66,
+      "contextUsageDifferenceFromZero": 41
+    },
+    {
+      "turn": 2,
+      "mode": "zero",
+      "promptDefinitionCount": 0,
+      "promptDefinitionJsonBytes": 2,
+      "promptUtf8Bytes": 75,
+      "measuredContextUsage": 25,
+      "contextUsageDifferenceFromZero": 0
+    },
+    {
+      "turn": 2,
+      "mode": "fixed",
+      "promptDefinitionCount": 12,
+      "promptDefinitionJsonBytes": 2238,
+      "promptUtf8Bytes": 2311,
+      "measuredContextUsage": 522,
+      "contextUsageDifferenceFromZero": 497
+    },
+    {
+      "turn": 2,
+      "mode": "dynamic",
+      "promptDefinitionCount": 4,
+      "promptDefinitionJsonBytes": 741,
+      "promptUtf8Bytes": 814,
+      "measuredContextUsage": 189,
+      "contextUsageDifferenceFromZero": 164
+    },
+    {
+      "turn": 2,
+      "mode": "host-deferred",
+      "promptDefinitionCount": 1,
+      "promptDefinitionJsonBytes": 185,
+      "promptUtf8Bytes": 258,
+      "measuredContextUsage": 66,
+      "contextUsageDifferenceFromZero": 41
+    },
+    {
+      "turn": 3,
+      "mode": "zero",
+      "promptDefinitionCount": 0,
+      "promptDefinitionJsonBytes": 2,
+      "promptUtf8Bytes": 77,
+      "measuredContextUsage": 27,
+      "contextUsageDifferenceFromZero": 0
+    },
+    {
+      "turn": 3,
+      "mode": "fixed",
+      "promptDefinitionCount": 12,
+      "promptDefinitionJsonBytes": 2238,
+      "promptUtf8Bytes": 2313,
+      "measuredContextUsage": 524,
+      "contextUsageDifferenceFromZero": 497
+    },
+    {
+      "turn": 3,
+      "mode": "dynamic",
+      "promptDefinitionCount": 4,
+      "promptDefinitionJsonBytes": 743,
+      "promptUtf8Bytes": 818,
+      "measuredContextUsage": 195,
+      "contextUsageDifferenceFromZero": 168
+    },
+    {
+      "turn": 3,
+      "mode": "host-deferred",
+      "promptDefinitionCount": 1,
+      "promptDefinitionJsonBytes": 186,
+      "promptUtf8Bytes": 261,
+      "measuredContextUsage": 68,
+      "contextUsageDifferenceFromZero": 41
+    },
+    {
+      "turn": 4,
+      "mode": "zero",
+      "promptDefinitionCount": 0,
+      "promptDefinitionJsonBytes": 2,
+      "promptUtf8Bytes": 76,
+      "measuredContextUsage": 25,
+      "contextUsageDifferenceFromZero": 0
+    },
+    {
+      "turn": 4,
+      "mode": "fixed",
+      "promptDefinitionCount": 12,
+      "promptDefinitionJsonBytes": 2238,
+      "promptUtf8Bytes": 2312,
+      "measuredContextUsage": 522,
+      "contextUsageDifferenceFromZero": 497
+    },
+    {
+      "turn": 4,
+      "mode": "dynamic",
+      "promptDefinitionCount": 4,
+      "promptDefinitionJsonBytes": 756,
+      "promptUtf8Bytes": 830,
+      "measuredContextUsage": 188,
+      "contextUsageDifferenceFromZero": 163
+    },
+    {
+      "turn": 4,
+      "mode": "host-deferred",
+      "promptDefinitionCount": 1,
+      "promptDefinitionJsonBytes": 191,
+      "promptUtf8Bytes": 265,
+      "measuredContextUsage": 66,
+      "contextUsageDifferenceFromZero": 41
+    }
+  ]
+}

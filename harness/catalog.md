@@ -40,3 +40,31 @@ CHROME_BIN=/path/to/chrome node harness/run-catalog.mjs 12 > catalog.json
 | Local host processing | Catalog bookkeeping and delivery construction only |
 | Failed CLI run | Nonzero exit, incomplete trace with trials recorded before failure |
 | Negative controls | Missing registration, failed exact lookup, completed call with wrong value |
+
+## Chrome 158 input size per request
+
+[Prompt API method](https://webmachinelearning.github.io/prompt-api/#dom-languagemodel-measurecontextusage) · [Matched inputs](catalog-context/catalog-context.mjs) · [16 measurements](catalog-context/measured.json) · [Archive check](catalog-context/archive.test.mjs)
+
+| Request | Empty array, context units | Added by all 12 | Added by current 4 | Added by exact match |
+| --- | ---: | ---: | ---: | ---: |
+| Blue shirt price | 25 | 497 | 163 | 41 |
+| Cart total | 25 | 497 | 164 | 41 |
+| Order 7 status | 27 | 497 | 168 | 41 |
+| Green shirt price | 25 | 497 | 163 | 41 |
+
+| Input check | Method |
+| --- | --- |
+| Per request | One user message with the same JSON request and a definitions array. Difference from the same request with an empty array. |
+| Fixed | All 12 definitions in each standalone input measurement. One delivery across the four reads in the host test above. |
+| Runtime | Windows Chrome 158.0.8127.108, component 2025.8.8.1141, manifest 1.20261108.2 |
+| Session | Four rotations of the measurement order. Context usage zero before and after every measurement. Window 9,216. |
+| Scope | Input size for serialized JSON. Tool choice scripted. Native tool declarations, inference and prefix cache reuse unmeasured. |
+
+```sh
+node --test harness/catalog-context/*.test.mjs
+```
+
+```powershell
+# Fresh temporary profile, installed Windows components, Node 24.22.3
+./harness/catalog-context/run.ps1
+```
