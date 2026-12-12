@@ -1,0 +1,2340 @@
+{
+  "browser": "158.0.8127.109",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "observationAfterLastActionMs": 50,
+  "cases": [
+    {
+      "control": false,
+      "order": [
+        [
+          "old",
+          "complete"
+        ],
+        [
+          "replacement",
+          "complete"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "071312A8F1BEFDF67D35286D24B761F8",
+          "sentAtMs": 16.599,
+          "acknowledgedAtMs": 16.91
+        },
+        "replacement": {
+          "invocationId": "AF364A595B291F3D7710EFEC615C7E5F",
+          "sentAtMs": 25.347,
+          "acknowledgedAtMs": 25.713
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 13.199999928474426,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 13.199999928474426,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 21.899999976158142,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 21.899999976158142,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 23,
+          "label": "old"
+        },
+        {
+          "type": "resolve",
+          "pageMs": 36.10000002384186,
+          "label": "replacement"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 16.387,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "28E82E444B9E6ECCB46A642F394365DE",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 17.749,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "28E82E444B9E6ECCB46A642F394365DE",
+            "invocationId": "071312A8F1BEFDF67D35286D24B761F8",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 25.289,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "28E82E444B9E6ECCB46A642F394365DE"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 25.296,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "28E82E444B9E6ECCB46A642F394365DE",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 25.967,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "28E82E444B9E6ECCB46A642F394365DE",
+            "invocationId": "AF364A595B291F3D7710EFEC615C7E5F",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 26.971,
+          "data": {
+            "invocationId": "071312A8F1BEFDF67D35286D24B761F8",
+            "status": "Completed",
+            "output": {
+              "label": "old"
+            }
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 40.02,
+          "data": {
+            "invocationId": "AF364A595B291F3D7710EFEC615C7E5F",
+            "status": "Completed",
+            "output": {
+              "label": "replacement"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "old",
+          "cancel"
+        ],
+        [
+          "replacement",
+          "complete"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "85BB6C6ABFFAF8A039C156721645D870",
+          "sentAtMs": 9.792,
+          "acknowledgedAtMs": 10.079
+        },
+        "replacement": {
+          "invocationId": "6C6A924ADC9C633DAFAB354A3D663CC2",
+          "sentAtMs": 16.519,
+          "acknowledgedAtMs": 16.727
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 8.399999976158142,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 8.5,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 15,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 15,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "abort",
+          "pageMs": 15.899999976158142,
+          "label": "old"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 15.899999976158142,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 16.100000023841858,
+          "label": "old"
+        },
+        {
+          "type": "resolve",
+          "pageMs": 16.399999976158142,
+          "label": "replacement"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 9.679,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "7C4CF420D3EF128430D4EF987B02B600",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.678,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "7C4CF420D3EF128430D4EF987B02B600",
+            "invocationId": "85BB6C6ABFFAF8A039C156721645D870",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 16.441,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "7C4CF420D3EF128430D4EF987B02B600"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 16.495,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "7C4CF420D3EF128430D4EF987B02B600",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 16.94,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "7C4CF420D3EF128430D4EF987B02B600",
+            "invocationId": "6C6A924ADC9C633DAFAB354A3D663CC2",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 17.558,
+          "data": {
+            "invocationId": "85BB6C6ABFFAF8A039C156721645D870",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 18.15,
+          "data": {
+            "invocationId": "6C6A924ADC9C633DAFAB354A3D663CC2",
+            "status": "Completed",
+            "output": {
+              "label": "replacement"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "old",
+          "complete"
+        ],
+        [
+          "replacement",
+          "cancel"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "8724C1E867204F6C8CD6160A1777A10E",
+          "sentAtMs": 9.385,
+          "acknowledgedAtMs": 9.631
+        },
+        "replacement": {
+          "invocationId": "E947D909F95D15BD9599716AE3B552FC",
+          "sentAtMs": 16.124,
+          "acknowledgedAtMs": 16.391
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 7.5,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 7.599999904632568,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 14.299999952316284,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 14.299999952316284,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 16.199999928474426,
+          "label": "old"
+        },
+        {
+          "type": "abort",
+          "pageMs": 28.299999952316284,
+          "label": "replacement"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 28.299999952316284,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 28.59999990463257,
+          "label": "replacement"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 9.303,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "7D73136213997B21C45714124E1B78D2",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.29,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "7D73136213997B21C45714124E1B78D2",
+            "invocationId": "8724C1E867204F6C8CD6160A1777A10E",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 16.097,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "7D73136213997B21C45714124E1B78D2"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 16.1,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "7D73136213997B21C45714124E1B78D2",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 17.281,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "7D73136213997B21C45714124E1B78D2",
+            "invocationId": "E947D909F95D15BD9599716AE3B552FC",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 18.444,
+          "data": {
+            "invocationId": "8724C1E867204F6C8CD6160A1777A10E",
+            "status": "Completed",
+            "output": {
+              "label": "old"
+            }
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 30.488,
+          "data": {
+            "invocationId": "E947D909F95D15BD9599716AE3B552FC",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "old",
+          "cancel"
+        ],
+        [
+          "replacement",
+          "cancel"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "FB2CD5F7AA00D921EC32CFACF3B50C03",
+          "sentAtMs": 8.551,
+          "acknowledgedAtMs": 8.813
+        },
+        "replacement": {
+          "invocationId": "1FE52BCA143478952898A22D51645FEC",
+          "sentAtMs": 15.102,
+          "acknowledgedAtMs": 15.323
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 7.5,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 7.5,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 13.899999976158142,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 13.899999976158142,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "abort",
+          "pageMs": 14.700000047683716,
+          "label": "old"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 14.700000047683716,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 14.800000071525574,
+          "label": "old"
+        },
+        {
+          "type": "abort",
+          "pageMs": 15,
+          "label": "replacement"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 15,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 15.300000071525574,
+          "label": "replacement"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 8.471,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "99BDB17FC733B57E918FC692E9E3B70D",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 9.336,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "99BDB17FC733B57E918FC692E9E3B70D",
+            "invocationId": "FB2CD5F7AA00D921EC32CFACF3B50C03",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 15.034,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "99BDB17FC733B57E918FC692E9E3B70D"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 15.088,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "99BDB17FC733B57E918FC692E9E3B70D",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 15.488,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "99BDB17FC733B57E918FC692E9E3B70D",
+            "invocationId": "1FE52BCA143478952898A22D51645FEC",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 16.027,
+          "data": {
+            "invocationId": "FB2CD5F7AA00D921EC32CFACF3B50C03",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 16.418,
+          "data": {
+            "invocationId": "1FE52BCA143478952898A22D51645FEC",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        }
+      ]
+    },
+    {
+      "control": true,
+      "order": [
+        [
+          "old",
+          "cancel"
+        ],
+        [
+          "replacement",
+          "complete"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "other"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "6AE95E84AF8BAD7BA2488EDE9F90DD3A",
+          "sentAtMs": 12.618,
+          "acknowledgedAtMs": 12.925
+        },
+        "replacement": {
+          "invocationId": "FE03C3BB285997BC549C0654EF0A44F3",
+          "sentAtMs": 19.237,
+          "acknowledgedAtMs": 19.423
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 11.600000023841858,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 11.600000023841858,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 18.100000023841858,
+          "label": "replacement",
+          "name": "other"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 18.100000023841858,
+          "name": "other",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "abort",
+          "pageMs": 18.800000071525574,
+          "label": "old"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 18.800000071525574,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 19.100000023841858,
+          "label": "old"
+        },
+        {
+          "type": "resolve",
+          "pageMs": 19.800000071525574,
+          "label": "replacement"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 12.533,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "F3A45527F54898C0E38CA2870463CA7A",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 13.513,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "F3A45527F54898C0E38CA2870463CA7A",
+            "invocationId": "6AE95E84AF8BAD7BA2488EDE9F90DD3A",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 19.178,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "F3A45527F54898C0E38CA2870463CA7A"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 19.221,
+          "data": {
+            "tools": [
+              {
+                "name": "other",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "F3A45527F54898C0E38CA2870463CA7A",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 19.558,
+          "data": {
+            "toolName": "other",
+            "frameId": "F3A45527F54898C0E38CA2870463CA7A",
+            "invocationId": "FE03C3BB285997BC549C0654EF0A44F3",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 20.119,
+          "data": {
+            "invocationId": "6AE95E84AF8BAD7BA2488EDE9F90DD3A",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 21.303,
+          "data": {
+            "invocationId": "FE03C3BB285997BC549C0654EF0A44F3",
+            "status": "Completed",
+            "output": {
+              "label": "replacement"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "replacement",
+          "complete"
+        ],
+        [
+          "old",
+          "complete"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "A2372EB5EE89544C75AB34EFEA9568A6",
+          "sentAtMs": 9.78,
+          "acknowledgedAtMs": 10.054
+        },
+        "replacement": {
+          "invocationId": "9B133FFF60F2AC0FACB175BA4B0E759C",
+          "sentAtMs": 16.328,
+          "acknowledgedAtMs": 16.531
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 8.200000047683716,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 8.300000071525574,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 14.700000047683716,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 14.700000047683716,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 15.300000071525574,
+          "label": "replacement"
+        },
+        {
+          "type": "resolve",
+          "pageMs": 27.700000047683716,
+          "label": "old"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 9.694,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "76DE16263C392224F7FE11C4F570968B",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.61,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "76DE16263C392224F7FE11C4F570968B",
+            "invocationId": "A2372EB5EE89544C75AB34EFEA9568A6",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 16.246,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "76DE16263C392224F7FE11C4F570968B"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 16.315,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "76DE16263C392224F7FE11C4F570968B",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 16.656,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "76DE16263C392224F7FE11C4F570968B",
+            "invocationId": "9B133FFF60F2AC0FACB175BA4B0E759C",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 17.168,
+          "data": {
+            "invocationId": "9B133FFF60F2AC0FACB175BA4B0E759C",
+            "status": "Completed",
+            "output": {
+              "label": "replacement"
+            }
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 29.695,
+          "data": {
+            "invocationId": "A2372EB5EE89544C75AB34EFEA9568A6",
+            "status": "Completed",
+            "output": {
+              "label": "old"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "replacement",
+          "cancel"
+        ],
+        [
+          "old",
+          "complete"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "02886A93EAE17B9FB0B9A0C5F5579558",
+          "sentAtMs": 11.461,
+          "acknowledgedAtMs": 11.757
+        },
+        "replacement": {
+          "invocationId": "295C9E21C7A825B107D16DE89838975E",
+          "sentAtMs": 18.144,
+          "acknowledgedAtMs": 18.325
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 10.299999952316284,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 10.299999952316284,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 16.799999952316284,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 16.799999952316284,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "abort",
+          "pageMs": 17.399999976158142,
+          "label": "replacement"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 17.5,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 17.700000047683716,
+          "label": "replacement"
+        },
+        {
+          "type": "resolve",
+          "pageMs": 18,
+          "label": "old"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 11.363,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "7B084270EB75A518F217125F5554324D",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 12.394,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "7B084270EB75A518F217125F5554324D",
+            "invocationId": "02886A93EAE17B9FB0B9A0C5F5579558",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 18.086,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "7B084270EB75A518F217125F5554324D"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 18.13,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "7B084270EB75A518F217125F5554324D",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 18.454,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "7B084270EB75A518F217125F5554324D",
+            "invocationId": "295C9E21C7A825B107D16DE89838975E",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 18.995,
+          "data": {
+            "invocationId": "295C9E21C7A825B107D16DE89838975E",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 19.485,
+          "data": {
+            "invocationId": "02886A93EAE17B9FB0B9A0C5F5579558",
+            "status": "Completed",
+            "output": {
+              "label": "old"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "replacement",
+          "complete"
+        ],
+        [
+          "old",
+          "cancel"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "F2F1BB043E63674E408810F6A2EFC2C6",
+          "sentAtMs": 9.707,
+          "acknowledgedAtMs": 9.952
+        },
+        "replacement": {
+          "invocationId": "52A6A58FE94291B40E455553B90C3223",
+          "sentAtMs": 16.198,
+          "acknowledgedAtMs": 16.399
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 8.399999976158142,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 8.5,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 14.899999976158142,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 14.899999976158142,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 15.699999928474426,
+          "label": "replacement"
+        },
+        {
+          "type": "abort",
+          "pageMs": 28.199999928474426,
+          "label": "old"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 28.199999928474426,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 28.5,
+          "label": "old"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 9.641,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "95D6D6317DF0ACED38CA51091C0D3BC4",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.446,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "95D6D6317DF0ACED38CA51091C0D3BC4",
+            "invocationId": "F2F1BB043E63674E408810F6A2EFC2C6",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 16.138,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "95D6D6317DF0ACED38CA51091C0D3BC4"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 16.185,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "95D6D6317DF0ACED38CA51091C0D3BC4",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 16.57,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "95D6D6317DF0ACED38CA51091C0D3BC4",
+            "invocationId": "52A6A58FE94291B40E455553B90C3223",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 17.231,
+          "data": {
+            "invocationId": "52A6A58FE94291B40E455553B90C3223",
+            "status": "Completed",
+            "output": {
+              "label": "replacement"
+            }
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 29.771,
+          "data": {
+            "invocationId": "F2F1BB043E63674E408810F6A2EFC2C6",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        }
+      ]
+    },
+    {
+      "control": false,
+      "order": [
+        [
+          "replacement",
+          "cancel"
+        ],
+        [
+          "old",
+          "cancel"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "lookup"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "28321E1F8951A3AC877B5992ACCCCA94",
+          "sentAtMs": 11.353,
+          "acknowledgedAtMs": 11.827
+        },
+        "replacement": {
+          "invocationId": "3700C852920F67BE366BD724F0C581B3",
+          "sentAtMs": 19.317,
+          "acknowledgedAtMs": 19.61
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 9,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 9,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 16.799999952316284,
+          "label": "replacement",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 16.799999952316284,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "abort",
+          "pageMs": 18,
+          "label": "replacement"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 18,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 18.5,
+          "label": "replacement"
+        },
+        {
+          "type": "abort",
+          "pageMs": 18.799999952316284,
+          "label": "old"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 18.799999952316284,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 19.199999928474426,
+          "label": "old"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 11.185,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "8A4E8A176B61CAAE60A5E1B72482B8A1",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 12.573,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "8A4E8A176B61CAAE60A5E1B72482B8A1",
+            "invocationId": "28321E1F8951A3AC877B5992ACCCCA94",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 19.241,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "8A4E8A176B61CAAE60A5E1B72482B8A1"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 19.246,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "8A4E8A176B61CAAE60A5E1B72482B8A1",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 19.828,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "8A4E8A176B61CAAE60A5E1B72482B8A1",
+            "invocationId": "3700C852920F67BE366BD724F0C581B3",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 20.788,
+          "data": {
+            "invocationId": "3700C852920F67BE366BD724F0C581B3",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 21.659,
+          "data": {
+            "invocationId": "28321E1F8951A3AC877B5992ACCCCA94",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        }
+      ]
+    },
+    {
+      "control": true,
+      "order": [
+        [
+          "replacement",
+          "cancel"
+        ],
+        [
+          "old",
+          "complete"
+        ]
+      ],
+      "names": {
+        "old": "lookup",
+        "replacement": "other"
+      },
+      "calls": {
+        "old": {
+          "invocationId": "7A3DA8DB9F50D9AC5BFD8136409690D5",
+          "sentAtMs": 9.201,
+          "acknowledgedAtMs": 9.484
+        },
+        "replacement": {
+          "invocationId": "F31B14D6479474D68455EDB2A813D250",
+          "sentAtMs": 15.63,
+          "acknowledgedAtMs": 15.812
+        }
+      },
+      "pageEvents": [
+        {
+          "type": "start",
+          "pageMs": 8,
+          "label": "old",
+          "name": "lookup"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 8,
+          "name": "lookup",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "start",
+          "pageMs": 14.299999952316284,
+          "label": "replacement",
+          "name": "other"
+        },
+        {
+          "type": "toolactivated",
+          "pageMs": 14.299999952316284,
+          "name": "other",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "abort",
+          "pageMs": 14.899999976158142,
+          "label": "replacement"
+        },
+        {
+          "type": "toolcancel",
+          "pageMs": 14.899999976158142,
+          "name": "other",
+          "hasTool": false,
+          "hasInvocationId": false
+        },
+        {
+          "type": "resolve",
+          "pageMs": 15.199999928474426,
+          "label": "replacement"
+        },
+        {
+          "type": "resolve",
+          "pageMs": 15.399999976158142,
+          "label": "old"
+        }
+      ],
+      "registrationAndInvocation": [
+        {
+          "event": "toolsAdded",
+          "atMs": 9.101,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "F1D44A191925714D367560A63929A604",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 10.061,
+          "data": {
+            "toolName": "lookup",
+            "frameId": "F1D44A191925714D367560A63929A604",
+            "invocationId": "7A3DA8DB9F50D9AC5BFD8136409690D5",
+            "input": "{}"
+          }
+        },
+        {
+          "event": "toolsRemoved",
+          "atMs": 15.574,
+          "data": {
+            "tools": [
+              {
+                "name": "lookup",
+                "frameId": "F1D44A191925714D367560A63929A604"
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolsAdded",
+          "atMs": 15.616,
+          "data": {
+            "tools": [
+              {
+                "name": "other",
+                "description": "Read a fixture value",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "frameId": "F1D44A191925714D367560A63929A604",
+                "stackTrace": {
+                  "callFrames": [
+                    {
+                      "functionName": "register",
+                      "scriptId": "4",
+                      "url": "http://127.0.0.1:50562/page",
+                      "lineNumber": 18,
+                      "columnNumber": 18
+                    },
+                    {
+                      "functionName": "eval",
+                      "scriptId": "11",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 34
+                    },
+                    {
+                      "functionName": "evaluate",
+                      "scriptId": "5",
+                      "url": "",
+                      "lineNumber": 371,
+                      "columnNumber": 15
+                    },
+                    {
+                      "functionName": "",
+                      "scriptId": "10",
+                      "url": "",
+                      "lineNumber": 0,
+                      "columnNumber": 43
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "event": "toolInvoked",
+          "atMs": 15.921,
+          "data": {
+            "toolName": "other",
+            "frameId": "F1D44A191925714D367560A63929A604",
+            "invocationId": "F31B14D6479474D68455EDB2A813D250",
+            "input": "{}"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "event": "toolResponded",
+          "atMs": 16.5,
+          "data": {
+            "invocationId": "F31B14D6479474D68455EDB2A813D250",
+            "status": "Canceled",
+            "errorText": ""
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 17.029,
+          "data": {
+            "invocationId": "7A3DA8DB9F50D9AC5BFD8136409690D5",
+            "status": "Completed",
+            "output": {
+              "label": "old"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
