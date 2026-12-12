@@ -1,0 +1,3915 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-11T23:56:27.983Z",
+  "node": "v26.14.0",
+  "platform": "darwin/arm64",
+  "chromeArgs": [
+    "--headless=new",
+    "--window-size=900,700",
+    "--no-first-run",
+    "--disable-background-networking",
+    "--disable-breakpad",
+    "--disable-crash-reporter"
+  ],
+  "task": [
+    "Open the read-only inventory panel",
+    "Read the visible inventory quantity"
+  ],
+  "runs": {
+    "cdp": {
+      "trials": [
+        {
+          "trial": 1,
+          "page": {
+            "clock": "document performance.now() relative to timeOrigin",
+            "url": "http://127.0.0.1:59966/inventory?trial=1",
+            "timeOrigin": 1797033388253,
+            "supportedEntryTypes": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "clicks": [
+              {
+                "target": "open-stock",
+                "isTrusted": true,
+                "eventTimestampMs": 45.200000047683716,
+                "listenerStartMs": 45.5,
+                "listenerEndMs": 100.60000002384186
+              }
+            ],
+            "entries": {
+              "event": [
+                {
+                  "name": "pointerup",
+                  "entryType": "event",
+                  "startTime": 45.200000047683716,
+                  "duration": 56,
+                  "navigationId": 8867,
+                  "interactionId": 1592,
+                  "processingStart": 45.40000009536743,
+                  "processingEnd": 45.40000009536743,
+                  "cancelable": true
+                },
+                {
+                  "name": "mouseup",
+                  "entryType": "event",
+                  "startTime": 45.200000047683716,
+                  "duration": 56,
+                  "navigationId": 8867,
+                  "interactionId": 0,
+                  "processingStart": 45.40000009536743,
+                  "processingEnd": 45.40000009536743,
+                  "cancelable": true
+                },
+                {
+                  "name": "click",
+                  "entryType": "event",
+                  "startTime": 45.200000047683716,
+                  "duration": 56,
+                  "navigationId": 8867,
+                  "interactionId": 1592,
+                  "processingStart": 45.40000009536743,
+                  "processingEnd": 100.60000002384186,
+                  "cancelable": true
+                }
+              ],
+              "long-animation-frame": [
+                {
+                  "name": "long-animation-frame",
+                  "entryType": "long-animation-frame",
+                  "startTime": 45.300000071525574,
+                  "duration": 55.699999928474426,
+                  "navigationId": 8867,
+                  "paintTime": 101,
+                  "presentationTime": 104,
+                  "renderStart": 101,
+                  "styleAndLayoutStart": 101,
+                  "firstUIEventTimestamp": 45.200000047683716,
+                  "blockingDuration": 5.7,
+                  "styleDuration": 0,
+                  "layoutDuration": 0,
+                  "scripts": [
+                    {
+                      "name": "script",
+                      "entryType": "script",
+                      "startTime": 45.40000009536743,
+                      "duration": 55.199999928474426,
+                      "navigationId": 8867,
+                      "invoker": "BUTTON#open-stock.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "executionStart": 45.40000009536743,
+                      "forcedStyleAndLayoutDuration": 0,
+                      "forcedStyleDuration": 0,
+                      "forcedLayoutDuration": 0,
+                      "pauseDuration": 0,
+                      "sourceURL": "http://127.0.0.1:59966/inventory?trial=1",
+                      "sourceFunctionName": "",
+                      "sourceCharPosition": 721
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "driver": {
+            "clock": "Node client send/receive performance.now() relative to timeOrigin",
+            "timeOrigin": 1797033387961.996,
+            "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+            "navigation": {
+              "id": 3,
+              "result": {
+                "frameId": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "loaderId": "6072F43749B49CBADFF41DE250B86583",
+                "isDownload": false
+              }
+            },
+            "lifecycle": [
+              {
+                "receivedAtMs": 291.02,
+                "method": "Page.frameStartedNavigating",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230",
+                  "url": "http://127.0.0.1:59966/inventory?trial=1",
+                  "loaderId": "6072F43749B49CBADFF41DE250B86583",
+                  "navigationType": "differentDocument"
+                }
+              },
+              {
+                "receivedAtMs": 291.344,
+                "method": "Page.frameStartedLoading",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              },
+              {
+                "receivedAtMs": 298.937,
+                "method": "Page.frameNavigated",
+                "data": {
+                  "frame": {
+                    "id": "34E3AFEAAA204596F5D9DE9429B7D230",
+                    "loaderId": "6072F43749B49CBADFF41DE250B86583",
+                    "url": "http://127.0.0.1:59966/inventory?trial=1",
+                    "domainAndRegistry": "",
+                    "securityOrigin": "http://127.0.0.1:59966",
+                    "securityOriginDetails": {
+                      "isLocalhost": true
+                    },
+                    "mimeType": "text/html",
+                    "adFrameStatus": {
+                      "adFrameType": "none"
+                    },
+                    "secureContextType": "SecureLocalhost",
+                    "crossOriginIsolatedContextType": "NotIsolated",
+                    "gatedAPIFeatures": []
+                  },
+                  "type": "Navigation"
+                }
+              },
+              {
+                "receivedAtMs": 303.567,
+                "method": "Page.domContentEventFired",
+                "data": {
+                  "timestamp": 880009.80267
+                }
+              },
+              {
+                "receivedAtMs": 304.072,
+                "method": "Page.loadEventFired",
+                "data": {
+                  "timestamp": 880009.802862
+                }
+              },
+              {
+                "receivedAtMs": 305.045,
+                "method": "Page.frameStoppedLoading",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              }
+            ],
+            "network": [
+              {
+                "receivedAtMs": 296.458,
+                "method": "Network.responseReceived",
+                "data": {
+                  "requestId": "6072F43749B49CBADFF41DE250B86583",
+                  "loaderId": "6072F43749B49CBADFF41DE250B86583",
+                  "timestamp": 880009.799381,
+                  "type": "Document",
+                  "response": {
+                    "url": "http://127.0.0.1:59966/inventory?trial=1",
+                    "status": 200,
+                    "statusText": "OK",
+                    "headers": {
+                      "Connection": "keep-alive",
+                      "Content-Type": "text/html; charset=utf-8",
+                      "Date": "Fri, 11 Dec 2026 23:56:28 GMT",
+                      "Keep-Alive": "timeout=5",
+                      "Transfer-Encoding": "chunked"
+                    },
+                    "mimeType": "text/html",
+                    "charset": "utf-8",
+                    "connectionReused": true,
+                    "connectionId": 78,
+                    "remoteIPAddress": "127.0.0.1",
+                    "remotePort": 59966,
+                    "fromDiskCache": false,
+                    "fromServiceWorker": false,
+                    "fromPrefetchCache": false,
+                    "encodedDataLength": 171,
+                    "timing": {
+                      "requestTime": 880009.795618,
+                      "proxyStart": -1,
+                      "proxyEnd": -1,
+                      "dnsStart": -1,
+                      "dnsEnd": -1,
+                      "connectStart": -1,
+                      "connectEnd": -1,
+                      "sslStart": -1,
+                      "sslEnd": -1,
+                      "workerStart": -1,
+                      "workerReady": -1,
+                      "workerFetchStart": -1,
+                      "workerRespondWithSettled": -1,
+                      "sendStart": 0.135,
+                      "sendEnd": 0.197,
+                      "pushStart": 0,
+                      "pushEnd": 0,
+                      "receiveHeadersStart": 1.43,
+                      "receiveHeadersEnd": 3.296
+                    },
+                    "responseTime": 1797033388255.32,
+                    "protocol": "http/1.1",
+                    "alternateProtocolUsage": "unspecifiedReason",
+                    "securityState": "secure"
+                  },
+                  "hasExtraInfo": true,
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "id": 3,
+                "method": "Page.navigate",
+                "params": {
+                  "url": "http://127.0.0.1:59966/inventory?trial=1"
+                },
+                "sentAtMs": 289.347,
+                "receivedAtMs": 296.976
+              },
+              {
+                "id": 4,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "JSON.stringify((() => {\n    const bounds = document.getElementById('open-stock').getBoundingClientRect();\n    return {\n      x: Math.floor(bounds.left + bounds.width / 2),\n      y: Math.floor(bounds.top + bounds.height / 2),\n      stockHidden: document.getElementById('stock').hidden,\n    };\n  })())",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 327.638,
+                "receivedAtMs": 330.562
+              },
+              {
+                "id": 5,
+                "method": "Input.dispatchMouseEvent",
+                "params": {
+                  "type": "mousePressed",
+                  "x": 61,
+                  "y": 18,
+                  "button": "left",
+                  "clickCount": 1
+                },
+                "sentAtMs": 330.831,
+                "receivedAtMs": 335.666
+              },
+              {
+                "id": 6,
+                "method": "Input.dispatchMouseEvent",
+                "params": {
+                  "type": "mouseReleased",
+                  "x": 61,
+                  "y": 18,
+                  "button": "left",
+                  "clickCount": 1
+                },
+                "sentAtMs": 335.736,
+                "receivedAtMs": 392.414
+              },
+              {
+                "id": 7,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "document.getElementById('stock').checkVisibility() ? document.getElementById('stock').innerText : null",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 434.638,
+                "receivedAtMs": 435.485
+              },
+              {
+                "id": 8,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "new Promise(resolve => {\n    requestAnimationFrame(() => requestAnimationFrame(() => {\n      resolve(JSON.stringify(window.pageEvidence));\n    }));\n  })",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 435.52,
+                "receivedAtMs": 454.469
+              }
+            ],
+            "input": [
+              {
+                "id": 5,
+                "result": {}
+              },
+              {
+                "id": 6,
+                "result": {}
+              }
+            ],
+            "read": {
+              "id": 7,
+              "value": "17 units available"
+            }
+          },
+          "host": {
+            "clock": "elapsed milliseconds since the Node host declared the start",
+            "simulatedProcessingDelayMs": 40,
+            "records": [
+              {
+                "interactionId": "95c47aef-397a-4821-8f07-120ffa969be1",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 0,
+                "type": "start",
+                "elapsedMs": 0
+              },
+              {
+                "interactionId": "95c47aef-397a-4821-8f07-120ffa969be1",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 1,
+                "type": "browser-action",
+                "elapsedMs": 0.025,
+                "action": "open-stock"
+              },
+              {
+                "interactionId": "95c47aef-397a-4821-8f07-120ffa969be1",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 2,
+                "type": "processing",
+                "elapsedMs": 61.704
+              },
+              {
+                "interactionId": "95c47aef-397a-4821-8f07-120ffa969be1",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 3,
+                "type": "browser-action",
+                "elapsedMs": 103.838,
+                "action": "read-stock"
+              },
+              {
+                "interactionId": "95c47aef-397a-4821-8f07-120ffa969be1",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 4,
+                "type": "end",
+                "elapsedMs": 104.719
+              }
+            ],
+            "commandLinks": [
+              {
+                "seq": 1,
+                "commandIds": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "seq": 3,
+                "commandIds": [
+                  7
+                ]
+              }
+            ],
+            "deliveries": {
+              "normal": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 104.719,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              },
+              "missingStart": {
+                "receivedSequences": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": false,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingPhase": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": false,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "duplicatePhaseAndEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 104.719,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 2,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              }
+            }
+          },
+          "capabilities": {
+            "contextIdentity": true,
+            "navigationLifecycle": true,
+            "documentNetworkResponse": true,
+            "navigationNetworkJoin": "frameId + loaderId",
+            "trustedInput": true,
+            "scriptReadResult": true,
+            "performanceEntries": {
+              "event": {
+                "supported": true,
+                "count": 3
+              },
+              "long-animation-frame": {
+                "supported": true,
+                "count": 1
+              },
+              "tool-call": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-interaction": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-outcome": {
+                "supported": false,
+                "count": 0
+              }
+            },
+            "turnBoundariesAndProcessing": "host-only in this run"
+          }
+        },
+        {
+          "trial": 2,
+          "page": {
+            "clock": "document performance.now() relative to timeOrigin",
+            "url": "http://127.0.0.1:59966/inventory?trial=2",
+            "timeOrigin": 1797033388417.8,
+            "supportedEntryTypes": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "clicks": [
+              {
+                "target": "open-stock",
+                "isTrusted": true,
+                "eventTimestampMs": 36.5,
+                "listenerStartMs": 36.60000002384186,
+                "listenerEndMs": 91.60000002384186
+              }
+            ],
+            "entries": {
+              "event": [
+                {
+                  "name": "pointerover",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": false
+                },
+                {
+                  "name": "mouseover",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerdown",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 3485,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": true
+                },
+                {
+                  "name": "mousedown",
+                  "entryType": "event",
+                  "startTime": 35.799999952316284,
+                  "duration": 16,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36,
+                  "processingEnd": 36,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerup",
+                  "entryType": "event",
+                  "startTime": 36.5,
+                  "duration": 64,
+                  "navigationId": 5452,
+                  "interactionId": 3485,
+                  "processingStart": 36.5,
+                  "processingEnd": 36.5,
+                  "cancelable": true
+                },
+                {
+                  "name": "mouseup",
+                  "entryType": "event",
+                  "startTime": 36.5,
+                  "duration": 64,
+                  "navigationId": 5452,
+                  "interactionId": 0,
+                  "processingStart": 36.5,
+                  "processingEnd": 36.5,
+                  "cancelable": true
+                },
+                {
+                  "name": "click",
+                  "entryType": "event",
+                  "startTime": 36.5,
+                  "duration": 64,
+                  "navigationId": 5452,
+                  "interactionId": 3485,
+                  "processingStart": 36.5,
+                  "processingEnd": 91.60000002384186,
+                  "cancelable": true
+                }
+              ],
+              "long-animation-frame": [
+                {
+                  "name": "long-animation-frame",
+                  "entryType": "long-animation-frame",
+                  "startTime": 36.5,
+                  "duration": 55.299999952316284,
+                  "navigationId": 5452,
+                  "paintTime": 91.79999995231628,
+                  "presentationTime": 100,
+                  "renderStart": 91.79999995231628,
+                  "styleAndLayoutStart": 91.79999995231628,
+                  "firstUIEventTimestamp": 36.5,
+                  "blockingDuration": 5.3,
+                  "styleDuration": 0,
+                  "layoutDuration": 0,
+                  "scripts": [
+                    {
+                      "name": "script",
+                      "entryType": "script",
+                      "startTime": 36.5,
+                      "duration": 55.10000002384186,
+                      "navigationId": 5452,
+                      "invoker": "BUTTON#open-stock.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "executionStart": 36.5,
+                      "forcedStyleAndLayoutDuration": 0,
+                      "forcedStyleDuration": 0,
+                      "forcedLayoutDuration": 0,
+                      "pauseDuration": 0,
+                      "sourceURL": "http://127.0.0.1:59966/inventory?trial=2",
+                      "sourceFunctionName": "",
+                      "sourceCharPosition": 721
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "driver": {
+            "clock": "Node client send/receive performance.now() relative to timeOrigin",
+            "timeOrigin": 1797033387961.996,
+            "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+            "navigation": {
+              "id": 9,
+              "result": {
+                "frameId": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "loaderId": "8D23AA8B39285636ADD732173C4BDE0B",
+                "isDownload": false
+              }
+            },
+            "lifecycle": [
+              {
+                "receivedAtMs": 455.835,
+                "method": "Page.frameStartedNavigating",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230",
+                  "url": "http://127.0.0.1:59966/inventory?trial=2",
+                  "loaderId": "8D23AA8B39285636ADD732173C4BDE0B",
+                  "navigationType": "differentDocument"
+                }
+              },
+              {
+                "receivedAtMs": 455.987,
+                "method": "Page.frameStartedLoading",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              },
+              {
+                "receivedAtMs": 460.082,
+                "method": "Page.frameNavigated",
+                "data": {
+                  "frame": {
+                    "id": "34E3AFEAAA204596F5D9DE9429B7D230",
+                    "loaderId": "8D23AA8B39285636ADD732173C4BDE0B",
+                    "url": "http://127.0.0.1:59966/inventory?trial=2",
+                    "domainAndRegistry": "",
+                    "securityOrigin": "http://127.0.0.1:59966",
+                    "securityOriginDetails": {
+                      "isLocalhost": true
+                    },
+                    "mimeType": "text/html",
+                    "adFrameStatus": {
+                      "adFrameType": "none"
+                    },
+                    "secureContextType": "SecureLocalhost",
+                    "crossOriginIsolatedContextType": "NotIsolated",
+                    "gatedAPIFeatures": []
+                  },
+                  "type": "Navigation"
+                }
+              },
+              {
+                "receivedAtMs": 462.674,
+                "method": "Page.domContentEventFired",
+                "data": {
+                  "timestamp": 880009.964696
+                }
+              },
+              {
+                "receivedAtMs": 462.72,
+                "method": "Page.loadEventFired",
+                "data": {
+                  "timestamp": 880009.964857
+                }
+              },
+              {
+                "receivedAtMs": 462.913,
+                "method": "Page.frameStoppedLoading",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              }
+            ],
+            "network": [
+              {
+                "receivedAtMs": 459.243,
+                "method": "Network.responseReceived",
+                "data": {
+                  "requestId": "8D23AA8B39285636ADD732173C4BDE0B",
+                  "loaderId": "8D23AA8B39285636ADD732173C4BDE0B",
+                  "timestamp": 880009.962763,
+                  "type": "Document",
+                  "response": {
+                    "url": "http://127.0.0.1:59966/inventory?trial=2",
+                    "status": 200,
+                    "statusText": "OK",
+                    "headers": {
+                      "Connection": "keep-alive",
+                      "Content-Type": "text/html; charset=utf-8",
+                      "Date": "Fri, 11 Dec 2026 23:56:28 GMT",
+                      "Keep-Alive": "timeout=5",
+                      "Transfer-Encoding": "chunked"
+                    },
+                    "mimeType": "text/html",
+                    "charset": "utf-8",
+                    "connectionReused": true,
+                    "connectionId": 116,
+                    "remoteIPAddress": "127.0.0.1",
+                    "remotePort": 59966,
+                    "fromDiskCache": false,
+                    "fromServiceWorker": false,
+                    "fromPrefetchCache": false,
+                    "encodedDataLength": 171,
+                    "timing": {
+                      "requestTime": 880009.960079,
+                      "proxyStart": -1,
+                      "proxyEnd": -1,
+                      "dnsStart": -1,
+                      "dnsEnd": -1,
+                      "connectStart": -1,
+                      "connectEnd": -1,
+                      "sslStart": -1,
+                      "sslEnd": -1,
+                      "workerStart": -1,
+                      "workerReady": -1,
+                      "workerFetchStart": -1,
+                      "workerRespondWithSettled": -1,
+                      "sendStart": 0.089,
+                      "sendEnd": 0.107,
+                      "pushStart": 0,
+                      "pushEnd": 0,
+                      "receiveHeadersStart": 0.276,
+                      "receiveHeadersEnd": 0.298
+                    },
+                    "responseTime": 1797033388418.627,
+                    "protocol": "http/1.1",
+                    "alternateProtocolUsage": "unspecifiedReason",
+                    "securityState": "secure"
+                  },
+                  "hasExtraInfo": true,
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "id": 9,
+                "method": "Page.navigate",
+                "params": {
+                  "url": "http://127.0.0.1:59966/inventory?trial=2"
+                },
+                "sentAtMs": 454.82,
+                "receivedAtMs": 459.296
+              },
+              {
+                "id": 10,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "JSON.stringify((() => {\n    const bounds = document.getElementById('open-stock').getBoundingClientRect();\n    return {\n      x: Math.floor(bounds.left + bounds.width / 2),\n      y: Math.floor(bounds.top + bounds.height / 2),\n      stockHidden: document.getElementById('stock').hidden,\n    };\n  })())",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 491.128,
+                "receivedAtMs": 491.659
+              },
+              {
+                "id": 11,
+                "method": "Input.dispatchMouseEvent",
+                "params": {
+                  "type": "mousePressed",
+                  "x": 61,
+                  "y": 18,
+                  "button": "left",
+                  "clickCount": 1
+                },
+                "sentAtMs": 491.686,
+                "receivedAtMs": 492.209
+              },
+              {
+                "id": 12,
+                "method": "Input.dispatchMouseEvent",
+                "params": {
+                  "type": "mouseReleased",
+                  "x": 61,
+                  "y": 18,
+                  "button": "left",
+                  "clickCount": 1
+                },
+                "sentAtMs": 492.22,
+                "receivedAtMs": 547.966
+              },
+              {
+                "id": 13,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "document.getElementById('stock').checkVisibility() ? document.getElementById('stock').innerText : null",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 590.211,
+                "receivedAtMs": 590.635
+              },
+              {
+                "id": 14,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "new Promise(resolve => {\n    requestAnimationFrame(() => requestAnimationFrame(() => {\n      resolve(JSON.stringify(window.pageEvidence));\n    }));\n  })",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 590.654,
+                "receivedAtMs": 604.558
+              }
+            ],
+            "input": [
+              {
+                "id": 11,
+                "result": {}
+              },
+              {
+                "id": 12,
+                "result": {}
+              }
+            ],
+            "read": {
+              "id": 13,
+              "value": "17 units available"
+            }
+          },
+          "host": {
+            "clock": "elapsed milliseconds since the Node host declared the start",
+            "simulatedProcessingDelayMs": 40,
+            "records": [
+              {
+                "interactionId": "a9b5eb0d-73f7-4bf9-a22e-239e31d8d811",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 0,
+                "type": "start",
+                "elapsedMs": 0
+              },
+              {
+                "interactionId": "a9b5eb0d-73f7-4bf9-a22e-239e31d8d811",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 1,
+                "type": "browser-action",
+                "elapsedMs": 0.004,
+                "action": "open-stock"
+              },
+              {
+                "interactionId": "a9b5eb0d-73f7-4bf9-a22e-239e31d8d811",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 2,
+                "type": "processing",
+                "elapsedMs": 56.32
+              },
+              {
+                "interactionId": "a9b5eb0d-73f7-4bf9-a22e-239e31d8d811",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 3,
+                "type": "browser-action",
+                "elapsedMs": 98.522,
+                "action": "read-stock"
+              },
+              {
+                "interactionId": "a9b5eb0d-73f7-4bf9-a22e-239e31d8d811",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 4,
+                "type": "end",
+                "elapsedMs": 98.972
+              }
+            ],
+            "commandLinks": [
+              {
+                "seq": 1,
+                "commandIds": [
+                  11,
+                  12
+                ]
+              },
+              {
+                "seq": 3,
+                "commandIds": [
+                  13
+                ]
+              }
+            ],
+            "deliveries": {
+              "normal": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 98.972,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              },
+              "missingStart": {
+                "receivedSequences": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": false,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingPhase": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": false,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "duplicatePhaseAndEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 98.972,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 2,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              }
+            }
+          },
+          "capabilities": {
+            "contextIdentity": true,
+            "navigationLifecycle": true,
+            "documentNetworkResponse": true,
+            "navigationNetworkJoin": "frameId + loaderId",
+            "trustedInput": true,
+            "scriptReadResult": true,
+            "performanceEntries": {
+              "event": {
+                "supported": true,
+                "count": 11
+              },
+              "long-animation-frame": {
+                "supported": true,
+                "count": 1
+              },
+              "tool-call": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-interaction": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-outcome": {
+                "supported": false,
+                "count": 0
+              }
+            },
+            "turnBoundariesAndProcessing": "host-only in this run"
+          }
+        },
+        {
+          "trial": 3,
+          "page": {
+            "clock": "document performance.now() relative to timeOrigin",
+            "url": "http://127.0.0.1:59966/inventory?trial=3",
+            "timeOrigin": 1797033388567.8,
+            "supportedEntryTypes": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "clicks": [
+              {
+                "target": "open-stock",
+                "isTrusted": true,
+                "eventTimestampMs": 34.5,
+                "listenerStartMs": 34.60000002384186,
+                "listenerEndMs": 89.60000002384186
+              }
+            ],
+            "entries": {
+              "event": [
+                {
+                  "name": "pointerover",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": false
+                },
+                {
+                  "name": "mouseover",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerdown",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 9825,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": true
+                },
+                {
+                  "name": "mousedown",
+                  "entryType": "event",
+                  "startTime": 34,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.10000002384186,
+                  "processingEnd": 34.10000002384186,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerup",
+                  "entryType": "event",
+                  "startTime": 34.5,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 9825,
+                  "processingStart": 34.60000002384186,
+                  "processingEnd": 34.60000002384186,
+                  "cancelable": true
+                },
+                {
+                  "name": "mouseup",
+                  "entryType": "event",
+                  "startTime": 34.5,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 0,
+                  "processingStart": 34.60000002384186,
+                  "processingEnd": 34.60000002384186,
+                  "cancelable": true
+                },
+                {
+                  "name": "click",
+                  "entryType": "event",
+                  "startTime": 34.5,
+                  "duration": 56,
+                  "navigationId": 1343,
+                  "interactionId": 9825,
+                  "processingStart": 34.60000002384186,
+                  "processingEnd": 89.60000002384186,
+                  "cancelable": true
+                }
+              ],
+              "long-animation-frame": [
+                {
+                  "name": "long-animation-frame",
+                  "entryType": "long-animation-frame",
+                  "startTime": 34,
+                  "duration": 55.799999952316284,
+                  "navigationId": 1343,
+                  "paintTime": 89.79999995231628,
+                  "presentationTime": 92,
+                  "renderStart": 89.70000004768372,
+                  "styleAndLayoutStart": 89.79999995231628,
+                  "firstUIEventTimestamp": 34.5,
+                  "blockingDuration": 5.2,
+                  "styleDuration": 0,
+                  "layoutDuration": 0,
+                  "scripts": [
+                    {
+                      "name": "script",
+                      "entryType": "script",
+                      "startTime": 34.60000002384186,
+                      "duration": 55,
+                      "navigationId": 1343,
+                      "invoker": "BUTTON#open-stock.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "executionStart": 34.60000002384186,
+                      "forcedStyleAndLayoutDuration": 0,
+                      "forcedStyleDuration": 0,
+                      "forcedLayoutDuration": 0,
+                      "pauseDuration": 0,
+                      "sourceURL": "http://127.0.0.1:59966/inventory?trial=3",
+                      "sourceFunctionName": "",
+                      "sourceCharPosition": 721
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "driver": {
+            "clock": "Node client send/receive performance.now() relative to timeOrigin",
+            "timeOrigin": 1797033387961.996,
+            "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+            "navigation": {
+              "id": 15,
+              "result": {
+                "frameId": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "loaderId": "37CF13C5B2C8ADC343DD4DB81958339A",
+                "isDownload": false
+              }
+            },
+            "lifecycle": [
+              {
+                "receivedAtMs": 605.64,
+                "method": "Page.frameStartedNavigating",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230",
+                  "url": "http://127.0.0.1:59966/inventory?trial=3",
+                  "loaderId": "37CF13C5B2C8ADC343DD4DB81958339A",
+                  "navigationType": "differentDocument"
+                }
+              },
+              {
+                "receivedAtMs": 605.905,
+                "method": "Page.frameStartedLoading",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              },
+              {
+                "receivedAtMs": 607.667,
+                "method": "Page.frameNavigated",
+                "data": {
+                  "frame": {
+                    "id": "34E3AFEAAA204596F5D9DE9429B7D230",
+                    "loaderId": "37CF13C5B2C8ADC343DD4DB81958339A",
+                    "url": "http://127.0.0.1:59966/inventory?trial=3",
+                    "domainAndRegistry": "",
+                    "securityOrigin": "http://127.0.0.1:59966",
+                    "securityOriginDetails": {
+                      "isLocalhost": true
+                    },
+                    "mimeType": "text/html",
+                    "adFrameStatus": {
+                      "adFrameType": "none"
+                    },
+                    "secureContextType": "SecureLocalhost",
+                    "crossOriginIsolatedContextType": "NotIsolated",
+                    "gatedAPIFeatures": []
+                  },
+                  "type": "Navigation"
+                }
+              },
+              {
+                "receivedAtMs": 609.896,
+                "method": "Page.domContentEventFired",
+                "data": {
+                  "timestamp": 880010.112175
+                }
+              },
+              {
+                "receivedAtMs": 609.936,
+                "method": "Page.loadEventFired",
+                "data": {
+                  "timestamp": 880010.112323
+                }
+              },
+              {
+                "receivedAtMs": 610.023,
+                "method": "Page.frameStoppedLoading",
+                "data": {
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              }
+            ],
+            "network": [
+              {
+                "receivedAtMs": 606.876,
+                "method": "Network.responseReceived",
+                "data": {
+                  "requestId": "37CF13C5B2C8ADC343DD4DB81958339A",
+                  "loaderId": "37CF13C5B2C8ADC343DD4DB81958339A",
+                  "timestamp": 880010.110443,
+                  "type": "Document",
+                  "response": {
+                    "url": "http://127.0.0.1:59966/inventory?trial=3",
+                    "status": 200,
+                    "statusText": "OK",
+                    "headers": {
+                      "Connection": "keep-alive",
+                      "Content-Type": "text/html; charset=utf-8",
+                      "Date": "Fri, 11 Dec 2026 23:56:28 GMT",
+                      "Keep-Alive": "timeout=5",
+                      "Transfer-Encoding": "chunked"
+                    },
+                    "mimeType": "text/html",
+                    "charset": "utf-8",
+                    "connectionReused": true,
+                    "connectionId": 116,
+                    "remoteIPAddress": "127.0.0.1",
+                    "remotePort": 59966,
+                    "fromDiskCache": false,
+                    "fromServiceWorker": false,
+                    "fromPrefetchCache": false,
+                    "encodedDataLength": 171,
+                    "timing": {
+                      "requestTime": 880010.109931,
+                      "proxyStart": -1,
+                      "proxyEnd": -1,
+                      "dnsStart": -1,
+                      "dnsEnd": -1,
+                      "connectStart": -1,
+                      "connectEnd": -1,
+                      "sslStart": -1,
+                      "sslEnd": -1,
+                      "workerStart": -1,
+                      "workerReady": -1,
+                      "workerFetchStart": -1,
+                      "workerRespondWithSettled": -1,
+                      "sendStart": 0.081,
+                      "sendEnd": 0.1,
+                      "pushStart": 0,
+                      "pushEnd": 0,
+                      "receiveHeadersStart": 0.28,
+                      "receiveHeadersEnd": 0.307
+                    },
+                    "responseTime": 1797033388568.483,
+                    "protocol": "http/1.1",
+                    "alternateProtocolUsage": "unspecifiedReason",
+                    "securityState": "secure"
+                  },
+                  "hasExtraInfo": true,
+                  "frameId": "34E3AFEAAA204596F5D9DE9429B7D230"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "id": 15,
+                "method": "Page.navigate",
+                "params": {
+                  "url": "http://127.0.0.1:59966/inventory?trial=3"
+                },
+                "sentAtMs": 604.676,
+                "receivedAtMs": 606.93
+              },
+              {
+                "id": 16,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "JSON.stringify((() => {\n    const bounds = document.getElementById('open-stock').getBoundingClientRect();\n    return {\n      x: Math.floor(bounds.left + bounds.width / 2),\n      y: Math.floor(bounds.top + bounds.height / 2),\n      stockHidden: document.getElementById('stock').hidden,\n    };\n  })())",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 639.117,
+                "receivedAtMs": 639.59
+              },
+              {
+                "id": 17,
+                "method": "Input.dispatchMouseEvent",
+                "params": {
+                  "type": "mousePressed",
+                  "x": 61,
+                  "y": 18,
+                  "button": "left",
+                  "clickCount": 1
+                },
+                "sentAtMs": 639.622,
+                "receivedAtMs": 640.185
+              },
+              {
+                "id": 18,
+                "method": "Input.dispatchMouseEvent",
+                "params": {
+                  "type": "mouseReleased",
+                  "x": 61,
+                  "y": 18,
+                  "button": "left",
+                  "clickCount": 1
+                },
+                "sentAtMs": 640.198,
+                "receivedAtMs": 695.807
+              },
+              {
+                "id": 19,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "document.getElementById('stock').checkVisibility() ? document.getElementById('stock').innerText : null",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 738.026,
+                "receivedAtMs": 738.468
+              },
+              {
+                "id": 20,
+                "method": "Runtime.evaluate",
+                "params": {
+                  "expression": "new Promise(resolve => {\n    requestAnimationFrame(() => requestAnimationFrame(() => {\n      resolve(JSON.stringify(window.pageEvidence));\n    }));\n  })",
+                  "awaitPromise": true,
+                  "returnByValue": true
+                },
+                "sentAtMs": 738.483,
+                "receivedAtMs": 752.767
+              }
+            ],
+            "input": [
+              {
+                "id": 17,
+                "result": {}
+              },
+              {
+                "id": 18,
+                "result": {}
+              }
+            ],
+            "read": {
+              "id": 19,
+              "value": "17 units available"
+            }
+          },
+          "host": {
+            "clock": "elapsed milliseconds since the Node host declared the start",
+            "simulatedProcessingDelayMs": 40,
+            "records": [
+              {
+                "interactionId": "4ad7ce00-3dcd-4b7b-b948-e17abbba983b",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 0,
+                "type": "start",
+                "elapsedMs": 0
+              },
+              {
+                "interactionId": "4ad7ce00-3dcd-4b7b-b948-e17abbba983b",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 1,
+                "type": "browser-action",
+                "elapsedMs": 0.007,
+                "action": "open-stock"
+              },
+              {
+                "interactionId": "4ad7ce00-3dcd-4b7b-b948-e17abbba983b",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 2,
+                "type": "processing",
+                "elapsedMs": 56.215
+              },
+              {
+                "interactionId": "4ad7ce00-3dcd-4b7b-b948-e17abbba983b",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 3,
+                "type": "browser-action",
+                "elapsedMs": 98.402,
+                "action": "read-stock"
+              },
+              {
+                "interactionId": "4ad7ce00-3dcd-4b7b-b948-e17abbba983b",
+                "context": "34E3AFEAAA204596F5D9DE9429B7D230",
+                "seq": 4,
+                "type": "end",
+                "elapsedMs": 98.869
+              }
+            ],
+            "commandLinks": [
+              {
+                "seq": 1,
+                "commandIds": [
+                  17,
+                  18
+                ]
+              },
+              {
+                "seq": 3,
+                "commandIds": [
+                  19
+                ]
+              }
+            ],
+            "deliveries": {
+              "normal": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 98.869,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              },
+              "missingStart": {
+                "receivedSequences": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": false,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingPhase": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": false,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "duplicatePhaseAndEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 98.869,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 2,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              }
+            }
+          },
+          "capabilities": {
+            "contextIdentity": true,
+            "navigationLifecycle": true,
+            "documentNetworkResponse": true,
+            "navigationNetworkJoin": "frameId + loaderId",
+            "trustedInput": true,
+            "scriptReadResult": true,
+            "performanceEntries": {
+              "event": {
+                "supported": true,
+                "count": 11
+              },
+              "long-animation-frame": {
+                "supported": true,
+                "count": 1
+              },
+              "tool-call": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-interaction": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-outcome": {
+                "supported": false,
+                "count": 0
+              }
+            },
+            "turnBoundariesAndProcessing": "host-only in this run"
+          }
+        }
+      ],
+      "versions": {
+        "browser": "Chrome/158.0.8127.109",
+        "protocolVersion": "1.3",
+        "transport": "direct Chrome DevTools Protocol WebSocket"
+      },
+      "setupCommands": [
+        {
+          "id": 1,
+          "method": "Page.enable",
+          "params": {},
+          "sentAtMs": 269.598,
+          "receivedAtMs": 285.883
+        },
+        {
+          "id": 2,
+          "method": "Network.enable",
+          "params": {},
+          "sentAtMs": 285.928,
+          "receivedAtMs": 289.023
+        }
+      ]
+    },
+    "bidi": {
+      "trials": [
+        {
+          "trial": 1,
+          "page": {
+            "clock": "document performance.now() relative to timeOrigin",
+            "url": "http://127.0.0.1:59966/inventory?trial=1",
+            "timeOrigin": 1797033389211.1,
+            "supportedEntryTypes": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "clicks": [
+              {
+                "target": "open-stock",
+                "isTrusted": true,
+                "eventTimestampMs": 17.5,
+                "listenerStartMs": 17.700000047683716,
+                "listenerEndMs": 72.80000007152557
+              }
+            ],
+            "entries": {
+              "event": [
+                {
+                  "name": "pointerover",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17,
+                  "processingEnd": 17,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17,
+                  "processingEnd": 17,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17,
+                  "processingEnd": 17,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17,
+                  "processingEnd": 17,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17,
+                  "processingEnd": 17,
+                  "cancelable": false
+                },
+                {
+                  "name": "mouseover",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17,
+                  "processingEnd": 17,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerdown",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 7915,
+                  "processingStart": 17.200000047683716,
+                  "processingEnd": 17.200000047683716,
+                  "cancelable": true
+                },
+                {
+                  "name": "mousedown",
+                  "entryType": "event",
+                  "startTime": 16.800000071525574,
+                  "duration": 64,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17.200000047683716,
+                  "processingEnd": 17.200000047683716,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerup",
+                  "entryType": "event",
+                  "startTime": 17.5,
+                  "duration": 56,
+                  "navigationId": 6159,
+                  "interactionId": 7915,
+                  "processingStart": 17.5,
+                  "processingEnd": 17.5,
+                  "cancelable": true
+                },
+                {
+                  "name": "mouseup",
+                  "entryType": "event",
+                  "startTime": 17.5,
+                  "duration": 56,
+                  "navigationId": 6159,
+                  "interactionId": 0,
+                  "processingStart": 17.5,
+                  "processingEnd": 17.5,
+                  "cancelable": true
+                },
+                {
+                  "name": "click",
+                  "entryType": "event",
+                  "startTime": 17.5,
+                  "duration": 56,
+                  "navigationId": 6159,
+                  "interactionId": 7915,
+                  "processingStart": 17.5,
+                  "processingEnd": 72.80000007152557,
+                  "cancelable": true
+                }
+              ],
+              "long-animation-frame": [
+                {
+                  "name": "long-animation-frame",
+                  "entryType": "long-animation-frame",
+                  "startTime": 11.800000071525574,
+                  "duration": 61.299999952316284,
+                  "navigationId": 6159,
+                  "paintTime": 73.10000002384186,
+                  "presentationTime": 80,
+                  "renderStart": 73.10000002384186,
+                  "styleAndLayoutStart": 73.10000002384186,
+                  "firstUIEventTimestamp": 17.5,
+                  "blockingDuration": 5.6,
+                  "styleDuration": 0,
+                  "layoutDuration": 0,
+                  "scripts": [
+                    {
+                      "name": "script",
+                      "entryType": "script",
+                      "startTime": 17.5,
+                      "duration": 55.300000071525574,
+                      "navigationId": 6159,
+                      "invoker": "BUTTON#open-stock.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "executionStart": 17.5,
+                      "forcedStyleAndLayoutDuration": 0,
+                      "forcedStyleDuration": 0,
+                      "forcedLayoutDuration": 0,
+                      "pauseDuration": 0,
+                      "sourceURL": "http://127.0.0.1:59966/inventory?trial=1",
+                      "sourceFunctionName": "",
+                      "sourceCharPosition": 721
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "driver": {
+            "clock": "Node client send/receive performance.now() relative to timeOrigin",
+            "timeOrigin": 1797033387961.996,
+            "context": "D7297C150E66B80DED42F38B38A63718",
+            "navigation": {
+              "id": 4,
+              "result": {
+                "navigation": "835adc21-c952-4c01-af2d-206342bc72bf",
+                "url": "http://127.0.0.1:59966/inventory?trial=1"
+              }
+            },
+            "lifecycle": [
+              {
+                "receivedAtMs": 1250.316,
+                "method": "browsingContext.navigationStarted",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "835adc21-c952-4c01-af2d-206342bc72bf",
+                  "timestamp": 1797033389211,
+                  "url": "http://127.0.0.1:59966/inventory?trial=1",
+                  "userContext": "default"
+                }
+              },
+              {
+                "receivedAtMs": 1257.258,
+                "method": "browsingContext.domContentLoaded",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "835adc21-c952-4c01-af2d-206342bc72bf",
+                  "timestamp": 1797033389218,
+                  "url": "http://127.0.0.1:59966/inventory?trial=1",
+                  "userContext": "default"
+                }
+              },
+              {
+                "receivedAtMs": 1257.306,
+                "method": "browsingContext.load",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "835adc21-c952-4c01-af2d-206342bc72bf",
+                  "timestamp": 1797033389218,
+                  "url": "http://127.0.0.1:59966/inventory?trial=1",
+                  "userContext": "default"
+                }
+              }
+            ],
+            "network": [
+              {
+                "receivedAtMs": 1257.205,
+                "method": "network.responseCompleted",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "isBlocked": false,
+                  "navigation": "835adc21-c952-4c01-af2d-206342bc72bf",
+                  "redirectCount": 0,
+                  "request": {
+                    "bodySize": 0,
+                    "cookies": [],
+                    "destination": "document",
+                    "goog:resourceInitiator": {
+                      "type": "other"
+                    },
+                    "goog:resourceType": "Document",
+                    "headers": [
+                      {
+                        "name": "Upgrade-Insecure-Requests",
+                        "value": {
+                          "type": "string",
+                          "value": "1"
+                        }
+                      },
+                      {
+                        "name": "User-Agent",
+                        "value": {
+                          "type": "string",
+                          "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua",
+                        "value": {
+                          "type": "string",
+                          "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua-mobile",
+                        "value": {
+                          "type": "string",
+                          "value": "?0"
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua-platform",
+                        "value": {
+                          "type": "string",
+                          "value": "\"macOS\""
+                        }
+                      },
+                      {
+                        "name": "Accept",
+                        "value": {
+                          "type": "string",
+                          "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+                        }
+                      },
+                      {
+                        "name": "Accept-Encoding",
+                        "value": {
+                          "type": "string",
+                          "value": "gzip, deflate, br, zstd"
+                        }
+                      },
+                      {
+                        "name": "Accept-Language",
+                        "value": {
+                          "type": "string",
+                          "value": "en-US,en;q=0.9"
+                        }
+                      },
+                      {
+                        "name": "Connection",
+                        "value": {
+                          "type": "string",
+                          "value": "keep-alive"
+                        }
+                      },
+                      {
+                        "name": "Host",
+                        "value": {
+                          "type": "string",
+                          "value": "127.0.0.1:59966"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Dest",
+                        "value": {
+                          "type": "string",
+                          "value": "document"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Mode",
+                        "value": {
+                          "type": "string",
+                          "value": "navigate"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Site",
+                        "value": {
+                          "type": "string",
+                          "value": "none"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-User",
+                        "value": {
+                          "type": "string",
+                          "value": "?1"
+                        }
+                      }
+                    ],
+                    "headersSize": 669,
+                    "initiatorType": null,
+                    "method": "GET",
+                    "request": "AF437F75901081F5CDF98334D1652A6C",
+                    "timings": {
+                      "connectEnd": 0,
+                      "connectStart": 0,
+                      "dnsEnd": 0,
+                      "dnsStart": 0,
+                      "fetchStart": 0,
+                      "redirectEnd": 0,
+                      "redirectStart": 0,
+                      "requestStart": 0.10426499992236495,
+                      "requestTime": 0,
+                      "responseEnd": 0.41326499992236493,
+                      "responseStart": 0.37626499992236495,
+                      "timeOrigin": 1797033389211,
+                      "tlsStart": 0
+                    },
+                    "url": "http://127.0.0.1:59966/inventory?trial=1"
+                  },
+                  "response": {
+                    "bodySize": 1412,
+                    "bytesReceived": 1595,
+                    "content": {
+                      "size": 1412
+                    },
+                    "fromCache": false,
+                    "headers": [
+                      {
+                        "name": "Connection",
+                        "value": {
+                          "type": "string",
+                          "value": "keep-alive"
+                        }
+                      },
+                      {
+                        "name": "Content-Type",
+                        "value": {
+                          "type": "string",
+                          "value": "text/html; charset=utf-8"
+                        }
+                      },
+                      {
+                        "name": "Date",
+                        "value": {
+                          "type": "string",
+                          "value": "Fri, 11 Dec 2026 23:56:29 GMT"
+                        }
+                      },
+                      {
+                        "name": "Keep-Alive",
+                        "value": {
+                          "type": "string",
+                          "value": "timeout=5"
+                        }
+                      },
+                      {
+                        "name": "Transfer-Encoding",
+                        "value": {
+                          "type": "string",
+                          "value": "chunked"
+                        }
+                      }
+                    ],
+                    "headersSize": 152,
+                    "mimeType": "text/html",
+                    "protocol": "http/1.1",
+                    "status": 200,
+                    "statusText": "OK",
+                    "url": "http://127.0.0.1:59966/inventory?trial=1"
+                  },
+                  "timestamp": 1797033389211,
+                  "userContext": "default"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "id": 4,
+                "method": "browsingContext.navigate",
+                "params": {
+                  "url": "http://127.0.0.1:59966/inventory?trial=1",
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "wait": "complete"
+                },
+                "sentAtMs": 1246.915,
+                "receivedAtMs": 1257.339
+              },
+              {
+                "id": 5,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "JSON.stringify((() => {\n    const bounds = document.getElementById('open-stock').getBoundingClientRect();\n    return {\n      x: Math.floor(bounds.left + bounds.width / 2),\n      y: Math.floor(bounds.top + bounds.height / 2),\n      stockHidden: document.getElementById('stock').hidden,\n    };\n  })())",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1257.368,
+                "receivedAtMs": 1262.347
+              },
+              {
+                "id": 6,
+                "method": "input.performActions",
+                "params": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "actions": [
+                    {
+                      "type": "pointer",
+                      "id": "inventory-pointer",
+                      "parameters": {
+                        "pointerType": "mouse"
+                      },
+                      "actions": [
+                        {
+                          "type": "pointerMove",
+                          "origin": "viewport",
+                          "x": 61,
+                          "y": 18
+                        },
+                        {
+                          "type": "pointerDown",
+                          "button": 0
+                        },
+                        {
+                          "type": "pointerUp",
+                          "button": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "sentAtMs": 1262.399,
+                "receivedAtMs": 1323.014
+              },
+              {
+                "id": 7,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "document.getElementById('stock').checkVisibility() ? document.getElementById('stock').innerText : null",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1364.477,
+                "receivedAtMs": 1365.598
+              },
+              {
+                "id": 8,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "new Promise(resolve => {\n    requestAnimationFrame(() => requestAnimationFrame(() => {\n      resolve(JSON.stringify(window.pageEvidence));\n    }));\n  })",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1365.62,
+                "receivedAtMs": 1377.439
+              }
+            ],
+            "input": [
+              {
+                "id": 6,
+                "result": {}
+              }
+            ],
+            "read": {
+              "id": 7,
+              "value": "17 units available"
+            }
+          },
+          "host": {
+            "clock": "elapsed milliseconds since the Node host declared the start",
+            "simulatedProcessingDelayMs": 40,
+            "records": [
+              {
+                "interactionId": "2a47f56a-fe52-4570-b072-bebdd24845a6",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 0,
+                "type": "start",
+                "elapsedMs": 0
+              },
+              {
+                "interactionId": "2a47f56a-fe52-4570-b072-bebdd24845a6",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 1,
+                "type": "browser-action",
+                "elapsedMs": 0.002,
+                "action": "open-stock"
+              },
+              {
+                "interactionId": "2a47f56a-fe52-4570-b072-bebdd24845a6",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 2,
+                "type": "processing",
+                "elapsedMs": 60.653
+              },
+              {
+                "interactionId": "2a47f56a-fe52-4570-b072-bebdd24845a6",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 3,
+                "type": "browser-action",
+                "elapsedMs": 102.081,
+                "action": "read-stock"
+              },
+              {
+                "interactionId": "2a47f56a-fe52-4570-b072-bebdd24845a6",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 4,
+                "type": "end",
+                "elapsedMs": 103.23
+              }
+            ],
+            "commandLinks": [
+              {
+                "seq": 1,
+                "commandIds": [
+                  6
+                ]
+              },
+              {
+                "seq": 3,
+                "commandIds": [
+                  7
+                ]
+              }
+            ],
+            "deliveries": {
+              "normal": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 103.23,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              },
+              "missingStart": {
+                "receivedSequences": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": false,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingPhase": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": false,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "duplicatePhaseAndEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 103.23,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 2,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              }
+            }
+          },
+          "capabilities": {
+            "contextIdentity": true,
+            "navigationLifecycle": true,
+            "documentNetworkResponse": true,
+            "navigationNetworkJoin": "context + navigation",
+            "trustedInput": true,
+            "scriptReadResult": true,
+            "performanceEntries": {
+              "event": {
+                "supported": true,
+                "count": 11
+              },
+              "long-animation-frame": {
+                "supported": true,
+                "count": 1
+              },
+              "tool-call": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-interaction": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-outcome": {
+                "supported": false,
+                "count": 0
+              }
+            },
+            "turnBoundariesAndProcessing": "host-only in this run"
+          }
+        },
+        {
+          "trial": 2,
+          "page": {
+            "clock": "document performance.now() relative to timeOrigin",
+            "url": "http://127.0.0.1:59966/inventory?trial=2",
+            "timeOrigin": 1797033389340.9,
+            "supportedEntryTypes": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "clicks": [
+              {
+                "target": "open-stock",
+                "isTrusted": true,
+                "eventTimestampMs": 7.699999928474426,
+                "listenerStartMs": 7.799999952316284,
+                "listenerEndMs": 62.799999952316284
+              }
+            ],
+            "entries": {
+              "event": [
+                {
+                  "name": "pointerover",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "mouseover",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerdown",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 3249,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "mousedown",
+                  "entryType": "event",
+                  "startTime": 7.399999976158142,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerup",
+                  "entryType": "event",
+                  "startTime": 7.699999928474426,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 3249,
+                  "processingStart": 7.699999928474426,
+                  "processingEnd": 7.699999928474426,
+                  "cancelable": true
+                },
+                {
+                  "name": "mouseup",
+                  "entryType": "event",
+                  "startTime": 7.699999928474426,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 0,
+                  "processingStart": 7.699999928474426,
+                  "processingEnd": 7.699999928474426,
+                  "cancelable": true
+                },
+                {
+                  "name": "click",
+                  "entryType": "event",
+                  "startTime": 7.699999928474426,
+                  "duration": 56,
+                  "navigationId": 5120,
+                  "interactionId": 3249,
+                  "processingStart": 7.699999928474426,
+                  "processingEnd": 62.799999952316284,
+                  "cancelable": true
+                }
+              ],
+              "long-animation-frame": [
+                {
+                  "name": "long-animation-frame",
+                  "entryType": "long-animation-frame",
+                  "startTime": 5.399999976158142,
+                  "duration": 57.60000002384186,
+                  "navigationId": 5120,
+                  "paintTime": 63,
+                  "presentationTime": 64,
+                  "renderStart": 63,
+                  "styleAndLayoutStart": 63,
+                  "firstUIEventTimestamp": 7.699999928474426,
+                  "blockingDuration": 5.3,
+                  "styleDuration": 0,
+                  "layoutDuration": 0,
+                  "scripts": [
+                    {
+                      "name": "script",
+                      "entryType": "script",
+                      "startTime": 7.699999928474426,
+                      "duration": 55.10000002384186,
+                      "navigationId": 5120,
+                      "invoker": "BUTTON#open-stock.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "executionStart": 7.699999928474426,
+                      "forcedStyleAndLayoutDuration": 0,
+                      "forcedStyleDuration": 0,
+                      "forcedLayoutDuration": 0,
+                      "pauseDuration": 0,
+                      "sourceURL": "http://127.0.0.1:59966/inventory?trial=2",
+                      "sourceFunctionName": "",
+                      "sourceCharPosition": 721
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "driver": {
+            "clock": "Node client send/receive performance.now() relative to timeOrigin",
+            "timeOrigin": 1797033387961.996,
+            "context": "D7297C150E66B80DED42F38B38A63718",
+            "navigation": {
+              "id": 9,
+              "result": {
+                "navigation": "042448e0-4716-4089-a802-c1bb67fed9d8",
+                "url": "http://127.0.0.1:59966/inventory?trial=2"
+              }
+            },
+            "lifecycle": [
+              {
+                "receivedAtMs": 1379.794,
+                "method": "browsingContext.navigationStarted",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "042448e0-4716-4089-a802-c1bb67fed9d8",
+                  "timestamp": 1797033389340,
+                  "url": "http://127.0.0.1:59966/inventory?trial=2",
+                  "userContext": "default"
+                }
+              },
+              {
+                "receivedAtMs": 1384.74,
+                "method": "browsingContext.domContentLoaded",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "042448e0-4716-4089-a802-c1bb67fed9d8",
+                  "timestamp": 1797033389345,
+                  "url": "http://127.0.0.1:59966/inventory?trial=2",
+                  "userContext": "default"
+                }
+              },
+              {
+                "receivedAtMs": 1384.794,
+                "method": "browsingContext.load",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "042448e0-4716-4089-a802-c1bb67fed9d8",
+                  "timestamp": 1797033389345,
+                  "url": "http://127.0.0.1:59966/inventory?trial=2",
+                  "userContext": "default"
+                }
+              }
+            ],
+            "network": [
+              {
+                "receivedAtMs": 1384.682,
+                "method": "network.responseCompleted",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "isBlocked": false,
+                  "navigation": "042448e0-4716-4089-a802-c1bb67fed9d8",
+                  "redirectCount": 0,
+                  "request": {
+                    "bodySize": 0,
+                    "cookies": [],
+                    "destination": "document",
+                    "goog:resourceInitiator": {
+                      "type": "other"
+                    },
+                    "goog:resourceType": "Document",
+                    "headers": [
+                      {
+                        "name": "Upgrade-Insecure-Requests",
+                        "value": {
+                          "type": "string",
+                          "value": "1"
+                        }
+                      },
+                      {
+                        "name": "User-Agent",
+                        "value": {
+                          "type": "string",
+                          "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua",
+                        "value": {
+                          "type": "string",
+                          "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua-mobile",
+                        "value": {
+                          "type": "string",
+                          "value": "?0"
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua-platform",
+                        "value": {
+                          "type": "string",
+                          "value": "\"macOS\""
+                        }
+                      },
+                      {
+                        "name": "Accept",
+                        "value": {
+                          "type": "string",
+                          "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+                        }
+                      },
+                      {
+                        "name": "Accept-Encoding",
+                        "value": {
+                          "type": "string",
+                          "value": "gzip, deflate, br, zstd"
+                        }
+                      },
+                      {
+                        "name": "Accept-Language",
+                        "value": {
+                          "type": "string",
+                          "value": "en-US,en;q=0.9"
+                        }
+                      },
+                      {
+                        "name": "Connection",
+                        "value": {
+                          "type": "string",
+                          "value": "keep-alive"
+                        }
+                      },
+                      {
+                        "name": "Host",
+                        "value": {
+                          "type": "string",
+                          "value": "127.0.0.1:59966"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Dest",
+                        "value": {
+                          "type": "string",
+                          "value": "document"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Mode",
+                        "value": {
+                          "type": "string",
+                          "value": "navigate"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Site",
+                        "value": {
+                          "type": "string",
+                          "value": "none"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-User",
+                        "value": {
+                          "type": "string",
+                          "value": "?1"
+                        }
+                      }
+                    ],
+                    "headersSize": 669,
+                    "initiatorType": null,
+                    "method": "GET",
+                    "request": "5BBD206F6A872A23AF8BD7BE0448217A",
+                    "timings": {
+                      "connectEnd": 0,
+                      "connectStart": 0,
+                      "dnsEnd": 0,
+                      "dnsStart": 0,
+                      "fetchStart": 0,
+                      "redirectEnd": 0,
+                      "redirectStart": 0,
+                      "requestStart": 0.09721600001491607,
+                      "requestTime": 0,
+                      "responseEnd": 0.3432160000149161,
+                      "responseStart": 0.32221600001491607,
+                      "timeOrigin": 1797033389341,
+                      "tlsStart": 0
+                    },
+                    "url": "http://127.0.0.1:59966/inventory?trial=2"
+                  },
+                  "response": {
+                    "bodySize": 1412,
+                    "bytesReceived": 1595,
+                    "content": {
+                      "size": 1412
+                    },
+                    "fromCache": false,
+                    "headers": [
+                      {
+                        "name": "Connection",
+                        "value": {
+                          "type": "string",
+                          "value": "keep-alive"
+                        }
+                      },
+                      {
+                        "name": "Content-Type",
+                        "value": {
+                          "type": "string",
+                          "value": "text/html; charset=utf-8"
+                        }
+                      },
+                      {
+                        "name": "Date",
+                        "value": {
+                          "type": "string",
+                          "value": "Fri, 11 Dec 2026 23:56:29 GMT"
+                        }
+                      },
+                      {
+                        "name": "Keep-Alive",
+                        "value": {
+                          "type": "string",
+                          "value": "timeout=5"
+                        }
+                      },
+                      {
+                        "name": "Transfer-Encoding",
+                        "value": {
+                          "type": "string",
+                          "value": "chunked"
+                        }
+                      }
+                    ],
+                    "headersSize": 152,
+                    "mimeType": "text/html",
+                    "protocol": "http/1.1",
+                    "status": 200,
+                    "statusText": "OK",
+                    "url": "http://127.0.0.1:59966/inventory?trial=2"
+                  },
+                  "timestamp": 1797033389341,
+                  "userContext": "default"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "id": 9,
+                "method": "browsingContext.navigate",
+                "params": {
+                  "url": "http://127.0.0.1:59966/inventory?trial=2",
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "wait": "complete"
+                },
+                "sentAtMs": 1377.523,
+                "receivedAtMs": 1384.859
+              },
+              {
+                "id": 10,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "JSON.stringify((() => {\n    const bounds = document.getElementById('open-stock').getBoundingClientRect();\n    return {\n      x: Math.floor(bounds.left + bounds.width / 2),\n      y: Math.floor(bounds.top + bounds.height / 2),\n      stockHidden: document.getElementById('stock').hidden,\n    };\n  })())",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1384.883,
+                "receivedAtMs": 1385.608
+              },
+              {
+                "id": 11,
+                "method": "input.performActions",
+                "params": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "actions": [
+                    {
+                      "type": "pointer",
+                      "id": "inventory-pointer",
+                      "parameters": {
+                        "pointerType": "mouse"
+                      },
+                      "actions": [
+                        {
+                          "type": "pointerMove",
+                          "origin": "viewport",
+                          "x": 61,
+                          "y": 18
+                        },
+                        {
+                          "type": "pointerDown",
+                          "button": 0
+                        },
+                        {
+                          "type": "pointerUp",
+                          "button": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "sentAtMs": 1385.632,
+                "receivedAtMs": 1442.684
+              },
+              {
+                "id": 12,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "document.getElementById('stock').checkVisibility() ? document.getElementById('stock').innerText : null",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1484.804,
+                "receivedAtMs": 1485.834
+              },
+              {
+                "id": 13,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "new Promise(resolve => {\n    requestAnimationFrame(() => requestAnimationFrame(() => {\n      resolve(JSON.stringify(window.pageEvidence));\n    }));\n  })",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1485.853,
+                "receivedAtMs": 1510.822
+              }
+            ],
+            "input": [
+              {
+                "id": 11,
+                "result": {}
+              }
+            ],
+            "read": {
+              "id": 12,
+              "value": "17 units available"
+            }
+          },
+          "host": {
+            "clock": "elapsed milliseconds since the Node host declared the start",
+            "simulatedProcessingDelayMs": 40,
+            "records": [
+              {
+                "interactionId": "aa773ba0-afe8-464a-ae9f-83c29c6ec377",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 0,
+                "type": "start",
+                "elapsedMs": 0
+              },
+              {
+                "interactionId": "aa773ba0-afe8-464a-ae9f-83c29c6ec377",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 1,
+                "type": "browser-action",
+                "elapsedMs": 0.001,
+                "action": "open-stock"
+              },
+              {
+                "interactionId": "aa773ba0-afe8-464a-ae9f-83c29c6ec377",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 2,
+                "type": "processing",
+                "elapsedMs": 57.107
+              },
+              {
+                "interactionId": "aa773ba0-afe8-464a-ae9f-83c29c6ec377",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 3,
+                "type": "browser-action",
+                "elapsedMs": 99.177,
+                "action": "read-stock"
+              },
+              {
+                "interactionId": "aa773ba0-afe8-464a-ae9f-83c29c6ec377",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 4,
+                "type": "end",
+                "elapsedMs": 100.221
+              }
+            ],
+            "commandLinks": [
+              {
+                "seq": 1,
+                "commandIds": [
+                  11
+                ]
+              },
+              {
+                "seq": 3,
+                "commandIds": [
+                  12
+                ]
+              }
+            ],
+            "deliveries": {
+              "normal": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 100.221,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              },
+              "missingStart": {
+                "receivedSequences": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": false,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingPhase": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": false,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "duplicatePhaseAndEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 100.221,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 2,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              }
+            }
+          },
+          "capabilities": {
+            "contextIdentity": true,
+            "navigationLifecycle": true,
+            "documentNetworkResponse": true,
+            "navigationNetworkJoin": "context + navigation",
+            "trustedInput": true,
+            "scriptReadResult": true,
+            "performanceEntries": {
+              "event": {
+                "supported": true,
+                "count": 11
+              },
+              "long-animation-frame": {
+                "supported": true,
+                "count": 1
+              },
+              "tool-call": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-interaction": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-outcome": {
+                "supported": false,
+                "count": 0
+              }
+            },
+            "turnBoundariesAndProcessing": "host-only in this run"
+          }
+        },
+        {
+          "trial": 3,
+          "page": {
+            "clock": "document performance.now() relative to timeOrigin",
+            "url": "http://127.0.0.1:59966/inventory?trial=3",
+            "timeOrigin": 1797033389474.2,
+            "supportedEntryTypes": [
+              "element",
+              "event",
+              "first-input",
+              "interaction-contentful-paint",
+              "largest-contentful-paint",
+              "layout-shift",
+              "long-animation-frame",
+              "longtask",
+              "mark",
+              "measure",
+              "navigation",
+              "paint",
+              "resource",
+              "soft-navigation",
+              "visibility-state"
+            ],
+            "clicks": [
+              {
+                "target": "open-stock",
+                "isTrusted": true,
+                "eventTimestampMs": 7.700000047683716,
+                "listenerStartMs": 7.700000047683716,
+                "listenerEndMs": 62.700000047683716
+              }
+            ],
+            "entries": {
+              "event": [
+                {
+                  "name": "pointerover",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "pointerenter",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": false
+                },
+                {
+                  "name": "mouseover",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerdown",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 5812,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "mousedown",
+                  "entryType": "event",
+                  "startTime": 7.300000071525574,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.399999976158142,
+                  "processingEnd": 7.399999976158142,
+                  "cancelable": true
+                },
+                {
+                  "name": "pointerup",
+                  "entryType": "event",
+                  "startTime": 7.700000047683716,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 5812,
+                  "processingStart": 7.700000047683716,
+                  "processingEnd": 7.700000047683716,
+                  "cancelable": true
+                },
+                {
+                  "name": "mouseup",
+                  "entryType": "event",
+                  "startTime": 7.700000047683716,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 0,
+                  "processingStart": 7.700000047683716,
+                  "processingEnd": 7.700000047683716,
+                  "cancelable": true
+                },
+                {
+                  "name": "click",
+                  "entryType": "event",
+                  "startTime": 7.700000047683716,
+                  "duration": 56,
+                  "navigationId": 751,
+                  "interactionId": 5812,
+                  "processingStart": 7.700000047683716,
+                  "processingEnd": 62.700000047683716,
+                  "cancelable": true
+                }
+              ],
+              "long-animation-frame": [
+                {
+                  "name": "long-animation-frame",
+                  "entryType": "long-animation-frame",
+                  "startTime": 5.5,
+                  "duration": 57.5,
+                  "navigationId": 751,
+                  "paintTime": 63,
+                  "presentationTime": 64,
+                  "renderStart": 62.89999997615814,
+                  "styleAndLayoutStart": 62.89999997615814,
+                  "firstUIEventTimestamp": 7.700000047683716,
+                  "blockingDuration": 5.3,
+                  "styleDuration": 0,
+                  "layoutDuration": 0,
+                  "scripts": [
+                    {
+                      "name": "script",
+                      "entryType": "script",
+                      "startTime": 7.700000047683716,
+                      "duration": 55,
+                      "navigationId": 751,
+                      "invoker": "BUTTON#open-stock.onclick",
+                      "invokerType": "event-listener",
+                      "windowAttribution": "self",
+                      "executionStart": 7.700000047683716,
+                      "forcedStyleAndLayoutDuration": 0,
+                      "forcedStyleDuration": 0,
+                      "forcedLayoutDuration": 0,
+                      "pauseDuration": 0,
+                      "sourceURL": "http://127.0.0.1:59966/inventory?trial=3",
+                      "sourceFunctionName": "",
+                      "sourceCharPosition": 721
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "driver": {
+            "clock": "Node client send/receive performance.now() relative to timeOrigin",
+            "timeOrigin": 1797033387961.996,
+            "context": "D7297C150E66B80DED42F38B38A63718",
+            "navigation": {
+              "id": 14,
+              "result": {
+                "navigation": "be36b4f3-4ced-4ce5-a2de-fafe88b565da",
+                "url": "http://127.0.0.1:59966/inventory?trial=3"
+              }
+            },
+            "lifecycle": [
+              {
+                "receivedAtMs": 1513.062,
+                "method": "browsingContext.navigationStarted",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "be36b4f3-4ced-4ce5-a2de-fafe88b565da",
+                  "timestamp": 1797033389474,
+                  "url": "http://127.0.0.1:59966/inventory?trial=3",
+                  "userContext": "default"
+                }
+              },
+              {
+                "receivedAtMs": 1517.993,
+                "method": "browsingContext.domContentLoaded",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "be36b4f3-4ced-4ce5-a2de-fafe88b565da",
+                  "timestamp": 1797033389478,
+                  "url": "http://127.0.0.1:59966/inventory?trial=3",
+                  "userContext": "default"
+                }
+              },
+              {
+                "receivedAtMs": 1518.072,
+                "method": "browsingContext.load",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "navigation": "be36b4f3-4ced-4ce5-a2de-fafe88b565da",
+                  "timestamp": 1797033389479,
+                  "url": "http://127.0.0.1:59966/inventory?trial=3",
+                  "userContext": "default"
+                }
+              }
+            ],
+            "network": [
+              {
+                "receivedAtMs": 1517.915,
+                "method": "network.responseCompleted",
+                "data": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "isBlocked": false,
+                  "navigation": "be36b4f3-4ced-4ce5-a2de-fafe88b565da",
+                  "redirectCount": 0,
+                  "request": {
+                    "bodySize": 0,
+                    "cookies": [],
+                    "destination": "document",
+                    "goog:resourceInitiator": {
+                      "type": "other"
+                    },
+                    "goog:resourceType": "Document",
+                    "headers": [
+                      {
+                        "name": "Upgrade-Insecure-Requests",
+                        "value": {
+                          "type": "string",
+                          "value": "1"
+                        }
+                      },
+                      {
+                        "name": "User-Agent",
+                        "value": {
+                          "type": "string",
+                          "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua",
+                        "value": {
+                          "type": "string",
+                          "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua-mobile",
+                        "value": {
+                          "type": "string",
+                          "value": "?0"
+                        }
+                      },
+                      {
+                        "name": "sec-ch-ua-platform",
+                        "value": {
+                          "type": "string",
+                          "value": "\"macOS\""
+                        }
+                      },
+                      {
+                        "name": "Accept",
+                        "value": {
+                          "type": "string",
+                          "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+                        }
+                      },
+                      {
+                        "name": "Accept-Encoding",
+                        "value": {
+                          "type": "string",
+                          "value": "gzip, deflate, br, zstd"
+                        }
+                      },
+                      {
+                        "name": "Accept-Language",
+                        "value": {
+                          "type": "string",
+                          "value": "en-US,en;q=0.9"
+                        }
+                      },
+                      {
+                        "name": "Connection",
+                        "value": {
+                          "type": "string",
+                          "value": "keep-alive"
+                        }
+                      },
+                      {
+                        "name": "Host",
+                        "value": {
+                          "type": "string",
+                          "value": "127.0.0.1:59966"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Dest",
+                        "value": {
+                          "type": "string",
+                          "value": "document"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Mode",
+                        "value": {
+                          "type": "string",
+                          "value": "navigate"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-Site",
+                        "value": {
+                          "type": "string",
+                          "value": "none"
+                        }
+                      },
+                      {
+                        "name": "Sec-Fetch-User",
+                        "value": {
+                          "type": "string",
+                          "value": "?1"
+                        }
+                      }
+                    ],
+                    "headersSize": 669,
+                    "initiatorType": null,
+                    "method": "GET",
+                    "request": "6CC10417AEFB14249F3CF2376119E403",
+                    "timings": {
+                      "connectEnd": 0,
+                      "connectStart": 0,
+                      "dnsEnd": 0,
+                      "dnsStart": 0,
+                      "fetchStart": 0,
+                      "redirectEnd": 0,
+                      "redirectStart": 0,
+                      "requestStart": 0.09622899999748916,
+                      "requestTime": 0,
+                      "responseEnd": 0.32122899999748916,
+                      "responseStart": 0.29822899999748914,
+                      "timeOrigin": 1797033389474,
+                      "tlsStart": 0
+                    },
+                    "url": "http://127.0.0.1:59966/inventory?trial=3"
+                  },
+                  "response": {
+                    "bodySize": 1412,
+                    "bytesReceived": 1595,
+                    "content": {
+                      "size": 1412
+                    },
+                    "fromCache": false,
+                    "headers": [
+                      {
+                        "name": "Connection",
+                        "value": {
+                          "type": "string",
+                          "value": "keep-alive"
+                        }
+                      },
+                      {
+                        "name": "Content-Type",
+                        "value": {
+                          "type": "string",
+                          "value": "text/html; charset=utf-8"
+                        }
+                      },
+                      {
+                        "name": "Date",
+                        "value": {
+                          "type": "string",
+                          "value": "Fri, 11 Dec 2026 23:56:29 GMT"
+                        }
+                      },
+                      {
+                        "name": "Keep-Alive",
+                        "value": {
+                          "type": "string",
+                          "value": "timeout=5"
+                        }
+                      },
+                      {
+                        "name": "Transfer-Encoding",
+                        "value": {
+                          "type": "string",
+                          "value": "chunked"
+                        }
+                      }
+                    ],
+                    "headersSize": 152,
+                    "mimeType": "text/html",
+                    "protocol": "http/1.1",
+                    "status": 200,
+                    "statusText": "OK",
+                    "url": "http://127.0.0.1:59966/inventory?trial=3"
+                  },
+                  "timestamp": 1797033389474,
+                  "userContext": "default"
+                }
+              }
+            ],
+            "commands": [
+              {
+                "id": 14,
+                "method": "browsingContext.navigate",
+                "params": {
+                  "url": "http://127.0.0.1:59966/inventory?trial=3",
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "wait": "complete"
+                },
+                "sentAtMs": 1510.901,
+                "receivedAtMs": 1518.124
+              },
+              {
+                "id": 15,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "JSON.stringify((() => {\n    const bounds = document.getElementById('open-stock').getBoundingClientRect();\n    return {\n      x: Math.floor(bounds.left + bounds.width / 2),\n      y: Math.floor(bounds.top + bounds.height / 2),\n      stockHidden: document.getElementById('stock').hidden,\n    };\n  })())",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1518.152,
+                "receivedAtMs": 1518.843
+              },
+              {
+                "id": 16,
+                "method": "input.performActions",
+                "params": {
+                  "context": "D7297C150E66B80DED42F38B38A63718",
+                  "actions": [
+                    {
+                      "type": "pointer",
+                      "id": "inventory-pointer",
+                      "parameters": {
+                        "pointerType": "mouse"
+                      },
+                      "actions": [
+                        {
+                          "type": "pointerMove",
+                          "origin": "viewport",
+                          "x": 61,
+                          "y": 18
+                        },
+                        {
+                          "type": "pointerDown",
+                          "button": 0
+                        },
+                        {
+                          "type": "pointerUp",
+                          "button": 0
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "sentAtMs": 1518.868,
+                "receivedAtMs": 1575.868
+              },
+              {
+                "id": 17,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "document.getElementById('stock').checkVisibility() ? document.getElementById('stock').innerText : null",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1616.015,
+                "receivedAtMs": 1616.904
+              },
+              {
+                "id": 18,
+                "method": "script.evaluate",
+                "params": {
+                  "expression": "new Promise(resolve => {\n    requestAnimationFrame(() => requestAnimationFrame(() => {\n      resolve(JSON.stringify(window.pageEvidence));\n    }));\n  })",
+                  "target": {
+                    "context": "D7297C150E66B80DED42F38B38A63718"
+                  },
+                  "awaitPromise": true
+                },
+                "sentAtMs": 1616.924,
+                "receivedAtMs": 1643.527
+              }
+            ],
+            "input": [
+              {
+                "id": 16,
+                "result": {}
+              }
+            ],
+            "read": {
+              "id": 17,
+              "value": "17 units available"
+            }
+          },
+          "host": {
+            "clock": "elapsed milliseconds since the Node host declared the start",
+            "simulatedProcessingDelayMs": 40,
+            "records": [
+              {
+                "interactionId": "51695ad3-4dd8-4b4e-9889-9b21fa3aff2e",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 0,
+                "type": "start",
+                "elapsedMs": 0
+              },
+              {
+                "interactionId": "51695ad3-4dd8-4b4e-9889-9b21fa3aff2e",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 1,
+                "type": "browser-action",
+                "elapsedMs": 0.001,
+                "action": "open-stock"
+              },
+              {
+                "interactionId": "51695ad3-4dd8-4b4e-9889-9b21fa3aff2e",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 2,
+                "type": "processing",
+                "elapsedMs": 57.037
+              },
+              {
+                "interactionId": "51695ad3-4dd8-4b4e-9889-9b21fa3aff2e",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 3,
+                "type": "browser-action",
+                "elapsedMs": 97.151,
+                "action": "read-stock"
+              },
+              {
+                "interactionId": "51695ad3-4dd8-4b4e-9889-9b21fa3aff2e",
+                "context": "D7297C150E66B80DED42F38B38A63718",
+                "seq": 4,
+                "type": "end",
+                "elapsedMs": 98.056
+              }
+            ],
+            "commandLinks": [
+              {
+                "seq": 1,
+                "commandIds": [
+                  16
+                ]
+              },
+              {
+                "seq": 3,
+                "commandIds": [
+                  17
+                ]
+              }
+            ],
+            "deliveries": {
+              "normal": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 98.056,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              },
+              "missingStart": {
+                "receivedSequences": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": false,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingPhase": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  3,
+                  4
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": false,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "missingEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "status": "incomplete",
+                "durationMs": null,
+                "startSeen": true,
+                "endSeen": false,
+                "contiguous": true,
+                "duplicates": 0,
+                "conflictingSequences": [],
+                "uniqueEvents": 4
+              },
+              "duplicatePhaseAndEnd": {
+                "receivedSequences": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ],
+                "status": "complete",
+                "durationMs": 98.056,
+                "startSeen": true,
+                "endSeen": true,
+                "contiguous": true,
+                "duplicates": 2,
+                "conflictingSequences": [],
+                "uniqueEvents": 5
+              }
+            }
+          },
+          "capabilities": {
+            "contextIdentity": true,
+            "navigationLifecycle": true,
+            "documentNetworkResponse": true,
+            "navigationNetworkJoin": "context + navigation",
+            "trustedInput": true,
+            "scriptReadResult": true,
+            "performanceEntries": {
+              "event": {
+                "supported": true,
+                "count": 11
+              },
+              "long-animation-frame": {
+                "supported": true,
+                "count": 1
+              },
+              "tool-call": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-interaction": {
+                "supported": false,
+                "count": 0
+              },
+              "agent-outcome": {
+                "supported": false,
+                "count": 0
+              }
+            },
+            "turnBoundariesAndProcessing": "host-only in this run"
+          }
+        }
+      ],
+      "versions": {
+        "browser": "Chrome/158.0.8127.109",
+        "chromeDriver": "158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963})",
+        "transport": "ChromeDriver WebDriver BiDi WebSocket",
+        "webSocketUrlNegotiated": true,
+        "sessionStatus": {
+          "build": {
+            "version": "158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963})"
+          },
+          "message": "already connected",
+          "os": {
+            "arch": "arm64",
+            "name": "Mac OS X",
+            "version": "27.2.1"
+          },
+          "ready": false
+        }
+      },
+      "setupCommands": [
+        {
+          "id": 1,
+          "method": "session.status",
+          "params": {},
+          "sentAtMs": 1241.272,
+          "receivedAtMs": 1243.956
+        },
+        {
+          "id": 2,
+          "method": "browsingContext.getTree",
+          "params": {
+            "maxDepth": 0
+          },
+          "sentAtMs": 1243.968,
+          "receivedAtMs": 1245.396
+        },
+        {
+          "id": 3,
+          "method": "session.subscribe",
+          "params": {
+            "contexts": [
+              "D7297C150E66B80DED42F38B38A63718"
+            ],
+            "events": [
+              "browsingContext.navigationStarted",
+              "browsingContext.domContentLoaded",
+              "browsingContext.load",
+              "network.beforeRequestSent",
+              "network.responseCompleted"
+            ]
+          },
+          "sentAtMs": 1245.445,
+          "receivedAtMs": 1246.896
+        }
+      ]
+    }
+  }
+}
