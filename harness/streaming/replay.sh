@@ -43,5 +43,5 @@ for (const [id, last, rate] of [['A', 280, 120], ['B', 680, 20]]) {
 }
 JS
 cp "$patch_dir/on-device/measure.js" "$patch_dir/on-device/measure.test.mjs" .
-node --test measure.test.mjs
+node --test measure.test.mjs "$patch_dir/on-device/clock.test.mjs"
 node "$patch_dir/on-device/verify.mjs"

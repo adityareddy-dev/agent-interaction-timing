@@ -1,3 +1,4 @@
+import { checkClock } from './clock.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -25,6 +26,7 @@ function verify(folder, expectedChunks) {
   for (const row of trace.rows) {
     const { observed: o, patched: p, comparison, originalProjection } = row;
     assert.equal(row.status, 'completed');
+    checkClock(row);
     assert.equal(row.samplingMode, 'balanced');
     assert.equal(p.truncated, false);
     assert.equal(o.cancelMs, null);
