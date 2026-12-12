@@ -44,4 +44,4 @@ npm --prefix harness/tool-spans test
 | `rows[].spans` | OpenTelemetry endpoints relative to the page time origin, SDK turn index and supplied call ID |
 | `clocks` | Epoch origins and a host/page/host offset sample. Both measured intervals use the page clock |
 | `privacyPass` | Input and output capture disabled. Successful fixture responses only. Checks for payload fields and two marker values across all 80 exported spans |
-| Caller | Deterministic CDP client on loopback. Session and turn boundaries supplied by the fixture. On-device selection untested |
+| Caller | Deterministic CDP client on loopback. Session and turn boundaries supplied by the fixture. [On-device selection and call IDs](on-device/) |

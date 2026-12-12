@@ -1,0 +1,1058 @@
+{
+  "chrome": "158.0.8127.108",
+  "node": "v24.22.3",
+  "manifest": "1.20261108.2",
+  "component": "2025.8.8.1141",
+  "features": [
+    "OptimizationHints",
+    "OnDeviceAiDefaultEnabled",
+    "WebMCP",
+    "WebMCPTesting",
+    "WebMCPWaitForToolsUntil",
+    "DevToolsWebMCPSupport",
+    "AIPromptAPIToolUse",
+    "OnDeviceModelConversationBackend"
+  ],
+  "versions": {
+    "revision": "dc376608724c917729e59f872a1741e51fd284df",
+    "core": "0.1.0",
+    "promptApi": "0.1.0",
+    "otelApi": "1.10.0",
+    "otelTrace": "3.1.0"
+  },
+  "bodyMs": 40,
+  "rows": [
+    {
+      "turn": 1,
+      "round": 0,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "native",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 6049.29999999702,
+        "promptAtMs": 9890,
+        "endMs": 20105.20000000298,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 2,
+      "round": 0,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 20107,
+        "promptAtMs": 20107.70000000298,
+        "endMs": 20761,
+        "selected": "lookup_flight"
+      },
+      "runnableMs": 20763.39990234375,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 20798.10000000149,
+          "endedAtMs": 20844.70000000298
+        }
+      ],
+      "consumeAtMs": 20894.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 20763.399902171874,
+          "endMs": 20894.300049171874,
+          "durationMs": 130.900147,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-2",
+          "turnIndex": 2
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "round": 0,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "direct",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 20897,
+          "endedAtMs": 20940.89999999851
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 4,
+      "round": 0,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 20974.70000000298,
+          "endedAtMs": 21021.60000000149
+        }
+      ],
+      "consumeAtMs": 21070.60009765625,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 21070.600097171875,
+          "endMs": 21070.600097171875,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-4",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "round": 0,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "native",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 21071.89999999851,
+        "promptAtMs": 21169.39999999851,
+        "endMs": 24973.5,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 6,
+      "round": 0,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 24974.79999999702,
+        "promptAtMs": 24975.5,
+        "endMs": 25280.29999999702,
+        "selected": "lookup_hotel"
+      },
+      "runnableMs": 25281.89990234375,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 25308.10000000149,
+          "endedAtMs": 25355.29999999702
+        }
+      ],
+      "consumeAtMs": 25404.5,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 25281.899902171874,
+          "endMs": 25404.500000171876,
+          "durationMs": 122.600098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-6",
+          "turnIndex": 6
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "round": 0,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "direct",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 25406.20000000298,
+          "endedAtMs": 25451.29999999702
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 8,
+      "round": 0,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 25484.10000000149,
+          "endedAtMs": 25531.79999999702
+        }
+      ],
+      "consumeAtMs": 25580.800048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 25580.800049171874,
+          "endMs": 25580.800049171874,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-8",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "round": 0,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "native",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 25582,
+        "promptAtMs": 25679.39999999851,
+        "endMs": 34209.5,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 10,
+      "round": 0,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 34210.60000000149,
+        "promptAtMs": 34211.39999999851,
+        "endMs": 34519.60000000149,
+        "selected": "lookup_hotel"
+      },
+      "runnableMs": 34521.39990234375,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 34550.5,
+          "endedAtMs": 34596.79999999702
+        }
+      ],
+      "consumeAtMs": 34644.89990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 34521.39990217188,
+          "endMs": 34644.89990217188,
+          "durationMs": 123.5,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-10",
+          "turnIndex": 10
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "round": 0,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "direct",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 34646.79999999702,
+          "endedAtMs": 34691.60000000149
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 12,
+      "round": 0,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 34724,
+          "endedAtMs": 34771.29999999702
+        }
+      ],
+      "consumeAtMs": 34819.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 34819.30004917188,
+          "endMs": 34819.30004917188,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-12",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 13,
+      "round": 0,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "native",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 34820.79999999702,
+        "promptAtMs": 34917.5,
+        "endMs": 43242.89999999851,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 14,
+      "round": 0,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 43244,
+        "promptAtMs": 43244.70000000298,
+        "endMs": 43550.70000000298,
+        "selected": "lookup_flight"
+      },
+      "runnableMs": 43552.300048828125,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 43575.29999999702,
+          "endedAtMs": 43621.79999999702
+        }
+      ],
+      "consumeAtMs": 43669.5,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 43552.30004917188,
+          "endMs": 43669.50000017187,
+          "durationMs": 117.199951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-14",
+          "turnIndex": 14
+        }
+      ]
+    },
+    {
+      "turn": 15,
+      "round": 0,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "direct",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 43671.10000000149,
+          "endedAtMs": 43716.70000000298
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 16,
+      "round": 0,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 43749.29999999702,
+          "endedAtMs": 43796.39999999851
+        }
+      ],
+      "consumeAtMs": 43844.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 43844.30004917188,
+          "endMs": 43844.30004917188,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-16",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 17,
+      "round": 1,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "native",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 43845.60000000149,
+        "promptAtMs": 43942.60000000149,
+        "endMs": 60609.5,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 18,
+      "round": 1,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 60610.5,
+        "promptAtMs": 60611.29999999702,
+        "endMs": 60912.20000000298,
+        "selected": "lookup_flight"
+      },
+      "runnableMs": 60913.60009765625,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 60942.20000000298,
+          "endedAtMs": 60989
+        }
+      ],
+      "consumeAtMs": 61037.699951171875,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 60913.600097171875,
+          "endMs": 61037.699951171875,
+          "durationMs": 124.099854,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-18",
+          "turnIndex": 18
+        }
+      ]
+    },
+    {
+      "turn": 19,
+      "round": 1,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "direct",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 61039.10000000149,
+          "endedAtMs": 61084.29999999702
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 20,
+      "round": 1,
+      "index": 0,
+      "expected": "lookup_flight",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 61117.20000000298,
+          "endedAtMs": 61164.79999999702
+        }
+      ],
+      "consumeAtMs": 61213.89990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 61213.89990217188,
+          "endMs": 61213.89990217188,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-20",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 21,
+      "round": 1,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "native",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 61215.29999999702,
+        "promptAtMs": 61312.70000000298,
+        "endMs": 64796.70000000298,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 22,
+      "round": 1,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 64797.79999999702,
+        "promptAtMs": 64798.60000000149,
+        "endMs": 65097.20000000298,
+        "selected": "lookup_hotel"
+      },
+      "runnableMs": 65098.800048828125,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 65124.79999999702,
+          "endedAtMs": 65173
+        }
+      ],
+      "consumeAtMs": 65222.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 65098.80004917188,
+          "endMs": 65222.30004917188,
+          "durationMs": 123.5,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-22",
+          "turnIndex": 22
+        }
+      ]
+    },
+    {
+      "turn": 23,
+      "round": 1,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "direct",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 65223.60000000149,
+          "endedAtMs": 65268.89999999851
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 24,
+      "round": 1,
+      "index": 1,
+      "expected": "lookup_hotel",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 65302.29999999702,
+          "endedAtMs": 65349.70000000298
+        }
+      ],
+      "consumeAtMs": 65399,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 65399.00000017187,
+          "endMs": 65399.00000017187,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-24",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 25,
+      "round": 1,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "native",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 65400.10000000149,
+        "promptAtMs": 65497.60000000149,
+        "endMs": 66580.60000000149,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 26,
+      "round": 1,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 66581.89999999851,
+        "promptAtMs": 66582.60000000149,
+        "endMs": 66886.5,
+        "selected": "lookup_hotel"
+      },
+      "runnableMs": 66888.10009765625,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 66921.89999999851,
+          "endedAtMs": 66969.5
+        }
+      ],
+      "consumeAtMs": 67018.39990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 66888.10009717187,
+          "endMs": 67018.39990217188,
+          "durationMs": 130.299805,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-26",
+          "turnIndex": 26
+        }
+      ]
+    },
+    {
+      "turn": 27,
+      "round": 1,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "direct",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 67019.79999999702,
+          "endedAtMs": 67065.89999999851
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 28,
+      "round": 1,
+      "index": 2,
+      "expected": "lookup_hotel",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_hotel",
+        "lookup_flight"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_hotel",
+          "startedAtMs": 67098.60000000149,
+          "endedAtMs": 67145.89999999851
+        }
+      ],
+      "consumeAtMs": 67195.39990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 67195.39990217188,
+          "endMs": 67195.39990217188,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_hotel",
+          "id": "host-28",
+          "turnIndex": null
+        }
+      ]
+    },
+    {
+      "turn": 29,
+      "round": 1,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "native",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 67196.5,
+        "promptAtMs": 67293.39999999851,
+        "endMs": 69326.20000000298,
+        "typedCalls": 0,
+        "hasId": false,
+        "selected": null
+      }
+    },
+    {
+      "turn": 30,
+      "round": 1,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "constrained",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": {
+        "availability": "available",
+        "startMs": 69327.20000000298,
+        "promptAtMs": 69328,
+        "endMs": 69632.70000000298,
+        "selected": "lookup_flight"
+      },
+      "runnableMs": 69634.19995117188,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 69655,
+          "endedAtMs": 69701.20000000298
+        }
+      ],
+      "consumeAtMs": 69749.80004882812,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 69634.19995117188,
+          "endMs": 69749.80004917187,
+          "durationMs": 115.600098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-30",
+          "turnIndex": 30
+        }
+      ]
+    },
+    {
+      "turn": 31,
+      "round": 1,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "direct",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 0,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 69751.70000000298,
+          "endedAtMs": 69796.5
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": []
+    },
+    {
+      "turn": 32,
+      "round": 1,
+      "index": 3,
+      "expected": "lookup_flight",
+      "kind": "unknown",
+      "catalog": [
+        "lookup_flight",
+        "lookup_hotel"
+      ],
+      "selection": null,
+      "completed": 1,
+      "callbackRows": [
+        {
+          "slot": "a",
+          "actual": "lookup_flight",
+          "startedAtMs": 69829.39999999851,
+          "endedAtMs": 69875.79999999702
+        }
+      ],
+      "consumeAtMs": 69923.80004882812,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 69923.80004917187,
+          "endMs": 69923.80004917187,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "actualName": "lookup_flight",
+          "id": "host-32",
+          "turnIndex": null
+        }
+      ]
+    }
+  ]
+}
