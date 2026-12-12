@@ -14,6 +14,7 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 | [WebDriver BiDi and CDP](harness/host-comparison.md) | `CHROMEDRIVER_BIN=/path/to/chromedriver npm run repro:host -- --trials=3 --out trials.json` |
 | [Reload, BFCache and delayed outcomes](harness/interaction-lifecycle.md) | `npm run repro:lifecycle` |
 | [Registration bursts and iframe removal](harness/change-bursts.md) | `npm run repro:changes` |
+| [webmcpx route and blocked refresh tests](harness/catalog-refresh/README.md) | `bash harness/catalog-refresh/replay.sh refresh-trial` |
 | [Cancellation after name reuse](harness/registration-reuse.md) | `npm run repro:reuse` |
 | [Simulated attendance and takeover](harness/attendance.md) | `npm run repro:attendance` |
 | [Fixed, dynamic and deferred catalogs](harness/catalog.md) | `npm run repro:catalog` |

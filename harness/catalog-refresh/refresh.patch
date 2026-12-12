@@ -1,0 +1,145 @@
+diff --git a/packages/webmcpx/test/agent.test.js b/packages/webmcpx/test/agent.test.js
+index 666950c..58c51bd 100644
+--- a/packages/webmcpx/test/agent.test.js
++++ b/packages/webmcpx/test/agent.test.js
+@@ -151,6 +151,24 @@ const ORDER = (n) => `<!doctype html><html><body><script>
+   document.modelContext.registerTool({ name: "checkout", description: "Pays order ${n}.", execute: () => "paid ${n}" });
+ </script></body></html>`;
+ const PAGES = { "/navframe": NAVFRAME, "/order1": ORDER(1), "/order2": ORDER(2), "/shop": SHOP, "/plain": PLAIN, "/names": NAMES, "/frame": FRAME, "/forms": FORMS, "/slow": SLOW };
++PAGES["/flights"] = `<!doctype html><html><body><script>
++  const mc = document.modelContext;
++  const search = new AbortController();
++  for (const name of ["chooseOrigin", "chooseDestination", "chooseDates"]) {
++    mc.registerTool({ name, description: name, execute: () => name }, { signal: search.signal });
++  }
++  mc.registerTool({
++    name: "searchFlights", description: "Show matching flights.",
++    execute: async () => {
++      location.hash = "results";
++      search.abort();
++      for (const name of ["listFlights", "filterFlights", "sortFlights", "resetFilters"]) {
++        await mc.registerTool({ name, description: name, execute: () => name === "listFlights" ? "flight 17" : name });
++      }
++      return "results";
++    },
++  });
++</script></body></html>`;
+ const PKG = new URL("../", import.meta.url);
+
+ let server;
+@@ -186,8 +204,10 @@ function client() {
+   createInterface({ input: child.stdout }).on("line", (line) => {
+     const msg = JSON.parse(line);
+     if (msg.id !== undefined && pending.has(msg.id)) pending.get(msg.id)(msg);
+-    else if (msg.method) notes.push(msg.method);
+-    else client.onUnmatched?.(msg);
++    else if (msg.method) {
++      notes.push(msg.method);
++      client.onNotification?.(msg.method);
++    } else client.onUnmatched?.(msg);
+   });
+   const send = (msg) => child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", ...msg })}\n`);
+   return Object.assign(client, {
+@@ -249,6 +269,33 @@ test("an MCP client gets the page's own tools, typed, plus the standard ones", {
+   }
+ });
+
++test("a route change replaces the page tools with one notification through the first result", { skip, timeout: 30_000 }, async (t) => {
++  const mcp = client();
++  t.after(() => mcp.close());
++  await mcp.rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {} });
++  mcp.notify("notifications/initialized");
++  const call = async (name, args = {}) => (await mcp.rpc("tools/call", { name, arguments: args })).result;
++  const names = async () => (await mcp.rpc("tools/list")).result.tools.map((tool) => tool.name).sort();
++  await call("open_page", { url: `${origin}/flights` });
++  const before = await names();
++  const old = ["chooseDates", "chooseDestination", "chooseOrigin"];
++  assert.deepEqual(before.filter((name) => old.includes(name)), old);
++  assert.ok(!before.includes("listFlights"));
++
++  // Subscribe before the call. The client's catalog can change on either side of its reply.
++  const changed = "notifications/tools/list_changed";
++  mcp.notes.length = 0;
++  const next = new Promise((resolve) => {
++    mcp.onNotification = (method) => { if (method === changed) resolve(); };
++  });
++  assert.equal((await call("searchFlights")).content[0].text, "results");
++  await next;
++  const keep = before.filter((name) => !old.includes(name));
++  assert.deepEqual(await names(), [...keep, "listFlights", "filterFlights", "sortFlights", "resetFilters"].sort());
++  assert.equal((await call("listFlights")).content[0].text, "flight 17");
++  assert.deepEqual(mcp.notes.filter((method) => method === changed), [changed]);
++});
++
+ test("every tool stays reachable: clashing names, frames, schemas without a type", { skip, timeout: 90_000 }, async () => {
+   const mcp = client();
+   try {
+diff --git a/packages/webmcpx/test/mcp.test.js b/packages/webmcpx/test/mcp.test.js
+index 9720dc0..402a893 100644
+--- a/packages/webmcpx/test/mcp.test.js
++++ b/packages/webmcpx/test/mcp.test.js
+@@ -1,5 +1,6 @@
+ // The MCP server with a stand-in session: how page changes become tool-list refreshes.
+ import assert from "node:assert/strict";
++import { once } from "node:events";
+ import { PassThrough } from "node:stream";
+ import { mock, test } from "node:test";
+
+@@ -36,6 +37,57 @@ test("page changes coalesce: one refresh at a time, whatever the page fires", as
+   input.end();
+ });
+
++test("route changes during a blocked refresh publish the final tool list after one extra read", async () => {
++  const input = new PassThrough();
++  const output = new PassThrough();
++  const notifications = [];
++  output.on("data", (chunk) => {
++    const { method } = JSON.parse(chunk);
++    if (method) notifications.push(method);
++  });
++  const server = serve({}, { input, output });
++  const send = (message) => input.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`);
++  const request = async (id, method) => {
++    const reply = once(output, "data");
++    send({ id, method });
++    const [chunk] = await reply;
++    const message = JSON.parse(chunk);
++    assert.equal(message.id, id);
++    return message.result;
++  };
++  const listNames = async (id) => (await request(id, "tools/list")).tools.map(({ name }) => name);
++  const catalog = (name) => [{ name, description: "", origin: "https://example.test", owner: "0" }];
++  const builtins = ["open_page", "call_page_tool"];
++
++  try {
++    const previous = catalog("previous_route");
++    session.next = Promise.resolve(previous);
++    await session.options.onChange();
++    await request(1, "initialize");
++    send({ method: "notifications/initialized" });
++    assert.deepEqual(await listNames(2), [...builtins, "previous_route"]);
++
++    const readsBefore = session.calls;
++    const blocked = Promise.withResolvers();
++    session.next = blocked.promise;
++    const refresh = session.options.onChange();
++    session.next = Promise.resolve(catalog("intermediate_route"));
++    session.options.onChange();
++    session.next = Promise.resolve(catalog("final_route"));
++    session.options.onChange();
++    assert.equal(session.calls, readsBefore + 1);
++
++    blocked.resolve(previous);
++    await refresh;
++    assert.deepEqual(await listNames(3), [...builtins, "final_route"]);
++    assert.equal(session.calls, readsBefore + 2);
++    assert.deepEqual(notifications, ["notifications/tools/list_changed"]);
++  } finally {
++    input.end();
++    await server;
++  }
++});
++
+ test("a malformed tool list from the page never ends the server", async () => {
+   const input = new PassThrough();
+   serve({}, { input, output: new PassThrough() });
