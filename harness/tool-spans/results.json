@@ -1,0 +1,2297 @@
+{
+  "browser": "158.0.8127.109",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "versions": {
+    "revision": "dc376608724c917729e59f872a1741e51fd284df",
+    "core": "0.1.0",
+    "promptApi": "0.1.0",
+    "otelApi": "1.10.0",
+    "otelTrace": "3.1.0"
+  },
+  "clocks": {
+    "hostOriginEpochMs": 1797035410072.764,
+    "pageOriginEpochMs": 1797035410553,
+    "pageMinusHostEpochOffsetBoundsMs": [
+      -0.433,
+      0.372
+    ]
+  },
+  "repeatCount": 5,
+  "bodyMs": 40,
+  "betweenRegistrationsMs": 35,
+  "counts": {
+    "runs": 40,
+    "callbackObservations": 50,
+    "cdpInvocations": 45,
+    "cdpCompleted": 45,
+    "reconstructedSpans": 45,
+    "directCallbacksWithoutToolSpan": 5,
+    "exactAssociations": 25,
+    "unknownIdNoAssociation": 5,
+    "missingIdNoAssociation": 5,
+    "ambiguousDuplicateIdMisassociations": 10,
+    "privacyCheckedSpans": 80
+  },
+  "rows": [
+    {
+      "repeat": 1,
+      "name": "direct",
+      "waits": [
+        0,
+        0
+      ],
+      "registrations": [],
+      "delivery": [],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 26.899999976158142,
+          "endedAtMs": 69.10000002384186
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": [],
+      "cdpInvocations": 0,
+      "cdpCompleted": 0
+    },
+    {
+      "repeat": 1,
+      "name": "matched",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 71.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 93.29999995231628,
+          "endedAtMs": 135.29999995231628
+        }
+      ],
+      "consumeAtMs": 162.5,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 71.399902,
+          "endMs": 162.5,
+          "durationMs": 91.100098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 1,
+      "name": "extra-before",
+      "waits": [
+        100,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 164.5
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 267.5,
+          "endedAtMs": 309.60000002384186
+        }
+      ],
+      "consumeAtMs": 335.5,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 164.5,
+          "endMs": 335.5,
+          "durationMs": 171,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 1,
+      "name": "extra-after",
+      "waits": [
+        20,
+        100
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 336.89990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 360.10000002384186,
+          "endedAtMs": 402.10000002384186
+        }
+      ],
+      "consumeAtMs": 509.199951171875,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 336.899902,
+          "endMs": 509.199951,
+          "durationMs": 172.300049,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 1,
+      "name": "unknown-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 510.5
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "unknown"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 533.6000000238419,
+          "endedAtMs": 575.6999999284744
+        }
+      ],
+      "consumeAtMs": 602.699951171875,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 602.699951,
+          "endMs": 602.699951,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "unknown",
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 1,
+      "name": "missing-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 604
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": null
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 626.8999999761581,
+          "endedAtMs": 669
+        }
+      ],
+      "consumeAtMs": 693.60009765625,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 693.600098,
+          "endMs": 693.600098,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": null,
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 1,
+      "name": "reordered-unique-ids",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 695.199951171875
+        },
+        {
+          "slot": "b",
+          "id": "call-b",
+          "turnIndex": 2,
+          "runnableMs": 733
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-b"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 755.7999999523163,
+          "endedAtMs": 795.8999999761581
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 799.6999999284744,
+          "endedAtMs": 841.6999999284744
+        }
+      ],
+      "consumeAtMs": 877.699951171875,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 733,
+          "endMs": 877.699951,
+          "durationMs": 144.699951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-b",
+          "turnIndex": 2
+        },
+        {
+          "startMs": 695.199951,
+          "endMs": 877.699951,
+          "durationMs": 182.5,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 1,
+      "name": "reordered-duplicate-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 878.800048828125
+        },
+        {
+          "slot": "b",
+          "id": "call-a",
+          "turnIndex": 2,
+          "runnableMs": 916.5
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-a"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 939.7999999523163,
+          "endedAtMs": 982
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 988.1000000238419,
+          "endedAtMs": 1030.2999999523163
+        }
+      ],
+      "consumeAtMs": 1057.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 878.800049,
+          "endMs": 1057.300049,
+          "durationMs": 178.5,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        },
+        {
+          "startMs": 916.5,
+          "endMs": 1057.300049,
+          "durationMs": 140.800049,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 2
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 2,
+      "name": "reordered-duplicate-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1058.60009765625
+        },
+        {
+          "slot": "b",
+          "id": "call-a",
+          "turnIndex": 2,
+          "runnableMs": 1096.199951171875
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-a"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1119.1000000238419,
+          "endedAtMs": 1161.1999999284744
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 1167.3999999761581,
+          "endedAtMs": 1209.5
+        }
+      ],
+      "consumeAtMs": 1238,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1058.600098,
+          "endMs": 1238,
+          "durationMs": 179.399902,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        },
+        {
+          "startMs": 1096.199951,
+          "endMs": 1238,
+          "durationMs": 141.800049,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 2
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 2,
+      "name": "reordered-unique-ids",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1239.199951171875
+        },
+        {
+          "slot": "b",
+          "id": "call-b",
+          "turnIndex": 2,
+          "runnableMs": 1276.800048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-b"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1299.8999999761581,
+          "endedAtMs": 1341.3999999761581
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 1349,
+          "endedAtMs": 1389.2999999523163
+        }
+      ],
+      "consumeAtMs": 1419.39990234375,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1276.800049,
+          "endMs": 1419.399902,
+          "durationMs": 142.599853,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-b",
+          "turnIndex": 2
+        },
+        {
+          "startMs": 1239.199951,
+          "endMs": 1419.399902,
+          "durationMs": 180.199951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 2,
+      "name": "missing-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1420.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": null
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1443.1999999284744,
+          "endedAtMs": 1485.1999999284744
+        }
+      ],
+      "consumeAtMs": 1513.199951171875,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1513.199951,
+          "endMs": 1513.199951,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": null,
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 2,
+      "name": "unknown-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1514.300048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "unknown"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1536.3999999761581,
+          "endedAtMs": 1578.5
+        }
+      ],
+      "consumeAtMs": 1604.199951171875,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1604.199951,
+          "endMs": 1604.199951,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "unknown",
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 2,
+      "name": "extra-after",
+      "waits": [
+        20,
+        100
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1605.300048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1628,
+          "endedAtMs": 1670.1000000238419
+        }
+      ],
+      "consumeAtMs": 1776.89990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1605.300049,
+          "endMs": 1776.899902,
+          "durationMs": 171.599853,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 2,
+      "name": "extra-before",
+      "waits": [
+        100,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1777.89990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1880.5,
+          "endedAtMs": 1920.8999999761581
+        }
+      ],
+      "consumeAtMs": 1945.800048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1777.899902,
+          "endMs": 1945.800049,
+          "durationMs": 167.900147,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 2,
+      "name": "matched",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 1946.89990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 1969.7999999523163,
+          "endedAtMs": 2012.6000000238419
+        }
+      ],
+      "consumeAtMs": 2038.5,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 1946.899902,
+          "endMs": 2038.5,
+          "durationMs": 91.600098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 2,
+      "name": "direct",
+      "waits": [
+        0,
+        0
+      ],
+      "registrations": [],
+      "delivery": [],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2039.6999999284744,
+          "endedAtMs": 2081.6999999284744
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": [],
+      "cdpInvocations": 0,
+      "cdpCompleted": 0
+    },
+    {
+      "repeat": 3,
+      "name": "direct",
+      "waits": [
+        0,
+        0
+      ],
+      "registrations": [],
+      "delivery": [],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2082.899999976158,
+          "endedAtMs": 2124.899999976158
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": [],
+      "cdpInvocations": 0,
+      "cdpCompleted": 0
+    },
+    {
+      "repeat": 3,
+      "name": "matched",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2126.199951171875
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2149.1999999284744,
+          "endedAtMs": 2190.2999999523163
+        }
+      ],
+      "consumeAtMs": 2219.89990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2126.199951,
+          "endMs": 2219.899902,
+          "durationMs": 93.699951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 3,
+      "name": "extra-before",
+      "waits": [
+        100,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2221.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2324.7999999523163,
+          "endedAtMs": 2366.899999976158
+        }
+      ],
+      "consumeAtMs": 2410.800048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2221.399902,
+          "endMs": 2410.800049,
+          "durationMs": 189.400147,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 3,
+      "name": "extra-after",
+      "waits": [
+        20,
+        100
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2411.89990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2434.899999976158,
+          "endedAtMs": 2477
+        }
+      ],
+      "consumeAtMs": 2584.800048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2411.899902,
+          "endMs": 2584.800049,
+          "durationMs": 172.900147,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 3,
+      "name": "unknown-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2586.10009765625
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "unknown"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2608.899999976158,
+          "endedAtMs": 2651
+        }
+      ],
+      "consumeAtMs": 2677.800048828125,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2677.800049,
+          "endMs": 2677.800049,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "unknown",
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 3,
+      "name": "missing-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2679.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": null
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2702.600000023842,
+          "endedAtMs": 2744.6999999284744
+        }
+      ],
+      "consumeAtMs": 2773.199951171875,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2773.199951,
+          "endMs": 2773.199951,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": null,
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 3,
+      "name": "reordered-unique-ids",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2775.300048828125
+        },
+        {
+          "slot": "b",
+          "id": "call-b",
+          "turnIndex": 2,
+          "runnableMs": 2813.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-b"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 2837.5,
+          "endedAtMs": 2879.5
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 2885.7999999523163,
+          "endedAtMs": 2927.7999999523163
+        }
+      ],
+      "consumeAtMs": 2955.5,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2813.399902,
+          "endMs": 2955.5,
+          "durationMs": 142.100098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-b",
+          "turnIndex": 2
+        },
+        {
+          "startMs": 2775.300049,
+          "endMs": 2955.5,
+          "durationMs": 180.199951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 3,
+      "name": "reordered-duplicate-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 2957.800048828125
+        },
+        {
+          "slot": "b",
+          "id": "call-a",
+          "turnIndex": 2,
+          "runnableMs": 2995.800048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-a"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3019.600000023842,
+          "endedAtMs": 3060.100000023842
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 3070.100000023842,
+          "endedAtMs": 3112.100000023842
+        }
+      ],
+      "consumeAtMs": 3141.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 2957.800049,
+          "endMs": 3141.300049,
+          "durationMs": 183.5,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        },
+        {
+          "startMs": 2995.800049,
+          "endMs": 3141.300049,
+          "durationMs": 145.5,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 2
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 4,
+      "name": "reordered-duplicate-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 3143.10009765625
+        },
+        {
+          "slot": "b",
+          "id": "call-a",
+          "turnIndex": 2,
+          "runnableMs": 3180.800048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-a"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3204.2999999523163,
+          "endedAtMs": 3246.5
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 3253.399999976158,
+          "endedAtMs": 3293.600000023842
+        }
+      ],
+      "consumeAtMs": 3324.89990234375,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 3143.100098,
+          "endMs": 3324.899902,
+          "durationMs": 181.799804,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        },
+        {
+          "startMs": 3180.800049,
+          "endMs": 3324.899902,
+          "durationMs": 144.099853,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 2
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 4,
+      "name": "reordered-unique-ids",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 3326.89990234375
+        },
+        {
+          "slot": "b",
+          "id": "call-b",
+          "turnIndex": 2,
+          "runnableMs": 3364.699951171875
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-b"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3388.600000023842,
+          "endedAtMs": 3430.7999999523163
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 3436.600000023842,
+          "endedAtMs": 3478.7999999523163
+        }
+      ],
+      "consumeAtMs": 3509.800048828125,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 3364.699951,
+          "endMs": 3509.800049,
+          "durationMs": 145.100098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-b",
+          "turnIndex": 2
+        },
+        {
+          "startMs": 3326.899902,
+          "endMs": 3509.800049,
+          "durationMs": 182.900147,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 4,
+      "name": "missing-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 3512.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": null
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3536.399999976158,
+          "endedAtMs": 3578.600000023842
+        }
+      ],
+      "consumeAtMs": 3609.10009765625,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 3609.100098,
+          "endMs": 3609.100098,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": null,
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 4,
+      "name": "unknown-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 3612.300048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "unknown"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3636.5,
+          "endedAtMs": 3678.6999999284744
+        }
+      ],
+      "consumeAtMs": 3707,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 3707,
+          "endMs": 3707,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "unknown",
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 4,
+      "name": "extra-after",
+      "waits": [
+        20,
+        100
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 3708
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3730.6999999284744,
+          "endedAtMs": 3772.7999999523163
+        }
+      ],
+      "consumeAtMs": 3880.800048828125,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 3708,
+          "endMs": 3880.800049,
+          "durationMs": 172.800049,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 4,
+      "name": "extra-before",
+      "waits": [
+        100,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 3881.800048828125
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 3984.1999999284744,
+          "endedAtMs": 4026.2999999523163
+        }
+      ],
+      "consumeAtMs": 4053.89990234375,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 3881.800049,
+          "endMs": 4053.899902,
+          "durationMs": 172.099853,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 4,
+      "name": "matched",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4054.699951171875
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4077.2999999523163,
+          "endedAtMs": 4119.199999928474
+        }
+      ],
+      "consumeAtMs": 4147.10009765625,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4054.699951,
+          "endMs": 4147.100098,
+          "durationMs": 92.400147,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 4,
+      "name": "direct",
+      "waits": [
+        0,
+        0
+      ],
+      "registrations": [],
+      "delivery": [],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4148,
+          "endedAtMs": 4188.199999928474
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": [],
+      "cdpInvocations": 0,
+      "cdpCompleted": 0
+    },
+    {
+      "repeat": 5,
+      "name": "direct",
+      "waits": [
+        0,
+        0
+      ],
+      "registrations": [],
+      "delivery": [],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4189.199999928474,
+          "endedAtMs": 4231.199999928474
+        }
+      ],
+      "consumeAtMs": null,
+      "pendingTurns": [],
+      "exportedSpans": 0,
+      "privacyPass": true,
+      "spans": [],
+      "cdpInvocations": 0,
+      "cdpCompleted": 0
+    },
+    {
+      "repeat": 5,
+      "name": "matched",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4232.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4253.5,
+          "endedAtMs": 4295.5
+        }
+      ],
+      "consumeAtMs": 4322.699951171875,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4232.399902,
+          "endMs": 4322.6999510000005,
+          "durationMs": 90.300049,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 5,
+      "name": "extra-before",
+      "waits": [
+        100,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4323.60009765625
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4426.199999928474,
+          "endedAtMs": 4468.299999952316
+        }
+      ],
+      "consumeAtMs": 4496,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4323.600098,
+          "endMs": 4496,
+          "durationMs": 172.399902,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 5,
+      "name": "extra-after",
+      "waits": [
+        20,
+        100
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4496.89990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4519.5,
+          "endedAtMs": 4561.600000023842
+        }
+      ],
+      "consumeAtMs": 4669.5,
+      "pendingTurns": [],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4496.899902,
+          "endMs": 4669.5,
+          "durationMs": 172.600098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 5,
+      "name": "unknown-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4670.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": "unknown"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4693,
+          "endedAtMs": 4735
+        }
+      ],
+      "consumeAtMs": 4762.5,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4762.5,
+          "endMs": 4762.5,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "unknown",
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 5,
+      "name": "missing-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4763.39990234375
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "a",
+          "id": null
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4785.799999952316,
+          "endedAtMs": 4827.799999952316
+        }
+      ],
+      "consumeAtMs": 4855.39990234375,
+      "pendingTurns": [
+        1
+      ],
+      "exportedSpans": 2,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4855.399902,
+          "endMs": 4855.399902,
+          "durationMs": 0,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": null,
+          "turnIndex": null
+        }
+      ],
+      "cdpInvocations": 1,
+      "cdpCompleted": 1
+    },
+    {
+      "repeat": 5,
+      "name": "reordered-unique-ids",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 4856.199951171875
+        },
+        {
+          "slot": "b",
+          "id": "call-b",
+          "turnIndex": 2,
+          "runnableMs": 4892.10009765625
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-b"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 4914.899999976158,
+          "endedAtMs": 4956.899999976158
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 4962.799999952316,
+          "endedAtMs": 5003.899999976158
+        }
+      ],
+      "consumeAtMs": 5033.300048828125,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 4892.100098,
+          "endMs": 5033.3000489999995,
+          "durationMs": 141.199951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-b",
+          "turnIndex": 2
+        },
+        {
+          "startMs": 4856.199951,
+          "endMs": 5033.3000489999995,
+          "durationMs": 177.100098,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    },
+    {
+      "repeat": 5,
+      "name": "reordered-duplicate-id",
+      "waits": [
+        20,
+        20
+      ],
+      "registrations": [
+        {
+          "slot": "a",
+          "id": "call-a",
+          "turnIndex": 1,
+          "runnableMs": 5034.5
+        },
+        {
+          "slot": "b",
+          "id": "call-a",
+          "turnIndex": 2,
+          "runnableMs": 5072.10009765625
+        }
+      ],
+      "delivery": [
+        {
+          "slot": "b",
+          "id": "call-a"
+        },
+        {
+          "slot": "a",
+          "id": "call-a"
+        }
+      ],
+      "callbackRows": [
+        {
+          "slot": "a",
+          "startedAtMs": 5095.399999976158,
+          "endedAtMs": 5137.399999976158
+        },
+        {
+          "slot": "b",
+          "startedAtMs": 5142.299999952316,
+          "endedAtMs": 5184.299999952316
+        }
+      ],
+      "consumeAtMs": 5212.199951171875,
+      "pendingTurns": [],
+      "exportedSpans": 3,
+      "privacyPass": true,
+      "spans": [
+        {
+          "startMs": 5034.5,
+          "endMs": 5212.1999510000005,
+          "durationMs": 177.699951,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 1
+        },
+        {
+          "startMs": 5072.100098,
+          "endMs": 5212.1999510000005,
+          "durationMs": 140.099853,
+          "hasFixtureParent": true,
+          "sameFixtureTrace": true,
+          "ok": true,
+          "id": "call-a",
+          "turnIndex": 2
+        }
+      ],
+      "cdpInvocations": 2,
+      "cdpCompleted": 2
+    }
+  ],
+  "cases": {
+    "direct": {
+      "runCount": 5,
+      "configuredBeforeMs": 0,
+      "configuredAfterMs": 0,
+      "callbackMs": {
+        "min": 40.2,
+        "median": 42,
+        "max": 42.2
+      }
+    },
+    "matched": {
+      "runCount": 5,
+      "configuredBeforeMs": 20,
+      "configuredAfterMs": 20,
+      "callbackMs": {
+        "min": 41.1,
+        "median": 42,
+        "max": 42.8
+      },
+      "spanMs": {
+        "min": 90.3,
+        "median": 91.6,
+        "max": 93.7
+      },
+      "startLeadMs": {
+        "min": 21.1,
+        "median": 22.6,
+        "max": 23
+      },
+      "endLagMs": {
+        "min": 25.9,
+        "median": 27.2,
+        "max": 29.6
+      },
+      "durationDeltaMs": {
+        "min": 48.3,
+        "median": 49.1,
+        "max": 52.6
+      }
+    },
+    "extra-before": {
+      "runCount": 5,
+      "configuredBeforeMs": 100,
+      "configuredAfterMs": 20,
+      "callbackMs": {
+        "min": 40.4,
+        "median": 42.1,
+        "max": 42.1
+      },
+      "spanMs": {
+        "min": 167.9,
+        "median": 172.1,
+        "max": 189.4
+      },
+      "startLeadMs": {
+        "min": 102.4,
+        "median": 102.6,
+        "max": 103.4
+      },
+      "endLagMs": {
+        "min": 24.9,
+        "median": 27.6,
+        "max": 43.9
+      },
+      "durationDeltaMs": {
+        "min": 127.5,
+        "median": 130,
+        "max": 147.3
+      }
+    },
+    "extra-after": {
+      "runCount": 5,
+      "configuredBeforeMs": 20,
+      "configuredAfterMs": 100,
+      "callbackMs": {
+        "min": 42,
+        "median": 42.1,
+        "max": 42.1
+      },
+      "spanMs": {
+        "min": 171.6,
+        "median": 172.6,
+        "max": 172.9
+      },
+      "startLeadMs": {
+        "min": 22.6,
+        "median": 22.7,
+        "max": 23.2
+      },
+      "endLagMs": {
+        "min": 106.8,
+        "median": 107.8,
+        "max": 108
+      },
+      "durationDeltaMs": {
+        "min": 129.5,
+        "median": 130.5,
+        "max": 130.8
+      }
+    },
+    "unknown-id": {
+      "runCount": 5,
+      "configuredBeforeMs": 20,
+      "configuredAfterMs": 20,
+      "callbackMs": {
+        "min": 42,
+        "median": 42.1,
+        "max": 42.2
+      },
+      "spanMs": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "startLeadMs": {
+        "min": -70.5,
+        "median": -69.1,
+        "max": -67.8
+      },
+      "endLagMs": {
+        "min": 25.7,
+        "median": 27,
+        "max": 28.3
+      },
+      "durationDeltaMs": {
+        "min": -42.2,
+        "median": -42.1,
+        "max": -42
+      }
+    },
+    "missing-id": {
+      "runCount": 5,
+      "configuredBeforeMs": 20,
+      "configuredAfterMs": 20,
+      "callbackMs": {
+        "min": 42,
+        "median": 42.1,
+        "max": 42.2
+      },
+      "spanMs": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "startLeadMs": {
+        "min": -72.7,
+        "median": -70,
+        "max": -66.7
+      },
+      "endLagMs": {
+        "min": 24.6,
+        "median": 28,
+        "max": 30.5
+      },
+      "durationDeltaMs": {
+        "min": -42.2,
+        "median": -42.1,
+        "max": -42
+      }
+    },
+    "reordered-unique-ids": {
+      "runCount": 5,
+      "configuredBeforeMs": 20,
+      "configuredAfterMs": 20,
+      "callbackMs": {
+        "min": 40.1,
+        "median": 42,
+        "max": 42.2
+      },
+      "spanMs": {
+        "min": 141.2,
+        "median": 161.1,
+        "max": 182.9
+      },
+      "startLeadMs": {
+        "min": 58.7,
+        "median": 64.45,
+        "max": 72.4
+      },
+      "endLagMs": {
+        "min": 27.7,
+        "median": 56,
+        "max": 81.8
+      },
+      "durationDeltaMs": {
+        "min": 100.1,
+        "median": 119,
+        "max": 142.4
+      }
+    },
+    "reordered-duplicate-id": {
+      "runCount": 5,
+      "configuredBeforeMs": 20,
+      "configuredAfterMs": 20,
+      "callbackMs": {
+        "min": 40.2,
+        "median": 42.05,
+        "max": 42.2
+      },
+      "spanMs": {
+        "min": 140.1,
+        "median": 161.6,
+        "max": 183.5
+      },
+      "startLeadMs": {
+        "min": 22.9,
+        "median": 65.8,
+        "max": 112.3
+      },
+      "endLagMs": {
+        "min": 27,
+        "median": 53.05,
+        "max": 81.2
+      },
+      "durationDeltaMs": {
+        "min": 98.1,
+        "median": 120.35,
+        "max": 141.6
+      }
+    }
+  }
+}
