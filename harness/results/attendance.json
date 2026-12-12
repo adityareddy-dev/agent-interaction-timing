@@ -1,0 +1,1768 @@
+{
+  "browser": "158.0.8127.109",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "input": "two automated clicks per page",
+  "fixtureWorkMsPerClick": 35,
+  "labelSource": "simulated host or absent",
+  "percentile": "nearest rank, Event Timing click duration",
+  "byProfile": {
+    "takeover": {
+      "count": 20,
+      "p50Ms": 40,
+      "p90Ms": 56
+    },
+    "unreported": {
+      "count": 20,
+      "p50Ms": 40,
+      "p90Ms": 56
+    },
+    "attended": {
+      "count": 20,
+      "p50Ms": 40,
+      "p90Ms": 56
+    },
+    "background": {
+      "count": 20,
+      "p50Ms": 40,
+      "p90Ms": 56
+    }
+  },
+  "byStep": [
+    {
+      "attended": {
+        "count": 10,
+        "p50Ms": 56,
+        "p90Ms": 56
+      },
+      "unattended": {
+        "count": 20,
+        "p50Ms": 56,
+        "p90Ms": 56
+      },
+      "unknown": {
+        "count": 10,
+        "p50Ms": 56,
+        "p90Ms": 56
+      }
+    },
+    {
+      "attended": {
+        "count": 20,
+        "p50Ms": 40,
+        "p90Ms": 40
+      },
+      "unattended": {
+        "count": 10,
+        "p50Ms": 40,
+        "p90Ms": 40
+      },
+      "unknown": {
+        "count": 10,
+        "p50Ms": 40,
+        "p90Ms": 40
+      }
+    }
+  ],
+  "byAttendance": {
+    "attended": {
+      "count": 30,
+      "p50Ms": 40,
+      "p90Ms": 56
+    },
+    "unattended": {
+      "count": 30,
+      "p50Ms": 56,
+      "p90Ms": 56
+    },
+    "unknown": {
+      "count": 20,
+      "p50Ms": 40,
+      "p90Ms": 56
+    }
+  },
+  "trials": [
+    {
+      "profile": "attended",
+      "iteration": 1,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 95.368,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 51.89999997615814
+          },
+          "click": {
+            "interactionId": 3858,
+            "startTime": 51.299999952316284,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.475,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 167.10000002384186
+          },
+          "click": {
+            "interactionId": 3865,
+            "startTime": 166.89999997615814,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 1,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 96.18,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 45.09999990463257
+          },
+          "click": {
+            "interactionId": 116,
+            "startTime": 44.5,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.792,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.5
+          },
+          "click": {
+            "interactionId": 123,
+            "startTime": 160.29999995231628,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 1,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 88.17,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 41.699999928474426
+          },
+          "click": {
+            "interactionId": 9656,
+            "startTime": 41.10000002384186,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 71.314,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.60000002384186
+          },
+          "click": {
+            "interactionId": 9663,
+            "startTime": 158.39999997615814,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 1,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 87.821,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 40.40000009536743
+          },
+          "click": {
+            "interactionId": 5407,
+            "startTime": 39.800000071525574,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 70.602,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 156
+          },
+          "click": {
+            "interactionId": 5414,
+            "startTime": 155.60000002384186,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 2,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 91.67,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.299999952316284
+          },
+          "click": {
+            "interactionId": 280,
+            "startTime": 42.699999928474426,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.735,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.69999992847443
+          },
+          "click": {
+            "interactionId": 287,
+            "startTime": 158.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 2,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 90.646,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 41.699999928474426
+          },
+          "click": {
+            "interactionId": 4817,
+            "startTime": 41,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 68.492,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158
+          },
+          "click": {
+            "interactionId": 4824,
+            "startTime": 157.89999997615814,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 2,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 94.917,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 46.300000071525574
+          },
+          "click": {
+            "interactionId": 8621,
+            "startTime": 45.60000002384186,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 69.588,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 161.70000004768372
+          },
+          "click": {
+            "interactionId": 8628,
+            "startTime": 161.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 2,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 96.322,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 51.39999997615814
+          },
+          "click": {
+            "interactionId": 7030,
+            "startTime": 50.700000047683716,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.425,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 166.29999995231628
+          },
+          "click": {
+            "interactionId": 7037,
+            "startTime": 166.20000004768372,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 3,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 92.268,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 44.89999997615814
+          },
+          "click": {
+            "interactionId": 1792,
+            "startTime": 44.300000071525574,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 68.22,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 161.5
+          },
+          "click": {
+            "interactionId": 1799,
+            "startTime": 161.30000007152557,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 3,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 91.975,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.5
+          },
+          "click": {
+            "interactionId": 2608,
+            "startTime": 42.89999997615814,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 68.235,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.10000002384186
+          },
+          "click": {
+            "interactionId": 2615,
+            "startTime": 157.79999995231628,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 3,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 91.794,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 41.699999928474426
+          },
+          "click": {
+            "interactionId": 2052,
+            "startTime": 41,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 67.889,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 156.5
+          },
+          "click": {
+            "interactionId": 2059,
+            "startTime": 156.29999995231628,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 3,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 84.133,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 36.10000002384186
+          },
+          "click": {
+            "interactionId": 5348,
+            "startTime": 35.60000002384186,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 71.144,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 153.60000002384186
+          },
+          "click": {
+            "interactionId": 5355,
+            "startTime": 153.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 4,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 90.791,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 42.200000047683716
+          },
+          "click": {
+            "interactionId": 8691,
+            "startTime": 41.60000002384186,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 69.827,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.20000004768372
+          },
+          "click": {
+            "interactionId": 8698,
+            "startTime": 158,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 4,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 91.702,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.799999952316284
+          },
+          "click": {
+            "interactionId": 9448,
+            "startTime": 43.200000047683716,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 68.863,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 159.29999995231628
+          },
+          "click": {
+            "interactionId": 9455,
+            "startTime": 159.20000004768372,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 4,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 88.55,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 39.800000071525574
+          },
+          "click": {
+            "interactionId": 5710,
+            "startTime": 39.10000002384186,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 77.878,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 164.70000004768372
+          },
+          "click": {
+            "interactionId": 5717,
+            "startTime": 164.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 4,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 100.041,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 55.300000071525574
+          },
+          "click": {
+            "interactionId": 7015,
+            "startTime": 54.700000047683716,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 69.893,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 172.10000002384186
+          },
+          "click": {
+            "interactionId": 7022,
+            "startTime": 171.90000009536743,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 5,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 97.381,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 50
+          },
+          "click": {
+            "interactionId": 1078,
+            "startTime": 49.39999997615814,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 73.741,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 167.69999992847443
+          },
+          "click": {
+            "interactionId": 1085,
+            "startTime": 167.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 5,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 90.582,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 44.39999997615814
+          },
+          "click": {
+            "interactionId": 9640,
+            "startTime": 43.700000047683716,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 67.979,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.20000004768372
+          },
+          "click": {
+            "interactionId": 9647,
+            "startTime": 160,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 5,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 91.867,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 42.10000002384186
+          },
+          "click": {
+            "interactionId": 4302,
+            "startTime": 41.5,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 69.624,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.29999995231628
+          },
+          "click": {
+            "interactionId": 4309,
+            "startTime": 158.10000002384186,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 5,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 95.158,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 46.5
+          },
+          "click": {
+            "interactionId": 8363,
+            "startTime": 45.799999952316284,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 69.792,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 162.69999992847443
+          },
+          "click": {
+            "interactionId": 8370,
+            "startTime": 162.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 6,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 95.849,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 45
+          },
+          "click": {
+            "interactionId": 9409,
+            "startTime": 44.39999997615814,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 70.347,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 162
+          },
+          "click": {
+            "interactionId": 9416,
+            "startTime": 161.69999992847443,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 6,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 94.185,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.199999928474426
+          },
+          "click": {
+            "interactionId": 8436,
+            "startTime": 42.5,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 54.34,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 125.79999995231628
+          },
+          "click": {
+            "interactionId": 8443,
+            "startTime": 125.59999990463257,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 6,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 94.499,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 46.299999952316284
+          },
+          "click": {
+            "interactionId": 6473,
+            "startTime": 45.699999928474426,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 69.295,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 162.39999997615814
+          },
+          "click": {
+            "interactionId": 6480,
+            "startTime": 162.19999992847443,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 6,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 93.871,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 45.700000047683716
+          },
+          "click": {
+            "interactionId": 6005,
+            "startTime": 45,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.875,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 162.20000004768372
+          },
+          "click": {
+            "interactionId": 6012,
+            "startTime": 162,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 7,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 89.861,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 42.5
+          },
+          "click": {
+            "interactionId": 805,
+            "startTime": 42,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 70.561,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.30000007152557
+          },
+          "click": {
+            "interactionId": 812,
+            "startTime": 160,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 7,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 91.974,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 44.799999952316284
+          },
+          "click": {
+            "interactionId": 5847,
+            "startTime": 44.199999928474426,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 69.088,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 159.69999992847443
+          },
+          "click": {
+            "interactionId": 5854,
+            "startTime": 159.39999997615814,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 7,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 89.606,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 41.700000047683716
+          },
+          "click": {
+            "interactionId": 2830,
+            "startTime": 41.10000002384186,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.767,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 157.60000002384186
+          },
+          "click": {
+            "interactionId": 2837,
+            "startTime": 157.40000009536743,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 7,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 87.051,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 40.5
+          },
+          "click": {
+            "interactionId": 4801,
+            "startTime": 40,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 70.094,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 157.39999997615814
+          },
+          "click": {
+            "interactionId": 4808,
+            "startTime": 157.19999992847443,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 8,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 91.662,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 46.39999997615814
+          },
+          "click": {
+            "interactionId": 6963,
+            "startTime": 45.700000047683716,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 68.274,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 162.80000007152557
+          },
+          "click": {
+            "interactionId": 6970,
+            "startTime": 162.60000002384186,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 8,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 91.869,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 45
+          },
+          "click": {
+            "interactionId": 6088,
+            "startTime": 44.39999997615814,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 68.403,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.60000002384186
+          },
+          "click": {
+            "interactionId": 6095,
+            "startTime": 160.39999997615814,
+            "duration": 32
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 8,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 93.613,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 46.90000009536743
+          },
+          "click": {
+            "interactionId": 2205,
+            "startTime": 46.300000071525574,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 70.065,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 162.60000002384186
+          },
+          "click": {
+            "interactionId": 2212,
+            "startTime": 162.40000009536743,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 8,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 93.646,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 45
+          },
+          "click": {
+            "interactionId": 8146,
+            "startTime": 44.299999952316284,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 71.499,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 161.29999995231628
+          },
+          "click": {
+            "interactionId": 8153,
+            "startTime": 161.19999992847443,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 9,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 91.536,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 44.39999997615814
+          },
+          "click": {
+            "interactionId": 6695,
+            "startTime": 43.799999952316284,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 70.334,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 161.19999992847443
+          },
+          "click": {
+            "interactionId": 6702,
+            "startTime": 160.89999997615814,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 9,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 90.15,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 42.800000071525574
+          },
+          "click": {
+            "interactionId": 8742,
+            "startTime": 42.200000047683716,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 70.313,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 157.5
+          },
+          "click": {
+            "interactionId": 8749,
+            "startTime": 157.30000007152557,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 9,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 93.424,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 42.89999997615814
+          },
+          "click": {
+            "interactionId": 9295,
+            "startTime": 42.299999952316284,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 70.572,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.89999997615814
+          },
+          "click": {
+            "interactionId": 9302,
+            "startTime": 158.70000004768372,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 9,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 93.442,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 44.699999928474426
+          },
+          "click": {
+            "interactionId": 4404,
+            "startTime": 44.09999990463257,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 70.524,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.89999997615814
+          },
+          "click": {
+            "interactionId": 4411,
+            "startTime": 160.59999990463257,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "background",
+      "iteration": 10,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 90.251,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.799999952316284
+          },
+          "click": {
+            "interactionId": 6343,
+            "startTime": 43.09999990463257,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 71.154,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 158.69999992847443
+          },
+          "click": {
+            "interactionId": 6350,
+            "startTime": 158.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "takeover",
+      "iteration": 10,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unattended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 97.566,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 48.300000071525574
+          },
+          "click": {
+            "interactionId": 2891,
+            "startTime": 47.5,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "person",
+          "source": "simulated host",
+          "hostActionMs": 67.832,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.80000007152557
+          },
+          "click": {
+            "interactionId": 2898,
+            "startTime": 160.5,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "unreported",
+      "iteration": 10,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 90.235,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.39999997615814
+          },
+          "click": {
+            "interactionId": 6991,
+            "startTime": 42.800000071525574,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "unknown",
+          "actor": "unknown",
+          "source": "none",
+          "hostActionMs": 69.157,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 160.20000004768372
+          },
+          "click": {
+            "interactionId": 6998,
+            "startTime": 160.10000002384186,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    },
+    {
+      "profile": "attended",
+      "iteration": 10,
+      "steps": [
+        {
+          "index": 0,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 92.43,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 43.5
+          },
+          "click": {
+            "interactionId": 9216,
+            "startTime": 42.89999997615814,
+            "duration": 56
+          },
+          "output": "Stock available"
+        },
+        {
+          "index": 1,
+          "attendance": "attended",
+          "actor": "agent",
+          "source": "simulated host",
+          "hostActionMs": 69.129,
+          "page": {
+            "visible": "visible",
+            "trusted": true,
+            "pageMs": 159.39999997615814
+          },
+          "click": {
+            "interactionId": 9223,
+            "startTime": 159.19999992847443,
+            "duration": 40
+          },
+          "output": "17 units available"
+        }
+      ]
+    }
+  ]
+}
