@@ -17,6 +17,7 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 | [Cancellation after name reuse](harness/registration-reuse.md) | `npm run repro:reuse` |
 | [Simulated attendance and takeover](harness/attendance.md) | `npm run repro:attendance` |
 | [Fixed, dynamic and deferred catalogs](harness/catalog.md) | `npm run repro:catalog` |
+| [Prompt API stream delivery, synthetic clock](harness/streaming/README.md) | `bash harness/streaming/replay.sh timed-streams` |
 | All harness tests with flight builds | `FLIGHT_BUILDS=flight-trial npm run test:replays` |
 
 ## Key Empirical Findings on Chrome `158` (`158.0.8127.38` / `158.0.8127.91`, `n = 20` per variant)

@@ -1,0 +1,312 @@
+diff --git a/eval.mjs b/eval.mjs
+index 077ad20..4a7f52b 100644
+--- a/eval.mjs
++++ b/eval.mjs
+@@ -21,6 +21,7 @@ import { createHash } from 'node:crypto';
+ import { readFile, writeFile } from 'node:fs/promises';
+ import { basename } from 'node:path';
+ import { pathToFileURL } from 'node:url';
++import { existsSync, realpathSync } from 'node:fs';
+ import { parseArgs } from 'node:util';
+ import { diversity, isLoop, runChecks } from './metrics.js';
+ import { SAMPLING_MODES } from './runner.js';
+@@ -32,7 +33,13 @@ const RUBRICS = { deterministic: ['quality'], structured: ['quality'], instructi
+ const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+ const median = (xs) => {
+   const s = xs.filter(Number.isFinite).sort((a, b) => a - b);
+-  return s[s.length >> 1] ?? null;
++  if (!s.length) return null;
++  const mid = Math.floor(s.length / 2);
++  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
++};
++const medianMs = (xs) => {
++  const value = median(xs);
++  return value === null ? '-' : Number(value.toFixed(3));
+ };
+ const pct = (x) => (x === null ? '-' : `${Math.round(x * 100)}%`);
+ const fixed = (x) => (x === null ? '-' : x.toFixed(2));
+@@ -126,8 +133,16 @@ const passes = (x) => !x.r.unsupported && !failedChecks(x).length;
+ const snippet = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim().slice(0, 120);
+ // Variety across modes is only a goal for open-ended cases; other categories should stay stable.
+ const OPEN_ENDED = ['writing', 'creative'];
++const TIMING_COLUMNS = { 'Median First Text ms': 'ttft', 'Median Last Text ms': 'lastText',
++  'Median Stream Close ms': 'streamClose', 'Median Post-First UTF-16 code units/s': 'postFirstRate', 'Rate n': 'rateN' };
+ const COLUMNS = { Responses: 'responses', Errors: 'errors', Unsupported: 'unsupported', 'Checks pass': 'pass', Loops: 'loops',
+-  'Variety n': 'varietyN', Unique: 'unique', 'Distinct-2': 'distinct2', Jaccard: 'jaccard', 'Median TTFT ms': 'ttft' };
++  'Variety n': 'varietyN', Unique: 'unique', 'Distinct-2': 'distinct2', Jaccard: 'jaccard', ...TIMING_COLUMNS };
++
++function postFirstRate({ output, ttftMs, lastTextMs, firstChunkCodeUnits }) {
++  if (!Number.isFinite(ttftMs) || !Number.isFinite(lastTextMs) || ttftMs < 0 || lastTextMs <= ttftMs ||
++      !Number.isInteger(firstChunkCodeUnits) || firstChunkCodeUnits <= 0 || firstChunkCodeUnits >= output.length) return null;
++  return 1000 * (output.length - firstChunkCodeUnits) / (lastTextMs - ttftMs);
++}
+
+ // Gives each run a unique label (model name, then file name, then a #N suffix).
+ export function labelRuns(files, bundles) {
+@@ -145,6 +160,11 @@ export function labelRuns(files, bundles) {
+ function stats(items, scores, rubrics, openOnly = false) {
+   const ran = items.filter(({ r }) => !r.unsupported);
+   const ok = ran.filter(({ r }) => r.output !== null);
++  const completed = ok.filter(({ r }) => !r.error && !r.truncated && r.output.length);
++  const current = completed.filter(({ r }) => Number.isFinite(r.lastTextMs));
++  const timed = current.length ? current : completed;
++  const rates = current.map(({ r }) => postFirstRate(r)).filter(Number.isFinite);
++  const firstText = medianMs(timed.map(({ r }) => r.ttftMs));
+   const groups = Object.values(Object.groupBy(openOnly ? ok.filter(({ c }) => OPEN_ENDED.includes(c.category)) : ok,
+     ({ r }) => `${r.caseId}|${r.samplingMode}`));
+   const divs = groups.map((g) => diversity(g.map(({ r }) => r.output)));
+@@ -160,7 +180,10 @@ function stats(items, scores, rubrics, openOnly = false) {
+     pass: pct(ran.length ? ran.filter(passes).length / ran.length : null),
+     loops: pct(ok.length ? ok.filter(({ r }) => r.truncated || isLoop(r.output)).length / ok.length : null),
+     varietyN: jacc.length, unique: pct(mean(vals('unique'))), distinct2: fixed(mean(vals('distinct2'))), jaccard,
+-    ttft: median(ok.map(({ r }) => r.ttftMs)) ?? '-',
++    ttft: current.length || firstText === '-' ? firstText : `${firstText} (legacy)`,
++    lastText: medianMs(timed.map(({ r }) => r.lastTextMs)),
++    streamClose: medianMs(timed.map(({ r }) => r.totalMs)),
++    postFirstRate: fixed(median(rates)), rateN: rates.length,
+     rubrics: rubrics.map((name) => fixed(mean(scores.filter((s) => s.rubric === name && Number.isFinite(s.score) &&
+       keys.has(`${s.run}|${s.caseId}|${s.samplingMode}`)).map((s) => s.score)))),
+   };
+@@ -180,9 +203,14 @@ export function report(runs, verdicts = [], judgeName = null) {
+       const s = stats(g, scores, rubrics, openOnly);
+       return [label, k, ...cols.map((col) => s[COLUMNS[col]]), ...s.rubrics];
+     }))));
+-  const runCols = ['Responses', 'Errors', 'Unsupported', 'Checks pass', 'Loops', 'Median TTFT ms'];
++  const timingCols = Object.keys(TIMING_COLUMNS);
++  const runCols = ['Responses', 'Errors', 'Unsupported', 'Checks pass', 'Loops', ...timingCols];
+   const out = [`# Prompt API evals report`, '',
+     `${runs.length} bundle(s)${judgeName ? `; judge: ${judgeName}` : ''}. Results describe these models, browsers, and devices only.`, '',
++    'Timings measure when the runner reads the stream. First text is the first non-empty chunk. ' +
++    'When only older timing is available, the legacy first-chunk value may include an empty chunk.', '',
++    'The post-first rate divides the UTF-16 code units delivered after the first chunk by the time from first to last text. ' +
++    'Rate n counts responses with a measurable post-first rate. Timing medians use completed, nonempty responses, preferring current records over legacy ones.', '',
+     '## Runs', '', table(['Run', 'Browser', 'samplingMode', ...runCols, ...rubrics], runs.map(({ label, bundle }, i) => {
+       const s = stats(items[i], scores, rubrics);
+       return [label, browser(bundle), bundle.env.samplingModeSupported ? 'supported' : 'ignored',
+@@ -190,7 +218,7 @@ export function report(runs, verdicts = [], judgeName = null) {
+     }))];
+   breakdown('By category', 'Category', ({ c }) => c.category, ['Unsupported', 'Checks pass', 'Unique', 'Loops']);
+   breakdown('By sampling mode', 'Mode', ({ r }) => r.samplingMode,
+-    ['Checks pass', 'Variety n', 'Unique', 'Distinct-2', 'Jaccard', 'Loops', 'Median TTFT ms'], true);
++    ['Checks pass', 'Variety n', 'Unique', 'Distinct-2', 'Jaccard', 'Loops', ...timingCols], true);
+   // Per-case pass rates show which cases are portable across runs, and which depend on one model.
+   const cases = [...new Map(runs.flatMap(({ bundle }) => bundle.cases.map((c) => [c.id, c]))).values()];
+   const cell = (i, id) => {
+@@ -272,4 +300,4 @@ async function main() {
+   console.log(`${md}\nWrote ${o.out} (${verdicts.filter((v) => v.error).length} judge errors).`);
+ }
+
+-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
++if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) await main();
+diff --git a/fixtures/timed-stream.mjs b/fixtures/timed-stream.mjs
+new file mode 100644
+index 0000000..91f8b77
+--- /dev/null
++++ b/fixtures/timed-stream.mjs
+@@ -0,0 +1,72 @@
++import { writeFile } from 'node:fs/promises';
++import { join } from 'node:path';
++import { pathToFileURL } from 'node:url';
++import { existsSync, realpathSync } from 'node:fs';
++import { run } from '../runner.js';
++
++export async function timedBundle(model, streams) {
++  let now = 0;
++  const clock = Object.getOwnPropertyDescriptor(globalThis, 'performance');
++  const cases = Object.entries(streams).map(([id, { languages }]) => ({
++    id, category: 'writing', prompt: id, ...(languages && { languages }),
++  }));
++  const LanguageModel = {
++    async availability({ expectedInputs }) {
++      return expectedInputs?.[0].languages[0] === 'ja' ? 'unavailable' : 'available';
++    },
++    async create({ samplingMode }) {
++      now += 5;
++      return {
++        samplingMode,
++        contextUsage: 123,
++        promptStreaming(input) {
++          const { chunks, close, cancel = close, error } = streams[input];
++          const start = now;
++          let next = 0;
++          return new ReadableStream({
++            pull(controller) {
++              if (next < chunks.length) {
++                const [at, text] = chunks[next++];
++                now = start + at;
++                controller.enqueue(text);
++              } else {
++                now = start + close;
++                if (error) controller.error(error);
++                else controller.close();
++              }
++            },
++            cancel() { now = start + cancel; },
++          }, { highWaterMark: 0 });
++        },
++        destroy() {},
++      };
++    },
++  };
++  Object.defineProperty(globalThis, 'performance', { configurable: true, value: { now: () => now } });
++  try {
++    const env = { userAgent: 'Synthetic timed streams', samplingModeSupported: true };
++    return { model, env, cases, ...await run({ LanguageModel, cases, modes: ['balanced'], reps: 1 }) };
++  } finally {
++    Object.defineProperty(globalThis, 'performance', clock);
++  }
++}
++
++export async function comparisonBundles() {
++  // Same first text and close times. A delivers twice as much text after its
++  // first chunk in one third of the time. B's first chunk is much larger.
++  const a = await timedBundle('A', {
++    delivery: { chunks: [[10, ''], [80, 'Go'], [280, 'abcdefghijklmnopqrstuvwx'], [900, '']], close: 980 },
++  });
++  const b = await timedBundle('B', {
++    delivery: { chunks: [[10, ''],
++      [80, 'The first chunk already contains a long, fully buffered burst of text before any later chunks arrive.'],
++      [680, ' It is done.'], [950, '']], close: 980 },
++  });
++  return [a, b];
++}
++
++if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
++  for (const bundle of await comparisonBundles()) {
++    await writeFile(join(process.argv[2] ?? '.', `${bundle.model}.json`), `${JSON.stringify(bundle, null, 2)}\n`);
++  }
++}
+diff --git a/runner.js b/runner.js
+index c91ed14..b549b2c 100644
+--- a/runner.js
++++ b/runner.js
+@@ -57,16 +57,21 @@ export async function run({ LanguageModel, cases, modes, reps, signal, onRespons
+             r.createMs = Math.round(performance.now() - t);
+             t = performance.now();
+             r.output = '';
++            let ttftMs, lastTextMs, firstChunkCodeUnits;
+             for await (const chunk of session.promptStreaming(input, { responseConstraint, signal })) {
+-              r.ttftMs ??= Math.round(performance.now() - t);
++              if (!chunk.length) continue;
++              lastTextMs = performance.now() - t;
++              ttftMs ??= lastTextMs;
++              firstChunkCodeUnits ??= chunk.length;
+               r.output += chunk;
+               if (r.output.length > MAX_CHARS) {
+                 r.truncated = true;
+                 break;
+               }
+             }
+-            Object.assign(r, { totalMs: Math.round(performance.now() - t), resolvedMode: session.samplingMode,
++            Object.assign(r, { totalMs: performance.now() - t, resolvedMode: session.samplingMode,
+               contextUsage: session.contextUsage });
++            if (ttftMs !== undefined) Object.assign(r, { ttftMs, lastTextMs, firstChunkCodeUnits });
+           } catch (e) {
+             if (signal?.aborted) throw e;
+             Object.assign(r, { output: null, error: `${e.name}: ${e.message}` });
+diff --git a/test/evals.test.mjs b/test/evals.test.mjs
+index da7bed1..0483215 100644
+--- a/test/evals.test.mjs
++++ b/test/evals.test.mjs
+@@ -18,8 +18,9 @@ import assert from 'node:assert/strict';
+ import { readFile } from 'node:fs/promises';
+ import test from 'node:test';
+ import { callJudge, formatPrompt, judgeTasks, labelRuns, report, verdict } from '../eval.mjs';
++import { comparisonBundles, timedBundle } from '../fixtures/timed-stream.mjs';
+ import { diversity, isLoop, matchesFields, matchesSchema, runChecks } from '../metrics.js';
+-import { run, toPrompt } from '../runner.js';
++import { MAX_CHARS, run, toPrompt } from '../runner.js';
+
+ const cases = (await readFile(new URL('../data/prompts.jsonl', import.meta.url), 'utf8'))
+   .split('\n').filter(Boolean).map((l) => JSON.parse(l));
+@@ -124,10 +125,10 @@ test('report, judge tasks, and verdicts', async () => {
+   const verdicts = [verdict(tasks[0], { score: 4 }), verdict(tasks[6], { winner: 'A' })];
+   assert.equal(verdicts[1].winner, 'a');
+   const md = report(runs, verdicts, 'judge-x');
+-  assert.match(md, /\| A \| Google Chrome 161 \| supported \| 2 \| 0 \| 0 \| 100% \| 0% \| 10 \| 4\.00 \|/);
+-  assert.match(md, /\| B \| Google Chrome 161 \| supported \| 2 \| 0 \| 1 \| 0% \| 0% \| 10 \| - \|/);
++  assert.match(md, /\| A \| Google Chrome 161 \| supported \| 2 \| 0 \| 0 \| 100% \| 0% \| 10 \(legacy\) \| - \| - \| - \| 0 \| 4\.00 \|/);
++  assert.match(md, /\| B \| Google Chrome 161 \| supported \| 2 \| 0 \| 1 \| 0% \| 0% \| 10 \(legacy\) \| - \| - \| - \| 0 \| - \|/);
+   assert.match(md, /\| A \| creative \| 0 \| 100% \| 100% \| 0% \|/);
+-  assert.match(md, /\| A \| balanced \| 100% \| 1 \| 100% \| - \| 1\.00 \| 0% \| 10 \|/);
++  assert.match(md, /\| A \| balanced \| 100% \| 1 \| 100% \| - \| 1\.00 \| 0% \| 10 \(legacy\) \|/);
+   assert.match(md, /0 of 1 cases pass[^]*\| x \| creative \| 100% \| 0% \|/);
+   assert.match(md, /## Failures[^]*\| B \| x \| 1\/1 \| maxWords \| red red red red red \|/);
+   assert.match(md, /\| creative \| balanced \| 1 \| 0 \| 0 \|/);
+@@ -137,3 +138,76 @@ test('report, judge tasks, and verdicts', async () => {
+   const fetchFn = async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"score": 5}' }] } }] }) });
+   assert.equal(await callJudge('gemini:test', 'prompt', undefined, fetchFn), '{"score": 5}');
+ });
++
++test('timed streams with the same first text and close can have different delivery rates', async () => {
++  const bundles = await comparisonBundles();
++  const timing = ({ createMs, ttftMs, lastTextMs, totalMs, firstChunkCodeUnits }) =>
++    [createMs, ttftMs, lastTextMs, totalMs, firstChunkCodeUnits];
++  assert.deepEqual(bundles.map(({ responses }) => timing(responses[0])),
++    [[5, 80, 280, 980, 2], [5, 80, 680, 980, 101]]);
++  const md = report(labelRuns(['a.json', 'b.json'], bundles));
++  assert.match(md, /\| A \| Synthetic timed streams \|.*\| 80 \| 280 \| 980 \| 120\.00 \| 1 \|/);
++  assert.match(md, /\| B \| Synthetic timed streams \|.*\| 80 \| 680 \| 980 \| 20\.00 \| 1 \|/);
++  assert.match(md, /\| A \| balanced \|.*\| 80 \| 280 \| 980 \| 120\.00 \| 1 \|/);
++  assert.match(md, /\| B \| balanced \|.*\| 80 \| 680 \| 980 \| 20\.00 \| 1 \|/);
++});
++
++test('stream timing handles empty, single, same-tick, Unicode, truncated, failed and legacy responses', async () => {
++  const bundle = await timedBundle('edges', {
++    empty: { chunks: [[10, ''], [20, '']], close: 60 },
++    'no chunks': { chunks: [], close: 20 },
++    single: { chunks: [[0, ''], [3, ' '], [40, '']], close: 90 },
++    'same tick': { chunks: [[0, 'a'], [0, 'b']], close: 12 },
++    unicode: { chunks: [[0, ''], [0.125, 'A\uD83D'], [0.375, '\uDE00é👩‍💻'], [5, '']], close: 8 },
++    truncated: { chunks: [[10, 'a'], [25, '😀'.repeat(MAX_CHARS / 2)], [35, 'unread']], close: 90, cancel: 200 },
++    failed: { chunks: [[10, 'a'], [20, 'b']], close: 75, error: new DOMException('failed', 'UnknownError') },
++    unsupported: { languages: ['ja'] },
++  });
++  const byId = new Map(bundle.responses.map((r) => [r.caseId, r]));
++  const truncated = byId.get('truncated');
++  assert.equal(truncated.output.length, MAX_CHARS + 1);
++  assert.equal(truncated.truncated, true);
++  assert.deepEqual([truncated.ttftMs, truncated.lastTextMs, truncated.totalMs], [10, 25, 200]);
++  assert.equal(byId.get('unicode').output, 'A😀é👩‍💻');
++  assert.equal(byId.get('unicode').firstChunkCodeUnits, 2);
++  assert.equal(byId.get('failed').error, 'UnknownError: failed');
++  assert.equal(byId.get('unsupported').unsupported, true);
++  for (const id of ['empty', 'no chunks', 'failed', 'unsupported']) {
++    const r = byId.get(id);
++    assert.equal(r.ttftMs, undefined);
++    assert.equal(r.lastTextMs, undefined);
++    assert.equal(r.firstChunkCodeUnits, undefined);
++  }
++
++  const caseForLegacy = { ...bundle.cases[0], id: 'legacy' };
++  const legacy = { caseId: 'legacy', samplingMode: 'balanced', rep: 1, output: 'old', ttftMs: 19, totalMs: 120 };
++  const runs = [...bundle.cases, caseForLegacy].map((c) => ({
++    label: c.id, bundle: { ...bundle, cases: [c], responses: [byId.get(c.id) ?? legacy] },
++  }));
++  runs.push({ label: 'mixed', bundle: { ...bundle, cases: [...bundle.cases, caseForLegacy],
++    responses: [byId.get('unicode'), legacy] } });
++  const rows = report(runs).split('\n').filter((line) => line.includes('| Synthetic timed streams |'))
++    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()));
++  assert.deepEqual(Object.fromEntries(rows.map((row) => [row[0], row.slice(-5)])), {
++    empty: ['-', '-', '-', '-', '0'],
++    'no chunks': ['-', '-', '-', '-', '0'],
++    single: ['3', '3', '90', '-', '0'],
++    'same tick': ['0', '0', '12', '-', '0'],
++    unicode: ['0.125', '0.375', '8', '28000.00', '1'],
++    truncated: ['-', '-', '-', '-', '0'],
++    failed: ['-', '-', '-', '-', '0'],
++    unsupported: ['-', '-', '-', '-', '0'],
++    legacy: ['19 (legacy)', '-', '120', '-', '0'],
++    mixed: ['0.125', '0.375', '8', '28000.00', '1'],
++  });
++});
++
++test('timing medians use the same completed streams and average an even pair of rates', async () => {
++  const bundle = await timedBundle('paired', {
++    slow: { chunks: [[10, 'a'], [110, 'b']], close: 120 },
++    fast: { chunks: [[30, 'a'], [130, '123456789']], close: 180 },
++    truncated: { chunks: [[900, 'a'], [940, 'x'.repeat(MAX_CHARS)]], close: 1000 },
++  });
++  const md = report([{ label: 'pair', bundle }]);
++  assert.match(md, /\| pair \| Synthetic timed streams \|.*\| 20 \| 120 \| 150 \| 50\.00 \| 2 \|/);
++});
