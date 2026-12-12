@@ -1,6 +1,6 @@
 # Prompt API stream delivery
 
-[Runner under review](https://github.com/webmachinelearning/built-in-ai-evals/pull/1) · [Proposed change and regression tests](streams.patch) · [Replay](replay.sh)
+[Runner under review](https://github.com/webmachinelearning/built-in-ai-evals/pull/1) · [Proposed change and regression tests](streams.patch) · [Replay](replay.sh) · [On-device captures](on-device/)
 
 ```sh
 # Node 26.14.0, git and bash

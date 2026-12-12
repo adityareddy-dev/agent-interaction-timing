@@ -42,3 +42,6 @@ for (const [id, last, rate] of [['A', 280, 120], ['B', 680, 20]]) {
   assert.equal(1000 * (next.output.length - next.firstChunkCodeUnits) / (last - next.ttftMs), rate);
 }
 JS
+cp "$patch_dir/on-device/measure.js" "$patch_dir/on-device/measure.test.mjs" .
+node --test measure.test.mjs
+node "$patch_dir/on-device/verify.mjs"

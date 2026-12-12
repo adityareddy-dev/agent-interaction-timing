@@ -1,0 +1,107 @@
+{
+  "chrome": "158.0.8127.108",
+  "node": "v24.22.3",
+  "component": "2025.8.8.1141",
+  "manifest": "1.20261108.2",
+  "features": [
+    "OptimizationHints",
+    "OnDeviceAiDefaultEnabled",
+    "OnDeviceModelConversationBackend"
+  ],
+  "readiness": {
+    "initial": "available",
+    "ready": "available"
+  },
+  "runnerSha256": "f55d3c4458329bd4a23fa107503125e825f0eb4553387b9670e66d7ca28a4b53",
+  "suiteSha256": "14c5f6121d965df0df72bbcd5091fd8531b1e249f9c591ea785cdb9a2ce5db16",
+  "results": [
+    {
+      "caseId": "det-03",
+      "rep": 1,
+      "status": "complete",
+      "createMs": 3094,
+      "firstTextMs": 1538.3999999985099,
+      "lastTextMs": 1538.3999999985099,
+      "closeMs": 1538.6000000014901,
+      "firstUnits": 5,
+      "units": 5
+    },
+    {
+      "caseId": "det-03",
+      "rep": 2,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 171.09999999403954,
+      "lastTextMs": 171.09999999403954,
+      "closeMs": 171.19999999552965,
+      "firstUnits": 5,
+      "units": 5
+    },
+    {
+      "caseId": "det-02",
+      "rep": 1,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 168.29999999701977,
+      "lastTextMs": 318.09999999403954,
+      "closeMs": 318.29999999701977,
+      "firstUnits": 1,
+      "units": 10
+    },
+    {
+      "caseId": "det-02",
+      "rep": 2,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 165.89999999850988,
+      "lastTextMs": 314.69999999552965,
+      "closeMs": 314.8999999985099,
+      "firstUnits": 1,
+      "units": 10
+    },
+    {
+      "caseId": "write-04",
+      "rep": 1,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 144.30000000447035,
+      "lastTextMs": 716.1000000014901,
+      "closeMs": 716.3000000044703,
+      "firstUnits": 7,
+      "units": 198
+    },
+    {
+      "caseId": "write-04",
+      "rep": 2,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 143.89999999850988,
+      "lastTextMs": 812.6000000014901,
+      "closeMs": 812.7000000029802,
+      "firstUnits": 7,
+      "units": 224
+    },
+    {
+      "caseId": "create-03",
+      "rep": 1,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 141.89999999850988,
+      "lastTextMs": 698.6000000014901,
+      "closeMs": 698.7999999970198,
+      "firstUnits": 4,
+      "units": 151
+    },
+    {
+      "caseId": "create-03",
+      "rep": 2,
+      "status": "complete",
+      "createMs": 1,
+      "firstTextMs": 142,
+      "lastTextMs": 808.8999999985099,
+      "closeMs": 809,
+      "firstUnits": 4,
+      "units": 191
+    }
+  ]
+}

@@ -1,0 +1,1451 @@
+{
+  "chrome": "158.0.8127.108",
+  "node": "v24.22.3",
+  "component": "2025.8.8.1141",
+  "manifest": "1.20261108.2",
+  "features": [
+    "OptimizationHints",
+    "OnDeviceAiDefaultEnabled",
+    "OnDeviceModelConversationBackend"
+  ],
+  "readiness": {
+    "initial": "available",
+    "ready": "available"
+  },
+  "runnerSha256": "f55d3c4458329bd4a23fa107503125e825f0eb4553387b9670e66d7ca28a4b53",
+  "suiteSha256": "14c5f6121d965df0df72bbcd5091fd8531b1e249f9c591ea785cdb9a2ce5db16",
+  "adapterSha256": "702a2c45d3f415d3bd9ad839d2b517fa7b5c77bae2f153171371e6b6bb05516d",
+  "availability": {
+    "balanced": "available"
+  },
+  "rows": [
+    {
+      "caseIndex": 0,
+      "caseId": "det-03",
+      "samplingMode": "balanced",
+      "rep": 1,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "one-chunk",
+        "chunks": [
+          {
+            "atMs": 1500,
+            "codeUnits": 5
+          }
+        ],
+        "sessionReadyMs": -0.10000000149011612,
+        "afterTotalMs": 1500.1000000014901,
+        "firstNextMs": 1500,
+        "lastNextMs": 1500,
+        "chunkCount": 1,
+        "emptyChunkCount": 0,
+        "textChunkCount": 1,
+        "firstChunkMs": 1500,
+        "lastChunkMs": 1500,
+        "firstTextMs": 1500,
+        "lastTextMs": 1500,
+        "textGapMs": 0,
+        "closeMs": 1500.1000000014901,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 5,
+        "totalCodeUnits": 5,
+        "laterCodeUnits": 0,
+        "unitsPerSecond": null
+      },
+      "patched": {
+        "createMs": 2305,
+        "ttftMs": 1500.1000000014901,
+        "lastTextMs": 1500.1000000014901,
+        "totalMs": 1500.2000000029802,
+        "firstChunkCodeUnits": 5,
+        "outputCodeUnits": 5,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 51,
+        "unitsPerSecond": null
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0.10000000149011612,
+          "boundsMs": [
+            1500,
+            1500.1000000014901
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0.10000000149011612,
+          "boundsMs": [
+            1500,
+            1500.1000000014901
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0.10000000149011612,
+          "boundsMs": [
+            1500.1000000014901,
+            1500.2000000029802
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 1500,
+        "totalMs": 1500,
+        "outputCodeUnits": 5
+      }
+    },
+    {
+      "caseIndex": 0,
+      "caseId": "det-03",
+      "samplingMode": "balanced",
+      "rep": 2,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "one-chunk",
+        "chunks": [
+          {
+            "atMs": 173.89999999850988,
+            "codeUnits": 5
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 174,
+        "firstNextMs": 174,
+        "lastNextMs": 174,
+        "chunkCount": 1,
+        "emptyChunkCount": 0,
+        "textChunkCount": 1,
+        "firstChunkMs": 173.89999999850988,
+        "lastChunkMs": 173.89999999850988,
+        "firstTextMs": 173.89999999850988,
+        "lastTextMs": 173.89999999850988,
+        "textGapMs": 0,
+        "closeMs": 174,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 5,
+        "totalCodeUnits": 5,
+        "laterCodeUnits": 0,
+        "unitsPerSecond": null
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 174,
+        "lastTextMs": 174,
+        "totalMs": 174,
+        "firstChunkCodeUnits": 5,
+        "outputCodeUnits": 5,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 51,
+        "unitsPerSecond": null
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0.10000000149011612,
+          "boundsMs": [
+            173.89999999850988,
+            174
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0.10000000149011612,
+          "boundsMs": [
+            173.89999999850988,
+            174
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            174,
+            174
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 174,
+        "totalMs": 174,
+        "outputCodeUnits": 5
+      }
+    },
+    {
+      "caseIndex": 1,
+      "caseId": "det-02",
+      "samplingMode": "balanced",
+      "rep": 1,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "multiple-chunks",
+        "chunks": [
+          {
+            "atMs": 166.70000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 183.70000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 199.89999999850988,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 217.60000000149012,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 234.20000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 251.10000000149012,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 268.1000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 285.1000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 301.79999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 314.8999999985099,
+            "codeUnits": 1
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 315,
+        "firstNextMs": 166.79999999701977,
+        "lastNextMs": 314.8999999985099,
+        "chunkCount": 10,
+        "emptyChunkCount": 0,
+        "textChunkCount": 10,
+        "firstChunkMs": 166.70000000298023,
+        "lastChunkMs": 314.8999999985099,
+        "firstTextMs": 166.70000000298023,
+        "lastTextMs": 314.8999999985099,
+        "textGapMs": 148.19999999552965,
+        "closeMs": 315,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 1,
+        "totalCodeUnits": 10,
+        "laterCodeUnits": 9,
+        "unitsPerSecond": 60.728744941103095
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 166.79999999701977,
+        "lastTextMs": 314.8999999985099,
+        "totalMs": 315,
+        "firstChunkCodeUnits": 1,
+        "outputCodeUnits": 10,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 69,
+        "unitsPerSecond": 60.769750168193426
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0.09999999403953552,
+          "boundsMs": [
+            166.70000000298023,
+            166.79999999701977
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            314.8999999985099,
+            314.8999999985099
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            315,
+            315
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 167,
+        "totalMs": 315,
+        "outputCodeUnits": 10
+      }
+    },
+    {
+      "caseIndex": 1,
+      "caseId": "det-02",
+      "samplingMode": "balanced",
+      "rep": 2,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "multiple-chunks",
+        "chunks": [
+          {
+            "atMs": 167.60000000149012,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 184.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 202,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 219.20000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 236.70000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 253.79999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 271.1000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 288.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 305.29999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 318.5,
+            "codeUnits": 1
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 318.6000000014901,
+        "firstNextMs": 167.70000000298023,
+        "lastNextMs": 318.5,
+        "chunkCount": 10,
+        "emptyChunkCount": 0,
+        "textChunkCount": 10,
+        "firstChunkMs": 167.60000000149012,
+        "lastChunkMs": 318.5,
+        "firstTextMs": 167.60000000149012,
+        "lastTextMs": 318.5,
+        "textGapMs": 150.89999999850988,
+        "closeMs": 318.6000000014901,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 1,
+        "totalCodeUnits": 10,
+        "laterCodeUnits": 9,
+        "unitsPerSecond": 59.64214711788518
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 167.60000000149012,
+        "lastTextMs": 318.5,
+        "totalMs": 318.6000000014901,
+        "firstChunkCodeUnits": 1,
+        "outputCodeUnits": 10,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 69,
+        "unitsPerSecond": 59.64214711788518
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            167.60000000149012,
+            167.70000000298023
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            318.5,
+            318.5
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            318.6000000014901,
+            318.6000000014901
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 168,
+        "totalMs": 319,
+        "outputCodeUnits": 10
+      }
+    },
+    {
+      "caseIndex": 2,
+      "caseId": "write-04",
+      "samplingMode": "balanced",
+      "rep": 1,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "multiple-chunks",
+        "chunks": [
+          {
+            "atMs": 146.70000000298023,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 160.20000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 174.20000000298023,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 188.20000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 202.29999999701977,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 216.29999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 230.29999999701977,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 244.29999999701977,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 258.3999999985099,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 272.3999999985099,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 286.5,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 300.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 314.6000000014901,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 328.5,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 342.3999999985099,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 356.3999999985099,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 370.20000000298023,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 384.1000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 398,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 411.8999999985099,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 425.8999999985099,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 439.8999999985099,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 453.79999999701977,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 468.20000000298023,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 482.1000000014901,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 495.79999999701977,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 509.79999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 523.8999999985099,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 538,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 551.8999999985099,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 566,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 580,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 593.7999999970198,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 607.3999999985099,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 621.5,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 635.3999999985099,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 649.2999999970198,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 663.3999999985099,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 677.2000000029802,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 691.2999999970198,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 705.2000000029802,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 719.2000000029802,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 733.2999999970198,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 747.3999999985099,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 761.2999999970198,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 775.5,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 789.5,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 803.3999999985099,
+            "codeUnits": 1
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 803.5,
+        "firstNextMs": 146.70000000298023,
+        "lastNextMs": 803.3999999985099,
+        "chunkCount": 48,
+        "emptyChunkCount": 0,
+        "textChunkCount": 48,
+        "firstChunkMs": 146.70000000298023,
+        "lastChunkMs": 803.3999999985099,
+        "firstTextMs": 146.70000000298023,
+        "lastTextMs": 803.3999999985099,
+        "textGapMs": 656.6999999955297,
+        "closeMs": 803.5,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 7,
+        "totalCodeUnits": 218,
+        "laterCodeUnits": 211,
+        "unitsPerSecond": 321.30348713482005
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 146.70000000298023,
+        "lastTextMs": 803.3999999985099,
+        "totalMs": 803.5,
+        "firstChunkCodeUnits": 7,
+        "outputCodeUnits": 218,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 127,
+        "unitsPerSecond": 321.30348713482005
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            146.70000000298023,
+            146.70000000298023
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            803.3999999985099,
+            803.3999999985099
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            803.5,
+            803.5
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 147,
+        "totalMs": 804,
+        "outputCodeUnits": 218
+      }
+    },
+    {
+      "caseIndex": 2,
+      "caseId": "write-04",
+      "samplingMode": "balanced",
+      "rep": 2,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "multiple-chunks",
+        "chunks": [
+          {
+            "atMs": 147.5,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 161.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 175.5,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 189.5,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 203.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 217.60000000149012,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 231.60000000149012,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 245.30000000447035,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 259,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 273,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 287,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 300.90000000596046,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 314.90000000596046,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 329,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 343,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 356.90000000596046,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 370.70000000298023,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 384.80000000447035,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 398.90000000596046,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 412.90000000596046,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 426.90000000596046,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 441,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 455,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 469.1000000014901,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 483,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 496.70000000298023,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 510.5,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 524.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 538.4000000059605,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 552.4000000059605,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 566.3000000044703,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 580.3000000044703,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 594.5,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 608.1000000014901,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 621.8000000044703,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 635.5,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 649.5,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 663.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 677.7000000029802,
+            "codeUnits": 10
+          },
+          {
+            "atMs": 691.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 705.7000000029802,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 719.7000000029802,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 733.4000000059605,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 747.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 761.5,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 775.6000000014901,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 789.7000000029802,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 803.8000000044703,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 817.8000000044703,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 831.8000000044703,
+            "codeUnits": 5
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 832,
+        "firstNextMs": 147.5,
+        "lastNextMs": 831.8000000044703,
+        "chunkCount": 50,
+        "emptyChunkCount": 0,
+        "textChunkCount": 50,
+        "firstChunkMs": 147.5,
+        "lastChunkMs": 831.8000000044703,
+        "firstTextMs": 147.5,
+        "lastTextMs": 831.8000000044703,
+        "textGapMs": 684.3000000044703,
+        "closeMs": 832,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 7,
+        "totalCodeUnits": 232,
+        "laterCodeUnits": 225,
+        "unitsPerSecond": 328.80315650815453
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 147.5,
+        "lastTextMs": 831.8000000044703,
+        "totalMs": 832,
+        "firstChunkCodeUnits": 7,
+        "outputCodeUnits": 232,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 129,
+        "unitsPerSecond": 328.80315650815453
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            147.5,
+            147.5
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            831.8000000044703,
+            831.8000000044703
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            832,
+            832
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 148,
+        "totalMs": 832,
+        "outputCodeUnits": 232
+      }
+    },
+    {
+      "caseIndex": 3,
+      "caseId": "create-03",
+      "samplingMode": "balanced",
+      "rep": 1,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "multiple-chunks",
+        "chunks": [
+          {
+            "atMs": 137.69999999552965,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 151.59999999403954,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 165.5,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 179.39999999850988,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 193.5,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 207.39999999850988,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 221.39999999850988,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 235.29999999701977,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 249.39999999850988,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 263.29999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 277.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 291.5,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 305.5,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 319.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 333.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 347.5,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 361.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 375.59999999403954,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 389.59999999403954,
+            "codeUnits": 8
+          },
+          {
+            "atMs": 403.59999999403954,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 417.59999999403954,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 431.59999999403954,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 445.69999999552965,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 459.69999999552965,
+            "codeUnits": 10
+          },
+          {
+            "atMs": 473.79999999701977,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 487.79999999701977,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 501.79999999701977,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 515.8999999985099,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 529.7999999970198,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 543.8999999985099,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 557.7999999970198,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 571.8999999985099,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 586,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 600.0999999940395,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 613.6999999955297,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 627.5999999940395,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 641.3999999985099,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 655.3999999985099,
+            "codeUnits": 1
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 655.5,
+        "firstNextMs": 137.69999999552965,
+        "lastNextMs": 655.3999999985099,
+        "chunkCount": 38,
+        "emptyChunkCount": 0,
+        "textChunkCount": 38,
+        "firstChunkMs": 137.69999999552965,
+        "lastChunkMs": 655.3999999985099,
+        "firstTextMs": 137.69999999552965,
+        "lastTextMs": 655.3999999985099,
+        "textGapMs": 517.7000000029802,
+        "closeMs": 655.5,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 4,
+        "totalCodeUnits": 158,
+        "laterCodeUnits": 154,
+        "unitsPerSecond": 297.46957697336967
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 137.69999999552965,
+        "lastTextMs": 655.3999999985099,
+        "totalMs": 655.5,
+        "firstChunkCodeUnits": 4,
+        "outputCodeUnits": 158,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 81,
+        "unitsPerSecond": 297.46957697336967
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            137.69999999552965,
+            137.69999999552965
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            655.3999999985099,
+            655.3999999985099
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            655.5,
+            655.5
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 138,
+        "totalMs": 656,
+        "outputCodeUnits": 158
+      }
+    },
+    {
+      "caseIndex": 3,
+      "caseId": "create-03",
+      "samplingMode": "balanced",
+      "rep": 2,
+      "availability": "available",
+      "status": "completed",
+      "errorName": null,
+      "observed": {
+        "delivery": "multiple-chunks",
+        "chunks": [
+          {
+            "atMs": 142.20000000298023,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 156.10000000149012,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 170.10000000149012,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 184.29999999701977,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 198.10000000149012,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 211.79999999701977,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 225.60000000149012,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 239.70000000298023,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 253.60000000149012,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 267.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 281.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 295.5,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 309.6000000014901,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 323.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 337.29999999701977,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 351.3999999985099,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 365.5,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 379.5,
+            "codeUnits": 6
+          },
+          {
+            "atMs": 393.5,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 407.5,
+            "codeUnits": 10
+          },
+          {
+            "atMs": 421.6000000014901,
+            "codeUnits": 7
+          },
+          {
+            "atMs": 435.70000000298023,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 449.70000000298023,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 463.29999999701977,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 477.20000000298023,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 491.1000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 505.1000000014901,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 519,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 533,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 547.1000000014901,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 561.1000000014901,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 575,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 589,
+            "codeUnits": 5
+          },
+          {
+            "atMs": 603,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 617.1000000014901,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 631.1000000014901,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 645.1000000014901,
+            "codeUnits": 4
+          },
+          {
+            "atMs": 659,
+            "codeUnits": 3
+          },
+          {
+            "atMs": 673.1000000014901,
+            "codeUnits": 9
+          },
+          {
+            "atMs": 686.7999999970198,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 700.6000000014901,
+            "codeUnits": 1
+          },
+          {
+            "atMs": 714.5,
+            "codeUnits": 2
+          },
+          {
+            "atMs": 729.3999999985099,
+            "codeUnits": 1
+          }
+        ],
+        "sessionReadyMs": 0,
+        "afterTotalMs": 729.5,
+        "firstNextMs": 142.20000000298023,
+        "lastNextMs": 729.3999999985099,
+        "chunkCount": 43,
+        "emptyChunkCount": 0,
+        "textChunkCount": 43,
+        "firstChunkMs": 142.20000000298023,
+        "lastChunkMs": 729.3999999985099,
+        "firstTextMs": 142.20000000298023,
+        "lastTextMs": 729.3999999985099,
+        "textGapMs": 587.1999999955297,
+        "closeMs": 729.5,
+        "cancelMs": null,
+        "cancelDoneMs": null,
+        "firstChunkCodeUnits": 4,
+        "totalCodeUnits": 170,
+        "laterCodeUnits": 166,
+        "unitsPerSecond": 282.6975476860759
+      },
+      "patched": {
+        "createMs": 1,
+        "ttftMs": 142.20000000298023,
+        "lastTextMs": 729.3999999985099,
+        "totalMs": 729.5,
+        "firstChunkCodeUnits": 4,
+        "outputCodeUnits": 170,
+        "truncated": false,
+        "resolvedMode": null,
+        "contextUsage": 86,
+        "unitsPerSecond": 282.6975476860759
+      },
+      "comparison": {
+        "ttft": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            142.20000000298023,
+            142.20000000298023
+          ]
+        },
+        "lastText": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            729.3999999985099,
+            729.3999999985099
+          ]
+        },
+        "total": {
+          "matches": true,
+          "deltaMs": 0,
+          "boundsMs": [
+            729.5,
+            729.5
+          ]
+        },
+        "firstChunkCodeUnitsMatch": true,
+        "outputCodeUnitsMatch": true
+      },
+      "originalProjection": {
+        "ttftMs": 142,
+        "totalMs": 730,
+        "outputCodeUnits": 170
+      }
+    }
+  ]
+}
