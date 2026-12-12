@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { bundle, expected, search } from './run-flight-discovery.mjs';
+import { readFlights } from './flight-read.mjs';
 import { round, waitUntil } from './lab-browser.mjs';
 
 const [root, modulePath, runs = '5'] = process.argv.slice(2);
@@ -69,17 +70,13 @@ async function run(build) {
     const replyMs = round(performance.now() - start);
     const firstList = await list();
     const firstListMs = round(performance.now() - start);
-    const immediate = await request('tools/call', { name: 'listFlights', arguments: {} }, true);
-    const firstRead = immediate.isError
-      ? { error: immediate.content[0].text }
-      : { flights: JSON.parse(immediate.content[0].text).length };
+    const firstRead = await readFlights(request);
     const firstReadMs = round(performance.now() - start);
     const notified = await waitUntil(() => notices.length, 2000);
     const nextList = await list();
-    const flights = nextList.includes('listFlights')
-      ? JSON.parse((await call('listFlights', {})).content[0].text).length : null;
+    const retry = nextList.includes('listFlights') ? await readFlights(request) : null;
     return { initial, replyMs, firstListMs, firstList, firstReadMs, firstRead, notified: Boolean(notified),
-      noticeMs: notices.map(at => round(at - start)), nextList, flights };
+      noticeMs: notices.map(at => round(at - start)), nextList, retry, flights: retry?.flights ?? null };
   } finally {
     input.end();
     lines.close();

@@ -1,0 +1,5946 @@
+{
+  "browser": "160.0.8195.19",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "node": "v26.14.0",
+  "search": {
+    "origin": "LON",
+    "destination": "NYC",
+    "tripType": "round-trip",
+    "outboundDate": "2027-02-03",
+    "inboundDate": "2027-02-10",
+    "passengers": 1
+  },
+  "expected": [
+    "listFlights",
+    "resetFilters",
+    "searchFlights",
+    "setFilters"
+  ],
+  "before": {
+    "revision": "d4ae8c418ac787dd38bdcd55d5ed6a0e12c7daf5",
+    "sha256": "63d3643c58c7b2686b02c95958f87a5cf49aa64892866eaa30c42320c5b4a8c2",
+    "navigations": 20,
+    "completed": 20,
+    "failedOrMissing": 0,
+    "partial": 20,
+    "partialRate": 1,
+    "verifiedResults": 20,
+    "rows": [
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 81.426,
+        "replyMs": 86.051,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 72,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 105.19999992847443,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 105.29999995231628,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 105.29999995231628,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 105.29999995231628,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 105.29999995231628,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 75.409,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 85.577,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 86.051,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 109.877,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 109.891,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 109.898,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 109.902,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 109.923,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 125.918,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 125.928,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 32.915,
+        "replyMs": 35.32,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 28.100000023841858,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 54.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 30.873,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 35.185,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 35.32,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 60.006,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 60.016,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 60.02,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 60.022,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 60.025,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 71.93,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 71.934,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 37.182,
+        "replyMs": 39.075,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 33.89999997615814,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 35.27,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 38.455,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 39.075,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 45.411,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.479,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.483,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.528,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.531,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 49.005,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 49.131,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 33.313,
+        "replyMs": 35.05,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 31.100000023841858,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 40.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 31.754,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 34.507,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 35.05,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 41.031,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 41.13,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 41.135,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 41.182,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 41.186,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 45.587,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 45.74,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 33.84,
+        "replyMs": 35.303,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 31.399999976158142,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 50.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 32.172,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 34.848,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 35.303,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 51.655,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.794,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.802,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.805,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.807,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 57.998,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 58.086,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 32.512,
+        "replyMs": 35.887,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 28.399999976158142,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 52.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 31.168,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 34.669,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 35.887,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 55.392,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 55.4,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 55.402,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 55.404,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 55.406,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 58.866,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 59.041,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 47.554,
+        "replyMs": 51.406,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 25.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 54.699999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.699999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.699999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.699999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 54.799999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 27.352,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 51.389,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 51.406,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 59.179,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 59.187,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 59.189,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 59.191,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 59.193,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 70.533,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 70.536,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 41.486,
+        "replyMs": 44.294,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 38.5,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 48.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 39.566,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 42.647,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 44.294,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 49.859,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.874,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.971,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.978,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.982,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 53.86,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 53.871,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 42.797,
+        "replyMs": 44.986,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 37.5,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 49.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 49.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 49.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 49.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 49.60000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 41.546,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 44.264,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 44.986,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 51.796,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.812,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.815,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.818,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 51.819,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 55.605,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 55.61,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 37.947,
+        "replyMs": 39.546,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 34.800000071525574,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 44.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 35.853,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 39.517,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 39.546,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 46.093,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.1,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.102,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.104,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.105,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 50.546,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 50.653,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 38.165,
+        "replyMs": 39.883,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 34.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 55.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 28.298,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 39.794,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 39.883,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 56.507,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.657,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.668,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.67,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.672,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 61.94,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.226,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 36.581,
+        "replyMs": 38.241,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 33.89999997615814,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 55.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 55.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 27.406,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 37.741,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 38.241,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 56.468,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.478,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.658,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.665,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.667,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 60.235,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 60.399,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 28.651,
+        "replyMs": 30.566,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 26.100000023841858,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 27.21,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 30.095,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 30.566,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 44.887,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.979,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.982,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.985,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.987,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 59.312,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 59.415,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 38.489,
+        "replyMs": 40.276,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 28.300000071525574,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 45.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 56.90000009536743,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 56.90000009536743,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 56.90000009536743,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 56.90000009536743,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 29.497,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 39.785,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 40.276,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 46.949,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.035,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.039,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.041,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.043,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 62.203,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.373,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 31.259,
+        "replyMs": 34.08,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 27,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 28.605,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 33.267,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 34.08,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 48.54,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.551,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.554,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.557,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.574,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 62.453,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.539,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 43.297,
+        "replyMs": 47.338,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 36,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 50.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 50.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 31.368,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 47.333,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 47.338,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 56.676,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.683,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.686,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.687,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 56.689,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 61.432,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 61.435,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 35.396,
+        "replyMs": 36.997,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 32.700000047683716,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 42,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.800000071525574,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.800000071525574,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.800000071525574,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 52.800000071525574,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 26.489,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 36.56,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 36.997,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 43.191,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.247,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.256,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.257,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.317,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 58.039,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 58.199,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 35.686,
+        "replyMs": 37.308,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 33.10000002384186,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 53.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 53.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 53.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 53.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 53.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 26.895,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 36.873,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 37.308,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 54.558,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.687,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.695,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.702,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.704,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 58.49,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 58.666,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 27.332,
+        "replyMs": 29.098,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 25,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 48.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 48.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 25.946,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 28.722,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 29.098,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 49.514,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.631,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.639,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.642,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.644,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 62.501,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.653,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "searchFlights"
+        ],
+        "missing": [
+          "listFlights",
+          "resetFilters",
+          "setFilters"
+        ],
+        "sentMs": 27.397,
+        "replyMs": 36.309,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 24.899999976158142,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 41.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 25.922,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 35.752,
+            "call": "search"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 36.309,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 42.782,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.941,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.946,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.947,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.949,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 46.148,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 46.316,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "revision": "21d7437a93e736f1ccbde0825724bafcde8385aa",
+    "sha256": "aaf56426e5c29709971bc05b0d55cbe164d424137078ea753b8b7222b259c938",
+    "navigations": 20,
+    "completed": 20,
+    "failedOrMissing": 0,
+    "partial": 0,
+    "partialRate": 0,
+    "verifiedResults": 20,
+    "rows": [
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 38.969,
+        "replyMs": 69.973,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 30.200000047683716,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 47.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 37.399,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 40.178,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 54.912,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.961,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.967,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.972,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.975,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 69.973,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 74.31,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 74.531,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 54.628,
+        "replyMs": 82.22,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 41.60000002384186,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 51.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 51.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 51.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 51.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 51.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 53.026,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 56.258,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 63.316,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 63.329,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 63.332,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 63.335,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 63.337,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 82.22,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 90.337,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 90.518,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 28.142,
+        "replyMs": 59.353,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 25.5,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 41.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 26.749,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 36.028,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 42.499,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.595,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.601,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.604,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.607,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 59.353,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 70.29,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 70.486,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 27.101,
+        "replyMs": 55.704,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 25.100000023841858,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 40,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 40,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 25.751,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 28.119,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 40.841,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 40.935,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 40.938,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 40.94,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 40.942,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 55.704,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 62.581,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.744,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 32.822,
+        "replyMs": 59.963,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 21.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.09999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.09999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 23.648,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 40.769,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 54.779,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.789,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.792,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.795,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 54.796,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 59.963,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 68.171,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 68.174,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 38.255,
+        "replyMs": 61.469,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 27.700000047683716,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 45.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 45.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 45.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 45.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 45.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 29.018,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 39.511,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 49.721,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.73,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.733,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.788,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.818,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 61.469,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 73.143,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 73.239,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 52.39,
+        "replyMs": 85.439,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 31.300000071525574,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 59.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 59.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 59.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 59.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 59.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 33.309,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 66.461,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 66.783,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 66.818,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 66.949,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 66.973,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 66.977,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 85.439,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 103.721,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 103.726,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 28.609,
+        "replyMs": 62.849,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 25.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 27.014,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 29.779,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 46.75,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.759,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.763,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.765,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.767,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.849,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 75.757,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 75.986,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 39.748,
+        "replyMs": 67.764,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 36,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 47.10000002384186,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 47.199999928474426,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 38.159,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 42.681,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 49.036,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.044,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.048,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.05,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 49.052,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 67.764,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 78.674,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 78.679,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 37.031,
+        "replyMs": 65.387,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 33.800000071525574,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 35.067,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 38.637,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 45.15,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.157,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.221,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.226,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.228,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 65.387,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 76.149,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 78.883,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 38.719,
+        "replyMs": 73.688,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 35.700000047683716,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 46.799999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 29.468,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 39.897,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 48.089,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.187,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.192,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.195,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 48.197,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 73.688,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 74.628,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 74.778,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 29.649,
+        "replyMs": 60.835,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 26.899999976158142,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.5,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.59999990463257,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 28.273,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 30.845,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 45.188,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.195,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.198,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.199,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.201,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 60.835,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 71.671,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 71.795,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 30.817,
+        "replyMs": 61.794,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 28.09999990463257,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 44.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 45,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 29.243,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 31.97,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 46.167,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.273,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.282,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.285,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 46.287,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 61.794,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 66.36,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 66.487,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 39.706,
+        "replyMs": 72.145,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 36.39999997615814,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 46.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 46.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 37.396,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 41.187,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 47.626,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.69,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.693,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.695,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 47.758,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 72.145,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 75.535,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 75.713,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 37.348,
+        "replyMs": 62.792,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 34.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 44.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 44.200000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 35.481,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 38.56,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 45.233,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.367,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.372,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.374,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 45.406,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 62.792,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 71.322,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 71.465,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 28.159,
+        "replyMs": 58.076,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 25.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 41.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.700000047683716,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.799999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.799999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.799999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 26.666,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 36.158,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 42.738,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.793,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.796,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.797,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 42.828,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 58.076,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 68.672,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 68.903,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 36.533,
+        "replyMs": 63.277,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 33.799999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 34.841,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 37.691,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 44.429,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.516,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.519,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.521,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.556,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 63.277,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 72.845,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 72.969,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 28.739,
+        "replyMs": 58.408,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 26.299999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 41.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 41.89999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 27.258,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 36.534,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 43.122,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.127,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.209,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.217,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.219,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 58.408,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 72.088,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 72.191,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 29.595,
+        "replyMs": 61.795,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 27.299999952316284,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 43.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 43.39999997615814,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 28.172,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 30.69,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 44.637,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.643,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.728,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.734,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 44.737,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 61.795,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 63.747,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 63.867,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      },
+      {
+        "status": "Completed",
+        "atReply": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "missing": [],
+        "sentMs": 35.94,
+        "replyMs": 63.951,
+        "finalExternal": [
+          "listFlights",
+          "resetFilters",
+          "searchFlights",
+          "setFilters"
+        ],
+        "final": {
+          "route": "#/results",
+          "names": [
+            "listFlights",
+            "resetFilters",
+            "searchFlights",
+            "setFilters"
+          ],
+          "changes": [
+            {
+              "pageMs": 33.5,
+              "names": [
+                "searchFlights"
+              ]
+            },
+            {
+              "pageMs": 42.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 42.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 42.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 42.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            },
+            {
+              "pageMs": 42.299999952316284,
+              "names": [
+                "listFlights",
+                "resetFilters",
+                "searchFlights",
+                "setFilters"
+              ]
+            }
+          ]
+        },
+        "flights": 68,
+        "events": [
+          {
+            "event": "toolsAdded",
+            "atMs": 34.313,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 37.085,
+            "call": "search"
+          },
+          {
+            "event": "toolsRemoved",
+            "atMs": 43.448,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.556,
+            "names": [
+              "listFlights"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.561,
+            "names": [
+              "setFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.563,
+            "names": [
+              "resetFilters"
+            ]
+          },
+          {
+            "event": "toolsAdded",
+            "atMs": 43.564,
+            "names": [
+              "searchFlights"
+            ]
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 63.951,
+            "call": "search",
+            "status": "Completed"
+          },
+          {
+            "event": "toolInvoked",
+            "atMs": 71.106,
+            "call": "read"
+          },
+          {
+            "event": "toolResponded",
+            "atMs": 71.247,
+            "call": "read",
+            "status": "Completed"
+          }
+        ]
+      }
+    ]
+  }
+}

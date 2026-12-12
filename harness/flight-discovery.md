@@ -11,9 +11,12 @@ npm ci
 bash harness/flight-discovery.sh flight-trial
 # flight-trial/native.json
 # flight-trial/consumer.json
+# flight-trial/report.json  (compact result for comparison)
+# Recheck an existing pair without launching Chrome
+node harness/flight-report.mjs flight-trial/native.json flight-trial/consumer.json
 ```
 
-## Controlled runs
+## Controlled runs · Chrome 158.0.8127.109
 
 | Checkpoint | Main | PR #683 |
 | --- | ---: | ---: |
@@ -22,6 +25,22 @@ bash harness/flight-discovery.sh flight-trial
 | [webmcpx 0.2.8](results/flight-consumer.json) · bundled polyfill · incomplete first `tools/list` | 5/5 | 5/5 |
 | webmcpx · first `listFlights` call → `Unknown tool` | 5/5 | 5/5 |
 | webmcpx · four tools and 68 flights after `notifications/tools/list_changed` | 5/5 | 5/5 |
+
+## Local repeat · Chrome for Testing 160.0.8195.19
+
+| Checkpoint | Main | PR #683 |
+| --- | ---: | ---: |
+| [Native CDP](results/flight-discovery-160.json) · missing `listFlights` at reply | 20/20 | 0/20 |
+| Native CDP · 68 flights after discovery | 20/20 | 20/20 |
+| [webmcpx 0.2.8](results/flight-consumer-160.json) · immediate `listFlights` → `Unknown tool` | 5/5 | 5/5 |
+| webmcpx · four tools and 68 flights after notification | 5/5 | 5/5 |
+
+| [Report](flight-report.mjs) | Included checks |
+| --- | --- |
+| Inputs | Same browser and Node versions, pinned source revisions, matching bundle hashes across observers |
+| Counts | Event order at the reply, completed and missing responses, early notifications, immediate errors, unexpected counts and successful flight reads |
+| Flight rows | New captures validate JSON arrays on both reads and keep per-read errors. The original Chrome 158 consumer capture stores only the count for a successful read |
+| Exit status | Nonzero for mismatched captures, unverified final results, missing or failed native responses, or an unexpected immediate error or count. The measured partial rate can differ from these runs |
 
 ## Integration checkpoints
 
