@@ -1,11 +1,13 @@
 import { once } from 'node:events';
+import { existsSync, realpathSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { setTimeout } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
 
 export const round = value => Math.round(value * 1000) / 1000;
-export const isMain = url => Boolean(process.argv[1]) && pathToFileURL(process.argv[1]).href === url;
+export const isMain = url => Boolean(process.argv[1]) && existsSync(process.argv[1])
+  && pathToFileURL(realpathSync(process.argv[1])).href === url;
 
 export function configFromArgs(args = process.argv.slice(2)) {
   if (args.some(arg => arg !== '--v2')) throw new Error('Use --v2 or omit it; set CHROME_BIN to the executable');
