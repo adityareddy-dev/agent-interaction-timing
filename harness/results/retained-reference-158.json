@@ -1,0 +1,1371 @@
+{
+  "browser": "158.0.8127.109",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.109",
+    "revision": "@6794c5eca2c577a2a8105e641fd90a474e3259ff",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "fixtureSha256": "ac354bfcf49632e1d354396f404daf3eeae5606b0d4e33653102a64bbe4a62bc",
+  "timeoutMs": 3000,
+  "retained": {
+    "name": "product_price",
+    "description": "Read the product price in cents",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+    "stackTrace": {
+      "callFrames": [
+        {
+          "functionName": "transition",
+          "scriptId": "4",
+          "url": "http://127.0.0.1:62233/page",
+          "lineNumber": 24,
+          "columnNumber": 22
+        },
+        {
+          "functionName": "eval",
+          "scriptId": "11",
+          "url": "",
+          "lineNumber": 0,
+          "columnNumber": 31
+        },
+        {
+          "functionName": "evaluate",
+          "scriptId": "5",
+          "url": "",
+          "lineNumber": 371,
+          "columnNumber": 15
+        },
+        {
+          "functionName": "",
+          "scriptId": "10",
+          "url": "",
+          "lineNumber": 0,
+          "columnNumber": 43
+        }
+      ]
+    }
+  },
+  "fresh": {
+    "name": "product_price",
+    "description": "Read the product price in cents",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+    "stackTrace": {
+      "callFrames": [
+        {
+          "functionName": "transition",
+          "scriptId": "4",
+          "url": "http://127.0.0.1:62233/page",
+          "lineNumber": 24,
+          "columnNumber": 22
+        },
+        {
+          "functionName": "eval",
+          "scriptId": "11",
+          "url": "",
+          "lineNumber": 0,
+          "columnNumber": 31
+        },
+        {
+          "functionName": "evaluate",
+          "scriptId": "5",
+          "url": "",
+          "lineNumber": 371,
+          "columnNumber": 15
+        },
+        {
+          "functionName": "",
+          "scriptId": "10",
+          "url": "",
+          "lineNumber": 0,
+          "columnNumber": 43
+        }
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "group": "browse",
+      "changed": {
+        "added": [
+          "product_price",
+          "product_stock",
+          "product_color",
+          "product_reviews"
+        ],
+        "removed": [],
+        "pageMs": 2.700000047683716
+      },
+      "cdpNames": [
+        "product_color",
+        "product_price",
+        "product_reviews",
+        "product_stock"
+      ],
+      "page": {
+        "epoch": 0,
+        "timeOrigin": 1797036842485.1,
+        "registered": [
+          "product_price",
+          "product_stock",
+          "product_color",
+          "product_reviews"
+        ],
+        "callbacks": []
+      }
+    },
+    {
+      "group": "cart",
+      "changed": {
+        "added": [
+          "cart_total",
+          "cart_quantity",
+          "cart_shipping",
+          "cart_currency"
+        ],
+        "removed": [
+          "product_price",
+          "product_stock",
+          "product_color",
+          "product_reviews"
+        ],
+        "pageMs": 3.0999999046325684
+      },
+      "cdpNames": [
+        "cart_currency",
+        "cart_quantity",
+        "cart_shipping",
+        "cart_total"
+      ],
+      "page": {
+        "epoch": 0,
+        "timeOrigin": 1797036842485.1,
+        "registered": [
+          "cart_total",
+          "cart_quantity",
+          "cart_shipping",
+          "cart_currency"
+        ],
+        "callbacks": [
+          {
+            "name": "product_price",
+            "id": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "group": "account",
+      "changed": {
+        "added": [
+          "order_status",
+          "order_date",
+          "order_total",
+          "order_quantity"
+        ],
+        "removed": [
+          "cart_total",
+          "cart_quantity",
+          "cart_shipping",
+          "cart_currency"
+        ],
+        "pageMs": 1.399999976158142
+      },
+      "cdpNames": [
+        "order_date",
+        "order_quantity",
+        "order_status",
+        "order_total"
+      ],
+      "page": {
+        "epoch": 0,
+        "timeOrigin": 1797036842485.1,
+        "registered": [
+          "order_status",
+          "order_date",
+          "order_total",
+          "order_quantity"
+        ],
+        "callbacks": [
+          {
+            "name": "product_price",
+            "id": "blue"
+          }
+        ]
+      }
+    },
+    {
+      "group": "browse",
+      "changed": {
+        "added": [
+          "product_price",
+          "product_stock",
+          "product_color",
+          "product_reviews"
+        ],
+        "removed": [
+          "order_status",
+          "order_date",
+          "order_total",
+          "order_quantity"
+        ],
+        "pageMs": 2.600000023841858
+      },
+      "cdpNames": [
+        "product_color",
+        "product_price",
+        "product_reviews",
+        "product_stock"
+      ],
+      "page": {
+        "epoch": 0,
+        "timeOrigin": 1797036842485.1,
+        "registered": [
+          "product_price",
+          "product_stock",
+          "product_color",
+          "product_reviews"
+        ],
+        "callbacks": [
+          {
+            "name": "product_price",
+            "id": "blue"
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "label": "initial-browse",
+      "params": {
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "toolName": "product_price",
+        "input": {
+          "id": "blue"
+        }
+      },
+      "sentAtMs": 58.866,
+      "command": {
+        "reply": {
+          "invocationId": "6BBD7943887F5B453332A2313D143FE1"
+        },
+        "atMs": 60.218
+      },
+      "response": {
+        "event": "toolResponded",
+        "atMs": 60.426,
+        "data": {
+          "invocationId": "6BBD7943887F5B453332A2313D143FE1",
+          "status": "Completed",
+          "output": {
+            "id": "blue",
+            "value": 2400
+          }
+        }
+      },
+      "cdpEvents": [
+        {
+          "event": "toolInvoked",
+          "atMs": 60.415,
+          "data": {
+            "toolName": "product_price",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "invocationId": "6BBD7943887F5B453332A2313D143FE1",
+            "input": "{\"id\":\"blue\"}"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 60.426,
+          "data": {
+            "invocationId": "6BBD7943887F5B453332A2313D143FE1",
+            "status": "Completed",
+            "output": {
+              "id": "blue",
+              "value": 2400
+            }
+          }
+        }
+      ],
+      "pageCallbacks": [
+        {
+          "name": "product_price",
+          "id": "blue"
+        }
+      ]
+    },
+    {
+      "label": "retained-name-at-cart",
+      "params": {
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "toolName": "product_price",
+        "input": {
+          "id": "blue"
+        }
+      },
+      "sentAtMs": 82.555,
+      "command": {
+        "error": {
+          "name": "Error",
+          "message": "cdpSession.send: Protocol error (WebMCP.invokeTool): Tool not found"
+        },
+        "atMs": 83.679
+      },
+      "response": null,
+      "cdpEvents": [],
+      "pageCallbacks": []
+    },
+    {
+      "label": "retained-name-back-at-browse",
+      "params": {
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "toolName": "product_price",
+        "input": {
+          "id": "green"
+        }
+      },
+      "sentAtMs": 114.339,
+      "command": {
+        "reply": {
+          "invocationId": "3408F20B488936F695E161386E25630B"
+        },
+        "atMs": 116.354
+      },
+      "response": {
+        "event": "toolResponded",
+        "atMs": 116.427,
+        "data": {
+          "invocationId": "3408F20B488936F695E161386E25630B",
+          "status": "Completed",
+          "output": {
+            "id": "green",
+            "value": 2800
+          }
+        }
+      },
+      "cdpEvents": [
+        {
+          "event": "toolInvoked",
+          "atMs": 116.41,
+          "data": {
+            "toolName": "product_price",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "invocationId": "3408F20B488936F695E161386E25630B",
+            "input": "{\"id\":\"green\"}"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 116.427,
+          "data": {
+            "invocationId": "3408F20B488936F695E161386E25630B",
+            "status": "Completed",
+            "output": {
+              "id": "green",
+              "value": 2800
+            }
+          }
+        }
+      ],
+      "pageCallbacks": [
+        {
+          "name": "product_price",
+          "id": "green"
+        }
+      ]
+    },
+    {
+      "label": "fresh-back-at-browse",
+      "params": {
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "toolName": "product_price",
+        "input": {
+          "id": "green"
+        }
+      },
+      "sentAtMs": 134.183,
+      "command": {
+        "reply": {
+          "invocationId": "57583A4AB0C237C4DD2A4F0805941151"
+        },
+        "atMs": 134.88
+      },
+      "response": {
+        "event": "toolResponded",
+        "atMs": 135.397,
+        "data": {
+          "invocationId": "57583A4AB0C237C4DD2A4F0805941151",
+          "status": "Completed",
+          "output": {
+            "id": "green",
+            "value": 2800
+          }
+        }
+      },
+      "cdpEvents": [
+        {
+          "event": "toolInvoked",
+          "atMs": 135.29,
+          "data": {
+            "toolName": "product_price",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "invocationId": "57583A4AB0C237C4DD2A4F0805941151",
+            "input": "{\"id\":\"green\"}"
+          }
+        },
+        {
+          "event": "toolResponded",
+          "atMs": 135.397,
+          "data": {
+            "invocationId": "57583A4AB0C237C4DD2A4F0805941151",
+            "status": "Completed",
+            "output": {
+              "id": "green",
+              "value": 2800
+            }
+          }
+        }
+      ],
+      "pageCallbacks": [
+        {
+          "name": "product_price",
+          "id": "green"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event": "toolsAdded",
+      "atMs": 46.894,
+      "data": {
+        "tools": [
+          {
+            "name": "product_price",
+            "description": "Read the product price in cents",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                },
+                {
+                  "functionName": "eval",
+                  "scriptId": "11",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 31
+                },
+                {
+                  "functionName": "evaluate",
+                  "scriptId": "5",
+                  "url": "",
+                  "lineNumber": 371,
+                  "columnNumber": 15
+                },
+                {
+                  "functionName": "",
+                  "scriptId": "10",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 43
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 47.824,
+      "data": {
+        "tools": [
+          {
+            "name": "product_stock",
+            "description": "Read the available product quantity",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 48.28,
+      "data": {
+        "tools": [
+          {
+            "name": "product_color",
+            "description": "Read the product color",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 48.339,
+      "data": {
+        "tools": [
+          {
+            "name": "product_reviews",
+            "description": "Read the product review count",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolInvoked",
+      "atMs": 60.415,
+      "data": {
+        "toolName": "product_price",
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "invocationId": "6BBD7943887F5B453332A2313D143FE1",
+        "input": "{\"id\":\"blue\"}"
+      }
+    },
+    {
+      "event": "toolResponded",
+      "atMs": 60.426,
+      "data": {
+        "invocationId": "6BBD7943887F5B453332A2313D143FE1",
+        "status": "Completed",
+        "output": {
+          "id": "blue",
+          "value": 2400
+        }
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 77.988,
+      "data": {
+        "tools": [
+          {
+            "name": "product_price",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 78.006,
+      "data": {
+        "tools": [
+          {
+            "name": "product_stock",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 78.015,
+      "data": {
+        "tools": [
+          {
+            "name": "product_color",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 78.02,
+      "data": {
+        "tools": [
+          {
+            "name": "product_reviews",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 78.024,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_total",
+            "description": "Read the cart total in cents",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                },
+                {
+                  "functionName": "eval",
+                  "scriptId": "11",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 31
+                },
+                {
+                  "functionName": "evaluate",
+                  "scriptId": "5",
+                  "url": "",
+                  "lineNumber": 371,
+                  "columnNumber": 15
+                },
+                {
+                  "functionName": "",
+                  "scriptId": "10",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 43
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 78.052,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_quantity",
+            "description": "Read the cart item count",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 78.124,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_shipping",
+            "description": "Read the shipping charge in cents",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 78.909,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_currency",
+            "description": "Read the cart currency",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 91.365,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_total",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 91.531,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_quantity",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 91.538,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_shipping",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 91.541,
+      "data": {
+        "tools": [
+          {
+            "name": "cart_currency",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 91.543,
+      "data": {
+        "tools": [
+          {
+            "name": "order_status",
+            "description": "Read the status of an order",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                },
+                {
+                  "functionName": "eval",
+                  "scriptId": "11",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 31
+                },
+                {
+                  "functionName": "evaluate",
+                  "scriptId": "5",
+                  "url": "",
+                  "lineNumber": 371,
+                  "columnNumber": 15
+                },
+                {
+                  "functionName": "",
+                  "scriptId": "10",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 43
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 92.056,
+      "data": {
+        "tools": [
+          {
+            "name": "order_date",
+            "description": "Read the date of an order",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 92.149,
+      "data": {
+        "tools": [
+          {
+            "name": "order_total",
+            "description": "Read an order total in cents",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 92.581,
+      "data": {
+        "tools": [
+          {
+            "name": "order_quantity",
+            "description": "Read the item count on an order",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 106.982,
+      "data": {
+        "tools": [
+          {
+            "name": "order_status",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 106.989,
+      "data": {
+        "tools": [
+          {
+            "name": "order_date",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 107.335,
+      "data": {
+        "tools": [
+          {
+            "name": "order_total",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsRemoved",
+      "atMs": 107.344,
+      "data": {
+        "tools": [
+          {
+            "name": "order_quantity",
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE"
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 107.348,
+      "data": {
+        "tools": [
+          {
+            "name": "product_price",
+            "description": "Read the product price in cents",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                },
+                {
+                  "functionName": "eval",
+                  "scriptId": "11",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 31
+                },
+                {
+                  "functionName": "evaluate",
+                  "scriptId": "5",
+                  "url": "",
+                  "lineNumber": 371,
+                  "columnNumber": 15
+                },
+                {
+                  "functionName": "",
+                  "scriptId": "10",
+                  "url": "",
+                  "lineNumber": 0,
+                  "columnNumber": 43
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 107.438,
+      "data": {
+        "tools": [
+          {
+            "name": "product_stock",
+            "description": "Read the available product quantity",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 107.956,
+      "data": {
+        "tools": [
+          {
+            "name": "product_color",
+            "description": "Read the product color",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolsAdded",
+      "atMs": 108.698,
+      "data": {
+        "tools": [
+          {
+            "name": "product_reviews",
+            "description": "Read the product review count",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "functionName": "transition",
+                  "scriptId": "4",
+                  "url": "http://127.0.0.1:62233/page",
+                  "lineNumber": 24,
+                  "columnNumber": 22
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "event": "toolInvoked",
+      "atMs": 116.41,
+      "data": {
+        "toolName": "product_price",
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "invocationId": "3408F20B488936F695E161386E25630B",
+        "input": "{\"id\":\"green\"}"
+      }
+    },
+    {
+      "event": "toolResponded",
+      "atMs": 116.427,
+      "data": {
+        "invocationId": "3408F20B488936F695E161386E25630B",
+        "status": "Completed",
+        "output": {
+          "id": "green",
+          "value": 2800
+        }
+      }
+    },
+    {
+      "event": "toolInvoked",
+      "atMs": 135.29,
+      "data": {
+        "toolName": "product_price",
+        "frameId": "D51D7111AA8DC1A25901E5EB483064DE",
+        "invocationId": "57583A4AB0C237C4DD2A4F0805941151",
+        "input": "{\"id\":\"green\"}"
+      }
+    },
+    {
+      "event": "toolResponded",
+      "atMs": 135.397,
+      "data": {
+        "invocationId": "57583A4AB0C237C4DD2A4F0805941151",
+        "status": "Completed",
+        "output": {
+          "id": "green",
+          "value": 2800
+        }
+      }
+    }
+  ],
+  "finalPage": {
+    "epoch": 0,
+    "timeOrigin": 1797036842485.1,
+    "registered": [
+      "product_price",
+      "product_stock",
+      "product_color",
+      "product_reviews"
+    ],
+    "callbacks": [
+      {
+        "name": "product_price",
+        "id": "blue"
+      },
+      {
+        "name": "product_price",
+        "id": "green"
+      },
+      {
+        "name": "product_price",
+        "id": "green"
+      }
+    ]
+  },
+  "checks": {
+    "initialPriceReachedPage": true,
+    "nameMissingAtCart": true,
+    "nameReusedAtBrowse": true,
+    "freshPriceReachedPage": true,
+    "pageCatalogsMatch": true,
+    "sameDocument": true,
+    "allPageCallbacksAccountedFor": true
+  }
+}

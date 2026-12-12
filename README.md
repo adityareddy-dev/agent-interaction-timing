@@ -18,6 +18,7 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 | [Cancellation after name reuse](harness/registration-reuse.md) | `npm run repro:reuse` |
 | [Simulated attendance and takeover](harness/attendance.md) | `npm run repro:attendance` |
 | [Fixed, dynamic and deferred catalogs](harness/catalog.md) | `npm run repro:catalog` |
+| [Saved CDP names and registration IDs](harness/retained-reference.md) | `node harness/run-retained-reference.mjs` |
 | [Prompt API stream delivery, synthetic clock](harness/streaming/README.md) | `bash harness/streaming/replay.sh timed-streams` |
 | [WebMCP callback and reconstructed tool span](harness/tool-spans/README.md) | `bash harness/tool-spans/replay.sh` |
 | Top-level harness tests with flight builds | `FLIGHT_BUILDS=flight-trial npm run test:replays` |
