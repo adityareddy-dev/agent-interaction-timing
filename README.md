@@ -6,6 +6,19 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 
 ![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
+## Replays · December 11, 2026
+
+| Experiment and trace | Command after `npm ci` |
+| --- | --- |
+| [React flight search · CDP and webmcpx](harness/flight-discovery.md) | `npm run repro:flight -- flight-trial` |
+| [WebDriver BiDi and CDP](harness/host-comparison.md) | `CHROMEDRIVER_BIN=/path/to/chromedriver npm run repro:host -- --trials=3 --out trials.json` |
+| [Reload, BFCache and delayed outcomes](harness/interaction-lifecycle.md) | `npm run repro:lifecycle` |
+| [Registration bursts and iframe removal](harness/change-bursts.md) | `npm run repro:changes` |
+| [Cancellation after name reuse](harness/registration-reuse.md) | `npm run repro:reuse` |
+| [Simulated attendance and takeover](harness/attendance.md) | `npm run repro:attendance` |
+| [Fixed, dynamic and deferred catalogs](harness/catalog.md) | `npm run repro:catalog` |
+| All harness tests with flight builds | `FLIGHT_BUILDS=flight-trial npm run test:replays` |
+
 ## Key Empirical Findings on Chrome `158` (`158.0.8127.38` / `158.0.8127.91`, `n = 20` per variant)
 
 Measured December 1 to 2, 2026 with `--enable-features=WebMCPTesting --enable-blink-features=WebMCP,WebMCPTesting,DeclarativeWebMCP` (`npm run repro` -> [ontoolactivated_timing_experiment.json](harness/results/ontoolactivated_timing_experiment.json), `npm run repro:async` -> [async_boundary_experiment.json](harness/results/async_boundary_experiment.json), `npm run benchmark` -> [chrome158_empirical_report.json](harness/results/chrome158_empirical_report.json)):

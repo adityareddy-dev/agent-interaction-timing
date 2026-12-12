@@ -28,7 +28,15 @@
     "repro:lost-reply": "node harness/run-lost-reply.mjs",
     "repro:tool-discovery": "node harness/run-tool-discovery.mjs",
     "repro:form-confirmation": "node harness/run-form-confirmation.mjs",
-    "test:webmcp": "node --test harness/instruction-grouping.test.mjs harness/lost-reply.test.mjs harness/webmcp-lifecycle.test.mjs"
+    "test:webmcp": "node --test harness/instruction-grouping.test.mjs harness/lost-reply.test.mjs harness/webmcp-lifecycle.test.mjs",
+    "test:replays": "node --test --test-concurrency=1 harness/*.test.mjs",
+    "repro:flight": "bash harness/flight-discovery.sh",
+    "repro:host": "node harness/run-host-comparison.mjs",
+    "repro:lifecycle": "node harness/run-interaction-lifecycle.mjs",
+    "repro:changes": "node harness/run-change-bursts.mjs",
+    "repro:reuse": "node harness/run-registration-reuse.mjs",
+    "repro:attendance": "node harness/run-attendance.mjs",
+    "repro:catalog": "node harness/run-catalog.mjs"
   },
   "dependencies": {
     "web-vitals": "^6.2.3"
