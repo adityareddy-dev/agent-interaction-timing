@@ -1,0 +1,9 @@
+{
+  "completed": [{"kind": "final"}, {"kind": "outcome", "assessment": "completed"}],
+  "abandoned": [{"kind": "final"}, {"kind": "outcome", "assessment": "abandoned"}],
+  "repeated-delivery": [{"kind": "final"}, {"kind": "outcome", "assessment": "completed"}],
+  "lost-outcome-then-retry": [{"kind": "final"}, {"kind": "outcome", "assessment": "completed"}],
+  "lost-final": [{"kind": "final"}, {"kind": "outcome", "assessment": "completed"}],
+  "lost-outcome": [{"kind": "final"}, {"kind": "outcome", "assessment": "completed"}],
+  "no-outcome-produced": [{"kind": "final"}]
+}
