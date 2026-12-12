@@ -21,6 +21,18 @@ before(t => {
 
 const scenario = name => run.scenarios.find(result => result.name === name);
 
+test('only known kinds and captured partial sequences can reach the journal', () => {
+  const [partial] = scenario('completed').retained;
+  const sink = collector(partial.origin, partial.interactionId, run.clockComparison.fromSequence,
+    run.clockComparison.toSequence, [run.trace.sequence.reloadBoot]);
+  assert.equal(sink.receive({ ...partial, kind: 'other' }), 'unknown-kind');
+  assert.equal(sink.receive({ ...partial, browserSequence: 999 }), 'wrong-checkpoint');
+  assert.equal(sink.receive({ ...partial, browserSequence: undefined }), 'wrong-checkpoint');
+  assert.equal(sink.records.size, 0);
+  assert.equal(sink.receive(partial), 'accepted');
+  assert.equal(sink.receive({ ...partial }), 'duplicate');
+});
+
 test('a wrong checkpoint cannot displace a valid record or hide a conflicting payload', () => {
   const [final, outcome] = scenario('completed').retained.filter(r => r.kind !== 'partial');
   const sink = collector(final.origin, final.interactionId, run.clockComparison.fromSequence, run.clockComparison.toSequence);

@@ -189,11 +189,14 @@ function compareClocks(journal, checkpoints) {
   };
 }
 
-export function collector(origin, interactionId, start, end) {
+export function collector(origin, interactionId, start, end, partials = []) {
   const records = new Map();
+  const checkpoints = new Set(partials);
   function receive(report) {
     if (report.origin !== origin) return 'wrong-origin';
     if (report.interactionId !== interactionId) return 'unknown-interaction';
+    if (!['partial', 'final', 'outcome'].includes(report.kind)) return 'unknown-kind';
+    if (report.kind === 'partial' && !checkpoints.has(report.browserSequence)) return 'wrong-checkpoint';
     const key = JSON.stringify([report.kind, report.kind === 'partial' ? report.browserSequence : null]);
     if (records.has(key)) return isDeepStrictEqual(records.get(key), report) ? 'duplicate' : 'conflict';
     if (report.kind === 'final' &&
@@ -233,7 +236,10 @@ function replay(scenario, trace, hostNow) {
   const { origin, interactionId } = start;
   const originB = trace.browserB.journal[0].origin;
   const subject = { origin, interactionId };
-  const sink = collector(origin, interactionId, start.sequence, end.sequence);
+  const partialSequences = [
+    trace.sequence.reloadBoot, trace.sequence.hidden, trace.sequence.visible, trace.sequence.sameOriginRestore,
+  ];
+  const sink = collector(origin, interactionId, start.sequence, end.sequence, partialSequences);
   const sinkB = collector(originB, trace.browserB.interactionId, null, null);
   const attempts = [];
   const expected = expectedRecords[scenario.name].map(record => ({
@@ -246,9 +252,7 @@ function replay(scenario, trace, hostNow) {
     attempts.push({ report, disposition, hostAtMs: hostNow() });
   }
 
-  const partials = [
-    trace.sequence.reloadBoot, trace.sequence.hidden, trace.sequence.visible, trace.sequence.sameOriginRestore,
-  ].map(browserSequence => {
+  const partials = partialSequences.map(browserSequence => {
     const checkpoint = journal.find(row => row.sequence === browserSequence);
     return {
       kind: 'partial', origin: checkpoint.origin, interactionId: checkpoint.interactionId, browserSequence,
