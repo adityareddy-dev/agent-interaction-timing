@@ -1,0 +1,2650 @@
+{
+  "browser": "160.0.8195.19",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP"
+  ],
+  "observationMs": 150,
+  "trials": [
+    {
+      "iteration": 1,
+      "schedule": "sync",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 34.60000002384186,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 35.60000002384186,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 35.60000002384186,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 35.60000002384186,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 35.60000002384186,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 36,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 36,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 36,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 36,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 2,
+      "schedule": "sync",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 6.899999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 3,
+      "schedule": "sync",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.600000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.600000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.600000023841858,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.600000023841858,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 4,
+      "schedule": "sync",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.300000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.5,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.5,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.5,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.5,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 5,
+      "schedule": "sync",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 6.700000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 6.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 6.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 6.800000071525574,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 6.800000071525574,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 6.900000095367432,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 6.900000095367432,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 1,
+      "schedule": "microtasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.200000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.200000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.200000047683716,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.200000047683716,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.300000071525574,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.300000071525574,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.300000071525574,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.300000071525574,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 2,
+      "schedule": "microtasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.299999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.299999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.299999952316284,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.299999952316284,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 3,
+      "schedule": "microtasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.5,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.5,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.5,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 4,
+      "schedule": "microtasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 6.699999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 6.799999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 6.799999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 6.799999952316284,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 6.799999952316284,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 6.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 6.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 6.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 6.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 5,
+      "schedule": "microtasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.299999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.399999976158142,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.600000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 1,
+      "schedule": "tasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.200000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.400000095367432,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.5,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.5,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.5,
+        "connected": true,
+        "eventsSeen": 2
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.5,
+          "names": [
+            "lookup_0",
+            "lookup_1"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 4,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 2,
+      "schedule": "tasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 6.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.100000023841858,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.100000023841858,
+        "connected": true,
+        "eventsSeen": 2
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7,
+          "names": [
+            "lookup_0",
+            "lookup_1"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.100000023841858,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 4,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 3,
+      "schedule": "tasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.5,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.800000071525574,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.800000071525574,
+        "connected": true,
+        "eventsSeen": 2
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.800000071525574,
+          "names": [
+            "lookup_0",
+            "lookup_1"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.800000071525574,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 4,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 4,
+      "schedule": "tasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.700000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.700000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.700000047683716,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.700000047683716,
+        "connected": true,
+        "eventsSeen": 2
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.700000047683716,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 4,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 5,
+      "schedule": "tasks",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 7.5,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 7.699999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 7.799999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 7.799999952316284,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 7.799999952316284,
+        "connected": true,
+        "eventsSeen": 2
+      },
+      "events": [
+        {
+          "target": "owner",
+          "ms": 7.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 7.899999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": null,
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 4,
+        "queuedMicrotask": 4
+      }
+    },
+    {
+      "iteration": 1,
+      "schedule": "attached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 11.199999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 11.199999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 11.199999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 11.199999928474426,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 11.199999928474426,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 11.599999904632568,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 11.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 2,
+      "schedule": "attached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 10.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 10.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 10.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 10.100000023841858,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 10.199999928474426,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 10.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 3,
+      "schedule": "attached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 10.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 10.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 10.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 10.399999976158142,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 10.399999976158142,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 10.799999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 4,
+      "schedule": "attached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 9,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 9.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 9.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 9.100000023841858,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 9.100000023841858,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 9.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 5,
+      "schedule": "attached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 12.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 12.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 12.100000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 12.100000023841858,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 12.100000023841858,
+        "connected": true,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 12.299999952316284,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 12.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 12.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 12.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 12.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 12.399999976158142,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "parent",
+          "ms": 12.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        },
+        {
+          "target": "owner",
+          "ms": 12.5,
+          "names": [
+            "lookup_0",
+            "lookup_1",
+            "lookup_2",
+            "lookup_3"
+          ]
+        }
+      ],
+      "finalOwner": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "finalParent": [
+        "lookup_0",
+        "lookup_1",
+        "lookup_2",
+        "lookup_3"
+      ],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": 1,
+        "queuedMicrotask": 1
+      }
+    },
+    {
+      "iteration": 1,
+      "schedule": "detached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 9,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 9.099999904632568,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 9.099999904632568,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 9.099999904632568,
+          "state": "pending"
+        }
+      ],
+      "checkpoint": {
+        "ms": 9.599999904632568,
+        "connected": false,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 9.699999928474426,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 9.699999928474426,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 9.699999928474426,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 9.699999928474426,
+          "names": []
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 0,
+      "model": {
+        "changes": 4,
+        "perTask": 0,
+        "queuedMicrotask": 0
+      }
+    },
+    {
+      "iteration": 2,
+      "schedule": "detached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 10.899999976158142,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 11,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 11,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 11,
+          "state": "pending"
+        }
+      ],
+      "checkpoint": {
+        "ms": 11.200000047683716,
+        "connected": false,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 11.299999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 11.299999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 11.299999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 11.299999952316284,
+          "names": []
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 0,
+      "model": {
+        "changes": 4,
+        "perTask": 0,
+        "queuedMicrotask": 0
+      }
+    },
+    {
+      "iteration": 3,
+      "schedule": "detached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 18.600000023841858,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 18.600000023841858,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 18.600000023841858,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 18.600000023841858,
+          "state": "pending"
+        }
+      ],
+      "checkpoint": {
+        "ms": 18.799999952316284,
+        "connected": false,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 18.799999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 18.899999976158142,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 18.899999976158142,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 18.899999976158142,
+          "names": []
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 0,
+      "model": {
+        "changes": 4,
+        "perTask": 0,
+        "queuedMicrotask": 0
+      }
+    },
+    {
+      "iteration": 4,
+      "schedule": "detached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 10.5,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 10.5,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 10.5,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 10.5,
+          "state": "pending"
+        }
+      ],
+      "checkpoint": {
+        "ms": 10.699999928474426,
+        "connected": false,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 10.799999952316284,
+          "names": []
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 0,
+      "model": {
+        "changes": 4,
+        "perTask": 0,
+        "queuedMicrotask": 0
+      }
+    },
+    {
+      "iteration": 5,
+      "schedule": "detached",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 9.600000023841858,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 9.700000047683716,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 9.700000047683716,
+          "state": "pending"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 9.700000047683716,
+          "state": "pending"
+        }
+      ],
+      "checkpoint": {
+        "ms": 9.800000071525574,
+        "connected": false,
+        "eventsSeen": 0
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        },
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 0,
+      "model": {
+        "changes": 4,
+        "perTask": 0,
+        "queuedMicrotask": 0
+      }
+    },
+    {
+      "iteration": 1,
+      "schedule": "afterFulfillment",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 8.700000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 8.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 8.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 8.800000071525574,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 9.399999976158142,
+        "connected": false,
+        "eventsSeen": 8
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 9,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 9,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 9,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 9,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9,
+          "names": null
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": null,
+        "queuedMicrotask": null
+      }
+    },
+    {
+      "iteration": 2,
+      "schedule": "afterFulfillment",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 9.800000071525574,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 9.900000095367432,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 9.900000095367432,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 9.900000095367432,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 10.400000095367432,
+        "connected": false,
+        "eventsSeen": 8
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 10.100000023841858,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 10.100000023841858,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 10.100000023841858,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 10.200000047683716,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 10.200000047683716,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 10.200000047683716,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 10.200000047683716,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 10.200000047683716,
+          "names": null
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": null,
+        "queuedMicrotask": null
+      }
+    },
+    {
+      "iteration": 3,
+      "schedule": "afterFulfillment",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 14.200000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 14.200000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 14.200000047683716,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 14.200000047683716,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 14.700000047683716,
+        "connected": false,
+        "eventsSeen": 8
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 14.5,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 14.5,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 14.5,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 14.5,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 14.5,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 14.5,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 14.600000023841858,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 14.600000023841858,
+          "names": null
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": null,
+        "queuedMicrotask": null
+      }
+    },
+    {
+      "iteration": 4,
+      "schedule": "afterFulfillment",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 9.600000023841858,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 9.699999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 9.699999928474426,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 9.699999928474426,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 10,
+        "connected": false,
+        "eventsSeen": 8
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 9.799999952316284,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9.799999952316284,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9.899999976158142,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9.899999976158142,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 9.899999976158142,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 9.899999976158142,
+          "names": null
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": null,
+        "queuedMicrotask": null
+      }
+    },
+    {
+      "iteration": 5,
+      "schedule": "afterFulfillment",
+      "registrations": [
+        {
+          "name": "lookup_0",
+          "ms": 8.299999952316284,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_1",
+          "ms": 8.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_2",
+          "ms": 8.399999976158142,
+          "state": "fulfilled"
+        },
+        {
+          "name": "lookup_3",
+          "ms": 8.399999976158142,
+          "state": "fulfilled"
+        }
+      ],
+      "checkpoint": {
+        "ms": 8.799999952316284,
+        "connected": false,
+        "eventsSeen": 8
+      },
+      "events": [
+        {
+          "target": "parent",
+          "ms": 8.699999928474426,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 8.699999928474426,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 8.699999928474426,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 8.699999928474426,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 8.699999928474426,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 8.699999928474426,
+          "names": null
+        },
+        {
+          "target": "parent",
+          "ms": 8.699999928474426,
+          "names": []
+        },
+        {
+          "target": "owner",
+          "ms": 8.699999928474426,
+          "names": null
+        }
+      ],
+      "finalOwner": null,
+      "finalParent": [],
+      "ownerNotifications": 4,
+      "model": {
+        "changes": 4,
+        "perTask": null,
+        "queuedMicrotask": null
+      }
+    }
+  ]
+}
