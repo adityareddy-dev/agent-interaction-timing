@@ -1,0 +1,2282 @@
+{
+  "browser": "161.0.8219.0",
+  "flags": [
+    "--enable-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DevToolsWebMCPSupport",
+    "--enable-blink-features=WebMCP,WebMCPTesting,WebMCPWaitForToolsUntil,DeclarativeWebMCP,WebMCPv2"
+  ],
+  "reader": "http://127.0.0.1:60458",
+  "origin": "http://127.0.0.1:60459",
+  "deadlineMs": 150,
+  "pairs": [
+    {
+      "complete": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": false,
+        "elapsedMs": 151.849,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 7.700000047683716,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": true,
+            "atMs": 9.5,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": true,
+            "atMs": 162,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 163.09999990463257,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 164.59999990463257,
+            "changes": 3,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 4.3999998569488525
+          },
+          {
+            "stage": "dom",
+            "atMs": 4.8999998569488525
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 13.299999952316284
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 13.299999952316284
+          },
+          {
+            "stage": "release",
+            "atMs": 13.699999809265137
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 168.79999995231628
+          }
+        ],
+        "changes": [
+          8.700000047683716,
+          8.700000047683716,
+          164.20000004768372
+        ]
+      },
+      "partial": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": true,
+        "elapsedMs": 152.42,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.200000047683716,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": false,
+            "atMs": 7.3999998569488525,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": false,
+            "atMs": 159.39999985694885,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 163.59999990463257,
+            "changes": 5,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 168.89999985694885,
+            "changes": 6,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 2.799999952316284
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.299999952316284
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 10
+          },
+          {
+            "stage": "register",
+            "name": "page_calc",
+            "atMs": 163.79999995231628
+          },
+          {
+            "stage": "register",
+            "name": "page_quote",
+            "atMs": 163.89999985694885
+          },
+          {
+            "stage": "register",
+            "name": "page_export",
+            "atMs": 164
+          },
+          {
+            "stage": "release",
+            "atMs": 166
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 170.39999985694885
+          }
+        ],
+        "changes": [
+          7,
+          7,
+          160.70000004768372,
+          160.89999985694885,
+          161,
+          167.39999985694885
+        ]
+      }
+    },
+    {
+      "partial": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": true,
+        "elapsedMs": 154.83,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.5,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": false,
+            "atMs": 7.700000047683716,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": false,
+            "atMs": 160.90000009536743,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 164.29999995231628,
+            "changes": 5,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 165.40000009536743,
+            "changes": 6,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 3.0999999046325684
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.6999998092651367
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10.699999809265137
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 10.799999952316284
+          },
+          {
+            "stage": "register",
+            "name": "page_calc",
+            "atMs": 166.89999985694885
+          },
+          {
+            "stage": "register",
+            "name": "page_quote",
+            "atMs": 167
+          },
+          {
+            "stage": "register",
+            "name": "page_export",
+            "atMs": 167
+          },
+          {
+            "stage": "release",
+            "atMs": 167.29999995231628
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 168.5
+          }
+        ],
+        "changes": [
+          7.299999952316284,
+          7.400000095367432,
+          163.5,
+          163.60000014305115,
+          163.60000014305115,
+          165.10000014305115
+        ]
+      },
+      "complete": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": false,
+        "elapsedMs": 153.798,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.299999952316284,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": true,
+            "atMs": 7.700000047683716,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": true,
+            "atMs": 161.20000004768372,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 162.39999985694885,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 163.70000004768372,
+            "changes": 3,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 2.8000001907348633
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.4000000953674316
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10.100000143051147
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 10.200000047683716
+          },
+          {
+            "stage": "release",
+            "atMs": 10.400000095367432
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 166.40000009536743
+          }
+        ],
+        "changes": [
+          7,
+          7.099999904632568,
+          163.29999995231628
+        ]
+      }
+    },
+    {
+      "complete": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": false,
+        "elapsedMs": 152.647,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.3999998569488525,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": true,
+            "atMs": 7.8999998569488525,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": true,
+            "atMs": 160.59999990463257,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 161.39999985694885,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 162.5,
+            "changes": 3,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 2.8999998569488525
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.5
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10.599999904632568
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 10.799999952316284
+          },
+          {
+            "stage": "release",
+            "atMs": 10.899999856948853
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 165.39999985694885
+          }
+        ],
+        "changes": [
+          7.299999952316284,
+          7.3999998569488525,
+          162.09999990463257
+        ]
+      },
+      "partial": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": true,
+        "elapsedMs": 154.081,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": false,
+            "atMs": 7.099999904632568,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": false,
+            "atMs": 160.79999995231628,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 163.5,
+            "changes": 5,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 165.09999990463257,
+            "changes": 6,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 2.700000047683716
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.200000047683716
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 9.700000047683716
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 9.799999952316284
+          },
+          {
+            "stage": "register",
+            "name": "page_calc",
+            "atMs": 165.20000004768372
+          },
+          {
+            "stage": "register",
+            "name": "page_quote",
+            "atMs": 165.39999985694885
+          },
+          {
+            "stage": "register",
+            "name": "page_export",
+            "atMs": 165.5
+          },
+          {
+            "stage": "release",
+            "atMs": 165.89999985694885
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 167.70000004768372
+          }
+        ],
+        "changes": [
+          6.700000047683716,
+          6.799999952316284,
+          162.20000004768372,
+          162.29999995231628,
+          162.5,
+          164.70000004768372
+        ]
+      }
+    },
+    {
+      "partial": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": true,
+        "elapsedMs": 153.548,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.599999904632568,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": false,
+            "atMs": 7.900000095367432,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": false,
+            "atMs": 161.40000009536743,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 162.79999995231628,
+            "changes": 5,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 163.90000009536743,
+            "changes": 6,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 3.200000047683716
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.700000047683716
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10.900000095367432
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 11.099999904632568
+          },
+          {
+            "stage": "register",
+            "name": "page_calc",
+            "atMs": 165.70000004768372
+          },
+          {
+            "stage": "register",
+            "name": "page_quote",
+            "atMs": 165.79999995231628
+          },
+          {
+            "stage": "register",
+            "name": "page_export",
+            "atMs": 165.79999995231628
+          },
+          {
+            "stage": "release",
+            "atMs": 166.09999990463257
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 167
+          }
+        ],
+        "changes": [
+          7.400000095367432,
+          7.599999904632568,
+          162.20000004768372,
+          162.29999995231628,
+          162.29999995231628,
+          163.5
+        ]
+      },
+      "complete": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": false,
+        "elapsedMs": 153.275,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.099999904632568,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": true,
+            "atMs": 7.599999904632568,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": true,
+            "atMs": 160.79999995231628,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 161.59999990463257,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 162.69999980926514,
+            "changes": 3,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 3
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.5999999046325684
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10.200000047683716
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 10.299999952316284
+          },
+          {
+            "stage": "release",
+            "atMs": 10.5
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 165.79999995231628
+          }
+        ],
+        "changes": [
+          6.799999952316284,
+          6.8999998569488525,
+          162.39999985694885
+        ]
+      }
+    },
+    {
+      "complete": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": false,
+        "elapsedMs": 153.453,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.1000001430511475,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": true,
+            "atMs": 7.6000001430511475,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": true,
+            "atMs": 160.90000009536743,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 161.79999995231628,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 162.79999995231628,
+            "changes": 3,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 2.8000001907348633
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.4000000953674316
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 10.200000047683716
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 10.200000047683716
+          },
+          {
+            "stage": "release",
+            "atMs": 10.5
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 165.70000004768372
+          }
+        ],
+        "changes": [
+          7,
+          7,
+          162.5
+        ]
+      },
+      "partial": {
+        "route": "toolManager",
+        "support": {
+          "getTools": true,
+          "toolSource": "undefined",
+          "toolObserver": "undefined"
+        },
+        "partial": true,
+        "elapsedMs": 153.142,
+        "snapshots": [
+          {
+            "label": "before",
+            "publisherSettled": false,
+            "atMs": 6.099999904632568,
+            "changes": 0,
+            "tools": []
+          },
+          {
+            "label": "initial",
+            "publisherSettled": false,
+            "atMs": 7.200000047683716,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "deadline",
+            "publisherSettled": false,
+            "atMs": 160.29999995231628,
+            "changes": 2,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "after",
+            "publisherSettled": true,
+            "atMs": 161.90000009536743,
+            "changes": 5,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          },
+          {
+            "label": "update",
+            "publisherSettled": true,
+            "atMs": 162.70000004768372,
+            "changes": 6,
+            "tools": [
+              {
+                "name": "global_help",
+                "description": "Fixture tool global_help",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "global_nav",
+                "description": "Fixture tool global_nav",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_calc",
+                "description": "Fixture tool page_calc",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_export",
+                "description": "Fixture tool page_export",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_quote",
+                "description": "Fixture tool page_quote",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              },
+              {
+                "name": "page_update",
+                "description": "Fixture tool page_update",
+                "inputSchema": {
+                  "type": "object"
+                },
+                "outputSchema": {
+                  "type": "object"
+                },
+                "origin": "http://127.0.0.1:60459"
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "stage": "hold",
+            "atMs": 2.799999952316284
+          },
+          {
+            "stage": "dom",
+            "atMs": 3.299999952316284
+          },
+          {
+            "stage": "register",
+            "name": "global_help",
+            "atMs": 9.900000095367432
+          },
+          {
+            "stage": "register",
+            "name": "global_nav",
+            "atMs": 9.900000095367432
+          },
+          {
+            "stage": "register",
+            "name": "page_calc",
+            "atMs": 164.09999990463257
+          },
+          {
+            "stage": "register",
+            "name": "page_quote",
+            "atMs": 164.20000004768372
+          },
+          {
+            "stage": "register",
+            "name": "page_export",
+            "atMs": 164.29999995231628
+          },
+          {
+            "stage": "release",
+            "atMs": 164.59999990463257
+          },
+          {
+            "stage": "register",
+            "name": "page_update",
+            "atMs": 165.59999990463257
+          }
+        ],
+        "changes": [
+          6.900000095367432,
+          6.900000095367432,
+          161.09999990463257,
+          161.20000004768372,
+          161.29999995231628,
+          162.59999990463257
+        ]
+      }
+    }
+  ]
+}
