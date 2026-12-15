@@ -1,0 +1,143 @@
+[
+  {
+    "trace": "720b17c3cc654b23852ab5533bc064da",
+    "id": "9a5468b821b2f9e0",
+    "span.op": "gen_ai.chat",
+    "span.description": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "gen_ai.usage.input_tokens": 85,
+    "gen_ai.usage.output_tokens": 1
+  },
+  {
+    "trace": "720b17c3cc654b23852ab5533bc064da",
+    "id": "9fec1fc09f27513b",
+    "span.op": "gen_ai.invoke_agent",
+    "span.description": "invoke_agent counter",
+    "fixture.policy": "fresh"
+  },
+  {
+    "trace": "720b17c3cc654b23852ab5533bc064da",
+    "id": "80c8f6602db19de8",
+    "span.op": "gen_ai.chat",
+    "span.description": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "gen_ai.usage.input_tokens": 90,
+    "gen_ai.usage.output_tokens": 1
+  },
+  {
+    "trace": "720b17c3cc654b23852ab5533bc064da",
+    "id": "80f37712922bb6f1",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool read_counter",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "delivered",
+    "gen_ai.tool.call.result": "{\"counter\":2,\"applied\":true}"
+  },
+  {
+    "trace": "720b17c3cc654b23852ab5533bc064da",
+    "id": "8540d3eea00a6287",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool increment",
+    "fixture.key": "operation-2",
+    "fixture.delivery": "delivered",
+    "gen_ai.tool.call.result": "{\"counter\":2,\"applied\":true,\"deduplicated\":false}"
+  },
+  {
+    "trace": "720b17c3cc654b23852ab5533bc064da",
+    "id": "9c9f40645089e899",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool increment",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "unavailable",
+    "gen_ai.tool.call.result": "{\"delivery\":\"unavailable\"}"
+  },
+  {
+    "trace": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+    "id": "891d610aa65b11ff",
+    "span.op": "gen_ai.chat",
+    "span.description": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "gen_ai.usage.input_tokens": 85,
+    "gen_ai.usage.output_tokens": 1
+  },
+  {
+    "trace": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+    "id": "b91d452000f2868d",
+    "span.op": "gen_ai.invoke_agent",
+    "span.description": "invoke_agent counter",
+    "fixture.policy": "delivered"
+  },
+  {
+    "trace": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+    "id": "933b6f84479eafba",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool increment",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "delivered",
+    "gen_ai.tool.call.result": "{\"counter\":1,\"applied\":true,\"deduplicated\":false}"
+  },
+  {
+    "trace": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+    "id": "ab9c873e7267b305",
+    "span.op": "gen_ai.chat",
+    "span.description": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "gen_ai.usage.input_tokens": 85,
+    "gen_ai.usage.output_tokens": 1
+  },
+  {
+    "trace": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+    "id": "ae6d885815de3193",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool read_counter",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "delivered",
+    "gen_ai.tool.call.result": "{\"counter\":1,\"applied\":true}"
+  },
+  {
+    "trace": "6c95ab7e87e34da7a86f25142bd6f0f3",
+    "id": "804e7d4ab9cf0fa3",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool increment",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "delivered",
+    "gen_ai.tool.call.result": "{\"counter\":1,\"applied\":true,\"deduplicated\":true}"
+  },
+  {
+    "trace": "6c95ab7e87e34da7a86f25142bd6f0f3",
+    "id": "966c1b036c9ed480",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool read_counter",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "delivered",
+    "gen_ai.tool.call.result": "{\"counter\":1,\"applied\":true}"
+  },
+  {
+    "trace": "6c95ab7e87e34da7a86f25142bd6f0f3",
+    "id": "9765f9e6b9b4581a",
+    "span.op": "gen_ai.invoke_agent",
+    "span.description": "invoke_agent counter",
+    "fixture.policy": "same"
+  },
+  {
+    "trace": "6c95ab7e87e34da7a86f25142bd6f0f3",
+    "id": "97774ca6e66dcf1e",
+    "span.op": "gen_ai.execute_tool",
+    "span.description": "execute_tool increment",
+    "fixture.key": "operation-1",
+    "fixture.delivery": "unavailable",
+    "gen_ai.tool.call.result": "{\"delivery\":\"unavailable\"}"
+  },
+  {
+    "trace": "6c95ab7e87e34da7a86f25142bd6f0f3",
+    "id": "999719d2a76a3251",
+    "span.op": "gen_ai.chat",
+    "span.description": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "gen_ai.usage.input_tokens": 85,
+    "gen_ai.usage.output_tokens": 1
+  },
+  {
+    "trace": "6c95ab7e87e34da7a86f25142bd6f0f3",
+    "id": "ade8aaf77934fc11",
+    "span.op": "gen_ai.chat",
+    "span.description": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "gen_ai.usage.input_tokens": 90,
+    "gen_ai.usage.output_tokens": 1
+  }
+]

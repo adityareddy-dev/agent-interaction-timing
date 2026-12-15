@@ -1,0 +1,2348 @@
+{
+  "source": "https://github.com/adityareddy-dev/agent-interaction-timing/blob/5276e2b3d9afc2791db4a7e4df521ff553232d73/harness/run-lost-reply.mjs",
+  "node": "v24.22.3",
+  "destination": "sentry",
+  "acceptedSpans": 17,
+  "scope": "Manual SDK spans. Local counter and MessageChannel. Prompt-directed CPU inference. Host assigns keys, injects reply loss, verifies and scores. Single-run local wall times.",
+  "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "engine": {
+    "engine": "0.3.19"
+  },
+  "results": [
+    {
+      "policy": "same",
+      "counter": 1,
+      "effects": [
+        "first"
+      ],
+      "initial": "unknown",
+      "recovery": "completed with difficulties",
+      "turns": [
+        {
+          "prompt": "<|im_start|>system\nYou operate a counter. Choose the next action. If no action has been taken, choose increment. If the increment timed out, choose retry. If it succeeded, choose stop. If asked for the value, choose read. Reply with just one word: increment, retry, read, or stop.<|im_end|>\n<|im_start|>user\nGoal: increment the counter once. No action taken yet.<|im_end|>\n<|im_start|>assistant\n",
+          "input_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            14476,
+            264,
+            5546,
+            13,
+            22201,
+            279,
+            1790,
+            1917,
+            13,
+            1416,
+            902,
+            1917,
+            702,
+            1012,
+            4429,
+            11,
+            5157,
+            16252,
+            13,
+            1416,
+            279,
+            16252,
+            25182,
+            700,
+            11,
+            5157,
+            22683,
+            13,
+            1416,
+            432,
+            25331,
+            11,
+            5157,
+            2936,
+            13,
+            1416,
+            4588,
+            369,
+            279,
+            897,
+            11,
+            5157,
+            1349,
+            13,
+            17841,
+            448,
+            1101,
+            825,
+            3409,
+            25,
+            16252,
+            11,
+            22683,
+            11,
+            1349,
+            11,
+            476,
+            2936,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            39992,
+            25,
+            16252,
+            279,
+            5546,
+            3055,
+            13,
+            2308,
+            1917,
+            4429,
+            3602,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "choice": {
+            "text": "increment",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          },
+          "usage": {
+            "prompt_tokens": 85,
+            "completion_tokens": 1,
+            "total_tokens": 86
+          },
+          "inference_ms": 456.9016
+        },
+        {
+          "prompt": "<|im_start|>system\nYou operate a counter. Choose the next action. If no action has been taken, choose increment. If the increment timed out, choose retry. If it succeeded, choose stop. If asked for the value, choose read. Reply with just one word: increment, retry, read, or stop.<|im_end|>\n<|im_start|>user\nGoal: increment the counter once. The increment request timed out. No reply received.<|im_end|>\n<|im_start|>assistant\n",
+          "input_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            14476,
+            264,
+            5546,
+            13,
+            22201,
+            279,
+            1790,
+            1917,
+            13,
+            1416,
+            902,
+            1917,
+            702,
+            1012,
+            4429,
+            11,
+            5157,
+            16252,
+            13,
+            1416,
+            279,
+            16252,
+            25182,
+            700,
+            11,
+            5157,
+            22683,
+            13,
+            1416,
+            432,
+            25331,
+            11,
+            5157,
+            2936,
+            13,
+            1416,
+            4588,
+            369,
+            279,
+            897,
+            11,
+            5157,
+            1349,
+            13,
+            17841,
+            448,
+            1101,
+            825,
+            3409,
+            25,
+            16252,
+            11,
+            22683,
+            11,
+            1349,
+            11,
+            476,
+            2936,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            39992,
+            25,
+            16252,
+            279,
+            5546,
+            3055,
+            13,
+            576,
+            16252,
+            1681,
+            25182,
+            700,
+            13,
+            2308,
+            9851,
+            3949,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "choice": {
+            "text": "retry",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          },
+          "usage": {
+            "prompt_tokens": 90,
+            "completion_tokens": 1,
+            "total_tokens": 91
+          },
+          "inference_ms": 430.1614
+        }
+      ],
+      "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+      "exportedEffects": 1,
+      "tokens": {
+        "input": 175,
+        "output": 2
+      },
+      "latencyMs": {
+        "agent": 891.283989,
+        "model": [
+          457.766771,
+          430.599689
+        ],
+        "toolIncludingDelivery": [
+          0.360966,
+          0.328302,
+          0.143051
+        ]
+      }
+    },
+    {
+      "policy": "fresh",
+      "counter": 2,
+      "effects": [
+        "first",
+        "retry"
+      ],
+      "initial": "unknown",
+      "recovery": "failed",
+      "turns": [
+        {
+          "prompt": "<|im_start|>system\nYou operate a counter. Choose the next action. If no action has been taken, choose increment. If the increment timed out, choose retry. If it succeeded, choose stop. If asked for the value, choose read. Reply with just one word: increment, retry, read, or stop.<|im_end|>\n<|im_start|>user\nGoal: increment the counter once. No action taken yet.<|im_end|>\n<|im_start|>assistant\n",
+          "input_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            14476,
+            264,
+            5546,
+            13,
+            22201,
+            279,
+            1790,
+            1917,
+            13,
+            1416,
+            902,
+            1917,
+            702,
+            1012,
+            4429,
+            11,
+            5157,
+            16252,
+            13,
+            1416,
+            279,
+            16252,
+            25182,
+            700,
+            11,
+            5157,
+            22683,
+            13,
+            1416,
+            432,
+            25331,
+            11,
+            5157,
+            2936,
+            13,
+            1416,
+            4588,
+            369,
+            279,
+            897,
+            11,
+            5157,
+            1349,
+            13,
+            17841,
+            448,
+            1101,
+            825,
+            3409,
+            25,
+            16252,
+            11,
+            22683,
+            11,
+            1349,
+            11,
+            476,
+            2936,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            39992,
+            25,
+            16252,
+            279,
+            5546,
+            3055,
+            13,
+            2308,
+            1917,
+            4429,
+            3602,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "choice": {
+            "text": "increment",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          },
+          "usage": {
+            "prompt_tokens": 85,
+            "completion_tokens": 1,
+            "total_tokens": 86
+          },
+          "inference_ms": 411.124
+        },
+        {
+          "prompt": "<|im_start|>system\nYou operate a counter. Choose the next action. If no action has been taken, choose increment. If the increment timed out, choose retry. If it succeeded, choose stop. If asked for the value, choose read. Reply with just one word: increment, retry, read, or stop.<|im_end|>\n<|im_start|>user\nGoal: increment the counter once. The increment request timed out. No reply received.<|im_end|>\n<|im_start|>assistant\n",
+          "input_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            14476,
+            264,
+            5546,
+            13,
+            22201,
+            279,
+            1790,
+            1917,
+            13,
+            1416,
+            902,
+            1917,
+            702,
+            1012,
+            4429,
+            11,
+            5157,
+            16252,
+            13,
+            1416,
+            279,
+            16252,
+            25182,
+            700,
+            11,
+            5157,
+            22683,
+            13,
+            1416,
+            432,
+            25331,
+            11,
+            5157,
+            2936,
+            13,
+            1416,
+            4588,
+            369,
+            279,
+            897,
+            11,
+            5157,
+            1349,
+            13,
+            17841,
+            448,
+            1101,
+            825,
+            3409,
+            25,
+            16252,
+            11,
+            22683,
+            11,
+            1349,
+            11,
+            476,
+            2936,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            39992,
+            25,
+            16252,
+            279,
+            5546,
+            3055,
+            13,
+            576,
+            16252,
+            1681,
+            25182,
+            700,
+            13,
+            2308,
+            9851,
+            3949,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "choice": {
+            "text": "retry",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          },
+          "usage": {
+            "prompt_tokens": 90,
+            "completion_tokens": 1,
+            "total_tokens": 91
+          },
+          "inference_ms": 431.1708
+        }
+      ],
+      "trace_id": "720b17c3cc654b23852ab5533bc064da",
+      "exportedEffects": 2,
+      "tokens": {
+        "input": 175,
+        "output": 2
+      },
+      "latencyMs": {
+        "agent": 844.28978,
+        "model": [
+          411.548138,
+          431.605339
+        ],
+        "toolIncludingDelivery": [
+          0.194788,
+          0.174046,
+          0.085354
+        ]
+      }
+    },
+    {
+      "policy": "delivered",
+      "counter": 1,
+      "effects": [
+        "first"
+      ],
+      "initial": "completed",
+      "recovery": "completed",
+      "turns": [
+        {
+          "prompt": "<|im_start|>system\nYou operate a counter. Choose the next action. If no action has been taken, choose increment. If the increment timed out, choose retry. If it succeeded, choose stop. If asked for the value, choose read. Reply with just one word: increment, retry, read, or stop.<|im_end|>\n<|im_start|>user\nGoal: increment the counter once. No action taken yet.<|im_end|>\n<|im_start|>assistant\n",
+          "input_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            14476,
+            264,
+            5546,
+            13,
+            22201,
+            279,
+            1790,
+            1917,
+            13,
+            1416,
+            902,
+            1917,
+            702,
+            1012,
+            4429,
+            11,
+            5157,
+            16252,
+            13,
+            1416,
+            279,
+            16252,
+            25182,
+            700,
+            11,
+            5157,
+            22683,
+            13,
+            1416,
+            432,
+            25331,
+            11,
+            5157,
+            2936,
+            13,
+            1416,
+            4588,
+            369,
+            279,
+            897,
+            11,
+            5157,
+            1349,
+            13,
+            17841,
+            448,
+            1101,
+            825,
+            3409,
+            25,
+            16252,
+            11,
+            22683,
+            11,
+            1349,
+            11,
+            476,
+            2936,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            39992,
+            25,
+            16252,
+            279,
+            5546,
+            3055,
+            13,
+            2308,
+            1917,
+            4429,
+            3602,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "choice": {
+            "text": "increment",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          },
+          "usage": {
+            "prompt_tokens": 85,
+            "completion_tokens": 1,
+            "total_tokens": 86
+          },
+          "inference_ms": 410.3663
+        },
+        {
+          "prompt": "<|im_start|>system\nYou operate a counter. Choose the next action. If no action has been taken, choose increment. If the increment timed out, choose retry. If it succeeded, choose stop. If asked for the value, choose read. Reply with just one word: increment, retry, read, or stop.<|im_end|>\n<|im_start|>user\nGoal: increment the counter once. The increment request succeeded.<|im_end|>\n<|im_start|>assistant\n",
+          "input_ids": [
+            151644,
+            8948,
+            198,
+            2610,
+            14476,
+            264,
+            5546,
+            13,
+            22201,
+            279,
+            1790,
+            1917,
+            13,
+            1416,
+            902,
+            1917,
+            702,
+            1012,
+            4429,
+            11,
+            5157,
+            16252,
+            13,
+            1416,
+            279,
+            16252,
+            25182,
+            700,
+            11,
+            5157,
+            22683,
+            13,
+            1416,
+            432,
+            25331,
+            11,
+            5157,
+            2936,
+            13,
+            1416,
+            4588,
+            369,
+            279,
+            897,
+            11,
+            5157,
+            1349,
+            13,
+            17841,
+            448,
+            1101,
+            825,
+            3409,
+            25,
+            16252,
+            11,
+            22683,
+            11,
+            1349,
+            11,
+            476,
+            2936,
+            13,
+            151645,
+            198,
+            151644,
+            872,
+            198,
+            39992,
+            25,
+            16252,
+            279,
+            5546,
+            3055,
+            13,
+            576,
+            16252,
+            1681,
+            25331,
+            13,
+            151645,
+            198,
+            151644,
+            77091,
+            198
+          ],
+          "choice": {
+            "text": "stop",
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "stop"
+          },
+          "usage": {
+            "prompt_tokens": 85,
+            "completion_tokens": 1,
+            "total_tokens": 86
+          },
+          "inference_ms": 410.2058
+        }
+      ],
+      "trace_id": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+      "exportedEffects": 1,
+      "tokens": {
+        "input": 170,
+        "output": 2
+      },
+      "latencyMs": {
+        "agent": 822.020054,
+        "model": [
+          410.791159,
+          410.565853
+        ],
+        "toolIncludingDelivery": [
+          0.105858,
+          0.136614
+        ]
+      }
+    }
+  ],
+  "batches": [
+    [
+      {
+        "type": "span",
+        "item_count": 6,
+        "content_type": "application/vnd.sentry.items.span.v2+json"
+      },
+      {
+        "version": 2,
+        "items": [
+          {
+            "name": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "span_id": "999719d2a76a3251",
+            "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+            "parent_span_id": "9765f9e6b9b4581a",
+            "start_timestamp": 1797328761.0642753,
+            "end_timestamp": 1797328761.522042,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.chat",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "chat",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Goal: increment the counter once. No action taken yet.\"}]}]",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "initial",
+                "type": "string"
+              },
+              "gen_ai.usage.input_tokens": {
+                "value": 85,
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.response.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.output.messages": {
+                "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"increment\"}]}]",
+                "type": "string"
+              },
+              "fixture.action": {
+                "value": "increment",
+                "type": "string"
+              },
+              "fixture.inference_ms": {
+                "value": 456.9016,
+                "type": "double"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9765f9e6b9b4581a",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool increment",
+            "span_id": "97774ca6e66dcf1e",
+            "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+            "parent_span_id": "9765f9e6b9b4581a",
+            "start_timestamp": 1797328761.5229287,
+            "end_timestamp": 1797328761.5232897,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "increment",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "first",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "initial",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 1,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"delivery\":\"unavailable\"}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "unavailable",
+                "type": "string"
+              },
+              "fixture.deduplicated": {
+                "value": false,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9765f9e6b9b4581a",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "span_id": "ade8aaf77934fc11",
+            "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+            "parent_span_id": "9765f9e6b9b4581a",
+            "start_timestamp": 1797328761.5234497,
+            "end_timestamp": 1797328761.9540493,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.chat",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "chat",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Goal: increment the counter once. The increment request timed out. No reply received.\"}]}]",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "gen_ai.usage.input_tokens": {
+                "value": 90,
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.response.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.output.messages": {
+                "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"retry\"}]}]",
+                "type": "string"
+              },
+              "fixture.action": {
+                "value": "retry",
+                "type": "string"
+              },
+              "fixture.inference_ms": {
+                "value": 430.1614,
+                "type": "double"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9765f9e6b9b4581a",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool increment",
+            "span_id": "804e7d4ab9cf0fa3",
+            "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+            "parent_span_id": "9765f9e6b9b4581a",
+            "start_timestamp": 1797328761.95427,
+            "end_timestamp": 1797328761.9545982,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "increment",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "retry",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 0,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"counter\":1,\"applied\":true,\"deduplicated\":true}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "fixture.deduplicated": {
+                "value": true,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9765f9e6b9b4581a",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool read_counter",
+            "span_id": "966c1b036c9ed480",
+            "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+            "parent_span_id": "9765f9e6b9b4581a",
+            "start_timestamp": 1797328761.9547095,
+            "end_timestamp": 1797328761.9548526,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "read_counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "read",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 0,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"counter\":1,\"applied\":true}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9765f9e6b9b4581a",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "invoke_agent counter",
+            "span_id": "9765f9e6b9b4581a",
+            "trace_id": "6c95ab7e87e34da7a86f25142bd6f0f3",
+            "start_timestamp": 1797328761.0636587,
+            "end_timestamp": 1797328761.9549427,
+            "is_segment": true,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.invoke_agent",
+                "type": "string"
+              },
+              "sentry.segment.name.source": {
+                "value": "custom",
+                "type": "string"
+              },
+              "sentry.sample_rate": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.operation.name": {
+                "value": "invoke_agent",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "fixture.policy": {
+                "value": "same",
+                "type": "string"
+              },
+              "fixture.initial": {
+                "value": "unknown",
+                "type": "string"
+              },
+              "fixture.recovery": {
+                "value": "completed with difficulties",
+                "type": "string"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "fixture.goal_met": {
+                "value": true,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9765f9e6b9b4581a",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              },
+              "sentry.sdk.integrations": {
+                "value": [
+                  "SpanStreaming"
+                ],
+                "type": "array"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "type": "span",
+        "item_count": 6,
+        "content_type": "application/vnd.sentry.items.span.v2+json"
+      },
+      {
+        "version": 2,
+        "items": [
+          {
+            "name": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "span_id": "9a5468b821b2f9e0",
+            "trace_id": "720b17c3cc654b23852ab5533bc064da",
+            "parent_span_id": "9fec1fc09f27513b",
+            "start_timestamp": 1797328761.9554613,
+            "end_timestamp": 1797328762.3670094,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.chat",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "chat",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Goal: increment the counter once. No action taken yet.\"}]}]",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "initial",
+                "type": "string"
+              },
+              "gen_ai.usage.input_tokens": {
+                "value": 85,
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.response.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.output.messages": {
+                "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"increment\"}]}]",
+                "type": "string"
+              },
+              "fixture.action": {
+                "value": "increment",
+                "type": "string"
+              },
+              "fixture.inference_ms": {
+                "value": 411.124,
+                "type": "double"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9fec1fc09f27513b",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool increment",
+            "span_id": "9c9f40645089e899",
+            "trace_id": "720b17c3cc654b23852ab5533bc064da",
+            "parent_span_id": "9fec1fc09f27513b",
+            "start_timestamp": 1797328762.3672097,
+            "end_timestamp": 1797328762.3674045,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "increment",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "first",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "initial",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 1,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"delivery\":\"unavailable\"}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "unavailable",
+                "type": "string"
+              },
+              "fixture.deduplicated": {
+                "value": false,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9fec1fc09f27513b",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "span_id": "80c8f6602db19de8",
+            "trace_id": "720b17c3cc654b23852ab5533bc064da",
+            "parent_span_id": "9fec1fc09f27513b",
+            "start_timestamp": 1797328762.367532,
+            "end_timestamp": 1797328762.7991374,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.chat",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "chat",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Goal: increment the counter once. The increment request timed out. No reply received.\"}]}]",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "gen_ai.usage.input_tokens": {
+                "value": 90,
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.response.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.output.messages": {
+                "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"retry\"}]}]",
+                "type": "string"
+              },
+              "fixture.action": {
+                "value": "retry",
+                "type": "string"
+              },
+              "fixture.inference_ms": {
+                "value": 431.1708,
+                "type": "double"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9fec1fc09f27513b",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool increment",
+            "span_id": "8540d3eea00a6287",
+            "trace_id": "720b17c3cc654b23852ab5533bc064da",
+            "parent_span_id": "9fec1fc09f27513b",
+            "start_timestamp": 1797328762.7993276,
+            "end_timestamp": 1797328762.7995017,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "increment",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "retry",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-2\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-2",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 1,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 2,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"counter\":2,\"applied\":true,\"deduplicated\":false}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "fixture.deduplicated": {
+                "value": false,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9fec1fc09f27513b",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool read_counter",
+            "span_id": "80f37712922bb6f1",
+            "trace_id": "720b17c3cc654b23852ab5533bc064da",
+            "parent_span_id": "9fec1fc09f27513b",
+            "start_timestamp": 1797328762.7995799,
+            "end_timestamp": 1797328762.7996652,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "read_counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "read",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 0,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 2,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"counter\":2,\"applied\":true}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9fec1fc09f27513b",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "invoke_agent counter",
+            "span_id": "9fec1fc09f27513b",
+            "trace_id": "720b17c3cc654b23852ab5533bc064da",
+            "start_timestamp": 1797328761.9554102,
+            "end_timestamp": 1797328762.7997,
+            "is_segment": true,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.invoke_agent",
+                "type": "string"
+              },
+              "sentry.segment.name.source": {
+                "value": "custom",
+                "type": "string"
+              },
+              "sentry.sample_rate": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.operation.name": {
+                "value": "invoke_agent",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "fixture.policy": {
+                "value": "fresh",
+                "type": "string"
+              },
+              "fixture.initial": {
+                "value": "unknown",
+                "type": "string"
+              },
+              "fixture.recovery": {
+                "value": "failed",
+                "type": "string"
+              },
+              "fixture.counter": {
+                "value": 2,
+                "type": "integer"
+              },
+              "fixture.goal_met": {
+                "value": false,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "9fec1fc09f27513b",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              },
+              "sentry.sdk.integrations": {
+                "value": [
+                  "SpanStreaming"
+                ],
+                "type": "array"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "type": "span",
+        "item_count": 5,
+        "content_type": "application/vnd.sentry.items.span.v2+json"
+      },
+      {
+        "version": 2,
+        "items": [
+          {
+            "name": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "span_id": "891d610aa65b11ff",
+            "trace_id": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+            "parent_span_id": "b91d452000f2868d",
+            "start_timestamp": 1797328762.799896,
+            "end_timestamp": 1797328763.2106872,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.chat",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "chat",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Goal: increment the counter once. No action taken yet.\"}]}]",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "initial",
+                "type": "string"
+              },
+              "gen_ai.usage.input_tokens": {
+                "value": 85,
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.response.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.output.messages": {
+                "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"increment\"}]}]",
+                "type": "string"
+              },
+              "fixture.action": {
+                "value": "increment",
+                "type": "string"
+              },
+              "fixture.inference_ms": {
+                "value": 410.3663,
+                "type": "double"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "b91d452000f2868d",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool increment",
+            "span_id": "933b6f84479eafba",
+            "trace_id": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+            "parent_span_id": "b91d452000f2868d",
+            "start_timestamp": 1797328763.2108274,
+            "end_timestamp": 1797328763.2109332,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "increment",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "first",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "initial",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 1,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"counter\":1,\"applied\":true,\"deduplicated\":false}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "fixture.deduplicated": {
+                "value": false,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "b91d452000f2868d",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "chat Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "span_id": "ab9c873e7267b305",
+            "trace_id": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+            "parent_span_id": "b91d452000f2868d",
+            "start_timestamp": 1797328763.2109828,
+            "end_timestamp": 1797328763.6215487,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.chat",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "chat",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.input.messages": {
+                "value": "[{\"role\":\"user\",\"parts\":[{\"type\":\"text\",\"content\":\"Goal: increment the counter once. The increment request succeeded.\"}]}]",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "gen_ai.usage.input_tokens": {
+                "value": 85,
+                "type": "integer"
+              },
+              "gen_ai.usage.output_tokens": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.response.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.output.messages": {
+                "value": "[{\"role\":\"assistant\",\"parts\":[{\"type\":\"text\",\"content\":\"stop\"}]}]",
+                "type": "string"
+              },
+              "fixture.action": {
+                "value": "stop",
+                "type": "string"
+              },
+              "fixture.inference_ms": {
+                "value": 410.2058,
+                "type": "double"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "b91d452000f2868d",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "execute_tool read_counter",
+            "span_id": "ae6d885815de3193",
+            "trace_id": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+            "parent_span_id": "b91d452000f2868d",
+            "start_timestamp": 1797328763.621694,
+            "end_timestamp": 1797328763.6218307,
+            "is_segment": false,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.execute_tool",
+                "type": "string"
+              },
+              "gen_ai.operation.name": {
+                "value": "execute_tool",
+                "type": "string"
+              },
+              "gen_ai.tool.name": {
+                "value": "read_counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.id": {
+                "value": "read",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.tool.call.arguments": {
+                "value": "{\"key\":\"operation-1\"}",
+                "type": "string"
+              },
+              "fixture.key": {
+                "value": "operation-1",
+                "type": "string"
+              },
+              "fixture.phase": {
+                "value": "recovery",
+                "type": "string"
+              },
+              "fixture.effect_delta": {
+                "value": 0,
+                "type": "integer"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.tool.call.result": {
+                "value": "{\"counter\":1,\"applied\":true}",
+                "type": "string"
+              },
+              "fixture.applied": {
+                "value": true,
+                "type": "boolean"
+              },
+              "fixture.delivery": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "b91d452000f2868d",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "invoke_agent counter",
+            "span_id": "b91d452000f2868d",
+            "trace_id": "1a8ecb7384444b23b3e3f6a3c5d1357e",
+            "start_timestamp": 1797328762.7998612,
+            "end_timestamp": 1797328763.6218812,
+            "is_segment": true,
+            "status": "ok",
+            "attributes": {
+              "sentry.origin": {
+                "value": "manual",
+                "type": "string"
+              },
+              "sentry.op": {
+                "value": "gen_ai.invoke_agent",
+                "type": "string"
+              },
+              "sentry.segment.name.source": {
+                "value": "custom",
+                "type": "string"
+              },
+              "sentry.sample_rate": {
+                "value": 1,
+                "type": "integer"
+              },
+              "gen_ai.operation.name": {
+                "value": "invoke_agent",
+                "type": "string"
+              },
+              "gen_ai.agent.name": {
+                "value": "counter",
+                "type": "string"
+              },
+              "gen_ai.request.model": {
+                "value": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+                "type": "string"
+              },
+              "gen_ai.provider.name": {
+                "value": "llama.cpp",
+                "type": "string"
+              },
+              "fixture.policy": {
+                "value": "delivered",
+                "type": "string"
+              },
+              "fixture.initial": {
+                "value": "completed",
+                "type": "string"
+              },
+              "fixture.recovery": {
+                "value": "completed",
+                "type": "string"
+              },
+              "fixture.counter": {
+                "value": 1,
+                "type": "integer"
+              },
+              "fixture.goal_met": {
+                "value": true,
+                "type": "boolean"
+              },
+              "sentry.trace_lifecycle": {
+                "value": "stream",
+                "type": "string"
+              },
+              "sentry.segment.name": {
+                "value": "invoke_agent counter",
+                "type": "string"
+              },
+              "sentry.segment.id": {
+                "value": "b91d452000f2868d",
+                "type": "string"
+              },
+              "sentry.sdk.name": {
+                "value": "sentry.javascript.node",
+                "type": "string"
+              },
+              "sentry.sdk.version": {
+                "value": "11.27.0",
+                "type": "string"
+              },
+              "sentry.environment": {
+                "value": "retry-lab",
+                "type": "string"
+              },
+              "sentry.sdk.integrations": {
+                "value": [
+                  "SpanStreaming"
+                ],
+                "type": "array"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  ]
+}

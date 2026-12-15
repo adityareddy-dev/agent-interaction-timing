@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>One increment, two effects · Agent Interaction Timing</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./player.mjs"></script>
+</head>
+<body>
+<header><div class="wrap brand"><a href="../">Agent Interaction Timing</a><span>15 Dec 2026</span></div></header>
+<main class="wrap">
+  <div class="intro">
+    <p class="label">Recorded Sentry traces / Counter agent</p>
+    <h1>One increment, two effects</h1>
+    <p class="sub">Goal &nbsp; <code>counter = 1</code> &nbsp; / &nbsp; Local Qwen2.5 0.5B &nbsp; / &nbsp; Two CPU threads</p>
+  </div>
+  <p id="loading" role="status">Checking the Sentry records…</p>
+  <noscript><p>JavaScript required for playback. <a href="fresh.png">Fresh key</a> · <a href="same.png">Reused key</a> · <a href="delivered.png">Control</a></p></noscript>
+  <div id="player" hidden>
+    <div id="policies" role="group" aria-label="Choose a recorded run"></div>
+    <section class="stage" aria-label="Trace replay">
+      <div class="bar">
+        <div class="controls">
+          <button id="reset">Reset</button>
+          <button id="step">Step</button>
+          <button id="run" class="primary">Replay</button>
+        </div>
+        <span id="position" class="mono"></span>
+      </div>
+      <div class="columns">
+        <div class="left">
+          <div class="sectionhead"><h2>Agent timeline</h2><span class="mono" id="elapsed"></span></div>
+          <div class="legend">SDK timings · Minimum bar width 3 px</div>
+          <div id="events" role="group" aria-label="Jump to a span"></div>
+          <div class="timelegend"><span id="spanCount"></span><span id="usage"></span></div>
+        </div>
+        <aside aria-label="Recomputed ledger">
+          <div class="label">Counter by unique key</div>
+          <output id="count" aria-live="off"></output>
+          <div id="verdict"></div>
+          <dl id="ledger"></dl>
+        </aside>
+      </div>
+      <div class="detail" aria-live="polite" aria-atomic="true">
+        <div><span id="op" class="mono"></span><span id="span" class="mono"></span></div>
+        <div id="message"></div>
+        <code id="output"></code>
+      </div>
+    </section>
+    <section class="record">
+      <div class="sectionhead"><h2>Sentry · Final tool output</h2><a id="full">Full size ↗</a></div>
+      <p class="tid mono" id="trace"></p>
+      <a id="screenshot"><img id="image" width="1641" height="700" alt=""></a>
+    </section>
+  </div>
+  <section class="source">
+    <h2>Reproduce the comparison</h2>
+    <div class="links">
+      <a href="https://github.com/adityareddy-dev/agent-interaction-timing/tree/main/harness/retry-counter">Agent code ↗</a>
+      <a href="./recording.json">SDK export &amp; prompts</a>
+      <a href="./sentry.json">Sentry readback</a>
+      <a href="https://github.com/adityareddy-dev/agent-interaction-timing/blob/5276e2b3d9afc2791db4a7e4df521ff553232d73/harness/results/lost-reply.json">Chrome fixture ↗</a>
+    </div>
+    <details><summary>Check recorded spans offline · Node.js</summary>
+      <pre><code>git clone https://github.com/adityareddy-dev/agent-interaction-timing.git
+cd agent-interaction-timing
+node --test harness/retry-counter.test.mjs
+node harness/retry-counter/verify.mjs docs/retry-counter/recording.json harness/results/lost-reply.json</code></pre>
+    </details>
+    <details><summary>Run local inference · Windows x64, Python 3.12, Node.js 24.22.3, PowerShell</summary>
+      <pre><code>cd harness/retry-counter
+.\setup.ps1
+cmd.exe /d /c "node --permission --allow-fs-read=. --allow-child-process replay.mjs &gt; results.json"
+node verify.mjs results.json chrome.json</code></pre>
+    </details>
+  </section>
+</main>
+<footer class="wrap">Aditya Reddy · Agent Interaction Timing</footer>
+</body>
+</html>
