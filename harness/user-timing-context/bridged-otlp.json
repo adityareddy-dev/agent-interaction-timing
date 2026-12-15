@@ -1,0 +1,539 @@
+[
+  {
+    "path": "/v1/logs",
+    "contentType": "application/json",
+    "payload": {
+      "resourceLogs": [
+        {
+          "resource": {
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "user-timing-loopback"
+                }
+              },
+              {
+                "key": "telemetry.sdk.language",
+                "value": {
+                  "stringValue": "webjs"
+                }
+              },
+              {
+                "key": "telemetry.sdk.name",
+                "value": {
+                  "stringValue": "opentelemetry"
+                }
+              },
+              {
+                "key": "telemetry.sdk.version",
+                "value": {
+                  "stringValue": "3.1.2"
+                }
+              }
+            ]
+          },
+          "scopeLogs": [
+            {
+              "scope": {
+                "name": "@opentelemetry/browser-instrumentation/long-animation-frame",
+                "version": "0.15.0"
+              },
+              "logRecords": [
+                {
+                  "timeUnixNano": "1797351479963900000",
+                  "observedTimeUnixNano": "1797351480095000000",
+                  "severityNumber": 9,
+                  "eventName": "browser.long_animation_frame",
+                  "attributes": [
+                    {
+                      "key": "browser.long_animation_frame.start_time",
+                      "value": {
+                        "doubleValue": 84.89999985694885
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.duration",
+                      "value": {
+                        "doubleValue": 123.70000004768372
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.blocking_duration",
+                      "value": {
+                        "doubleValue": 73.5
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.render_start",
+                      "value": {
+                        "doubleValue": 193.79999995231628
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.style_and_layout_start",
+                      "value": {
+                        "doubleValue": 208.59999990463257
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.first_ui_event_timestamp",
+                      "value": {
+                        "doubleValue": 84.79999995231628
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.scripts",
+                      "value": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "kvlistValue": {
+                                "values": [
+                                  {
+                                    "key": "start_time",
+                                    "value": {
+                                      "doubleValue": 85.29999995231628
+                                    }
+                                  },
+                                  {
+                                    "key": "duration",
+                                    "value": {
+                                      "doubleValue": 108.29999995231628
+                                    }
+                                  },
+                                  {
+                                    "key": "execution_start",
+                                    "value": {
+                                      "doubleValue": 85.29999995231628
+                                    }
+                                  },
+                                  {
+                                    "key": "invoker",
+                                    "value": {
+                                      "stringValue": "BUTTON#run.onclick"
+                                    }
+                                  },
+                                  {
+                                    "key": "invoker_type",
+                                    "value": {
+                                      "stringValue": "event-listener"
+                                    }
+                                  },
+                                  {
+                                    "key": "source_url",
+                                    "value": {
+                                      "stringValue": "http://127.0.0.1:62288/bundle.js"
+                                    }
+                                  },
+                                  {
+                                    "key": "source_function_name",
+                                    "value": {
+                                      "stringValue": ""
+                                    }
+                                  },
+                                  {
+                                    "key": "source_char_position",
+                                    "value": {
+                                      "intValue": 206882
+                                    }
+                                  },
+                                  {
+                                    "key": "pause_duration",
+                                    "value": {
+                                      "intValue": 0
+                                    }
+                                  },
+                                  {
+                                    "key": "forced_style_and_layout_duration",
+                                    "value": {
+                                      "intValue": 0
+                                    }
+                                  },
+                                  {
+                                    "key": "window_attribution",
+                                    "value": {
+                                      "stringValue": "self"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "path": "/v1/traces",
+    "contentType": "application/json",
+    "payload": {
+      "resourceSpans": [
+        {
+          "resource": {
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "user-timing-loopback"
+                }
+              },
+              {
+                "key": "telemetry.sdk.language",
+                "value": {
+                  "stringValue": "webjs"
+                }
+              },
+              {
+                "key": "telemetry.sdk.name",
+                "value": {
+                  "stringValue": "opentelemetry"
+                }
+              },
+              {
+                "key": "telemetry.sdk.version",
+                "value": {
+                  "stringValue": "3.1.2"
+                }
+              }
+            ]
+          },
+          "scopeSpans": [
+            {
+              "scope": {
+                "name": "user-timing-bridge",
+                "version": "1.0.0"
+              },
+              "spans": [
+                {
+                  "traceId": "aea664fb6df2faaf7d91bbec7461199e",
+                  "spanId": "01ed6a58c2dc781a",
+                  "name": "checkout",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479964500000",
+                  "endTimeUnixNano": "1797351480072500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "standalone"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "c425629314a7e8a902b82b471a544695",
+                  "spanId": "f4a2a657bff66202",
+                  "name": "price-render",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479980500000",
+                  "endTimeUnixNano": "1797351480042500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "standalone"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "ab91704c212891e93b4dbaa3bc82ee7c",
+                  "spanId": "df37e85e4d9faf75",
+                  "name": "diagnostic-window",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479926699951",
+                  "endTimeUnixNano": "1797351480013500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "standalone"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "015252f9d48249ef8d6e002162e3500a",
+                  "spanId": "a70526f3e26c9000",
+                  "name": "coincident-window",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479998500000",
+                  "endTimeUnixNano": "1797351480027500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "standalone"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "41edeb2b42bd29b82c17f27d1cfd4d05",
+                  "spanId": "4c3d837177b05816",
+                  "name": "cache-sample",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351480125000000",
+                  "endTimeUnixNano": "1797351480129000000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "standalone"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "d759d1d1cc090293b788331a804c2ef2",
+                  "spanId": "9c241e6ab5529db3",
+                  "parentSpanId": "255e9d5fdababe4b",
+                  "name": "price-render",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479980500000",
+                  "endTimeUnixNano": "1797351480042500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "explicit"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "0113caa448d65a7ac9ca9483fd71fb6e",
+                  "spanId": "d533ee39e46a871f",
+                  "name": "diagnostic-window",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479926699951",
+                  "endTimeUnixNano": "1797351480013500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "explicit"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "links": [
+                    {
+                      "attributes": [
+                        {
+                          "key": "fixture.relationship",
+                          "value": {
+                            "stringValue": "explicit reference"
+                          }
+                        }
+                      ],
+                      "spanId": "255e9d5fdababe4b",
+                      "traceId": "d759d1d1cc090293b788331a804c2ef2",
+                      "flags": 257
+                    }
+                  ],
+                  "flags": 257
+                },
+                {
+                  "traceId": "7407933299d48e92db826f8dde1b232a",
+                  "spanId": "2c0001f2c0dac8ec",
+                  "name": "coincident-window",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479998500000",
+                  "endTimeUnixNano": "1797351480027500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "explicit"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "1832e3e4e34af35fa22b9659110fcaa0",
+                  "spanId": "a3182aa0a8a3f630",
+                  "name": "cache-sample",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351480125000000",
+                  "endTimeUnixNano": "1797351480129000000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "explicit"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                },
+                {
+                  "traceId": "d759d1d1cc090293b788331a804c2ef2",
+                  "spanId": "255e9d5fdababe4b",
+                  "name": "checkout",
+                  "kind": 1,
+                  "startTimeUnixNano": "1797351479964500000",
+                  "endTimeUnixNano": "1797351480072500000",
+                  "attributes": [
+                    {
+                      "key": "fixture.source",
+                      "value": {
+                        "stringValue": "measure"
+                      }
+                    },
+                    {
+                      "key": "fixture.clock",
+                      "value": {
+                        "stringValue": "performance.timeOrigin"
+                      }
+                    },
+                    {
+                      "key": "fixture.mapping",
+                      "value": {
+                        "stringValue": "explicit"
+                      }
+                    }
+                  ],
+                  "status": {},
+                  "flags": 257
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

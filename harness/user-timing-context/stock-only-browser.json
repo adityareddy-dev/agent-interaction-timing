@@ -1,0 +1,254 @@
+{
+  "browser": "160.0.8195.19",
+  "bridge": false,
+  "timeOrigin": 1797351480199.5,
+  "supportedEntryTypes": [
+    "element",
+    "event",
+    "first-input",
+    "interaction-contentful-paint",
+    "largest-contentful-paint",
+    "layout-shift",
+    "long-animation-frame",
+    "longtask",
+    "mark",
+    "measure",
+    "navigation",
+    "paint",
+    "resource",
+    "soft-navigation",
+    "visibility-state"
+  ],
+  "api": {
+    "mark": "function",
+    "measure": "function",
+    "span": "undefined",
+    "withMeasure": "undefined"
+  },
+  "marks": [
+    {
+      "name": "diagnostic:start",
+      "entryType": "mark",
+      "startTime": 45.90000009536743,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "checkout:start",
+      "entryType": "mark",
+      "startTime": 79.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "price:start",
+      "entryType": "mark",
+      "startTime": 95.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "coincident:start",
+      "entryType": "mark",
+      "startTime": 113.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "diagnostic:end",
+      "entryType": "mark",
+      "startTime": 128.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "coincident:end",
+      "entryType": "mark",
+      "startTime": 142.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "price:end",
+      "entryType": "mark",
+      "startTime": 157.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "checkout:end",
+      "entryType": "mark",
+      "startTime": 187.70000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "cache:start",
+      "entryType": "mark",
+      "startTime": 240.20000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    },
+    {
+      "name": "cache:end",
+      "entryType": "mark",
+      "startTime": 244.20000004768372,
+      "duration": 0,
+      "navigationId": 7724
+    }
+  ],
+  "measures": [
+    {
+      "name": "checkout",
+      "entryType": "measure",
+      "startTime": 79.70000004768372,
+      "duration": 108,
+      "navigationId": 7724
+    },
+    {
+      "name": "price-render",
+      "entryType": "measure",
+      "startTime": 95.70000004768372,
+      "duration": 62,
+      "navigationId": 7724
+    },
+    {
+      "name": "diagnostic-window",
+      "entryType": "measure",
+      "startTime": 45.90000009536743,
+      "duration": 82.79999995231628,
+      "navigationId": 7724
+    },
+    {
+      "name": "coincident-window",
+      "entryType": "measure",
+      "startTime": 113.70000004768372,
+      "duration": 29,
+      "navigationId": 7724
+    },
+    {
+      "name": "cache-sample",
+      "entryType": "measure",
+      "startTime": 240.20000004768372,
+      "duration": 4,
+      "navigationId": 7724
+    }
+  ],
+  "measureDetailGetters": [
+    {
+      "name": "checkout",
+      "detail": {
+        "intent": "explicit parent operation"
+      }
+    },
+    {
+      "name": "price-render",
+      "detail": {
+        "intent": "explicit child operation"
+      }
+    },
+    {
+      "name": "diagnostic-window",
+      "detail": {
+        "intent": "independent operation with an explicit checkout reference"
+      }
+    },
+    {
+      "name": "coincident-window",
+      "detail": {
+        "intent": "independent operation with coincident timing only"
+      }
+    },
+    {
+      "name": "cache-sample",
+      "detail": {
+        "intent": "unrelated later operation"
+      }
+    }
+  ],
+  "observedFrames": [
+    {
+      "receivedAt": 212.80000019073486,
+      "entry": {
+        "name": "long-animation-frame",
+        "entryType": "long-animation-frame",
+        "startTime": 79.20000004768372,
+        "duration": 124.29999995231628,
+        "navigationId": 7724,
+        "paintTime": 203.5,
+        "presentationTime": 208,
+        "renderStart": 187.90000009536743,
+        "styleAndLayoutStart": 203.5,
+        "firstUIEventTimestamp": 79.10000014305115,
+        "blockingDuration": 74.1,
+        "styleDuration": 0,
+        "layoutDuration": 0,
+        "scripts": [
+          {
+            "name": "script",
+            "entryType": "script",
+            "startTime": 79.60000014305115,
+            "duration": 108.20000004768372,
+            "navigationId": 7724,
+            "invoker": "BUTTON#run.onclick",
+            "invokerType": "event-listener",
+            "windowAttribution": "self",
+            "executionStart": 79.60000014305115,
+            "forcedStyleAndLayoutDuration": 0,
+            "forcedStyleDuration": 0,
+            "forcedLayoutDuration": 0,
+            "pauseDuration": 0,
+            "sourceURL": "http://127.0.0.1:62288/bundle.js",
+            "sourceFunctionName": "",
+            "sourceCharPosition": 206882
+          }
+        ]
+      },
+      "scriptWindows": [
+        "self"
+      ]
+    }
+  ],
+  "selectedFrame": {
+    "receivedAt": 212.80000019073486,
+    "entry": {
+      "name": "long-animation-frame",
+      "entryType": "long-animation-frame",
+      "startTime": 79.20000004768372,
+      "duration": 124.29999995231628,
+      "navigationId": 7724,
+      "paintTime": 203.5,
+      "presentationTime": 208,
+      "renderStart": 187.90000009536743,
+      "styleAndLayoutStart": 203.5,
+      "firstUIEventTimestamp": 79.10000014305115,
+      "blockingDuration": 74.1,
+      "styleDuration": 0,
+      "layoutDuration": 0,
+      "scripts": [
+        {
+          "name": "script",
+          "entryType": "script",
+          "startTime": 79.60000014305115,
+          "duration": 108.20000004768372,
+          "navigationId": 7724,
+          "invoker": "BUTTON#run.onclick",
+          "invokerType": "event-listener",
+          "windowAttribution": "self",
+          "executionStart": 79.60000014305115,
+          "forcedStyleAndLayoutDuration": 0,
+          "forcedStyleDuration": 0,
+          "forcedLayoutDuration": 0,
+          "pauseDuration": 0,
+          "sourceURL": "http://127.0.0.1:62288/bundle.js",
+          "sourceFunctionName": "",
+          "sourceCharPosition": 206882
+        }
+      ]
+    },
+    "scriptWindows": [
+      "self"
+    ]
+  },
+  "diagnostics": []
+}

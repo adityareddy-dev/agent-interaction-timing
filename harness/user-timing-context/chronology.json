@@ -1,0 +1,346 @@
+{
+  "bridged": {
+    "browser": "160.0.8195.19",
+    "timeOrigin": 1797351479879,
+    "heuristics": {
+      "overlap": {
+        "guesses": 6,
+        "correct": 2,
+        "falsePositives": 4,
+        "pairs": [
+          {
+            "left": "checkout",
+            "right": "price-render",
+            "correct": true
+          },
+          {
+            "left": "checkout",
+            "right": "diagnostic-window",
+            "correct": true
+          },
+          {
+            "left": "checkout",
+            "right": "coincident-window",
+            "correct": false
+          },
+          {
+            "left": "price-render",
+            "right": "diagnostic-window",
+            "correct": false
+          },
+          {
+            "left": "price-render",
+            "right": "coincident-window",
+            "correct": false
+          },
+          {
+            "left": "diagnostic-window",
+            "right": "coincident-window",
+            "correct": false
+          }
+        ]
+      },
+      "containment": {
+        "guesses": 3,
+        "correct": 1,
+        "falsePositives": 2,
+        "pairs": [
+          {
+            "child": "price-render",
+            "parent": "checkout",
+            "correct": true
+          },
+          {
+            "child": "coincident-window",
+            "parent": "price-render",
+            "correct": false
+          },
+          {
+            "child": "coincident-window",
+            "parent": "checkout",
+            "correct": false
+          }
+        ]
+      },
+      "nearest": {
+        "guesses": 2,
+        "correct": 1,
+        "falsePositives": 1,
+        "pairs": [
+          {
+            "child": "price-render",
+            "parent": "checkout",
+            "correct": true
+          },
+          {
+            "child": "coincident-window",
+            "parent": "price-render",
+            "correct": false
+          }
+        ]
+      }
+    },
+    "timeline": [
+      {
+        "what": "diagnostic:start",
+        "at": 47.700000047683716
+      },
+      {
+        "what": "frame:start",
+        "at": 84.89999985694885
+      },
+      {
+        "what": "checkout:start",
+        "at": 85.5
+      },
+      {
+        "what": "price:start",
+        "at": 101.5
+      },
+      {
+        "what": "coincident:start",
+        "at": 119.5
+      },
+      {
+        "what": "diagnostic:end",
+        "at": 134.5
+      },
+      {
+        "what": "coincident:end",
+        "at": 148.5
+      },
+      {
+        "what": "price:end",
+        "at": 163.5
+      },
+      {
+        "what": "checkout:end",
+        "at": 193.5
+      },
+      {
+        "what": "frame:end",
+        "at": 208.59999990463257
+      },
+      {
+        "what": "frame:present",
+        "at": 212
+      },
+      {
+        "what": "frame:observer",
+        "at": 216.59999990463257
+      },
+      {
+        "what": "cache:start",
+        "at": 246
+      },
+      {
+        "what": "cache:end",
+        "at": 250
+      }
+    ],
+    "measurements": {
+      "checkout": [
+        85.5,
+        193.5
+      ],
+      "price-render": [
+        101.5,
+        163.5
+      ],
+      "diagnostic-window": [
+        47.700000047683716,
+        134.5
+      ],
+      "coincident-window": [
+        119.5,
+        148.5
+      ],
+      "cache-sample": [
+        246,
+        250
+      ]
+    },
+    "exportedLogCount": 1,
+    "logContext": {
+      "traceId": null,
+      "spanId": null
+    },
+    "spans": [
+      {
+        "name": "checkout",
+        "mapping": "standalone",
+        "traceId": "aea664fb6df2faaf7d91bbec7461199e",
+        "spanId": "01ed6a58c2dc781a",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "price-render",
+        "mapping": "standalone",
+        "traceId": "c425629314a7e8a902b82b471a544695",
+        "spanId": "f4a2a657bff66202",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "diagnostic-window",
+        "mapping": "standalone",
+        "traceId": "ab91704c212891e93b4dbaa3bc82ee7c",
+        "spanId": "df37e85e4d9faf75",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "coincident-window",
+        "mapping": "standalone",
+        "traceId": "015252f9d48249ef8d6e002162e3500a",
+        "spanId": "a70526f3e26c9000",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "cache-sample",
+        "mapping": "standalone",
+        "traceId": "41edeb2b42bd29b82c17f27d1cfd4d05",
+        "spanId": "4c3d837177b05816",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "price-render",
+        "mapping": "explicit",
+        "traceId": "d759d1d1cc090293b788331a804c2ef2",
+        "spanId": "9c241e6ab5529db3",
+        "parentSpanId": "255e9d5fdababe4b",
+        "links": []
+      },
+      {
+        "name": "diagnostic-window",
+        "mapping": "explicit",
+        "traceId": "0113caa448d65a7ac9ca9483fd71fb6e",
+        "spanId": "d533ee39e46a871f",
+        "parentSpanId": null,
+        "links": [
+          {
+            "traceId": "d759d1d1cc090293b788331a804c2ef2",
+            "spanId": "255e9d5fdababe4b"
+          }
+        ]
+      },
+      {
+        "name": "coincident-window",
+        "mapping": "explicit",
+        "traceId": "7407933299d48e92db826f8dde1b232a",
+        "spanId": "2c0001f2c0dac8ec",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "cache-sample",
+        "mapping": "explicit",
+        "traceId": "1832e3e4e34af35fa22b9659110fcaa0",
+        "spanId": "a3182aa0a8a3f630",
+        "parentSpanId": null,
+        "links": []
+      },
+      {
+        "name": "checkout",
+        "mapping": "explicit",
+        "traceId": "d759d1d1cc090293b788331a804c2ef2",
+        "spanId": "255e9d5fdababe4b",
+        "parentSpanId": null,
+        "links": []
+      }
+    ]
+  },
+  "stock-only": {
+    "browser": "160.0.8195.19",
+    "timeOrigin": 1797351480199.5,
+    "timeline": [
+      {
+        "what": "diagnostic:start",
+        "at": 45.90000009536743
+      },
+      {
+        "what": "frame:start",
+        "at": 79.20000004768372
+      },
+      {
+        "what": "checkout:start",
+        "at": 79.70000004768372
+      },
+      {
+        "what": "price:start",
+        "at": 95.70000004768372
+      },
+      {
+        "what": "coincident:start",
+        "at": 113.70000004768372
+      },
+      {
+        "what": "diagnostic:end",
+        "at": 128.70000004768372
+      },
+      {
+        "what": "coincident:end",
+        "at": 142.70000004768372
+      },
+      {
+        "what": "price:end",
+        "at": 157.70000004768372
+      },
+      {
+        "what": "checkout:end",
+        "at": 187.70000004768372
+      },
+      {
+        "what": "frame:end",
+        "at": 203.5
+      },
+      {
+        "what": "frame:present",
+        "at": 208
+      },
+      {
+        "what": "frame:observer",
+        "at": 212.80000019073486
+      },
+      {
+        "what": "cache:start",
+        "at": 240.20000004768372
+      },
+      {
+        "what": "cache:end",
+        "at": 244.20000004768372
+      }
+    ],
+    "measurements": {
+      "checkout": [
+        79.70000004768372,
+        187.70000004768372
+      ],
+      "price-render": [
+        95.70000004768372,
+        157.70000004768372
+      ],
+      "diagnostic-window": [
+        45.90000009536743,
+        128.70000004768372
+      ],
+      "coincident-window": [
+        113.70000004768372,
+        142.70000004768372
+      ],
+      "cache-sample": [
+        240.20000004768372,
+        244.20000004768372
+      ]
+    },
+    "exportedLogCount": 1,
+    "logContext": {
+      "traceId": null,
+      "spanId": null
+    },
+    "spans": []
+  }
+}

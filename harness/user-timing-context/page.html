@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Timing and OpenTelemetry context</title>
+  <style>
+    * { box-sizing: border-box }
+    :root { font: 16px/1.45 system-ui, sans-serif; color: #142638; background:#f1f6f8 }
+    body { margin:0 }
+    main { width:min(1080px,calc(100% - 40px)); margin:32px auto; background:white; border:1px solid #cfdde3; border-radius:14px; padding:28px 32px }
+    header { display:flex; align-items:center; justify-content:space-between; gap:2rem }
+    h1 { font-size:clamp(22px,3vw,32px); line-height:1.2; letter-spacing:-.02em; margin:.3rem 0 }
+    .eyebrow { font:600 12px/1.3 ui-monospace,monospace; letter-spacing:.09em; color:#216a6d }
+    button { border:0; background:#185c68; color:white; font:inherit; border-radius:6px; padding:10px 14px; white-space:nowrap; cursor:pointer }
+    button:disabled { color:#234447; background:#e0f3ee; cursor:default }
+    .row { display:grid; grid-template-columns:160px minmax(0,1fr) 104px 150px; align-items:center; gap:15px; border-bottom:1px solid #e4ebef; padding:15px 0; font-size:14px }
+    .row:last-child { border:0 }
+    .labels { color:#4a5d6e; font-size:13px; padding:18px 0 9px; font-weight:600 }
+    .track { height:21px; position:relative; background:repeating-linear-gradient(90deg,#edf3f7 0 calc(25% - 1px),#d1dee7 calc(25% - 1px) 25%); border-radius:3px }
+    .bar { position:absolute; min-width:2px; height:100%; background:#557491; border-radius:3px }
+    .child .bar { background:#1568bd }
+    .link .bar { background:#8653b5 }
+    .long .bar { background:#168071 }
+    .row output { display:block; font:12px/1.6 ui-monospace,monospace; color:#4a5d6e; margin-top:4px }
+    .child .relation {color:#125da7} .link .relation {color:#7438a8}
+    .relation { font-weight:600 }
+    #paint { width:25%; background:#18796c; height:3px; margin:20px 0 10px }
+    #status { padding:14px 18px; background:#eef6f5; margin:14px 0 0; font-size:15px; border-radius:6px }
+    #status:empty { display:none }
+    @media(max-width:800px) {
+      main { padding:18px; width:calc(100% - 20px); margin:10px auto }
+      header { gap:1rem; flex-wrap:wrap }
+      .labels { display:none }
+      .row:not(.labels) { grid-template-columns:1fr auto; gap:7px; padding:12px 0 }
+      .row .plot { grid-column:1/-1; grid-row:2 }
+      .plain { display:none }
+      .row .relation { text-align:right; font-size:12px }
+    }
+  </style>
+  <script defer src="/bundle.js"></script>
+</head>
+<body>
+  <main>
+    <header><div><div class="eyebrow">USER TIMING &nbsp;/&nbsp; OPENTELEMETRY</div>
+    <h1>One click, two trace mappings</h1></div>
+    <button type="button" id="run">Run test</button></header>
+    <div id="paint" aria-hidden="true"></div>
+    <section id="timeline" aria-label="Timeline">
+      <div class="row labels"><span>Browser entry</span><span>Time from page origin (ms)</span><span>Timing alone</span><span>Explicit context</span></div>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

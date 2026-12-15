@@ -1,0 +1,175 @@
+[
+  {
+    "path": "/v1/logs",
+    "contentType": "application/json",
+    "payload": {
+      "resourceLogs": [
+        {
+          "resource": {
+            "attributes": [
+              {
+                "key": "service.name",
+                "value": {
+                  "stringValue": "user-timing-loopback"
+                }
+              },
+              {
+                "key": "telemetry.sdk.language",
+                "value": {
+                  "stringValue": "webjs"
+                }
+              },
+              {
+                "key": "telemetry.sdk.name",
+                "value": {
+                  "stringValue": "opentelemetry"
+                }
+              },
+              {
+                "key": "telemetry.sdk.version",
+                "value": {
+                  "stringValue": "3.1.2"
+                }
+              }
+            ]
+          },
+          "scopeLogs": [
+            {
+              "scope": {
+                "name": "@opentelemetry/browser-instrumentation/long-animation-frame",
+                "version": "0.15.0"
+              },
+              "logRecords": [
+                {
+                  "timeUnixNano": "1797351480278700000",
+                  "observedTimeUnixNano": "1797351480412000000",
+                  "severityNumber": 9,
+                  "eventName": "browser.long_animation_frame",
+                  "attributes": [
+                    {
+                      "key": "browser.long_animation_frame.start_time",
+                      "value": {
+                        "doubleValue": 79.20000004768372
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.duration",
+                      "value": {
+                        "doubleValue": 124.29999995231628
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.blocking_duration",
+                      "value": {
+                        "doubleValue": 74.1
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.render_start",
+                      "value": {
+                        "doubleValue": 187.90000009536743
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.style_and_layout_start",
+                      "value": {
+                        "doubleValue": 203.5
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.first_ui_event_timestamp",
+                      "value": {
+                        "doubleValue": 79.10000014305115
+                      }
+                    },
+                    {
+                      "key": "browser.long_animation_frame.scripts",
+                      "value": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "kvlistValue": {
+                                "values": [
+                                  {
+                                    "key": "start_time",
+                                    "value": {
+                                      "doubleValue": 79.60000014305115
+                                    }
+                                  },
+                                  {
+                                    "key": "duration",
+                                    "value": {
+                                      "doubleValue": 108.20000004768372
+                                    }
+                                  },
+                                  {
+                                    "key": "execution_start",
+                                    "value": {
+                                      "doubleValue": 79.60000014305115
+                                    }
+                                  },
+                                  {
+                                    "key": "invoker",
+                                    "value": {
+                                      "stringValue": "BUTTON#run.onclick"
+                                    }
+                                  },
+                                  {
+                                    "key": "invoker_type",
+                                    "value": {
+                                      "stringValue": "event-listener"
+                                    }
+                                  },
+                                  {
+                                    "key": "source_url",
+                                    "value": {
+                                      "stringValue": "http://127.0.0.1:62288/bundle.js"
+                                    }
+                                  },
+                                  {
+                                    "key": "source_function_name",
+                                    "value": {
+                                      "stringValue": ""
+                                    }
+                                  },
+                                  {
+                                    "key": "source_char_position",
+                                    "value": {
+                                      "intValue": 206882
+                                    }
+                                  },
+                                  {
+                                    "key": "pause_duration",
+                                    "value": {
+                                      "intValue": 0
+                                    }
+                                  },
+                                  {
+                                    "key": "forced_style_and_layout_duration",
+                                    "value": {
+                                      "intValue": 0
+                                    }
+                                  },
+                                  {
+                                    "key": "window_attribution",
+                                    "value": {
+                                      "stringValue": "self"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
