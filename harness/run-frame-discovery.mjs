@@ -12,15 +12,34 @@ const child = `<!doctype html><title>Catalog reader</title><script>
   const api = document.modelContext;
   const changes = [];
   api?.addEventListener('toolchange', () => changes.push(performance.now()));
-  window.readCatalog = async publisher => {
+  const describe = tools => tools.map(({name, description, inputSchema, outputSchema, origin}) =>
+    ({name, description, inputSchema, outputSchema, origin})).sort((a, b) => a.name.localeCompare(b.name));
+  let early, late;
+  function observe(publisher) {
+    const source = new ToolSource(parent, {fromOrigins: [publisher]});
+    const updates = [];
+    source.onchange = () => updates.push({
+      atMs: performance.now(), names: source.tools.map(tool => tool.name).sort(),
+    });
+    const snapshot = () => ({
+      atMs: performance.now(), changes: updates.length, tools: describe(source.tools),
+    });
+    return { snapshot, finish: () => ({
+      matchesParent: source.source === parent, updates, final: snapshot(),
+    }) };
+  }
+  window.readCatalog = async ({publisher, label}) => {
+    let source;
+    if (typeof window.ToolSource === 'function') {
+      early ??= observe(publisher);
+      if (label === 'deadline') late = observe(publisher);
+      // Sample before awaiting the older read. A newly attached reader may start empty.
+      source = { early: early.snapshot(), late: late?.snapshot() ?? null };
+    }
     const tools = await api.getTools({fromOrigins: [publisher]});
-    return {
-      atMs: performance.now(),
-      changes: changes.length,
-      tools: tools.map(({name, description, inputSchema, outputSchema, origin}) =>
-        ({name, description, inputSchema, outputSchema, origin})).sort((a, b) => a.name.localeCompare(b.name)),
-    };
+    return { atMs: performance.now(), changes: changes.length, tools: describe(tools), source };
   };
+  window.readerResults = () => ({early: early.finish(), late: late.finish()});
 </script>`;
 
 const parent = reader => `<title>Tool publisher</title><script>
@@ -58,7 +77,9 @@ const parent = reader => `<title>Tool publisher</title><script>
   };
 </script><iframe src="${reader}/reader" allow="tools"></iframe>`;
 
-async function trial(browser, origin, reader, partial) {
+async function trial(browser, origin, reader, mode) {
+  const partial = mode === 'partial';
+  const releaseOnly = mode === 'releaseOnly';
   const page = await browser.newPage();
   try {
     const failures = [];
@@ -70,12 +91,14 @@ async function trial(browser, origin, reader, partial) {
     const support = await frame.evaluate(() => ({
       getTools: typeof document.modelContext?.getTools === 'function',
       toolSource: typeof window.toolSource,
+      toolSourceConstructor: typeof window.ToolSource,
+      toolExecute: typeof window.Tool?.prototype?.execute,
       toolObserver: typeof window.ToolObserver,
     }));
     if (!available || !support.getTools) return { route, support, result: 'unavailable' };
     const snapshots = [];
     const sample = async label => {
-      const data = await frame.evaluate(o => window.readCatalog(o), origin);
+      const data = await frame.evaluate(args => window.readCatalog(args), {publisher: origin, label});
       const publisherSettled = await page.evaluate(() => publisher.isSettled());
       snapshots.push({label, publisherSettled, ...data});
     };
@@ -83,7 +106,7 @@ async function trial(browser, origin, reader, partial) {
     const release = () => page.evaluate(() => publisher.finish());
     await sample('before');
     await add(first);
-    if (!partial) await release();
+    if (mode === 'complete') await release();
     await sample('initial');
     const start = performance.now();
     await delay(deadlineMs);
@@ -93,13 +116,26 @@ async function trial(browser, origin, reader, partial) {
       await add(second);
       await release();
     }
+    if (releaseOnly) {
+      // Observe both sides of a release with no intervening registration.
+      await delay(deadlineMs);
+      await sample('holding');
+      await release();
+      await delay(deadlineMs);
+    }
     await sample('after');
     await add(['page_update']);
     await sample('update');
     const events = await page.evaluate(() => publisher.events);
     const changes = await frame.evaluate(() => [...changes]);
+    let readers;
+    if (support.toolSourceConstructor === 'function') {
+      const settleMs = 1500;
+      await delay(settleMs);
+      readers = {settleMs, ...await frame.evaluate(() => window.readerResults())};
+    }
     if (failures.length) throw new Error(failures.join(', '));
-    return {route, support, partial, elapsedMs, snapshots, events, changes};
+    return {route, support, partial, elapsedMs, snapshots, events, changes, readers};
   } finally {
     await page.close();
   }
@@ -121,11 +157,12 @@ export async function runFrameDiscovery(config = {}, count = 5) {
       const pairs = [];
       for (let i = 0; i < count; i++) {
         const pair = {};
-        for (const partial of i % 2 ? [true, false] : [false, true]) {
-          const row = await trial(browser, origin, reader, partial);
+        for (const mode of i % 2 ? ['partial', 'complete'] : ['complete', 'partial']) {
+          const row = await trial(browser, origin, reader, mode);
           if (row.result === 'unavailable') return { ...row, pairs: [] };
-          pair[partial ? 'partial' : 'complete'] = row;
+          pair[mode] = row;
         }
+        if (pair.partial.readers) pair.releaseOnly = await trial(browser, origin, reader, 'releaseOnly');
         pairs.push(pair);
       }
       return {reader, origin, deadlineMs, pairs};

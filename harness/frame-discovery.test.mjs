@@ -59,8 +59,79 @@ for (const v2 of [false, true]) {
   });
 }
 
+function checkReaders(run) {
+  const { readers, snapshots } = run;
+  assert.equal(run.support.toolSourceConstructor, 'function');
+  for (const key of ['early', 'late']) {
+    const { matchesParent, updates, final } = readers[key];
+    assert.ok(matchesParent);
+    assert.equal(final.changes, updates.length);
+    for (const { source } of snapshots) {
+      const snapshot = source[key];
+      if (!snapshot) continue;
+      const { changes, atMs } = snapshot;
+      assert.ok(updates.filter(e => e.atMs < atMs).length <= changes);
+      assert.ok(changes <= updates.filter(e => e.atMs <= atMs).length);
+    }
+  }
+  assert.equal(snapshots[0].source.late, null);
+  assert.equal(snapshots[1].source.late, null);
+  assert.ok(snapshots[2].source.late);
+}
+
+// Counts below describe one Canary recording. A later browser can deliver different events.
+test('ToolSource readers in the Canary 162 recording, including release without registration', () => {
+  const url = new URL('results/frame-discovery-162-v2.json', import.meta.url);
+  const report = JSON.parse(readFileSync(url, 'utf8'));
+  assert.equal(report.browser, '162.0.8230.0');
+  assert.ok(report.flags.some(flag => flag.includes('WebMCPv2')));
+  compare(report, 5);
+  for (const { complete, partial, releaseOnly } of report.pairs) {
+    const initial = complete.snapshots[2].tools;
+    for (const run of [complete, partial, releaseOnly]) {
+      checkReaders(run);
+      const { early, late } = run.snapshots[2].source;
+      assert.deepEqual(early.tools, initial);
+      assert.equal(early.changes, 2);
+      assert.deepEqual(late.tools, []);
+      assert.equal(late.changes, 0);
+      assert.deepEqual(run.readers.late.updates[0].names, initial.map(t => t.name));
+      for (const reader of [run.readers.early, run.readers.late]) {
+        assert.deepEqual(reader.final.tools, run.snapshots.at(-1).tools);
+      }
+    }
+    const [, , deadline, holding, after, update] = releaseOnly.snapshots;
+    assert.deepEqual(releaseOnly.events.map(e => e.stage),
+      ['hold', 'dom', 'register', 'register', 'release', 'register']);
+    assert.deepEqual([deadline, holding, after, update].map(s => s.publisherSettled), [false, false, true, true]);
+    assert.ok(after.atMs - holding.atMs >= report.deadlineMs - 1);
+    const [release, registration] = releaseOnly.events.slice(-2);
+    assert.equal(registration.name, 'page_update');
+    assert.ok(registration.atMs - release.atMs >= report.deadlineMs - 1);
+    for (const key of ['early', 'late']) {
+      assert.deepEqual(holding.source[key].tools, initial);
+      assert.deepEqual(after.source[key].tools, initial);
+      assert.equal(after.source[key].changes, holding.source[key].changes);
+      const reader = releaseOnly.readers[key];
+      assert.equal(update.source[key].changes, after.source[key].changes + 1);
+      assert.deepEqual(update.source[key].tools, update.tools);
+      assert.deepEqual(reader.updates.at(-1).names, update.tools.map(t => t.name));
+      assert.equal(reader.final.changes, update.source[key].changes);
+    }
+    assert.deepEqual(update.tools.map(t => t.name), ['global_help', 'global_nav', 'page_update']);
+  }
+});
+
 test('read the same two tools while only one publisher is done', async t => {
   const report = await runFrameDiscovery({v2: process.env.WEBMCP_V2 === '1'}, 2);
   if (report.result === 'unavailable') return t.skip('The registration hold or frame reader is unavailable');
   compare(report, 2);
+  for (const pair of report.pairs) {
+    if (pair.partial.support.toolSourceConstructor === 'function') {
+      for (const run of [pair.complete, pair.partial, pair.releaseOnly]) checkReaders(run);
+    } else {
+      assert.equal(pair.partial.readers, undefined);
+      assert.equal(pair.releaseOnly, undefined);
+    }
+  }
 });

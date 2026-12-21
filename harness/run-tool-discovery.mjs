@@ -86,6 +86,20 @@ const discovery = `
 </script>
 `;
 
+// Keep page execution separate from the timed CDP discovery checkpoints.
+export async function probePageTool(context = document.modelContext) {
+  if (typeof context?.getTools !== 'function') return { method: null };
+  const tool = (await context.getTools()).find(row => row.name === 'page_quote');
+  if (!tool) throw new Error('page_quote missing after registration');
+  if (typeof tool.execute === 'function') {
+    return { method: 'Tool.execute', output: await tool.execute({}) };
+  }
+  if (typeof context.executeTool === 'function') {
+    return { method: 'ModelContext.executeTool', output: await context.executeTool(tool, {}) };
+  }
+  return { method: null };
+}
+
 async function trial(browser, origin, route) {
   const page = await browser.newPage();
   try {
@@ -123,8 +137,6 @@ async function trial(browser, origin, route) {
     await page.evaluate(() => window.fixture.register(['page_update'], 'Update'));
     await waitUntil(() => consumer.names().length === globals.length + localTools.length + 1, 3000);
     snapshots.push(await snapshot('subsequent-update'));
-    const pageEvents = await page.evaluate(() => window.fixture.events);
-
     assert.deepEqual(snapshots.map(row => row.external), [
       [], expected(globals), expected(globals), expected([...globals, ...localTools]),
       expected([...globals, ...localTools, 'page_update']),
@@ -132,7 +144,13 @@ async function trial(browser, origin, route) {
     assert.equal(fullBeforeRelease, null);
     assert.equal(probeResponse?.data.status, 'Completed');
     assert.deepEqual(probeResponse?.data.output, { ok: true, tool: 'page_quote' });
-    return { route, support, result: 'verified', snapshots, deadline, probe, probeResponse, pageEvents, cdpEvents: consumer.events };
+    const pageProbe = await page.evaluate(probePageTool);
+    if (pageProbe.method) {
+      const value = typeof pageProbe.output === 'string' ? JSON.parse(pageProbe.output) : pageProbe.output;
+      assert.deepEqual(value, probeResponse.data.output);
+    }
+    const pageEvents = await page.evaluate(() => window.fixture.events);
+    return { route, support, result: 'verified', snapshots, deadline, probe, probeResponse, pageProbe, pageEvents, cdpEvents: consumer.events };
   } finally {
     await page.close();
   }
