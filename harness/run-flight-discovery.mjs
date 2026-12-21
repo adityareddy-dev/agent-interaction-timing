@@ -28,6 +28,16 @@ export async function bundle(dir) {
   return { files, sha256: sha256.digest('hex'), revision };
 }
 
+export function nativeFlightCount(output) {
+  if (Array.isArray(output)) return output.length;
+  assert.ok(!output?.isError && Array.isArray(output?.content), 'Missing listFlights result');
+  const [block] = output.content;
+  assert.ok(block?.type === 'text' && typeof block.text === 'string', 'Expected listFlights text');
+  const rows = JSON.parse(block.text);
+  assert.ok(Array.isArray(rows), 'Expected a listFlights array');
+  return rows.length;
+}
+
 async function navigation(browser, origin, build) {
   const page = await browser.newPage();
   try {
@@ -67,9 +77,7 @@ async function navigation(browser, origin, build) {
       const read = await host.invoke('listFlights', {});
       const response = await waitUntil(() => host.responded(read.invocationId), 3000);
       assert.equal(response?.data.status, 'Completed');
-      const rows = JSON.parse(response.data.output.content[0].text);
-      assert.ok(Array.isArray(rows));
-      flights = rows.length;
+      flights = nativeFlightCount(response.data.output);
     }
     const final = await page.evaluate(async () => ({
       route: location.hash.split('?')[0],

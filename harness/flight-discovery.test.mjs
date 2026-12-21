@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compare, summarize } from './run-flight-discovery.mjs';
+import { compare, nativeFlightCount, summarize } from './run-flight-discovery.mjs';
 import { flightReport } from './flight-report.mjs';
 import { readFlights } from './flight-read.mjs';
 
@@ -44,6 +44,23 @@ test('a missing reply is never a complete or partial reply', () => {
   assert.deepEqual(summarize([late, partial]), {
     navigations: 2, completed: 1, failedOrMissing: 1, partial: 1, partialRate: 1, verifiedResults: 0,
   });
+});
+
+test('native listFlights accepts direct arrays and the demo’s earlier text result', () => {
+  const wrapped = text => ({ content: [{ type: 'text', text }] });
+  for (const rows of [[], [{ id: 1 }], Array(68).fill({})]) {
+    assert.equal(nativeFlightCount(rows), rows.length);
+    assert.equal(nativeFlightCount(wrapped(JSON.stringify(rows))), rows.length);
+  }
+  for (const output of [
+    null, '[]', { length: 68 }, { content: [] }, wrapped('bad JSON'),
+    wrapped('"not rows"'), wrapped('{"length":68}'), { ...wrapped('[]'), isError: true },
+    { content: { 0: { type: 'text', text: '[]' } } },
+    { content: [{ type: 'image', text: '[1]' }] },
+    { content: [{ text: '[]' }] },
+  ]) {
+    assert.throws(() => nativeFlightCount(output));
+  }
 });
 
 test('a listFlights response must be an array and each error remains a separate observation', async () => {
