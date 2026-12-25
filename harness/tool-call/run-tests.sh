@@ -26,6 +26,11 @@ case ${1:-} in
   script)
     shift
     options=(--install-browser --channel canary --inject-script "$script" "$@" chrome)
+    # Ubuntu 23.10 and later don't let a downloaded browser set up its sandbox, and then it doesn't start.
+    # It only opens the tests here.
+    if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
+      options=(--binary-arg=--no-sandbox "${options[@]}")
+    fi
     ;;
   *)
     browser=$(realpath "$1")

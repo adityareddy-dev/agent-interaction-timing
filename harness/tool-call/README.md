@@ -20,7 +20,9 @@ Both need Git and Python 3. They get [WPT](https://web-platform-tests.org/) and 
 
 The tests find tools with WebMCP's `ToolSource`, which Chrome has from 162.0.8220.0 on. In the patch, calls through the older `document.modelContext.executeTool()` get the same entries.
 
-Anything you add at the end goes to `wpt run`. `--log-mach - --log-mach-verbose` lists every subtest. On Linux, `--binary-arg=--no-sandbox` gets past "No usable sandbox!".
+Anything you add at the end goes to `wpt run`. `--log-mach - --log-mach-verbose` lists every subtest.
+
+Ubuntu 23.10 and later [don't let a browser that you built or downloaded use its sandbox](https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md). It doesn't start then, and the run ends with "Max restarts exceeded". `run-tests.sh script` turns the sandbox off there. For your own build, add `--binary-arg=--no-sandbox`.
 
 | Version | Pass | `PRECONDITION_FAILED` | Fail |
 | --- | --- | --- | --- |
