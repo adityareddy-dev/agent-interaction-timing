@@ -1,6 +1,6 @@
 # `"tool-call"` entries: tests, a Chromium patch and measurements
 
-In [my draft](https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft) for [Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement), a finished call to a WebMCP tool that a script registered gets a `"tool-call"` performance entry. This folder has a Chromium patch that adds the entry, a way to run the draft's tests against any other version of it, and [measurements on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/).
+In [my draft](https://github.com/WICG/agent-interaction-measurement/pull/5) for [Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement), a finished call to a WebMCP tool that a script registered gets a `"tool-call"` performance entry. This folder has a Chromium patch that adds the entry, a way to run the draft's tests against any other version of it, and [measurements on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/).
 
 ## Run the tests
 
@@ -57,6 +57,8 @@ git apply /path/to/agent-interaction-timing/harness/tool-call/chromium.patch
 gn gen out/Default
 autoninja -C out/Default chrome chromedriver
 ```
+
+I ran the tests on `headless_shell`, which builds faster. `run-tests.sh` takes either one.
 
 The entry has its own runtime feature, `ToolCallTiming`. It's on with `--enable-experimental-web-platform-features`, which WPT sets.
 

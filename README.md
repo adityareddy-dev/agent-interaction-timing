@@ -4,7 +4,7 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 
 **Interactive Trace Viewer:** [adityareddy.dev/agent-interaction-timing](https://adityareddy.dev/agent-interaction-timing/)
 
-**`"tool-call"` entries:** [What they show on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/) · [My draft of the entry](https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft) · [Tests and a Chromium patch](harness/tool-call/README.md) · [A script that adds the entry today](#tool-calls)
+**`"tool-call"` entries:** [What they show on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/) · [My draft of the entry](https://github.com/WICG/agent-interaction-measurement/pull/5) · [Tests and a Chromium patch](harness/tool-call/README.md) · [A script that adds the entry today](#tool-calls)
 
 ![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
@@ -119,7 +119,7 @@ Every summary also reports `attributionCoverage` (`attributed`, `unknown`, `cove
 
 ## Tool calls
 
-[Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement) proposes a `"tool-call"` performance entry for WebMCP. In [my draft](https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft), a finished call to a tool that a script registered gets one. No browser has the entry yet. `packages/agent-interaction-timing/src/tool-call.mjs` adds it from page script:
+[Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement) proposes a `"tool-call"` performance entry for WebMCP. In [my draft](https://github.com/WICG/agent-interaction-measurement/pull/5), a finished call to a tool that a script registered gets one. No browser has the entry yet. `packages/agent-interaction-timing/src/tool-call.mjs` adds it from page script:
 
 ```js
 import { installToolCallTiming } from './packages/agent-interaction-timing/src/tool-call.mjs';

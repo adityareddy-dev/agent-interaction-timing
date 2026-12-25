@@ -16,7 +16,7 @@ const tests = read('tests');
 const broken = { browser: read('broken-steps-browser'), script: read('broken-steps-script') };
 
 const REPOSITORY = 'https://github.com/adityareddy-dev/agent-interaction-timing';
-const DRAFT = 'https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft';
+const DRAFT = 'https://github.com/WICG/agent-interaction-measurement/pull/5';
 // In the order of the page.
 const SITES = {
   'Open for Agents shop': 'a WordPress shop',

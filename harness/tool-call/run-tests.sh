@@ -47,7 +47,10 @@ if [ ! -d "$work/wpt" ]; then
 fi
 if [ -z "${TESTS:-}" ]; then
   rm -rf "$work/draft"
-  git clone --depth 1 --branch tool-call-draft https://github.com/adityareddy-dev/agent-interaction-measurement "$work/draft"
+  # GitHub keeps a pull request's ref after its branch is gone.
+  git init -q "$work/draft"
+  git -C "$work/draft" fetch -q --depth 1 https://github.com/WICG/agent-interaction-measurement refs/pull/5/head
+  git -C "$work/draft" checkout -q FETCH_HEAD
   TESTS=$work/draft/tests/agent-interaction-measurement
 fi
 rm -rf "$work/wpt/agent-interaction-measurement"
