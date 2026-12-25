@@ -1,0 +1,79 @@
+# `"tool-call"` entries: tests, a Chromium patch and measurements
+
+In [my draft](https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft) for [Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement), a finished call to a WebMCP tool that a script registered gets a `"tool-call"` performance entry. This folder has a Chromium patch that adds the entry, a way to run the draft's tests against any other version of it, and [measurements on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/).
+
+## Run the tests
+
+In a browser that has the entry, such as your own build of Chromium:
+
+```sh
+harness/tool-call/run-tests.sh ~/chromium/src/out/Default/chrome ~/chromium/src/out/Default/chromedriver
+```
+
+In Chrome Canary, with [the script](../../README.md#tool-calls) that adds the entry:
+
+```sh
+harness/tool-call/run-tests.sh script
+```
+
+Both need Git and Python 3. They get [WPT](https://web-platform-tests.org/) and the draft's tests, and the second one also downloads the browser. Everything goes to `harness/tool-call/work`.
+
+Anything you add at the end goes to `wpt run`. `--log-mach - --log-mach-verbose` lists every subtest. On Linux, `--binary-arg=--no-sandbox` gets past "No usable sandbox!".
+
+| Version | Pass | `PRECONDITION_FAILED` | Fail |
+| --- | --- | --- | --- |
+| Chromium with `chromium.patch` | 76 | 0 | 0 |
+| Chrome Canary with the script | 69 | 5 | 2 |
+| Chrome Canary alone | 1 | 0 | 75 |
+
+`results/tests.json` has the status of every subtest.
+
+The five check who made the call, which a script can't know. The two check input that the browser couldn't read, which a script never hears about.
+
+The tests call tools from pages and frames. A page can't make a call as the browser's own agent or as an extension, so a browser that has those needs its own tests for them. In the patch, that's `ModelContextToolCallTimingTest` in `model_context_test.cc`.
+
+To check them by hand, have the agent call the four tools on [this page](https://adityareddy.dev/agent-interaction-timing/tool-call/try/). It shows every entry, and what `caller` should say.
+
+## Build Chromium with the entry
+
+`chromium.patch` applies to `d3b7136929ca867339fe33e1eb8c5313c263abaf` (162.0.8238.0):
+
+```sh
+cd ~/chromium/src
+git checkout d3b7136929ca867339fe33e1eb8c5313c263abaf
+gclient sync
+git apply /path/to/agent-interaction-timing/harness/tool-call/chromium.patch
+gn gen out/Default
+autoninja -C out/Default chrome chromedriver
+```
+
+The entry has its own runtime feature, `ToolCallTiming`. It's on with `--enable-experimental-web-platform-features`, which WPT sets.
+
+It's a prototype, and these calls need more work:
+
+- Chrome's agent framework also runs tasks for an extension API and for remote automation, and doesn't pass on which one a call is for. The patch reports all of them as `"browser-agent"`.
+- A call from an extension's content script is `"page"`.
+- A call that [goes on in a second callback](https://github.com/webmachinelearning/webmcp/blob/main/continuations-explainer.md) gets one entry, for the first callback.
+- A call to a declarative tool, which is a form, gets no entry. The draft leaves those out for now.
+
+## Break it
+
+To check that the tests notice a mistake, I broke one step at a time:
+
+```sh
+node harness/tool-call/broken-steps.mjs /path/to/browser /path/to/chromedriver
+node harness/tool-call/broken-steps.mjs /path/to/browser /path/to/chromedriver --native
+```
+
+The first command breaks the script in the 28 ways that `broken-steps.json` lists. The second breaks Chromium in the 35 ways in `chromium-broken-steps.json`, and needs a build with `chromium-broken-steps.patch` on top of `chromium.patch`. That build works as usual until `TOOL_CALL_BROKEN_STEP` names a step. The tests noticed every one. `results/broken-steps-script.json` and `results/broken-steps-browser.json` say which subtests did.
+
+## Measure the sites
+
+```sh
+npm ci
+CHROME_BIN=/path/to/canary node harness/tool-call/measure-pages.mjs --out harness/tool-call/results/pages-script.json
+CHROME_BIN=/path/to/patched/chrome node harness/tool-call/measure-pages.mjs --native --out harness/tool-call/results/pages-browser.json
+node harness/tool-call/build-page.mjs
+```
+
+`measure-pages.mjs` lists the sites, the calls and what each round does. `build-page.mjs` writes [the results page](https://adityareddy.dev/agent-interaction-timing/tool-call/) from the files in `results/`.

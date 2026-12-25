@@ -1,0 +1,1184 @@
+[
+ {
+  "id": "browser",
+  "name": "Chromium with the entry",
+  "version": "162.0.8238.0",
+  "wpt": "a5a31d7582af9a8c2f89b24921346de8ccf043bd",
+  "files": 13,
+  "pass": 76,
+  "unsupported": 0,
+  "fail": 0,
+  "results": [
+   {
+    "test": "tool-call-buffer-limit.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "The first 150 entries are buffered, and the others are counted",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-caller.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "callerOrigin is null unless the caller is a page",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a document's call to its own tool",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a call from a same-origin frame",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with status \"success\"",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with status \"error\"",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame that is gone",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with input that the tool cannot receive",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-cancelled.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call that is cancelled gets one entry, when its callback later is fulfilled",
+      "status": "PASS"
+     },
+     {
+      "name": "A call that is cancelled gets one entry, when its callback later is rejected",
+      "status": "PASS"
+     },
+     {
+      "name": "The entry of a cancelled call ends before the abort listeners run",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that is fulfilled before the cancellation arrives gives \"success\"",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that is rejected before the cancellation arrives gives \"error\"",
+      "status": "PASS"
+     },
+     {
+      "name": "A call that is aborted before its callback starts gets one entry",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame is removed",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame navigates away",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame aborts the call",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame is removed",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame navigates away",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame aborts the call",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-error.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A callback that throws gives an error, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected gives an error, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected without a reason gives an error, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that throws gives an error, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected gives an error, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected without a reason gives an error, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a function gives \"error\", for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a BigInt gives \"error\", for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object that refers to itself gives \"error\", for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a function gives \"error\", for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a BigInt gives \"success\", for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object that refers to itself gives \"success\", for a tool without natural language properties",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-insecure-context.tentative.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "An insecure context has neither the entry type nor its interface",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-interface.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "supportedEntryTypes has \"tool-call\" once",
+      "status": "PASS"
+     },
+     {
+      "name": "A worker has neither the entry type nor its interface",
+      "status": "PASS"
+     },
+     {
+      "name": "PerformanceToolCallTiming inherits from PerformanceEntry and has no constructor",
+      "status": "PASS"
+     },
+     {
+      "name": "status, caller and callerOrigin are read-only attributes",
+      "status": "PASS"
+     },
+     {
+      "name": "An entry is a PerformanceToolCallTiming, and toJSON() has its attributes",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-invalid-input.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call with input that cannot be deserialized gets an entry with no duration",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-no-entry.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "No entry for input that refers to itself, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for input that has a function, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call whose signal is already aborted",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call to a tool that was unregistered",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call that is on its way when its tool is unregistered",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call until it ends",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry if serializing the result removes the tool's document",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry if the tool's document navigates during the call",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-not-an-interaction.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call has no Event Timing entry and doesn't count as an interaction",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-observer.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "An observer with the buffered flag gets the entry of an earlier call",
+      "status": "PASS"
+     },
+     {
+      "name": "An observer without the buffered flag only gets the entries of later calls",
+      "status": "PASS"
+     },
+     {
+      "name": "entryTypes can have \"tool-call\" with other types",
+      "status": "PASS"
+     },
+     {
+      "name": "getEntries() doesn't have the entries",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-other-documents.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call to a tool in a same-origin frame gets its entry in the frame",
+      "status": "PASS"
+     },
+     {
+      "name": "A call to a tool in a cross-site frame gets its entry in the frame",
+      "status": "PASS"
+     },
+     {
+      "name": "A same-origin frame that calls a tool gets no entry for the call",
+      "status": "PASS"
+     },
+     {
+      "name": "A cross-site frame that calls a tool gets no entry for the call",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-success.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call that succeeds gets an entry that lasts as long as the callback",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns nothing succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns null succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a string succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns nothing succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns null succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a string succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback whose result only the caller cannot read succeeds",
+      "status": "PASS"
+     },
+     {
+      "name": "Calls to the same tool that overlap get an entry each",
+      "status": "PASS"
+     },
+     {
+      "name": "A tool that is unregistered during a call still gets its entry",
+      "status": "PASS"
+     },
+     {
+      "name": "A tool that calls another tool gives two entries",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-timing.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "startTime comes after the wait for a busy main thread",
+      "status": "PASS"
+     },
+     {
+      "name": "duration covers work that the callback does before it returns",
+      "status": "PASS"
+     },
+     {
+      "name": "duration doesn't include toJSON() of the result, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "duration doesn't include a getter of the result, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "duration doesn't include a getter of the error that the callback throws",
+      "status": "PASS"
+     },
+     {
+      "name": "Times have the resolution of performance.now()",
+      "status": "PASS"
+     },
+     {
+      "name": "Times are relative to the time origin of the tool's document",
+      "status": "PASS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "script",
+  "name": "Chrome Canary with the script",
+  "version": "162.0.8237.0",
+  "wpt": "a5a31d7582af9a8c2f89b24921346de8ccf043bd",
+  "files": 13,
+  "pass": 69,
+  "unsupported": 5,
+  "fail": 2,
+  "results": [
+   {
+    "test": "tool-call-buffer-limit.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "The first 150 entries are buffered, and the others are counted",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-caller.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "callerOrigin is null unless the caller is a page",
+      "status": "PASS"
+     },
+     {
+      "name": "The caller of a document's call to its own tool",
+      "status": "PRECONDITION_FAILED"
+     },
+     {
+      "name": "The caller of a call from a same-origin frame",
+      "status": "PRECONDITION_FAILED"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with status \"success\"",
+      "status": "PRECONDITION_FAILED"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with status \"error\"",
+      "status": "PRECONDITION_FAILED"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame that is gone",
+      "status": "PRECONDITION_FAILED"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with input that the tool cannot receive",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-cancelled.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call that is cancelled gets one entry, when its callback later is fulfilled",
+      "status": "PASS"
+     },
+     {
+      "name": "A call that is cancelled gets one entry, when its callback later is rejected",
+      "status": "PASS"
+     },
+     {
+      "name": "The entry of a cancelled call ends before the abort listeners run",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that is fulfilled before the cancellation arrives gives \"success\"",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that is rejected before the cancellation arrives gives \"error\"",
+      "status": "PASS"
+     },
+     {
+      "name": "A call that is aborted before its callback starts gets one entry",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame is removed",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame navigates away",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame aborts the call",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame is removed",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame navigates away",
+      "status": "PASS"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame aborts the call",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-error.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A callback that throws gives an error, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected gives an error, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected without a reason gives an error, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that throws gives an error, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected gives an error, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected without a reason gives an error, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a function gives \"error\", for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a BigInt gives \"error\", for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object that refers to itself gives \"error\", for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a function gives \"error\", for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a BigInt gives \"success\", for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object that refers to itself gives \"success\", for a tool without natural language properties",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-insecure-context.tentative.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "An insecure context has neither the entry type nor its interface",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-interface.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "supportedEntryTypes has \"tool-call\" once",
+      "status": "PASS"
+     },
+     {
+      "name": "A worker has neither the entry type nor its interface",
+      "status": "PASS"
+     },
+     {
+      "name": "PerformanceToolCallTiming inherits from PerformanceEntry and has no constructor",
+      "status": "PASS"
+     },
+     {
+      "name": "status, caller and callerOrigin are read-only attributes",
+      "status": "PASS"
+     },
+     {
+      "name": "An entry is a PerformanceToolCallTiming, and toJSON() has its attributes",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-invalid-input.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call with input that cannot be deserialized gets an entry with no duration",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-no-entry.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "No entry for input that refers to itself, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for input that has a function, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call whose signal is already aborted",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call to a tool that was unregistered",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call that is on its way when its tool is unregistered",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry for a call until it ends",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry if serializing the result removes the tool's document",
+      "status": "PASS"
+     },
+     {
+      "name": "No entry if the tool's document navigates during the call",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-not-an-interaction.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call has no Event Timing entry and doesn't count as an interaction",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-observer.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "An observer with the buffered flag gets the entry of an earlier call",
+      "status": "PASS"
+     },
+     {
+      "name": "An observer without the buffered flag only gets the entries of later calls",
+      "status": "PASS"
+     },
+     {
+      "name": "entryTypes can have \"tool-call\" with other types",
+      "status": "PASS"
+     },
+     {
+      "name": "getEntries() doesn't have the entries",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-other-documents.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call to a tool in a same-origin frame gets its entry in the frame",
+      "status": "PASS"
+     },
+     {
+      "name": "A call to a tool in a cross-site frame gets its entry in the frame",
+      "status": "PASS"
+     },
+     {
+      "name": "A same-origin frame that calls a tool gets no entry for the call",
+      "status": "PASS"
+     },
+     {
+      "name": "A cross-site frame that calls a tool gets no entry for the call",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-success.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call that succeeds gets an entry that lasts as long as the callback",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns nothing succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns null succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a string succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object succeeds, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns nothing succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns null succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns a string succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback that returns an object succeeds, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "A callback whose result only the caller cannot read succeeds",
+      "status": "PASS"
+     },
+     {
+      "name": "Calls to the same tool that overlap get an entry each",
+      "status": "PASS"
+     },
+     {
+      "name": "A tool that is unregistered during a call still gets its entry",
+      "status": "PASS"
+     },
+     {
+      "name": "A tool that calls another tool gives two entries",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-timing.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "startTime comes after the wait for a busy main thread",
+      "status": "PASS"
+     },
+     {
+      "name": "duration covers work that the callback does before it returns",
+      "status": "PASS"
+     },
+     {
+      "name": "duration doesn't include toJSON() of the result, for a tool with natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "duration doesn't include a getter of the result, for a tool without natural language properties",
+      "status": "PASS"
+     },
+     {
+      "name": "duration doesn't include a getter of the error that the callback throws",
+      "status": "PASS"
+     },
+     {
+      "name": "Times have the resolution of performance.now()",
+      "status": "PASS"
+     },
+     {
+      "name": "Times are relative to the time origin of the tool's document",
+      "status": "PASS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stock",
+  "name": "Chrome Canary alone",
+  "version": "162.0.8237.0",
+  "wpt": "a5a31d7582af9a8c2f89b24921346de8ccf043bd",
+  "files": 13,
+  "pass": 1,
+  "unsupported": 0,
+  "fail": 75,
+  "results": [
+   {
+    "test": "tool-call-buffer-limit.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "The first 150 entries are buffered, and the others are counted",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-caller.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "callerOrigin is null unless the caller is a page",
+      "status": "FAIL"
+     },
+     {
+      "name": "The caller of a document's call to its own tool",
+      "status": "FAIL"
+     },
+     {
+      "name": "The caller of a call from a same-origin frame",
+      "status": "FAIL"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with status \"success\"",
+      "status": "FAIL"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with status \"error\"",
+      "status": "FAIL"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame that is gone",
+      "status": "FAIL"
+     },
+     {
+      "name": "The caller of a call from a cross-site frame, with input that the tool cannot receive",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-cancelled.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call that is cancelled gets one entry, when its callback later is fulfilled",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call that is cancelled gets one entry, when its callback later is rejected",
+      "status": "FAIL"
+     },
+     {
+      "name": "The entry of a cancelled call ends before the abort listeners run",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that is fulfilled before the cancellation arrives gives \"success\"",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that is rejected before the cancellation arrives gives \"error\"",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call that is aborted before its callback starts gets one entry",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame is removed",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame navigates away",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call from a same-origin frame is cancelled when the frame aborts the call",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame is removed",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame navigates away",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call from a cross-site frame is cancelled when the frame aborts the call",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-error.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A callback that throws gives an error, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected gives an error, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected without a reason gives an error, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that throws gives an error, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected gives an error, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a promise that is rejected without a reason gives an error, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a function gives \"error\", for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a BigInt gives \"error\", for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns an object that refers to itself gives \"error\", for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a function gives \"error\", for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a BigInt gives \"success\", for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns an object that refers to itself gives \"success\", for a tool without natural language properties",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-insecure-context.tentative.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "An insecure context has neither the entry type nor its interface",
+      "status": "PASS"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-interface.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "supportedEntryTypes has \"tool-call\" once",
+      "status": "FAIL"
+     },
+     {
+      "name": "A worker has neither the entry type nor its interface",
+      "status": "FAIL"
+     },
+     {
+      "name": "PerformanceToolCallTiming inherits from PerformanceEntry and has no constructor",
+      "status": "FAIL"
+     },
+     {
+      "name": "status, caller and callerOrigin are read-only attributes",
+      "status": "FAIL"
+     },
+     {
+      "name": "An entry is a PerformanceToolCallTiming, and toJSON() has its attributes",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-invalid-input.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call with input that cannot be deserialized gets an entry with no duration",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-no-entry.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "No entry for input that refers to itself, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry for input that has a function, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry for a call whose signal is already aborted",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry for a call to a tool that was unregistered",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry for a call that is on its way when its tool is unregistered",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry for a call until it ends",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry if serializing the result removes the tool's document",
+      "status": "FAIL"
+     },
+     {
+      "name": "No entry if the tool's document navigates during the call",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-not-an-interaction.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call has no Event Timing entry and doesn't count as an interaction",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-observer.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "An observer with the buffered flag gets the entry of an earlier call",
+      "status": "FAIL"
+     },
+     {
+      "name": "An observer without the buffered flag only gets the entries of later calls",
+      "status": "FAIL"
+     },
+     {
+      "name": "entryTypes can have \"tool-call\" with other types",
+      "status": "FAIL"
+     },
+     {
+      "name": "getEntries() doesn't have the entries",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-other-documents.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call to a tool in a same-origin frame gets its entry in the frame",
+      "status": "FAIL"
+     },
+     {
+      "name": "A call to a tool in a cross-site frame gets its entry in the frame",
+      "status": "FAIL"
+     },
+     {
+      "name": "A same-origin frame that calls a tool gets no entry for the call",
+      "status": "FAIL"
+     },
+     {
+      "name": "A cross-site frame that calls a tool gets no entry for the call",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-success.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "A call that succeeds gets an entry that lasts as long as the callback",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns nothing succeeds, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns null succeeds, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a string succeeds, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns an object succeeds, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns nothing succeeds, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns null succeeds, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns a string succeeds, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback that returns an object succeeds, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "A callback whose result only the caller cannot read succeeds",
+      "status": "FAIL"
+     },
+     {
+      "name": "Calls to the same tool that overlap get an entry each",
+      "status": "FAIL"
+     },
+     {
+      "name": "A tool that is unregistered during a call still gets its entry",
+      "status": "FAIL"
+     },
+     {
+      "name": "A tool that calls another tool gives two entries",
+      "status": "FAIL"
+     }
+    ]
+   },
+   {
+    "test": "tool-call-timing.tentative.https.html",
+    "status": "OK",
+    "subtests": [
+     {
+      "name": "startTime comes after the wait for a busy main thread",
+      "status": "FAIL"
+     },
+     {
+      "name": "duration covers work that the callback does before it returns",
+      "status": "FAIL"
+     },
+     {
+      "name": "duration doesn't include toJSON() of the result, for a tool with natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "duration doesn't include a getter of the result, for a tool without natural language properties",
+      "status": "FAIL"
+     },
+     {
+      "name": "duration doesn't include a getter of the error that the callback throws",
+      "status": "FAIL"
+     },
+     {
+      "name": "Times have the resolution of performance.now()",
+      "status": "FAIL"
+     },
+     {
+      "name": "Times are relative to the time origin of the tool's document",
+      "status": "FAIL"
+     }
+    ]
+   }
+  ]
+ }
+]

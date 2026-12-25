@@ -1,0 +1,142 @@
+[
+ {
+  "id": "cancel-no-entry",
+  "broken": "A cancelled call gets no entry"
+ },
+ {
+  "id": "cancel-late",
+  "broken": "A cancelled call is reported after the abort listeners ran"
+ },
+ {
+  "id": "cancel-second-entry",
+  "broken": "A callback that settles after a cancellation adds a second entry"
+ },
+ {
+  "id": "error-no-entry",
+  "broken": "A callback that throws or rejects gets no entry"
+ },
+ {
+  "id": "error-as-success",
+  "broken": "A callback that throws or rejects is reported as a success"
+ },
+ {
+  "id": "unserializable-as-success",
+  "broken": "A result that can't be serialized is reported as a success"
+ },
+ {
+  "id": "success-no-entry",
+  "broken": "A callback that succeeds gets no entry"
+ },
+ {
+  "id": "end-after-serializing",
+  "broken": "The end time is read after the result was serialized"
+ },
+ {
+  "id": "start-after-callback",
+  "broken": "The start time is read after the callback returned its promise"
+ },
+ {
+  "id": "zero-duration",
+  "broken": "The duration is always 0"
+ },
+ {
+  "id": "own-clock",
+  "broken": "Times have more precision than performance.now()"
+ },
+ {
+  "id": "top-time-origin",
+  "broken": "Times are relative to the top document's time origin"
+ },
+ {
+  "id": "entry-at-start",
+  "broken": "The entry is added when the call starts"
+ },
+ {
+  "id": "wrong-name",
+  "broken": "The entry isn't named after the tool"
+ },
+ {
+  "id": "unregistered-no-entry",
+  "broken": "A tool that is unregistered during a call gets no entry"
+ },
+ {
+  "id": "inactive-document",
+  "broken": "A document that isn't fully active still gets entries"
+ },
+ {
+  "id": "parent-timeline",
+  "broken": "The entry goes to the parent document's timeline"
+ },
+ {
+  "id": "no-buffer",
+  "broken": "Observers with the buffered flag don't get earlier entries"
+ },
+ {
+  "id": "always-buffered",
+  "broken": "Observers without the buffered flag get earlier entries"
+ },
+ {
+  "id": "buffer-of-100",
+  "broken": "Only 100 entries are buffered"
+ },
+ {
+  "id": "no-limit",
+  "broken": "Every entry is buffered"
+ },
+ {
+  "id": "dropped-uncounted",
+  "broken": "Entries that didn't fit aren't counted"
+ },
+ {
+  "id": "in-get-entries",
+  "broken": "performance.getEntries() returns the entries"
+ },
+ {
+  "id": "json-without-status",
+  "broken": "toJSON() leaves out the status"
+ },
+ {
+  "id": "listed-twice",
+  "broken": "supportedEntryTypes lists the type twice"
+ },
+ {
+  "id": "counts-as-interaction",
+  "broken": "A call counts as an interaction"
+ },
+ {
+  "id": "insecure",
+  "broken": "An insecure context has the entry type"
+ },
+ {
+  "id": "worker",
+  "broken": "A worker has the entry type"
+ },
+ {
+  "id": "invalid-no-entry",
+  "broken": "Input that can't be read gets no entry"
+ },
+ {
+  "id": "invalid-as-error",
+  "broken": "Input that can't be read is reported as an error"
+ },
+ {
+  "id": "invalid-with-duration",
+  "broken": "Input that can't be read gives an entry with a duration"
+ },
+ {
+  "id": "gone-tool-entry",
+  "broken": "A call to an unregistered tool gets an entry"
+ },
+ {
+  "id": "no-caller-origin",
+  "broken": "callerOrigin is null for a page"
+ },
+ {
+  "id": "own-origin-as-caller",
+  "broken": "callerOrigin is the origin of the tool's document"
+ },
+ {
+  "id": "page-as-agent",
+  "broken": "A page is reported as the browser's agent"
+ }
+]

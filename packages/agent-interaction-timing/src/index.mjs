@@ -1,15 +1,20 @@
 /**
  * agent-interaction-timing - Browser Interaction & WebMCP Timing Reference Instrumentation
  *
- * Empirically grounded in Google Chrome 158 (WebMCP + Event Timing + LoAF):
+ * Grounded in what Google Chrome 158 to 162 do (WebMCP + Event Timing + LoAF):
  * - Uses a 4-value canonical actor enum (`human`, `agent`, `automation`, `unknown`)
  *   with `unknown` as the strict default. Unattributed trusted events (`isTrusted === true`)
  *   are never assumed to be human because CDP input also sets `isTrusted === true`.
- * - Attributes imperative WebMCP stalls via LoAF (`invoker === "ToolExecuteCallback"`)
- *   and `document.modelContext.ontoolactivated`.
+ * - Records WebMCP tool calls from `"tool-call"` performance entries: the browser's own, or the
+ *   ones that `tool-call.mjs` adds. Without native entries, call `start()` before the page
+ *   registers its tools.
+ * - Attributes imperative WebMCP stalls via LoAF (`invoker === "ToolExecuteCallback"`) and the
+ *   tool call that started inside that script.
  * - Attributes declarative WebMCP form stalls via `SubmitEvent.agentInvoked` + LoAF.
  * - Reports explicit attribution coverage (`getAttributionCoverage()`) alongside metrics.
  */
+
+import { installToolCallTiming } from './tool-call.mjs';
 
 export const ACTOR_TYPES = Object.freeze({
   HUMAN: 'human',
@@ -51,7 +56,7 @@ export function classifyLoafScript(script, activeToolWindow = null) {
 
   // Observed on Chrome 158.0.8127.38:
   // Declarative <form toolname toolautosubmit> emits FORM#...onsubmit in LoAF
-  // paired with SubmitEvent.agentInvoked === true and ontoolactivated.
+  // paired with SubmitEvent.agentInvoked === true.
   if (
     activeToolWindow &&
     activeToolWindow.mode === 'declarative' &&
@@ -86,6 +91,13 @@ export function overlapsWindow(startTime, duration, windows, toleranceMs = 30) {
     }
   }
   return null;
+}
+
+/** The item that started closest to `time`, if it started between `from` and `to`. */
+function closest(items, time, from, to) {
+  return [...items]
+    .filter(item => item.startTime >= from && item.startTime < to)
+    .sort((a, b) => Math.abs(a.startTime - time) - Math.abs(b.startTime - time))[0];
 }
 
 export function buildOtelRecord({
@@ -140,9 +152,11 @@ export class AgentInteractionTiming {
     this.seenLoafKeys = new Set();
     this.observers = [];
     this.started = false;
-    this._onSubmit = null;
-    this._prevOnToolActivated = null;
-    this._prevOnToolCancel = null;
+    this.toolCalls = new Set();
+    this._activations = [];
+    this._heldFrames = [];
+    this._toolCallObserver = null;
+    this._undo = [];
   }
 
   emit(record) {
@@ -204,9 +218,9 @@ export class AgentInteractionTiming {
 
   recordToolActivation(toolName, mode = 'imperative', startTime = null) {
     const now = startTime ?? (typeof performance !== 'undefined' ? performance.now() : 0);
-    // Observed on Chrome 158: document.modelContext.ontoolactivated fires
-    // after synchronous tool execution returns, so the tool LoAF startTime
-    // precedes ontoolactivated by the synchronous execution duration.
+    // For a host that reports activations itself and only knows roughly when a tool ran. It can hear
+    // about a tool after its synchronous part returned, so an imperative window starts earlier.
+    // start() uses the real interval of each imperative call instead.
     if (mode === 'imperative') {
       const recentDecl = [...this.toolWindows]
         .reverse()
@@ -294,12 +308,29 @@ export class AgentInteractionTiming {
     const key = `${Math.round(startTime)}:${Math.round(duration)}`;
     if (this.seenLoafKeys.has(key)) return null;
     this.seenLoafKeys.add(key);
-    const blockingDuration = entry.blockingDuration ?? 0;
+    return this._recordFrame(entry);
+  }
+
+  /** Returns null if no tool ran in the frame, or if the frame is held until its call is known. */
+  _recordFrame(entry, { hold = true } = {}) {
+    const duration = entry.duration ?? 0;
     const scripts = Array.isArray(entry.scripts) ? entry.scripts : [];
-    const activeTool = overlapsWindow(startTime, duration, this.toolWindows, 80);
+    const windowOf = mode => overlapsWindow(
+      entry.startTime ?? 0, duration, this.toolWindows.filter(w => w.mode === mode), 80);
 
     for (const script of scripts) {
-      const cls = classifyLoafScript(script, activeTool);
+      let tool;
+      if (script.invoker === 'ToolExecuteCallback') {
+        tool = this._findCall(script) || windowOf('imperative');
+        // The frame can arrive before the entry for a call that is still running.
+        if (!tool && hold && this._toolCallObserver && script.startTime !== undefined) {
+          this._heldFrames.push(entry);
+          return null;
+        }
+      } else {
+        tool = windowOf('declarative');
+      }
+      const cls = classifyLoafScript(script, tool);
       if (cls.actorDetail !== ACTOR_DETAILS.UNATTRIBUTED) {
         return this.emit(buildOtelRecord({
           eventName: 'browser.agent.tool_frame',
@@ -307,8 +338,8 @@ export class AgentInteractionTiming {
           actorDetail: cls.actorDetail,
           metricName: 'WEBMCP_LOAF',
           valueMs: duration,
-          blockingDurationMs: blockingDuration,
-          toolName: cls.toolName || activeTool?.toolName || 'unknown',
+          blockingDurationMs: entry.blockingDuration ?? 0,
+          toolName: cls.toolName || 'unknown',
           invoker: cls.invoker,
           sourceURL: script.sourceURL || null,
           extraAttributes: {
@@ -319,6 +350,75 @@ export class AgentInteractionTiming {
       }
     }
     return null;
+  }
+
+  /** Finds the call that a LoAF script belongs to. */
+  _findCall({ startTime, duration }) {
+    if (startTime === undefined) return null;
+    const endTime = startTime + duration;
+    // The call starts with the script. Rounding can put it 0.1 ms before.
+    const call = closest(this.toolCalls, startTime, startTime - 0.2, endTime);
+    if (call) return { toolName: call.name };
+    // `toolactivated` fires right after the script.
+    return closest(this._activations, endTime, startTime, endTime + 1);
+  }
+
+  _recordHeldFrames(options) {
+    for (const frame of this._heldFrames.splice(0)) this._recordFrame(frame, options);
+  }
+
+  /** Handles one `"tool-call"` performance entry. */
+  processToolCallEntry(entry) {
+    // A buffered observer gets the same entries again after stop() and start().
+    if (this.toolCalls.has(entry)) return null;
+    this.toolCalls.add(entry);
+    const record = this._recordCall(entry);
+    this._recordHeldFrames();
+    return record;
+  }
+
+  _recordCall({ name, status, caller, duration }) {
+    const cancelled = status === 'cancelled';
+    return this.emit(buildOtelRecord({
+      eventName: cancelled ? 'browser.agent.tool_cancel' : 'browser.agent.tool_call',
+      metricName: cancelled ? 'AGENT_TOOL_CANCEL' : 'AGENT_TOOL_CALL',
+      valueMs: duration,
+      toolName: name,
+      extraAttributes: {
+        'browser.agent.tool.status': status,
+        'browser.agent.tool.caller': caller,
+      },
+    }));
+  }
+
+  /** Handles the entries that are queued but not delivered yet, and returns them. */
+  _takeToolCalls() {
+    const entries = this._toolCallObserver?.takeRecords() ?? [];
+    for (const entry of entries) this.processToolCallEntry(entry);
+    return entries;
+  }
+
+  // Chrome 158 to 162 also fire events at document.modelContext. The specification removed them on
+  // December 23, 2026. They say when a declarative tool, or a tool that was registered before start(),
+  // was activated or cancelled.
+  _listenForLegacyEvents(context) {
+    this._listen(context, 'toolactivated', ({ toolName }) => {
+      this._activations.push({ toolName, startTime: performance.now() });
+    });
+    this._listen(context, 'toolcancel', ({ toolName }) => {
+      // The entry for a cancelled call is queued just before this event.
+      if (this._takeToolCalls().some(call => call.name === toolName && call.status === 'cancelled')) return;
+      const now = performance.now();
+      // The event doesn't say which call it is about. If two calls to a tool overlap, this is a guess.
+      const activation = this._activations.findLast(a => a.toolName === toolName);
+      const duration = now - (activation?.startTime ?? now);
+      this._recordCall({ name: toolName, status: 'cancelled', caller: 'unknown', duration });
+    });
+  }
+
+  _listen(target, type, listener) {
+    target.addEventListener(type, listener, true);
+    this._undo.push(() => target.removeEventListener(type, listener, true));
   }
 
   processInPMetric(metric) {
@@ -347,39 +447,33 @@ export class AgentInteractionTiming {
 
   start({ onINP } = {}) {
     if (this.started || typeof window === 'undefined') return this;
+    const toolCallTiming = installToolCallTiming(window);
     this.started = true;
-
-    if (typeof document !== 'undefined' && document.modelContext) {
-      const mc = document.modelContext;
-      this._prevOnToolActivated = mc.ontoolactivated;
-      mc.ontoolactivated = (ev) => {
-        this.recordToolActivation(ev?.toolName || 'unknown', 'imperative');
-        if (typeof this._prevOnToolActivated === 'function') this._prevOnToolActivated(ev);
-      };
-      this._prevOnToolCancel = mc.ontoolcancel;
-      mc.ontoolcancel = (ev) => {
-        this.emit(buildOtelRecord({
-          eventName: 'browser.agent.tool_cancel',
-          metricName: 'AGENT_TOOL_CANCEL',
-          valueMs: 0,
-          toolName: ev?.toolName || 'unknown',
-        }));
-        if (typeof this._prevOnToolCancel === 'function') this._prevOnToolCancel(ev);
-      };
-    }
+    this._undo.push(() => toolCallTiming.uninstall?.());
 
     if (typeof document !== 'undefined') {
-      this._onSubmit = (ev) => {
+      this._listen(document, 'submit', (ev) => {
         if (ev && ev.agentInvoked === true) {
           const toolName = ev.target?.getAttribute?.('toolname') || 'declarative_form';
           this.recordToolActivation(toolName, 'declarative');
         }
-      };
-      document.addEventListener('submit', this._onSubmit, true);
+      });
+      // The page may not come back, so stop waiting for calls that are still running.
+      this._listen(document, 'visibilitychange', () => {
+        if (document.visibilityState === 'hidden') this._finishFrames();
+      });
+      if (document.modelContext) this._listenForLegacyEvents(document.modelContext);
     }
 
     if (typeof PerformanceObserver !== 'undefined') {
       const supported = PerformanceObserver.supportedEntryTypes || [];
+      if (supported.includes('tool-call')) {
+        this._toolCallObserver = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) this.processToolCallEntry(entry);
+        });
+        this._toolCallObserver.observe({ type: 'tool-call', buffered: true });
+        this.observers.push(this._toolCallObserver);
+      }
       if (supported.includes('event')) {
         const obs = new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) this.processEventTimingEntry(entry);
@@ -456,12 +550,17 @@ export class AgentInteractionTiming {
     };
   }
 
+  _finishFrames() {
+    this._takeToolCalls();
+    this._recordHeldFrames({ hold: false });
+  }
+
   stop() {
+    this._finishFrames();
     this.observers.forEach(o => { try { o.disconnect(); } catch {} });
     this.observers = [];
-    if (typeof document !== 'undefined' && this._onSubmit) {
-      document.removeEventListener('submit', this._onSubmit, true);
-    }
+    this._toolCallObserver = null;
+    for (const step of this._undo.splice(0).reverse()) step();
     this.started = false;
   }
 }

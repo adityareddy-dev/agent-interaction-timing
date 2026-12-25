@@ -1,0 +1,302 @@
+[
+ {
+  "id": "cancel-no-entry",
+  "broken": "A cancelled call gets no entry",
+  "edits": [
+   {
+    "find": "const cancel = () => { if (signal.aborted) report('cancelled', finish()); };",
+    "replace": "const cancel = () => { if (signal.aborted) finish(); };"
+   }
+  ]
+ },
+ {
+  "id": "cancel-late",
+  "broken": "A cancelled call is reported after the abort listeners ran",
+  "edits": [
+   {
+    "find": "const cancel = () => { if (signal.aborted) report('cancelled', finish()); };",
+    "replace": "const cancel = () => { if (signal.aborted) win.setTimeout(() => running && report('cancelled', finish())); };"
+   }
+  ]
+ },
+ {
+  "id": "cancel-second-entry",
+  "broken": "A callback that settles after a cancellation adds a second entry",
+  "edits": [
+   {
+    "find": "if (!running) return value;\n",
+    "replace": ""
+   },
+   {
+    "find": "if (running) report('error', finish());",
+    "replace": "report('error', finish());"
+   }
+  ]
+ },
+ {
+  "id": "error-no-entry",
+  "broken": "A callback that throws or rejects gets no entry",
+  "edits": [
+   {
+    "find": "if (running) report('error', finish());",
+    "replace": "if (running) finish();"
+   }
+  ]
+ },
+ {
+  "id": "error-as-success",
+  "broken": "A callback that throws or rejects is reported as a success",
+  "edits": [
+   {
+    "find": "if (running) report('error', finish());",
+    "replace": "if (running) report('success', finish());"
+   }
+  ]
+ },
+ {
+  "id": "unserializable-as-success",
+  "broken": "A result that can't be serialized is reported as a success",
+  "edits": [
+   {
+    "find": "report(result.ok ? 'success' : 'error', endTime);",
+    "replace": "report('success', endTime);"
+   }
+  ]
+ },
+ {
+  "id": "success-no-entry",
+  "broken": "A callback that succeeds gets no entry",
+  "edits": [
+   {
+    "find": "report(result.ok ? 'success' : 'error', endTime);",
+    "replace": "if (!result.ok) report('error', endTime);"
+   }
+  ]
+ },
+ {
+  "id": "end-after-serializing",
+  "broken": "The end time is read after the result was serialized",
+  "edits": [
+   {
+    "find": "report(result.ok ? 'success' : 'error', endTime);",
+    "replace": "report(result.ok ? 'success' : 'error', performance.now());"
+   }
+  ]
+ },
+ {
+  "id": "start-after-callback",
+  "broken": "The start time is read after the callback returned its promise",
+  "edits": [
+   {
+    "find": "value = await run();",
+    "replace": "const promise = run();\n      startTime = performance.now();\n      value = await promise;"
+   }
+  ]
+ },
+ {
+  "id": "zero-duration",
+  "broken": "The duration is always 0",
+  "edits": [
+   {
+    "find": "duration: endTime - startTime, status",
+    "replace": "duration: 0, status"
+   }
+  ]
+ },
+ {
+  "id": "own-clock",
+  "broken": "Times have more precision than performance.now()",
+  "edits": [
+   {
+    "find": "reporters.get(win)?.({ name: registration.name, startTime, duration: endTime - startTime, status });",
+    "replace": "reporters.get(win)?.({ name: registration.name, startTime: startTime + 0.0123, duration: endTime - startTime, status });"
+   }
+  ]
+ },
+ {
+  "id": "top-time-origin",
+  "broken": "Times are relative to the top document's time origin",
+  "edits": [
+   {
+    "find": "reporters.get(win)?.({ name: registration.name, startTime, duration: endTime - startTime, status });",
+    "replace": "let shift = 0;\n      try { shift = performance.timeOrigin - win.top.performance.timeOrigin; } catch {}\n      reporters.get(win)?.({ name: registration.name, startTime: startTime + shift, duration: endTime - startTime, status });"
+   }
+  ]
+ },
+ {
+  "id": "entry-at-start",
+  "broken": "The entry is added when the call starts",
+  "edits": [
+   {
+    "find": "    startTime = performance.now();\n",
+    "replace": "    startTime = performance.now();\n    report('success', startTime);\n"
+   }
+  ]
+ },
+ {
+  "id": "wrong-name",
+  "broken": "The entry isn't named after the tool",
+  "edits": [
+   {
+    "find": "name: registration.name, startTime",
+    "replace": "name: TYPE, startTime"
+   }
+  ]
+ },
+ {
+  "id": "one-call-at-a-time",
+  "broken": "A call that overlaps another one gets no entry",
+  "edits": [
+   {
+    "find": "if (!reporters.has(win)) return run();",
+    "replace": "if (!reporters.has(win) || registration.busy) return run();\n    registration.busy = true;"
+   },
+   {
+    "find": "      running = false;\n",
+    "replace": "      running = false;\n      registration.busy = false;\n"
+   }
+  ]
+ },
+ {
+  "id": "unregistered-no-entry",
+  "broken": "A tool that is unregistered during a call gets no entry",
+  "edits": [
+   {
+    "find": "      if (key === 'execute' && typeof value === 'function')",
+    "replace": "      if (key === 'signal') value.addEventListener('abort', () => { registration.gone = true; });\n      if (key === 'execute' && typeof value === 'function')"
+   },
+   {
+    "find": "      if (!document.defaultView) return;\n",
+    "replace": "      if (!document.defaultView || registration.gone) return;\n"
+   }
+  ]
+ },
+ {
+  "id": "inactive-document",
+  "broken": "A document that isn't fully active still gets entries",
+  "edits": [
+   {
+    "find": "      if (!document.defaultView) return;\n",
+    "replace": ""
+   },
+   {
+    "find": "new win.PerformanceMark(TYPE).navigationId ?? 0",
+    "replace": "0"
+   }
+  ]
+ },
+ {
+  "id": "parent-timeline",
+  "broken": "The entry goes to the parent document's timeline",
+  "edits": [
+   {
+    "find": "reporters.set(win, addTimeline(win, replace, installation));",
+    "replace": "reporters.set(win, addTimeline(win, replace, installation));\n  win.__report = reporters.get(win);"
+   },
+   {
+    "find": "reporters.get(win)?.({ name: registration.name, startTime, duration: endTime - startTime, status });",
+    "replace": "let target = win;\n      try { if (win.parent.__report) target = win.parent; } catch {}\n      target.__report?.({ name: registration.name, startTime, duration: endTime - startTime, status });"
+   }
+  ]
+ },
+ {
+  "id": "no-buffer",
+  "broken": "Observers with the buffered flag don't get earlier entries",
+  "edits": [
+   {
+    "find": "          if (options.buffered) append(state, buffer);\n",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "always-buffered",
+  "broken": "Observers without the buffered flag get earlier entries",
+  "edits": [
+   {
+    "find": "if (options.buffered) append(state, buffer);",
+    "replace": "append(state, buffer);"
+   }
+  ]
+ },
+ {
+  "id": "buffer-of-100",
+  "broken": "Only 100 entries are buffered",
+  "edits": [
+   {
+    "find": "const MAX_BUFFER_SIZE = 150;",
+    "replace": "const MAX_BUFFER_SIZE = 100;"
+   }
+  ]
+ },
+ {
+  "id": "no-limit",
+  "broken": "Every entry is buffered",
+  "edits": [
+   {
+    "find": "const MAX_BUFFER_SIZE = 150;",
+    "replace": "const MAX_BUFFER_SIZE = Infinity;"
+   }
+  ]
+ },
+ {
+  "id": "dropped-uncounted",
+  "broken": "Entries that didn't fit aren't counted",
+  "edits": [
+   {
+    "find": "    else droppedEntriesCount++;\n",
+    "replace": ""
+   }
+  ]
+ },
+ {
+  "id": "in-get-entries",
+  "broken": "performance.getEntries() returns the entries",
+  "edits": [
+   {
+    "find": "  return call => {\n    const entry = createEntry(call);\n",
+    "replace": "  for (const key of ['getEntries', 'getEntriesByType', 'getEntriesByName']) {\n    const { [key]: original } = win.performance;\n    win.performance[key] = (...args) => [...original.apply(win.performance, args), ...buffer.filter(e => !args.length || args.includes(e.entryType) || args.includes(e.name))];\n  }\n  return call => {\n    const entry = createEntry(call);\n"
+   }
+  ]
+ },
+ {
+  "id": "json-without-status",
+  "broken": "toJSON() leaves out the status",
+  "edits": [
+   {
+    "find": "define({ toJSON() { return { ...read(this) }; } });",
+    "replace": "define({ toJSON() { const { status, ...rest } = read(this); return rest; } });"
+   }
+  ]
+ },
+ {
+  "id": "listed-twice",
+  "broken": "supportedEntryTypes lists the type twice",
+  "edits": [
+   {
+    "find": "Object.freeze([...target.supportedEntryTypes, TYPE].sort())",
+    "replace": "Object.freeze([...target.supportedEntryTypes, TYPE, TYPE].sort())"
+   }
+  ]
+ },
+ {
+  "id": "counts-as-interaction",
+  "broken": "A call counts as an interaction",
+  "edits": [
+   {
+    "find": "  return call => {\n    const entry = createEntry(call);\n",
+    "replace": "  Object.defineProperty(win.performance, 'interactionCount', { get: () => buffer.length });\n  return call => {\n    const entry = createEntry(call);\n"
+   }
+  ]
+ },
+ {
+  "id": "insecure",
+  "broken": "An insecure context has the entry type",
+  "edits": [
+   {
+    "find": "  if (!surfaces.length || !win.PerformanceObserver) return {",
+    "replace": "  if (!win.PerformanceObserver) return {"
+   }
+  ]
+ }
+]

@@ -4,6 +4,8 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 
 **Interactive Trace Viewer:** [adityareddy.dev/agent-interaction-timing](https://adityareddy.dev/agent-interaction-timing/)
 
+**`"tool-call"` entries:** [What they show on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/) · [My draft of the entry](https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft) · [Tests and a Chromium patch](harness/tool-call/README.md) · [A script that adds the entry today](#tool-calls)
+
 ![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
 ## Replays · December 11, 2026
@@ -21,6 +23,7 @@ Empirical reproduction harness, local Chrome 158 checks, and living cross-browse
 | [Saved CDP names and registration IDs](harness/retained-reference.md) | `node harness/run-retained-reference.mjs` |
 | [Prompt API stream delivery, synthetic clock](harness/streaming/README.md) | `bash harness/streaming/replay.sh timed-streams` |
 | [WebMCP callback and reconstructed tool span](harness/tool-spans/README.md) | `bash harness/tool-spans/replay.sh` |
+| [`"tool-call"` entries, web platform tests](harness/tool-call/README.md) | `npm run test:tool-call` |
 | Top-level harness tests with flight builds | `FLIGHT_BUILDS=flight-trial npm run test:replays` |
 
 ## Key Empirical Findings on Chrome `158` (`158.0.8127.38` / `158.0.8127.91`, `n = 20` per variant)
@@ -114,6 +117,34 @@ Because CDP clicks set `isTrusted === true` and enter Event Timing, client-side 
 
 Every summary also reports `attributionCoverage` (`attributed`, `unknown`, `coveragePct`) so dashboards never hide unattributed traffic.
 
+## Tool calls
+
+[Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement) proposes a `"tool-call"` performance entry for WebMCP. In [my draft](https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft), a finished call to a tool that a script registered gets one. No browser has the entry yet. `packages/agent-interaction-timing/src/tool-call.mjs` adds it from page script:
+
+```js
+import { installToolCallTiming } from './packages/agent-interaction-timing/src/tool-call.mjs';
+
+installToolCallTiming();
+new PerformanceObserver(list => {
+  for (const call of list.getEntries()) console.log(call.name, call.status, call.duration);
+}).observe({ type: 'tool-call', buffered: true });
+```
+
+`packages/agent-interaction-timing/dist/tool-call.js` is the same code as a classic script that installs itself. It works with `window.toolManager` and with the older `document.modelContext`. If the browser has the entry, it changes nothing.
+
+It replaces `registerTool()` and `PerformanceObserver`, so it has to run before the page registers its tools and before other scripts create observers. If the page gets WebMCP from an origin trial token or a polyfill, that has to come first. Each frame needs its own copy.
+
+This is where it differs from an entry that the browser adds:
+
+- It doesn't know who made a call. `caller` is always `"unknown"` and `callerOrigin` is `null`.
+- It never hears about input that the browser couldn't read, so `status` is never `"invalid-input"`.
+- It doesn't see calls to declarative tools, or to tools that an extension's content script registered.
+- An observer of `"tool-call"` and other types gets the tool calls in callbacks of their own.
+- A tool's result is serialized twice, once here and once by the browser.
+- Long animation frames can't name a tool's callback or its file any more, because the browser now calls this script instead.
+
+`AgentInteractionTiming` records each entry as `browser.agent.tool_call`, or `browser.agent.tool_cancel` if the call was cancelled.
+
 ## Quick Start & Reproducibility
 
 Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at the default macOS path):
@@ -121,6 +152,8 @@ Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at t
 ```bash
 npm install
 npm test                # Unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
+CHROME_BIN=/path/to/chrome npm test # Also runs the tool-call tests in a headless Chrome 162 or later
+npm run build:tool-call # Writes packages/agent-interaction-timing/dist/tool-call.js
 npm run test:wpt        # Runs 3 local Chrome 158 harness files (7 subtests)
 npm run repro           # Runs 60 live Chrome 158 trials (20x sync, 20x async, 20x declarative) -> JSON trace
 npm run repro:async     # Runs 50 live Chrome 158 trials across 10 async-boundary and concurrency cases -> JSON trace
@@ -161,6 +194,6 @@ Running `npm run repro:browsers` ([cross_browser_matrix.json](harness/results/cr
 - `harness/run-wpt.mjs` - Serves the local Chrome 158 checks over loopback HTTP with testharness and testdriver shims.
 - `harness/run-chrome158-benchmark.mjs` - End-to-end Chrome 158 + `web-vitals/attribution` benchmark (`npm run benchmark`).
 - `wpt/event-timing/` & `wpt/webmcp/` - Local Chrome 158 harness checks. The `consequential-consent-isolation` file tests a client-side SHA-256 helper that fingerprints tool registrations independently of any browser consent decision.
-- `packages/agent-interaction-timing/` - Reference observer (`human`, `agent`, `automation`, `unknown`) and Grafana Faro adapter.
+- `packages/agent-interaction-timing/` - Reference observer (`human`, `agent`, `automation`, `unknown`), `"tool-call"` entries in page script and Grafana Faro adapter.
 - `packages/otel-browser-actor-draft/` - Experimental OpenTelemetry Browser actor attribution prototype composing with `browser.web_vital.inp.*` (`#486`).
 - `packages/intent-lock/` - Separate experimental extension policy prototype (held out of core timing scope).

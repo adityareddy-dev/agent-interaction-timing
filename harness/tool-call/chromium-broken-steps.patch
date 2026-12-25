@@ -1,0 +1,379 @@
+diff --git a/third_party/blink/renderer/core/script_tools/model_context.cc b/third_party/blink/renderer/core/script_tools/model_context.cc
+index a1d39cd7cb0edca2952bd66e277112457d8872a4..dcaf9a505e4716b65e9582ca02f1e844915ff413 100644
+--- a/third_party/blink/renderer/core/script_tools/model_context.cc
++++ b/third_party/blink/renderer/core/script_tools/model_context.cc
+@@ -7,6 +7,7 @@
+ #include <type_traits>
+ #include <variant>
+ 
++#include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
+ #include "base/check_deref.h"
+ #include "base/functional/callback_helpers.h"
+ #include "base/metrics/histogram_functions.h"
+@@ -62,7 +63,9 @@
+ #include "third_party/blink/renderer/core/script_tools/tool_source_manager.h"
+ #include "third_party/blink/renderer/core/script_tools/utils.h"
+ #include "third_party/blink/renderer/core/timing/dom_window_performance.h"
++#include "third_party/blink/renderer/core/timing/tool_call_broken_step.h"
+ #include "third_party/blink/renderer/core/timing/window_performance.h"
++#include "base/no_destructor.h"
+ #include "third_party/blink/renderer/platform/bindings/exception_state.h"
+ #include "third_party/blink/renderer/platform/bindings/source_location.h"
+ #include "third_party/blink/renderer/platform/bindings/v8_binding.h"
+@@ -97,6 +100,16 @@ STATIC_ASSERT_ENUM(ScriptToolErrorCode::kToolCancelled,
+ 
+ namespace {
+ 
++String& CancelledToolName() {
++  static base::NoDestructor<String> name;
++  return *name;
++}
++
++WeakPersistent<LocalDOMWindow>& LastWindow() {
++  static base::NoDestructor<WeakPersistent<LocalDOMWindow>> window;
++  return *window;
++}
++
+ const char kInactiveDocumentErrorMessage[] = "The document is not active.";
+ const char kTargetFrameNotAccessibleErrorMessage[] =
+     "Target frame is not accessible.";
+@@ -1333,6 +1346,10 @@ bool ModelContext::ExecuteToolInternal(
+   // the name.
+   auto it = tool_map_.find(tool_id);
+   if (it == tool_map_.end()) {
++    if (ToolCallStepBroken("gone-tool-entry")) {
++      ReportToolCall("gone", caller, V8ToolCallStatus::Enum::kError,
++                     base::TimeTicks::Now(), base::TimeTicks::Now());
++    }
+     // There's no name to report for a tool we can't find, so the probe only
+     // gets the id. DevTools is trusted with the id, but the error message
+     // below is surfaced to the `executeTool()` caller, and the id is not
+@@ -1436,11 +1453,20 @@ bool ModelContext::CancelTool(ToolInvocationToken invocation_id) {
+ 
+     // Report the call before signaling abort, so that the time that the abort
+     // listeners take isn't a part of it.
+-    if (pending_execution->caller) {
++    if (pending_execution->caller && !ToolCallStepBroken("cancel-no-entry") &&
++        !ToolCallStepBroken("cancel-late")) {
+       ReportToolCall(pending_execution->tool_name, *pending_execution->caller,
+                      V8ToolCallStatus::Enum::kCancelled,
+                      pending_execution->start_time, base::TimeTicks::Now());
+     }
++    CancelledToolName() = pending_execution->tool_name;
++    absl::Cleanup late = [&] {
++      if (pending_execution->caller && ToolCallStepBroken("cancel-late")) {
++        ReportToolCall(pending_execution->tool_name, *pending_execution->caller,
++                       V8ToolCallStatus::Enum::kCancelled,
++                       pending_execution->start_time, base::TimeTicks::Now());
++      }
++    };
+ 
+     ScriptState* script_state =
+         ToScriptStateForMainWorld(document_->GetFrame());
+@@ -1601,9 +1627,14 @@ bool ModelContext::ExecuteV8Tool(
+   ScriptValue script_value = script_object;
+ 
+   if (try_catch.HasCaught() || script_value.IsEmpty()) {
+-    if (caller) {
++    if (caller && !ToolCallStepBroken("invalid-no-entry")) {
+       const base::TimeTicks now = base::TimeTicks::Now();
+-      ReportToolCall(name, *caller, V8ToolCallStatus::Enum::kInvalidInput, now,
++      ReportToolCall(name, *caller,
++                     ToolCallStepBroken("invalid-as-error")
++                         ? V8ToolCallStatus::Enum::kError
++                         : V8ToolCallStatus::Enum::kInvalidInput,
++                     ToolCallStepBroken("invalid-with-duration") ? now - base::Milliseconds(5)
++                                                  : now,
+                      now);
+     }
+     // For structured input, the browser reports this to the caller as a
+@@ -1641,9 +1672,19 @@ bool ModelContext::ExecuteV8Tool(
+     execute_options->setInvocation(
+         MakeGarbageCollected<ModelContextToolInvocation>(this, invocation_id));
+   }
++  LastWindow() = document_->domWindow();
+   pending_execution->start_time = base::TimeTicks::Now();
++  if (pending_execution->caller && ToolCallStepBroken("entry-at-start")) {
++    ReportToolCall(name, *pending_execution->caller,
++                   V8ToolCallStatus::Enum::kSuccess,
++                   pending_execution->start_time,
++                   pending_execution->start_time);
++  }
+   v8::Maybe<ScriptPromise<IDLAny>> maybe_result =
+       tool_function->Invoke(nullptr, std::move(script_object), execute_options);
++  if (ToolCallStepBroken("start-after-callback")) {
++    pending_execution->start_time = base::TimeTicks::Now();
++  }
+ 
+   ScriptPromise<IDLAny> result;
+   // If the callback couldn't be run for some reason, treat it as an empty
+@@ -1715,6 +1756,10 @@ void ModelContext::OnToolCallbackSettled(
+   if (auto it = pending_executions_.find(invocation_id);
+       it != pending_executions_.end()) {
+     it->value->settled_time = base::TimeTicks::Now();
++  } else if (ToolCallStepBroken("cancel-second-entry") && !CancelledToolName().empty()) {
++    ReportToolCall(CancelledToolName(), ToolCaller(),
++                   V8ToolCallStatus::Enum::kSuccess, base::TimeTicks::Now(),
++                   base::TimeTicks::Now());
+   }
+ }
+ 
+@@ -1724,12 +1769,27 @@ void ModelContext::ReportToolCall(const String& tool_name,
+                                   base::TimeTicks start_time,
+                                   base::TimeTicks end_time) {
+   LocalDOMWindow* window = document_->domWindow();
++  if (!window && ToolCallStepBroken("inactive-document")) {
++    window = LastWindow().Get();
++  }
++  if (ToolCallStepBroken("parent-timeline") && document_->GetFrame()) {
++    if (auto* parent =
++            DynamicTo<LocalFrame>(document_->GetFrame()->Tree().Parent())) {
++      window = parent->DomWindow();
++    }
++  }
+   if (!window || !RuntimeEnabledFeatures::ToolCallTimingEnabled(window)) {
+     return;
+   }
+   DOMWindowPerformance::performance(*window)->AddToolCallTiming(
+-      AtomicString(tool_name), start_time, end_time, status, caller.type,
+-      caller.origin ? caller.origin->ToString() : String());
++      AtomicString(tool_name), start_time, end_time, status,
++      ToolCallStepBroken("page-as-agent") && caller.origin
++          ? V8ToolCallerType::Enum::kBrowserAgent
++          : caller.type,
++      !caller.origin || ToolCallStepBroken("no-caller-origin") ? String()
++      : ToolCallStepBroken("own-origin-as-caller")
++          ? document_->GetExecutionContext()->GetSecurityOrigin()->ToString()
++          : caller.origin->ToString());
+ }
+ 
+ void ModelContext::OnToolExecuted(
+@@ -1742,13 +1802,21 @@ void ModelContext::OnToolExecuted(
+   }
+   CHECK(pending_execution->callback);
+ 
+-  if (pending_execution->caller) {
+-    // `result` is also an error if the tool's result couldn't be serialized.
++  const bool as_success =
++      result.has_value() || ToolCallStepBroken("error-as-success") ||
++      (!rejection && ToolCallStepBroken("unserializable-as-success"));
++  if (pending_execution->caller &&
++      !(result.has_value() && ToolCallStepBroken("success-no-entry")) &&
++      !(!result.has_value() && ToolCallStepBroken("error-no-entry")) &&
++      !(ToolCallStepBroken("unregistered-no-entry") && pending_execution->tool_id &&
++        !tool_map_.Contains(*pending_execution->tool_id))) {
+     ReportToolCall(pending_execution->tool_name, *pending_execution->caller,
+-                   result.has_value() ? V8ToolCallStatus::Enum::kSuccess
+-                                      : V8ToolCallStatus::Enum::kError,
++                   as_success ? V8ToolCallStatus::Enum::kSuccess
++                              : V8ToolCallStatus::Enum::kError,
+                    pending_execution->start_time,
+-                   pending_execution->settled_time);
++                   ToolCallStepBroken("end-after-serializing")
++                       ? base::TimeTicks::Now()
++                       : pending_execution->settled_time);
+   }
+ 
+   // TODO(crbug.com/582206288): If this execution minted a continuation token,
+diff --git a/third_party/blink/renderer/core/timing/performance.cc b/third_party/blink/renderer/core/timing/performance.cc
+index 59ea71c7c9c34ee0858edcb371fb0d7e0906add9..aff3387bd8865bccd15c49a2a71e5ea56f29cf59 100644
+--- a/third_party/blink/renderer/core/timing/performance.cc
++++ b/third_party/blink/renderer/core/timing/performance.cc
+@@ -94,6 +94,7 @@
+ #include "third_party/blink/renderer/core/timing/performance_server_timing.h"
+ #include "third_party/blink/renderer/core/timing/performance_soft_navigation.h"
+ #include "third_party/blink/renderer/core/timing/performance_tool_call_timing.h"
++#include "third_party/blink/renderer/core/timing/tool_call_broken_step.h"
+ #include "third_party/blink/renderer/core/timing/performance_user_timing.h"
+ #include "third_party/blink/renderer/core/timing/window_performance.h"
+ #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
+@@ -492,6 +493,10 @@ PerformanceEntryVector Performance::GetEntriesForCurrentFrame(
+   UseCounter::Count(context, WebFeature::kPerformanceGetEntriesWithoutType);
+   PerformanceEntryVector entries;
+ 
++  if (ToolCallStepBroken("in-get-entries")) {
++    entries = MergePerformanceEntryVectors(entries, tool_call_timing_buffer_,
++                                           maybe_name, context);
++  }
+   entries = MergePerformanceEntryVectors(entries, resource_timing_buffer_,
+                                          maybe_name, context);
+   if (first_input_timing_) {
+@@ -952,9 +957,12 @@ void Performance::AddToEventTimingBuffer(PerformanceEventTiming& entry) {
+ }
+ 
+ void Performance::AddToToolCallTimingBuffer(PerformanceToolCallTiming& entry) {
+-  if (tool_call_timing_buffer_.size() < kDefaultToolCallTimingBufferSize) {
++  const size_t limit = ToolCallStepBroken("buffer-of-100") ? 100
++                       : ToolCallStepBroken("no-limit")    ? 1000000
++                                            : kDefaultToolCallTimingBufferSize;
++  if (tool_call_timing_buffer_.size() < limit) {
+     InsertEntryIntoSortedBuffer(tool_call_timing_buffer_, entry);
+-  } else {
++  } else if (!ToolCallStepBroken("dropped-uncounted")) {
+     ++(dropped_entries_count_map_.find(PerformanceEntry::kToolCall)->value);
+   }
+ }
+diff --git a/third_party/blink/renderer/core/timing/performance_observer.cc b/third_party/blink/renderer/core/timing/performance_observer.cc
+index 17d111ccf7f6704830982b2ff583e1c00282d1a1..637dc368f0d23a2026710419fb7b5a8cedbe000c 100644
+--- a/third_party/blink/renderer/core/timing/performance_observer.cc
++++ b/third_party/blink/renderer/core/timing/performance_observer.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "third_party/blink/renderer/core/timing/performance_observer.h"
+ 
++#include "third_party/blink/renderer/core/timing/tool_call_broken_step.h"
++
+ #include <algorithm>
+ 
+ #include "third_party/blink/public/mojom/frame/lifecycle.mojom-shared.h"
+@@ -74,6 +76,9 @@ PerformanceEntryType PerformanceObserver::supportedEntryTypeMask(
+   auto* execution_context = ExecutionContext::From(script_state);
+ 
+   if (!execution_context->IsWindow()) {
++    if (ToolCallStepBroken("worker")) {
++      return kTypesAlwaysSupported | PerformanceEntry::kToolCall;
++    }
+     // Long Animation Frames are extended to workers to report a long task
+     // blocking the worker's event loop when the feature is enabled. Dedicated
+     // workers are supported first to validate
+@@ -101,7 +106,7 @@ PerformanceEntryType PerformanceObserver::supportedEntryTypeMask(
+     mask |= PerformanceEntry::kScroll;
+   }
+   if (RuntimeEnabledFeatures::ToolCallTimingEnabled(execution_context) &&
+-      execution_context->IsSecureContext()) {
++      (execution_context->IsSecureContext() || ToolCallStepBroken("insecure"))) {
+     mask |= PerformanceEntry::kToolCall;
+   }
+   return mask;
+@@ -173,6 +178,9 @@ Vector<AtomicString> PerformanceObserver::supportedEntryTypes(
+   }
+   if (mask & PerformanceEntry::kToolCall) {
+     supportedEntryTypes.push_back(performance_entry_names::kToolCall);
++    if (ToolCallStepBroken("listed-twice")) {
++      supportedEntryTypes.push_back(performance_entry_names::kToolCall);
++    }
+   }
+   if (mask & PerformanceEntry::kVisibilityState) {
+     supportedEntryTypes.push_back(performance_entry_names::kVisibilityState);
+@@ -308,7 +316,9 @@ void PerformanceObserver::observe(ScriptState* script_state,
+     if (entry_type == PerformanceEntry::kScroll) {
+       ImportScrollTimingRecords();
+     }
+-    if (observer_init->buffered()) {
++    if ((observer_init->buffered() ||
++         (entry_type == PerformanceEntry::kToolCall && ToolCallStepBroken("always-buffered"))) &&
++        !(entry_type == PerformanceEntry::kToolCall && ToolCallStepBroken("no-buffer"))) {
+       // Append all entries of this type to the current performance_entries_
+       // to be returned on the next callback.
+       PerformanceEntryVector buffered_entries =
+diff --git a/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc b/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc
+index 6735aaa4ec62a2e7ef921af13eb3dc2b46876fe8..23aa0e45c8535abafc77853a93aa1867d6c3c3a8 100644
+--- a/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc
++++ b/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc
+@@ -6,6 +6,7 @@
+ 
+ #include "third_party/blink/renderer/bindings/core/v8/v8_object_builder.h"
+ #include "third_party/blink/renderer/core/performance_entry_names.h"
++#include "third_party/blink/renderer/core/timing/tool_call_broken_step.h"
+ 
+ namespace blink {
+ 
+@@ -35,7 +36,9 @@ PerformanceEntryType PerformanceToolCallTiming::EntryTypeEnum() const {
+ 
+ void PerformanceToolCallTiming::BuildJSONValue(V8ObjectBuilder& builder) const {
+   PerformanceEntry::BuildJSONValue(builder);
+-  builder.AddString("status", status().AsString());
++  if (!ToolCallStepBroken("json-without-status")) {
++    builder.AddString("status", status().AsString());
++  }
+   builder.AddString("caller", caller().AsString());
+   builder.AddStringOrNull("callerOrigin", caller_origin_);
+ }
+diff --git a/third_party/blink/renderer/core/timing/tool_call_broken_step.h b/third_party/blink/renderer/core/timing/tool_call_broken_step.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..d62cc655acf2cf15f31d69a021ce021710a55c19
+--- /dev/null
++++ b/third_party/blink/renderer/core/timing/tool_call_broken_step.h
+@@ -0,0 +1,19 @@
++// Only for checking that the tests fail. Breaks the step that the environment
++// variable TOOL_CALL_BROKEN_STEP names.
++
++#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_TOOL_CALL_BROKEN_STEP_H_
++#define THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_TOOL_CALL_BROKEN_STEP_H_
++
++#include <cstdlib>
++#include <string_view>
++
++namespace blink {
++
++inline bool ToolCallStepBroken(std::string_view step) {
++  static const char* const chosen = std::getenv("TOOL_CALL_BROKEN_STEP");
++  return chosen && step == chosen;
++}
++
++}  // namespace blink
++
++#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_TOOL_CALL_BROKEN_STEP_H_
+diff --git a/third_party/blink/renderer/core/timing/window_performance.cc b/third_party/blink/renderer/core/timing/window_performance.cc
+index ba395a1755ef4a783796cc913f6007af09c5271a..213493ffdc946bf51e85cc99b0a23c0840081d1c 100644
+--- a/third_party/blink/renderer/core/timing/window_performance.cc
++++ b/third_party/blink/renderer/core/timing/window_performance.cc
+@@ -93,7 +93,9 @@
+ #include "third_party/blink/renderer/core/timing/performance_soft_navigation.h"
+ #include "third_party/blink/renderer/core/timing/performance_timing.h"
+ #include "third_party/blink/renderer/core/timing/performance_timing_for_reporting.h"
++#include "third_party/blink/renderer/core/timing/dom_window_performance.h"
+ #include "third_party/blink/renderer/core/timing/performance_tool_call_timing.h"
++#include "third_party/blink/renderer/core/timing/tool_call_broken_step.h"
+ #include "third_party/blink/renderer/core/timing/soft_navigation_context.h"
+ #include "third_party/blink/renderer/core/timing/soft_navigation_heuristics.h"
+ #include "third_party/blink/renderer/core/timing/visibility_state_entry.h"
+@@ -626,19 +628,35 @@ void WindowPerformance::AddContainerTiming(PerformanceContainerTiming* entry) {
+   AddToContainerTimingBuffer(*entry);
+ }
+ 
++static uint64_t g_tool_calls = 0;
++
+ void WindowPerformance::AddToolCallTiming(const AtomicString& tool_name,
+                                           base::TimeTicks start_time,
+                                           base::TimeTicks end_time,
+                                           V8ToolCallStatus::Enum status,
+                                           V8ToolCallerType::Enum caller,
+                                           const String& caller_origin) {
+-  if (!DomWindow()) {
++  if (!DomWindow() && !ToolCallStepBroken("inactive-document")) {
+     return;
+   }
+ 
++  ++g_tool_calls;
++  const WindowPerformance* clock = this;
++  if (ToolCallStepBroken("top-time-origin") && DomWindow()->GetFrame()) {
++    if (auto* top =
++            DynamicTo<LocalFrame>(DomWindow()->GetFrame()->Tree().Top())) {
++      clock = DOMWindowPerformance::performance(*top->DomWindow());
++    }
++  }
++  if (ToolCallStepBroken("zero-duration")) {
++    end_time = start_time;
++  }
++  const double shift = ToolCallStepBroken("own-clock") ? 0.0123 : 0;
+   auto* entry = MakeGarbageCollected<PerformanceToolCallTiming>(
+-      tool_name, MonotonicTimeToDOMHighResTimeStamp(start_time),
+-      MonotonicTimeToDOMHighResTimeStamp(end_time), status, caller,
++      ToolCallStepBroken("wrong-name") ? AtomicString("tool-call") : tool_name,
++      clock->MonotonicTimeToDOMHighResTimeStamp(start_time) + shift,
++      clock->MonotonicTimeToDOMHighResTimeStamp(end_time) + shift, status,
++      caller,
+       caller_origin, DomWindow(), NavigationId().web_exposed_id);
+   NotifyObserversOfEntry(*entry);
+   AddToToolCallTimingBuffer(*entry);
+@@ -883,7 +901,8 @@ SpeculationData* WindowPerformance::getSpeculations() {
+ }
+ 
+ uint64_t WindowPerformance::interactionCount() const {
+-  return event_timing_->InteractionCount();
++  return event_timing_->InteractionCount() +
++         (ToolCallStepBroken("counts-as-interaction") ? g_tool_calls : 0);
+ }
+ 
+ void WindowPerformance::OnLargestContentfulPaintUpdated(

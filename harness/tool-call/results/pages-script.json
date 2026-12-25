@@ -1,0 +1,7309 @@
+{
+ "measuredAt": "2026-12-25T00:38:47.849Z",
+ "browser": "162.0.8237.0",
+ "entriesFrom": "dist/tool-call.js",
+ "runs": 5,
+ "pages": [
+  {
+   "id": "flight search",
+   "url": "https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/",
+   "runs": [
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.8,
+        "isError": false,
+        "reply": "\"A new flight search was started.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1374.4,
+         "duration": 1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "listFlights",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1,
+        "isError": false,
+        "reply": "[{\"id\":1,\"airline\":\"Frontier Airlines\",\"airlineCode\":\"F9\",\"origin\":\"LHR\",\"destination\":\"JFK\",\"departureTime\":\"02:10\",\"arrivalTime\":\"08:25\",\"duration\":\"6h 15m\",\"stops\":2,\"returnDepartureTime\":\"14:13\",\"returnArrivalTime\":\"21:04\",\"returnDuration\":\"6h 51m\",\"returnStops\":0,\"price\":287},{\"id\":2,\"airline\":"
+       },
+       "entries": [
+        {
+         "name": "listFlights",
+         "startTime": 1403.1,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "setFilters",
+       "input": {
+        "stops": [
+         0
+        ]
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 3.6,
+        "isError": false,
+        "reply": "\"Filters successfully updated.\""
+       },
+       "entries": [
+        {
+         "name": "setFilters",
+         "startTime": 1407.2,
+         "duration": 2.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "London",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": false,
+        "reply": "\"ERROR: `origin` must be a 3 letter city or airport IATA code.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1414.3,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Error",
+        "ms": 0.5,
+        "isError": false,
+        "reply": ""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1415.3,
+         "duration": 0.1,
+         "status": "error",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 15,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1859.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1859.5,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1859.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1859.6,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1859.6,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 1859.6,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1859.5,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "searchFlights",
+      "input": {
+       "origin": "LON",
+       "destination": "NYC",
+       "tripType": "round-trip",
+       "outboundDate": "2026-08-10",
+       "inboundDate": "2026-08-17",
+       "passengers": 2
+      },
+      "entries": [
+       {
+        "name": "searchFlights",
+        "startTime": 1371.2,
+        "duration": 1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.6,
+        "isError": false,
+        "reply": "\"A new flight search was started.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1172.5,
+         "duration": 1.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "listFlights",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.9,
+        "isError": false,
+        "reply": "[{\"id\":1,\"airline\":\"Frontier Airlines\",\"airlineCode\":\"F9\",\"origin\":\"LHR\",\"destination\":\"JFK\",\"departureTime\":\"02:10\",\"arrivalTime\":\"08:25\",\"duration\":\"6h 15m\",\"stops\":2,\"returnDepartureTime\":\"14:13\",\"returnArrivalTime\":\"21:04\",\"returnDuration\":\"6h 51m\",\"returnStops\":0,\"price\":287},{\"id\":2,\"airline\":"
+       },
+       "entries": [
+        {
+         "name": "listFlights",
+         "startTime": 1210.9,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "setFilters",
+       "input": {
+        "stops": [
+         0
+        ]
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 3,
+        "isError": false,
+        "reply": "\"Filters successfully updated.\""
+       },
+       "entries": [
+        {
+         "name": "setFilters",
+         "startTime": 1214.6,
+         "duration": 2.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "London",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"ERROR: `origin` must be a 3 letter city or airport IATA code.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1220.1,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Error",
+        "ms": 0.4,
+        "isError": false,
+        "reply": ""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1221.2,
+         "duration": 0.2,
+         "status": "error",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 15,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1656.4,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 1656.4,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1656.4,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "searchFlights",
+      "input": {
+       "origin": "LON",
+       "destination": "NYC",
+       "tripType": "round-trip",
+       "outboundDate": "2026-08-10",
+       "inboundDate": "2026-08-17",
+       "passengers": 2
+      },
+      "entries": [
+       {
+        "name": "searchFlights",
+        "startTime": 1205.9,
+        "duration": 1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.7,
+        "isError": false,
+        "reply": "\"A new flight search was started.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1190.8,
+         "duration": 1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "listFlights",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1,
+        "isError": false,
+        "reply": "[{\"id\":1,\"airline\":\"Frontier Airlines\",\"airlineCode\":\"F9\",\"origin\":\"LHR\",\"destination\":\"JFK\",\"departureTime\":\"02:10\",\"arrivalTime\":\"08:25\",\"duration\":\"6h 15m\",\"stops\":2,\"returnDepartureTime\":\"14:13\",\"returnArrivalTime\":\"21:04\",\"returnDuration\":\"6h 51m\",\"returnStops\":0,\"price\":287},{\"id\":2,\"airline\":"
+       },
+       "entries": [
+        {
+         "name": "listFlights",
+         "startTime": 1218,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "setFilters",
+       "input": {
+        "stops": [
+         0
+        ]
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 3,
+        "isError": false,
+        "reply": "\"Filters successfully updated.\""
+       },
+       "entries": [
+        {
+         "name": "setFilters",
+         "startTime": 1220.6,
+         "duration": 2.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "London",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"ERROR: `origin` must be a 3 letter city or airport IATA code.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1226.5,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Error",
+        "ms": 0.5,
+        "isError": false,
+        "reply": ""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1227.3,
+         "duration": 0.2,
+         "status": "error",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 15,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1657.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1657.6,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1657.6,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 1657.6,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1657.5,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "searchFlights",
+      "input": {
+       "origin": "LON",
+       "destination": "NYC",
+       "tripType": "round-trip",
+       "outboundDate": "2026-08-10",
+       "inboundDate": "2026-08-17",
+       "passengers": 2
+      },
+      "entries": [
+       {
+        "name": "searchFlights",
+        "startTime": 1190.4,
+        "duration": 1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.6,
+        "isError": false,
+        "reply": "\"A new flight search was started.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1245.1,
+         "duration": 1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "listFlights",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.9,
+        "isError": false,
+        "reply": "[{\"id\":1,\"airline\":\"Frontier Airlines\",\"airlineCode\":\"F9\",\"origin\":\"LHR\",\"destination\":\"JFK\",\"departureTime\":\"02:10\",\"arrivalTime\":\"08:25\",\"duration\":\"6h 15m\",\"stops\":2,\"returnDepartureTime\":\"14:13\",\"returnArrivalTime\":\"21:04\",\"returnDuration\":\"6h 51m\",\"returnStops\":0,\"price\":287},{\"id\":2,\"airline\":"
+       },
+       "entries": [
+        {
+         "name": "listFlights",
+         "startTime": 1272.2,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "setFilters",
+       "input": {
+        "stops": [
+         0
+        ]
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.9,
+        "isError": false,
+        "reply": "\"Filters successfully updated.\""
+       },
+       "entries": [
+        {
+         "name": "setFilters",
+         "startTime": 1274.9,
+         "duration": 2.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "London",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"ERROR: `origin` must be a 3 letter city or airport IATA code.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1279.2,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Error",
+        "ms": 0.4,
+        "isError": false,
+        "reply": ""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1279.9,
+         "duration": 0,
+         "status": "error",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 15,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1724.1,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 1724.1,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1724.1,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "searchFlights",
+      "input": {
+       "origin": "LON",
+       "destination": "NYC",
+       "tripType": "round-trip",
+       "outboundDate": "2026-08-10",
+       "inboundDate": "2026-08-17",
+       "passengers": 2
+      },
+      "entries": [
+       {
+        "name": "searchFlights",
+        "startTime": 1245.3,
+        "duration": 1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.7,
+        "isError": false,
+        "reply": "\"A new flight search was started.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1189.7,
+         "duration": 1.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "listFlights",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.9,
+        "isError": false,
+        "reply": "[{\"id\":1,\"airline\":\"Frontier Airlines\",\"airlineCode\":\"F9\",\"origin\":\"LHR\",\"destination\":\"JFK\",\"departureTime\":\"02:10\",\"arrivalTime\":\"08:25\",\"duration\":\"6h 15m\",\"stops\":2,\"returnDepartureTime\":\"14:13\",\"returnArrivalTime\":\"21:04\",\"returnDuration\":\"6h 51m\",\"returnStops\":0,\"price\":287},{\"id\":2,\"airline\":"
+       },
+       "entries": [
+        {
+         "name": "listFlights",
+         "startTime": 1227.7,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "setFilters",
+       "input": {
+        "stops": [
+         0
+        ]
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.7,
+        "isError": false,
+        "reply": "\"Filters successfully updated.\""
+       },
+       "entries": [
+        {
+         "name": "setFilters",
+         "startTime": 1230.1,
+         "duration": 2.3,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "London",
+        "destination": "NYC",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"ERROR: `origin` must be a 3 letter city or airport IATA code.\""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1235.3,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "searchFlights",
+       "input": {
+        "origin": "LON",
+        "tripType": "round-trip",
+        "outboundDate": "2026-08-10",
+        "inboundDate": "2026-08-17",
+        "passengers": 2
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Error",
+        "ms": 0.4,
+        "isError": false,
+        "reply": ""
+       },
+       "entries": [
+        {
+         "name": "searchFlights",
+         "startTime": 1236,
+         "duration": 0.2,
+         "status": "error",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 15,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1674.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1674.6,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1674.6,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 1674.6,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1674.5,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "searchFlights",
+      "input": {
+       "origin": "LON",
+       "destination": "NYC",
+       "tripType": "round-trip",
+       "outboundDate": "2026-08-10",
+       "inboundDate": "2026-08-17",
+       "passengers": 2
+      },
+      "entries": [
+       {
+        "name": "searchFlights",
+        "startTime": 1206.3,
+        "duration": 1.1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pizza maker",
+   "url": "https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/",
+   "runs": [
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "set_pizza_size",
+       "input": {
+        "size": "Large"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1,
+        "isError": false,
+        "reply": "\"Set pizza size to Large.\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_size",
+         "startTime": 1319,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "add_topping",
+       "input": {
+        "topping": "🍄",
+        "count": 5
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.7,
+        "isError": false,
+        "reply": "\"Added 5 🍄 topping(s)\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1321.9,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "share_pizza",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 4.1,
+        "isError": false,
+        "reply": "\"Share URL: https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/?share=JTdCJTIyc2l6ZSUyMiUzQSUyMkxhcmdlJTIyJTJDJTIyc3R5bGUlMjIlM0ElMjJDbGFzc2ljJTIyJTJDJTIybGF5ZXJzJTIyJTNBJTdCJTIyc2F1Y2UlMjIlM0FmYWxzZSUyQyUyMmNoZWVzZSUyMiUzQWZhbHNlJTdEJTJDJTIydG9wcGluZ3MlMjIlM0ElNUIlN0IlMjJlbW9qaSUyMiU"
+       },
+       "entries": [
+        {
+         "name": "share_pizza",
+         "startTime": 1323.4,
+         "duration": 1.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "add_topping",
+       "input": {
+        "topping": "gravel"
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"Invalid topping: gravel\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1328.2,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "set_pizza_style",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"Invalid style: undefined\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_style",
+         "startTime": 1329.4,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 11,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1775.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1775.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1775.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1775.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1775.7,
+        "duration": 24
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1775.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1775.9,
+        "duration": 24
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1775.9,
+        "duration": 24
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1775.9,
+        "duration": 24
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1775.9,
+        "duration": 24
+       },
+       {
+        "name": "click",
+        "startTime": 1775.9,
+        "duration": 24
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1775.9,
+        "duration": 24
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "set_pizza_size",
+      "input": {
+       "size": "Large"
+      },
+      "entries": [
+       {
+        "name": "set_pizza_size",
+        "startTime": 1319,
+        "duration": 0.1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "set_pizza_size",
+       "input": {
+        "size": "Large"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.6,
+        "isError": false,
+        "reply": "\"Set pizza size to Large.\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_size",
+         "startTime": 1194.7,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "add_topping",
+       "input": {
+        "topping": "🍄",
+        "count": 5
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"Added 5 🍄 topping(s)\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1196.3,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "share_pizza",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2,
+        "isError": false,
+        "reply": "\"Share URL: https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/?share=JTdCJTIyc2l6ZSUyMiUzQSUyMkxhcmdlJTIyJTJDJTIyc3R5bGUlMjIlM0ElMjJDbGFzc2ljJTIyJTJDJTIybGF5ZXJzJTIyJTNBJTdCJTIyc2F1Y2UlMjIlM0FmYWxzZSUyQyUyMmNoZWVzZSUyMiUzQWZhbHNlJTdEJTJDJTIydG9wcGluZ3MlMjIlM0ElNUIlN0IlMjJlbW9qaSUyMiU"
+       },
+       "entries": [
+        {
+         "name": "share_pizza",
+         "startTime": 1197.1,
+         "duration": 1.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "add_topping",
+       "input": {
+        "topping": "gravel"
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": false,
+        "reply": "\"Invalid topping: gravel\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1199.6,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "set_pizza_style",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": false,
+        "reply": "\"Invalid style: undefined\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_style",
+         "startTime": 1200.6,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 11,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1631.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1631.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1631.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1631.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1631.4,
+        "duration": 24
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1631.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1631.5,
+        "duration": 24
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1631.5,
+        "duration": 24
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1631.5,
+        "duration": 24
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1631.5,
+        "duration": 24
+       },
+       {
+        "name": "click",
+        "startTime": 1631.5,
+        "duration": 24
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1631.5,
+        "duration": 24
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "set_pizza_size",
+      "input": {
+       "size": "Large"
+      },
+      "entries": [
+       {
+        "name": "set_pizza_size",
+        "startTime": 1142.6,
+        "duration": 0,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "set_pizza_size",
+       "input": {
+        "size": "Large"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": false,
+        "reply": "\"Set pizza size to Large.\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_size",
+         "startTime": 1150.9,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "add_topping",
+       "input": {
+        "topping": "🍄",
+        "count": 5
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "\"Added 5 🍄 topping(s)\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1152.5,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "share_pizza",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.1,
+        "isError": false,
+        "reply": "\"Share URL: https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/?share=JTdCJTIyc2l6ZSUyMiUzQSUyMkxhcmdlJTIyJTJDJTIyc3R5bGUlMjIlM0ElMjJDbGFzc2ljJTIyJTJDJTIybGF5ZXJzJTIyJTNBJTdCJTIyc2F1Y2UlMjIlM0FmYWxzZSUyQyUyMmNoZWVzZSUyMiUzQWZhbHNlJTdEJTJDJTIydG9wcGluZ3MlMjIlM0ElNUIlN0IlMjJlbW9qaSUyMiU"
+       },
+       "entries": [
+        {
+         "name": "share_pizza",
+         "startTime": 1153.6,
+         "duration": 1.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "add_topping",
+       "input": {
+        "topping": "gravel"
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.6,
+        "isError": false,
+        "reply": "\"Invalid topping: gravel\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1156.5,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "set_pizza_style",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": false,
+        "reply": "\"Invalid style: undefined\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_style",
+         "startTime": 1157.7,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 11,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1590.8,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1590.8,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1590.8,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1590.8,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1590.8,
+        "duration": 24
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1590.8,
+        "duration": 24
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1590.9,
+        "duration": 24
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1590.9,
+        "duration": 24
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1590.9,
+        "duration": 24
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1590.9,
+        "duration": 24
+       },
+       {
+        "name": "click",
+        "startTime": 1590.9,
+        "duration": 24
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1590.9,
+        "duration": 24
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "set_pizza_size",
+      "input": {
+       "size": "Large"
+      },
+      "entries": [
+       {
+        "name": "set_pizza_size",
+        "startTime": 1150.6,
+        "duration": 0.1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "set_pizza_size",
+       "input": {
+        "size": "Large"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.6,
+        "isError": false,
+        "reply": "\"Set pizza size to Large.\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_size",
+         "startTime": 1157.8,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "add_topping",
+       "input": {
+        "topping": "🍄",
+        "count": 5
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": false,
+        "reply": "\"Added 5 🍄 topping(s)\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1159.9,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "share_pizza",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.4,
+        "isError": false,
+        "reply": "\"Share URL: https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/?share=JTdCJTIyc2l6ZSUyMiUzQSUyMkxhcmdlJTIyJTJDJTIyc3R5bGUlMjIlM0ElMjJDbGFzc2ljJTIyJTJDJTIybGF5ZXJzJTIyJTNBJTdCJTIyc2F1Y2UlMjIlM0FmYWxzZSUyQyUyMmNoZWVzZSUyMiUzQWZhbHNlJTdEJTJDJTIydG9wcGluZ3MlMjIlM0ElNUIlN0IlMjJlbW9qaSUyMiU"
+       },
+       "entries": [
+        {
+         "name": "share_pizza",
+         "startTime": 1161.3,
+         "duration": 1.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "add_topping",
+       "input": {
+        "topping": "gravel"
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": false,
+        "reply": "\"Invalid topping: gravel\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1164.8,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "set_pizza_style",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "\"Invalid style: undefined\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_style",
+         "startTime": 1167.8,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 11,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1608.4,
+        "duration": 24
+       },
+       {
+        "name": "click",
+        "startTime": 1608.4,
+        "duration": 24
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1608.4,
+        "duration": 24
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "set_pizza_size",
+      "input": {
+       "size": "Large"
+      },
+      "entries": [
+       {
+        "name": "set_pizza_size",
+        "startTime": 1144,
+        "duration": 0,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "set_pizza_size",
+       "input": {
+        "size": "Large"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.6,
+        "isError": false,
+        "reply": "\"Set pizza size to Large.\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_size",
+         "startTime": 1159.7,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "add_topping",
+       "input": {
+        "topping": "🍄",
+        "count": 5
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.9,
+        "isError": false,
+        "reply": "\"Added 5 🍄 topping(s)\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1162.4,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "share_pizza",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.9,
+        "isError": false,
+        "reply": "\"Share URL: https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/?share=JTdCJTIyc2l6ZSUyMiUzQSUyMkxhcmdlJTIyJTJDJTIyc3R5bGUlMjIlM0ElMjJDbGFzc2ljJTIyJTJDJTIybGF5ZXJzJTIyJTNBJTdCJTIyc2F1Y2UlMjIlM0FmYWxzZSUyQyUyMmNoZWVzZSUyMiUzQWZhbHNlJTdEJTJDJTIydG9wcGluZ3MlMjIlM0ElNUIlN0IlMjJlbW9qaSUyMiU"
+       },
+       "entries": [
+        {
+         "name": "share_pizza",
+         "startTime": 1166.8,
+         "duration": 0.5,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "add_topping",
+       "input": {
+        "topping": "gravel"
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"Invalid topping: gravel\""
+       },
+       "entries": [
+        {
+         "name": "add_topping",
+         "startTime": 1168.2,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "set_pizza_style",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "\"Invalid style: undefined\""
+       },
+       "entries": [
+        {
+         "name": "set_pizza_style",
+         "startTime": 1169.5,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 11,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "mouseover",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "mousedown",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "pointerup",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "mouseup",
+        "startTime": 1614.7,
+        "duration": 24
+       },
+       {
+        "name": "click",
+        "startTime": 1614.7,
+        "duration": 24
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 1614.7,
+        "duration": 24
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "set_pizza_size",
+      "input": {
+       "size": "Large"
+      },
+      "entries": [
+       {
+        "name": "set_pizza_size",
+        "startTime": 1160,
+        "duration": 0.1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "Craft Quantities",
+   "url": "https://craftquantities.com/calculators/materials-quantities/concrete-calculator/",
+   "runs": [
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "concrete slab"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 147,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 10 results for \\\"concrete slab\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| assembly | Concrete slab | /build/concrete-slab |\\n| calculator | Concrete Slab + Rebar Combined Mass Calculator | /calculators/materials-quantities/slab-rebar-combined-mass-calculat"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1662.3,
+         "duration": 146.3,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "mortar bags"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 5 results for \\\"mortar bags\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| calculator | Lime Mortar Mix Calculator (NHL and Lime Putty) | /calculators/materials-quantities/lime-mortar-mix-calculator |\\n| calculator | Brick Calculator | /calculators/materials-q"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1811,
+         "duration": 2.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_page_summary",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 44.8,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\nSections: Formula with your numbers · How this was calculated · Estimated cost — your price · Related calculators · Field tools for t"
+       },
+       "entries": [
+        {
+         "name": "get_page_summary",
+         "startTime": 1816.5,
+         "duration": 43.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "4 m"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 3,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.32 m³ (1.73 yd³)\\nInputs: Slab Length 4 m; Slab Width 3 m*; Slab Thickness 10 cm*; Waste Factor (%) 10*; Sub-base depth (0 for none) 10 cm*; Sub-base compaction allowance (%) 20*; Form board depth (its face width) 150 mm*; Reinforcement to"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1871.9,
+         "duration": 1.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "read_current_result",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.5,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.36 yd³ (1.04 m³)\\nInputs: Slab Length 10 ft; Slab Width 10 ft; Slab Thickness 4 in; Waste Factor (%) 10; Sub-base depth (0 for none) 4 in; Sub-base compaction allowance (%) 20; Form board depth (its face width) 6 in; Reinforcement to count"
+       },
+       "entries": [
+        {
+         "name": "read_current_result",
+         "startTime": 1875.9,
+         "duration": 0.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_calculator_method",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## How the Concrete Calculator works it out (v1.2.0, sources checked 2026-10-31)\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\n**Formulas**\\n- V = L × W × D (https://craftquantities.com/formulas/volume-"
+       },
+       "entries": [
+        {
+         "name": "get_calculator_method",
+         "startTime": 1878.2,
+         "duration": 1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "very long"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabLength`: could not read \\\"very long\\\" as a length; write a number and one of its units (accepted: mm, cm, m, in, ft, yd)\"}],\"structuredContent\":{\"status\":400,\"title\":\"The inputs cannot be u"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1880.8,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabDepth": "4 in"
+        }
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabDepth`: not an input of this calculator (accepted: slabLength, slabWidth, slabThickness, wasteFactorPercent, subBaseDepth, subBaseCompaction, formBoardDepth, reinforcement, meshSheet, meshL"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1881.7,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "search_site",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Give the words to search for.\"}],\"structuredContent\":{\"error\":\"Give the words to search for.\"},\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1882.4,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 9,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 19,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2325,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2325.1,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2325.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2325.1,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2325.1,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2325.1,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2325.1,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "agent": {
+       "status": "Canceled",
+       "ms": 64.2,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1660.1,
+        "duration": 63.1,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/assets/content-index-DpQKPMA1.js",
+        "ms": 59.3
+       }
+      ]
+     },
+     "left": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 6,
+      "entriesBefore": 0,
+      "callsAfter": 6,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1673.3,
+        "duration": 131.3,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "concrete slab"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 111.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 10 results for \\\"concrete slab\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| assembly | Concrete slab | /build/concrete-slab |\\n| calculator | Concrete Slab + Rebar Combined Mass Calculator | /calculators/materials-quantities/slab-rebar-combined-mass-calculat"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1595.5,
+         "duration": 110.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "mortar bags"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.3,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 5 results for \\\"mortar bags\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| calculator | Lime Mortar Mix Calculator (NHL and Lime Putty) | /calculators/materials-quantities/lime-mortar-mix-calculator |\\n| calculator | Brick Calculator | /calculators/materials-q"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1707.7,
+         "duration": 1.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_page_summary",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 34.4,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\nSections: Formula with your numbers · How this was calculated · Estimated cost — your price · Related calculators · Field tools for t"
+       },
+       "entries": [
+        {
+         "name": "get_page_summary",
+         "startTime": 1711.3,
+         "duration": 33.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "4 m"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.32 m³ (1.73 yd³)\\nInputs: Slab Length 4 m; Slab Width 3 m*; Slab Thickness 10 cm*; Waste Factor (%) 10*; Sub-base depth (0 for none) 10 cm*; Sub-base compaction allowance (%) 20*; Form board depth (its face width) 150 mm*; Reinforcement to"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1750.6,
+         "duration": 1.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "read_current_result",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.3,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.36 yd³ (1.04 m³)\\nInputs: Slab Length 10 ft; Slab Width 10 ft; Slab Thickness 4 in; Waste Factor (%) 10; Sub-base depth (0 for none) 4 in; Sub-base compaction allowance (%) 20; Form board depth (its face width) 6 in; Reinforcement to count"
+       },
+       "entries": [
+        {
+         "name": "read_current_result",
+         "startTime": 1754,
+         "duration": 0.4,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_calculator_method",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.7,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## How the Concrete Calculator works it out (v1.2.0, sources checked 2026-10-31)\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\n**Formulas**\\n- V = L × W × D (https://craftquantities.com/formulas/volume-"
+       },
+       "entries": [
+        {
+         "name": "get_calculator_method",
+         "startTime": 1756,
+         "duration": 0.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "very long"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabLength`: could not read \\\"very long\\\" as a length; write a number and one of its units (accepted: mm, cm, m, in, ft, yd)\"}],\"structuredContent\":{\"status\":400,\"title\":\"The inputs cannot be u"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1758.3,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabDepth": "4 in"
+        }
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabDepth`: not an input of this calculator (accepted: slabLength, slabWidth, slabThickness, wasteFactorPercent, subBaseDepth, subBaseCompaction, formBoardDepth, reinforcement, meshSheet, meshL"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1759.8,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "search_site",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Give the words to search for.\"}],\"structuredContent\":{\"error\":\"Give the words to search for.\"},\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1760.8,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 9,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 19,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2193.7,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2193.7,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2193.7,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "agent": {
+       "status": "Canceled",
+       "ms": 61.9,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1544.1,
+        "duration": 61.1,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/assets/catalog-48DU2sBo.js",
+        "ms": 31.3
+       },
+       {
+        "name": "/assets/assembly-catalog-KL9x-zGb.js",
+        "ms": 40.9
+       },
+       {
+        "name": "/assets/content-index-DpQKPMA1.js",
+        "ms": 118
+       }
+      ]
+     },
+     "left": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 6,
+      "entriesBefore": 0,
+      "callsAfter": 6,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1637.9,
+        "duration": 104.2,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "concrete slab"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 147.5,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 10 results for \\\"concrete slab\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| assembly | Concrete slab | /build/concrete-slab |\\n| calculator | Concrete Slab + Rebar Combined Mass Calculator | /calculators/materials-quantities/slab-rebar-combined-mass-calculat"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1569,
+         "duration": 146.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "mortar bags"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.4,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 5 results for \\\"mortar bags\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| calculator | Lime Mortar Mix Calculator (NHL and Lime Putty) | /calculators/materials-quantities/lime-mortar-mix-calculator |\\n| calculator | Brick Calculator | /calculators/materials-q"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1717.1,
+         "duration": 2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_page_summary",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 58,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\nSections: Formula with your numbers · How this was calculated · Estimated cost — your price · Related calculators · Field tools for t"
+       },
+       "entries": [
+        {
+         "name": "get_page_summary",
+         "startTime": 1721.2,
+         "duration": 57.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "4 m"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 3.2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.32 m³ (1.73 yd³)\\nInputs: Slab Length 4 m; Slab Width 3 m*; Slab Thickness 10 cm*; Waste Factor (%) 10*; Sub-base depth (0 for none) 10 cm*; Sub-base compaction allowance (%) 20*; Form board depth (its face width) 150 mm*; Reinforcement to"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1786,
+         "duration": 1.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "read_current_result",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.7,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.36 yd³ (1.04 m³)\\nInputs: Slab Length 10 ft; Slab Width 10 ft; Slab Thickness 4 in; Waste Factor (%) 10; Sub-base depth (0 for none) 4 in; Sub-base compaction allowance (%) 20; Form board depth (its face width) 6 in; Reinforcement to count"
+       },
+       "entries": [
+        {
+         "name": "read_current_result",
+         "startTime": 1790.9,
+         "duration": 0.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_calculator_method",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## How the Concrete Calculator works it out (v1.2.0, sources checked 2026-10-31)\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\n**Formulas**\\n- V = L × W × D (https://craftquantities.com/formulas/volume-"
+       },
+       "entries": [
+        {
+         "name": "get_calculator_method",
+         "startTime": 1793.4,
+         "duration": 0.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "very long"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabLength`: could not read \\\"very long\\\" as a length; write a number and one of its units (accepted: mm, cm, m, in, ft, yd)\"}],\"structuredContent\":{\"status\":400,\"title\":\"The inputs cannot be u"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1795.8,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabDepth": "4 in"
+        }
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabDepth`: not an input of this calculator (accepted: slabLength, slabWidth, slabThickness, wasteFactorPercent, subBaseDepth, subBaseCompaction, formBoardDepth, reinforcement, meshSheet, meshL"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1796.6,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "search_site",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Give the words to search for.\"}],\"structuredContent\":{\"error\":\"Give the words to search for.\"},\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1797.2,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 9,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 19,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2238,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2238,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2238,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "agent": {
+       "status": "Canceled",
+       "ms": 64.6,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1598.8,
+        "duration": 64.1,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/assets/content-index-DpQKPMA1.js",
+        "ms": 112.1
+       }
+      ]
+     },
+     "left": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 6,
+      "entriesBefore": 0,
+      "callsAfter": 6,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1621.2,
+        "duration": 232.3,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "concrete slab"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 105.2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 10 results for \\\"concrete slab\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| assembly | Concrete slab | /build/concrete-slab |\\n| calculator | Concrete Slab + Rebar Combined Mass Calculator | /calculators/materials-quantities/slab-rebar-combined-mass-calculat"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1521.9,
+         "duration": 104.5,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "mortar bags"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.1,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 5 results for \\\"mortar bags\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| calculator | Lime Mortar Mix Calculator (NHL and Lime Putty) | /calculators/materials-quantities/lime-mortar-mix-calculator |\\n| calculator | Brick Calculator | /calculators/materials-q"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1628.1,
+         "duration": 1.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_page_summary",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 34.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\nSections: Formula with your numbers · How this was calculated · Estimated cost — your price · Related calculators · Field tools for t"
+       },
+       "entries": [
+        {
+         "name": "get_page_summary",
+         "startTime": 1630.9,
+         "duration": 34.4,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "4 m"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.32 m³ (1.73 yd³)\\nInputs: Slab Length 4 m; Slab Width 3 m*; Slab Thickness 10 cm*; Waste Factor (%) 10*; Sub-base depth (0 for none) 10 cm*; Sub-base compaction allowance (%) 20*; Form board depth (its face width) 150 mm*; Reinforcement to"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1672.6,
+         "duration": 1.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "read_current_result",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.5,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.36 yd³ (1.04 m³)\\nInputs: Slab Length 10 ft; Slab Width 10 ft; Slab Thickness 4 in; Waste Factor (%) 10; Sub-base depth (0 for none) 4 in; Sub-base compaction allowance (%) 20; Form board depth (its face width) 6 in; Reinforcement to count"
+       },
+       "entries": [
+        {
+         "name": "read_current_result",
+         "startTime": 1676.3,
+         "duration": 0.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_calculator_method",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## How the Concrete Calculator works it out (v1.2.0, sources checked 2026-10-31)\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\n**Formulas**\\n- V = L × W × D (https://craftquantities.com/formulas/volume-"
+       },
+       "entries": [
+        {
+         "name": "get_calculator_method",
+         "startTime": 1679.4,
+         "duration": 0.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "very long"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabLength`: could not read \\\"very long\\\" as a length; write a number and one of its units (accepted: mm, cm, m, in, ft, yd)\"}],\"structuredContent\":{\"status\":400,\"title\":\"The inputs cannot be u"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1682.5,
+         "duration": 0.3,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabDepth": "4 in"
+        }
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabDepth`: not an input of this calculator (accepted: slabLength, slabWidth, slabThickness, wasteFactorPercent, subBaseDepth, subBaseCompaction, formBoardDepth, reinforcement, meshSheet, meshL"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1684.3,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "search_site",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Give the words to search for.\"}],\"structuredContent\":{\"error\":\"Give the words to search for.\"},\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1685.2,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 9,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 19,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2117.4,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2117.4,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2117.4,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "agent": {
+       "status": "Canceled",
+       "ms": 61.6,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1673.6,
+        "duration": 61.1,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/assets/catalog-48DU2sBo.js",
+        "ms": 6.1
+       },
+       {
+        "name": "/assets/assembly-catalog-KL9x-zGb.js",
+        "ms": 11.1
+       },
+       {
+        "name": "/assets/content-index-DpQKPMA1.js",
+        "ms": 84.8
+       }
+      ]
+     },
+     "left": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 6,
+      "entriesBefore": 0,
+      "callsAfter": 6,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1519.4,
+        "duration": 107.3,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "concrete slab"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 191.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 10 results for \\\"concrete slab\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| assembly | Concrete slab | /build/concrete-slab |\\n| calculator | Concrete Slab + Rebar Combined Mass Calculator | /calculators/materials-quantities/slab-rebar-combined-mass-calculat"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1636.9,
+         "duration": 191,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_site",
+       "input": {
+        "query": "mortar bags"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.8,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## 5 results for \\\"mortar bags\\\"\\n\\n| Kind | Page | Address |\\n|---|---|---|\\n| calculator | Lime Mortar Mix Calculator (NHL and Lime Putty) | /calculators/materials-quantities/lime-mortar-mix-calculator |\\n| calculator | Brick Calculator | /calculators/materials-q"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1829.6,
+         "duration": 2.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_page_summary",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 44.2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\nSections: Formula with your numbers · How this was calculated · Estimated cost — your price · Related calculators · Field tools for t"
+       },
+       "entries": [
+        {
+         "name": "get_page_summary",
+         "startTime": 1833.3,
+         "duration": 43.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "4 m"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 2.8,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.32 m³ (1.73 yd³)\\nInputs: Slab Length 4 m; Slab Width 3 m*; Slab Thickness 10 cm*; Waste Factor (%) 10*; Sub-base depth (0 for none) 10 cm*; Sub-base compaction allowance (%) 20*; Form board depth (its face width) 150 mm*; Reinforcement to"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1883.4,
+         "duration": 1.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "read_current_result",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## Concrete Calculator: 1.36 yd³ (1.04 m³)\\nInputs: Slab Length 10 ft; Slab Width 10 ft; Slab Thickness 4 in; Waste Factor (%) 10; Sub-base depth (0 for none) 4 in; Sub-base compaction allowance (%) 20; Form board depth (its face width) 6 in; Reinforcement to count"
+       },
+       "entries": [
+        {
+         "name": "read_current_result",
+         "startTime": 1887,
+         "duration": 0.4,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_calculator_method",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 1.7,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"## How the Concrete Calculator works it out (v1.2.0, sources checked 2026-10-31)\\nEstimate how much concrete a slab needs — in cubic yards or cubic meters, and as a count of premix bags.\\n\\n**Formulas**\\n- V = L × W × D (https://craftquantities.com/formulas/volume-"
+       },
+       "entries": [
+        {
+         "name": "get_calculator_method",
+         "startTime": 1888.9,
+         "duration": 0.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabLength": "very long"
+        }
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabLength`: could not read \\\"very long\\\" as a length; write a number and one of its units (accepted: mm, cm, m, in, ft, yd)\"}],\"structuredContent\":{\"status\":400,\"title\":\"The inputs cannot be u"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1891.3,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "run_calculator",
+       "input": {
+        "inputs": {
+         "slabDepth": "4 in"
+        }
+       },
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"**Refused (400): The inputs cannot be used by Concrete Calculator**\\n- `slabDepth`: not an input of this calculator (accepted: slabLength, slabWidth, slabThickness, wasteFactorPercent, subBaseDepth, subBaseCompaction, formBoardDepth, reinforcement, meshSheet, meshL"
+       },
+       "entries": [
+        {
+         "name": "run_calculator",
+         "startTime": 1892.1,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "search_site",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"Give the words to search for.\"}],\"structuredContent\":{\"error\":\"Give the words to search for.\"},\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "search_site",
+         "startTime": 1892.7,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 9,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 19,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2328.2,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2328.2,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2328.2,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "agent": {
+       "status": "Canceled",
+       "ms": 61.4,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1510.2,
+        "duration": 60.7,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/assets/content-index-DpQKPMA1.js",
+        "ms": 41.2
+       }
+      ]
+     },
+     "left": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 6,
+      "entriesBefore": 0,
+      "callsAfter": 6,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "search_site",
+      "input": {
+       "query": "concrete slab"
+      },
+      "entries": [
+       {
+        "name": "search_site",
+        "startTime": 1562.4,
+        "duration": 133,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "WebPerf Snippets",
+   "url": "https://webperf-snippets.net/",
+   "runs": [
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "list_snippets",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 323.1,
+        "isError": false,
+        "reply": "[{\"id\":\"CLS\",\"path\":\"CoreWebVitals/CLS\",\"category\":\"CoreWebVitals\",\"title\":\"Cumulative layout shift (CLS)\",\"description\":\"Measures Cumulative Layout Shift, the Core Web Vital of visual stability: the largest burst of unexpected layout shifts during the life of the page.\",\"url\":\"https://webperf-snipp"
+       },
+       "entries": [
+        {
+         "name": "list_snippets",
+         "startTime": 1490.6,
+         "duration": 320.4,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_snippets",
+       "input": {
+        "query": "INP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "[{\"id\":\"INP\",\"path\":\"CoreWebVitals/INP\",\"category\":\"CoreWebVitals\",\"title\":\"Interaction to next paint (INP)\",\"description\":\"Tracks Interaction to Next Paint, the Core Web Vital of responsiveness: how fast the page responds to clicks, taps and key presses during the visit.\",\"url\":\"https://webperf-sni"
+       },
+       "entries": [
+        {
+         "name": "search_snippets",
+         "startTime": 1816.1,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_snippet",
+       "input": {
+        "id": "LCP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 49.4,
+        "isError": false,
+        "reply": "{\"id\":\"LCP\",\"path\":\"CoreWebVitals/LCP\",\"category\":\"CoreWebVitals\",\"title\":\"Largest contentful paint (LCP)\",\"description\":\"Measures Largest Contentful Paint, the Core Web Vital of loading: when the largest image or text block in the viewport renders.\",\"url\":\"https://webperf-snippets.net/CoreWebVitals"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1817.3,
+         "duration": 41.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {
+        "id": "NOPE"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"NOPE\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1868.1,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"undefined\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1869.2,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2303.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2303.2,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2303.2,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2303.2,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2303.1,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "list_snippets",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 64.3,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1670.2,
+        "duration": 63.5,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/webmcp/snippets.json",
+        "ms": 109.5
+       }
+      ]
+     },
+     "left": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 2653.5,
+        "duration": 307.7,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "list_snippets",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 122.8,
+        "isError": false,
+        "reply": "[{\"id\":\"CLS\",\"path\":\"CoreWebVitals/CLS\",\"category\":\"CoreWebVitals\",\"title\":\"Cumulative layout shift (CLS)\",\"description\":\"Measures Cumulative Layout Shift, the Core Web Vital of visual stability: the largest burst of unexpected layout shifts during the life of the page.\",\"url\":\"https://webperf-snipp"
+       },
+       "entries": [
+        {
+         "name": "list_snippets",
+         "startTime": 1448.7,
+         "duration": 121.5,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_snippets",
+       "input": {
+        "query": "INP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.7,
+        "isError": false,
+        "reply": "[{\"id\":\"INP\",\"path\":\"CoreWebVitals/INP\",\"category\":\"CoreWebVitals\",\"title\":\"Interaction to next paint (INP)\",\"description\":\"Tracks Interaction to Next Paint, the Core Web Vital of responsiveness: how fast the page responds to clicks, taps and key presses during the visit.\",\"url\":\"https://webperf-sni"
+       },
+       "entries": [
+        {
+         "name": "search_snippets",
+         "startTime": 1572.8,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_snippet",
+       "input": {
+        "id": "LCP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 49.1,
+        "isError": false,
+        "reply": "{\"id\":\"LCP\",\"path\":\"CoreWebVitals/LCP\",\"category\":\"CoreWebVitals\",\"title\":\"Largest contentful paint (LCP)\",\"description\":\"Measures Largest Contentful Paint, the Core Web Vital of loading: when the largest image or text block in the viewport renders.\",\"url\":\"https://webperf-snippets.net/CoreWebVitals"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1574.7,
+         "duration": 48,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {
+        "id": "NOPE"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.5,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"NOPE\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1624.9,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"undefined\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1626.1,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2058.6,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2058.6,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2058.6,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "list_snippets",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 60.7,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1762.4,
+        "duration": 60.2,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/webmcp/snippets.json",
+        "ms": 155.4
+       }
+      ]
+     },
+     "left": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1785.8,
+        "duration": 214.8,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "list_snippets",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 216,
+        "isError": false,
+        "reply": "[{\"id\":\"CLS\",\"path\":\"CoreWebVitals/CLS\",\"category\":\"CoreWebVitals\",\"title\":\"Cumulative layout shift (CLS)\",\"description\":\"Measures Cumulative Layout Shift, the Core Web Vital of visual stability: the largest burst of unexpected layout shifts during the life of the page.\",\"url\":\"https://webperf-snipp"
+       },
+       "entries": [
+        {
+         "name": "list_snippets",
+         "startTime": 1633.7,
+         "duration": 214.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_snippets",
+       "input": {
+        "query": "INP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "[{\"id\":\"INP\",\"path\":\"CoreWebVitals/INP\",\"category\":\"CoreWebVitals\",\"title\":\"Interaction to next paint (INP)\",\"description\":\"Tracks Interaction to Next Paint, the Core Web Vital of responsiveness: how fast the page responds to clicks, taps and key presses during the visit.\",\"url\":\"https://webperf-sni"
+       },
+       "entries": [
+        {
+         "name": "search_snippets",
+         "startTime": 1850.6,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_snippet",
+       "input": {
+        "id": "LCP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 46.5,
+        "isError": false,
+        "reply": "{\"id\":\"LCP\",\"path\":\"CoreWebVitals/LCP\",\"category\":\"CoreWebVitals\",\"title\":\"Largest contentful paint (LCP)\",\"description\":\"Measures Largest Contentful Paint, the Core Web Vital of loading: when the largest image or text block in the viewport renders.\",\"url\":\"https://webperf-snippets.net/CoreWebVitals"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1851.6,
+         "duration": 45.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {
+        "id": "NOPE"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"NOPE\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1898.8,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"undefined\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1899.5,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2339,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2339.1,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2339.1,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2339.1,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2339.1,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2339.1,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2339.1,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "list_snippets",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 60.9,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1544,
+        "duration": 60.2,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/webmcp/snippets.json",
+        "ms": 239.5
+       }
+      ]
+     },
+     "left": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1513.7,
+        "duration": 176.5,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "list_snippets",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 121.5,
+        "isError": false,
+        "reply": "[{\"id\":\"CLS\",\"path\":\"CoreWebVitals/CLS\",\"category\":\"CoreWebVitals\",\"title\":\"Cumulative layout shift (CLS)\",\"description\":\"Measures Cumulative Layout Shift, the Core Web Vital of visual stability: the largest burst of unexpected layout shifts during the life of the page.\",\"url\":\"https://webperf-snipp"
+       },
+       "entries": [
+        {
+         "name": "list_snippets",
+         "startTime": 1602.9,
+         "duration": 120.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_snippets",
+       "input": {
+        "query": "INP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "[{\"id\":\"INP\",\"path\":\"CoreWebVitals/INP\",\"category\":\"CoreWebVitals\",\"title\":\"Interaction to next paint (INP)\",\"description\":\"Tracks Interaction to Next Paint, the Core Web Vital of responsiveness: how fast the page responds to clicks, taps and key presses during the visit.\",\"url\":\"https://webperf-sni"
+       },
+       "entries": [
+        {
+         "name": "search_snippets",
+         "startTime": 1725.3,
+         "duration": 0.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_snippet",
+       "input": {
+        "id": "LCP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 40.2,
+        "isError": false,
+        "reply": "{\"id\":\"LCP\",\"path\":\"CoreWebVitals/LCP\",\"category\":\"CoreWebVitals\",\"title\":\"Largest contentful paint (LCP)\",\"description\":\"Measures Largest Contentful Paint, the Core Web Vital of loading: when the largest image or text block in the viewport renders.\",\"url\":\"https://webperf-snippets.net/CoreWebVitals"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1726.9,
+         "duration": 39.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {
+        "id": "NOPE"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"NOPE\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1767.9,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"undefined\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1768.7,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2212.5,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2212.5,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2212.5,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "list_snippets",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 59.9,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1877.1,
+        "duration": 59.5,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": [
+       {
+        "name": "/webmcp/snippets.json",
+        "ms": 116.3
+       }
+      ]
+     },
+     "left": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1642,
+        "duration": 166.9,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "list_snippets",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 160,
+        "isError": false,
+        "reply": "[{\"id\":\"CLS\",\"path\":\"CoreWebVitals/CLS\",\"category\":\"CoreWebVitals\",\"title\":\"Cumulative layout shift (CLS)\",\"description\":\"Measures Cumulative Layout Shift, the Core Web Vital of visual stability: the largest burst of unexpected layout shifts during the life of the page.\",\"url\":\"https://webperf-snipp"
+       },
+       "entries": [
+        {
+         "name": "list_snippets",
+         "startTime": 1477.5,
+         "duration": 159.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_snippets",
+       "input": {
+        "query": "INP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.4,
+        "isError": false,
+        "reply": "[{\"id\":\"INP\",\"path\":\"CoreWebVitals/INP\",\"category\":\"CoreWebVitals\",\"title\":\"Interaction to next paint (INP)\",\"description\":\"Tracks Interaction to Next Paint, the Core Web Vital of responsiveness: how fast the page responds to clicks, taps and key presses during the visit.\",\"url\":\"https://webperf-sni"
+       },
+       "entries": [
+        {
+         "name": "search_snippets",
+         "startTime": 1638.3,
+         "duration": 0.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "get_snippet",
+       "input": {
+        "id": "LCP"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 119.6,
+        "isError": false,
+        "reply": "{\"id\":\"LCP\",\"path\":\"CoreWebVitals/LCP\",\"category\":\"CoreWebVitals\",\"title\":\"Largest contentful paint (LCP)\",\"description\":\"Measures Largest Contentful Paint, the Core Web Vital of loading: when the largest image or text block in the viewport renders.\",\"url\":\"https://webperf-snippets.net/CoreWebVitals"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1639.7,
+         "duration": 118.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {
+        "id": "NOPE"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.3,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"NOPE\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1760.3,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_snippet",
+       "input": {},
+       "matchesSchema": false,
+       "agent": {
+        "status": "Completed",
+        "ms": 0.2,
+        "isError": false,
+        "reply": "{\"error\":\"Snippet \\\"undefined\\\" not found. Use list_snippets or search_snippets to see the available IDs.\"}"
+       },
+       "entries": [
+        {
+         "name": "get_snippet",
+         "startTime": 1761.1,
+         "duration": 0,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 5,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 2207.8,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 2207.8,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 2207.8,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "list_snippets",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 60.9,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1309.5,
+        "duration": 60.4,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": []
+     },
+     "left": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "list_snippets",
+      "input": {},
+      "entries": [
+       {
+        "name": "list_snippets",
+        "startTime": 1576.8,
+        "duration": 157.4,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "Open for Agents shop",
+   "url": "https://demo.openforagents.com/",
+   "runs": [
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "get_site_info_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 553.3,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"site_title\\\":\\\"Open for Agents WordPress Demo\\\",\\\"site_description\\\":\\\"\\\",\\\"home_url\\\":\\\"https://demo.openforagents.com/\\\",\\\"language\\\":\\\"en-US\\\",\\\"timezone\\\":\\\"+00:00\\\",\\\"front_page\\\":{\\\"id\\\":6,\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"url\\\":\\\"https://demo.openfo"
+       },
+       "entries": [
+        {
+         "name": "get_site_info_api",
+         "startTime": 2082.3,
+         "duration": 552.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_posts_api",
+       "input": {
+        "query": "agent"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 740.8,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"items\\\":[{\\\"id\\\":6,\\\"type\\\":\\\"page\\\",\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"slug\\\":\\\"buddy\\\",\\\"url\\\":\\\"https://demo.openforagents.com/\\\",\\\"excerpt\\\":\\\"\\\",\\\"date_gmt\\\":\\\"2026-07-07T05:51:27+00:00\\\",\\\"modified_gmt\\\":\\\"2026-07-07T05:51:39+00:00\\\"}],\\\"pagination\\\":"
+       },
+       "entries": [
+        {
+         "name": "search_posts_api",
+         "startTime": 2637.4,
+         "duration": 740.4,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "woo_search_products_api",
+       "input": {
+        "query": "shirt"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 634.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"view\\\":\\\"product_summaries\\\",\\\"items\\\":[],\\\"pagination\\\":{\\\"page\\\":1,\\\"per_page\\\":10,\\\"total\\\":0,\\\"total_pages\\\":0,\\\"count_scope\\\":\\\"matching_public_products\\\"},\\\"filters\\\":{\\\"query\\\":\\\"shirt\\\",\\\"category\\\":\\\"\\\",\\\"min_price\\\":null,\\\"max_price\\\":null,\\\""
+       },
+       "entries": [
+        {
+         "name": "woo_search_products_api",
+         "startTime": 3380.2,
+         "duration": 634.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 502.9,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{\\\"code\\\":\\\"open_for_agents_post_not_found\\\",\\\"message\\\":\\\"No public post matched that lookup. Check the ID, slug, or URL and try again.\\\",\\\"data\\\":{\\\"status\\\":404}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 4016.4,
+         "duration": 502.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "woo_get_product_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 532.3,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "woo_get_product_api",
+         "startTime": 4520.6,
+         "duration": 531.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 537.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 400\\n{\\\"code\\\":\\\"open_for_agents_post_lookup_required\\\",\\\"message\\\":\\\"Add a post ID, slug, or URL so Open for Agents knows which post to load.\\\",\\\"data\\\":{\\\"status\\\":400}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 5053.8,
+         "duration": 537,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 6,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 6036,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 6036,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 6036,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 62.2,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2849.4,
+        "duration": 61.5,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": []
+     },
+     "left": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2576.2,
+        "duration": 527.2,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "get_site_info_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 699.4,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"site_title\\\":\\\"Open for Agents WordPress Demo\\\",\\\"site_description\\\":\\\"\\\",\\\"home_url\\\":\\\"https://demo.openforagents.com/\\\",\\\"language\\\":\\\"en-US\\\",\\\"timezone\\\":\\\"+00:00\\\",\\\"front_page\\\":{\\\"id\\\":6,\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"url\\\":\\\"https://demo.openfo"
+       },
+       "entries": [
+        {
+         "name": "get_site_info_api",
+         "startTime": 2718.6,
+         "duration": 698.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_posts_api",
+       "input": {
+        "query": "agent"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 525.1,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"items\\\":[{\\\"id\\\":6,\\\"type\\\":\\\"page\\\",\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"slug\\\":\\\"buddy\\\",\\\"url\\\":\\\"https://demo.openforagents.com/\\\",\\\"excerpt\\\":\\\"\\\",\\\"date_gmt\\\":\\\"2026-07-07T05:51:27+00:00\\\",\\\"modified_gmt\\\":\\\"2026-07-07T05:51:39+00:00\\\"}],\\\"pagination\\\":"
+       },
+       "entries": [
+        {
+         "name": "search_posts_api",
+         "startTime": 3421.7,
+         "duration": 524.5,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "woo_search_products_api",
+       "input": {
+        "query": "shirt"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 643.2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"view\\\":\\\"product_summaries\\\",\\\"items\\\":[],\\\"pagination\\\":{\\\"page\\\":1,\\\"per_page\\\":10,\\\"total\\\":0,\\\"total_pages\\\":0,\\\"count_scope\\\":\\\"matching_public_products\\\"},\\\"filters\\\":{\\\"query\\\":\\\"shirt\\\",\\\"category\\\":\\\"\\\",\\\"min_price\\\":null,\\\"max_price\\\":null,\\\""
+       },
+       "entries": [
+        {
+         "name": "woo_search_products_api",
+         "startTime": 3948.9,
+         "duration": 642.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 540.3,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{\\\"code\\\":\\\"open_for_agents_post_not_found\\\",\\\"message\\\":\\\"No public post matched that lookup. Check the ID, slug, or URL and try again.\\\",\\\"data\\\":{\\\"status\\\":404}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 4593.1,
+         "duration": 539.2,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "woo_get_product_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 751.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "woo_get_product_api",
+         "startTime": 5136.2,
+         "duration": 750.9,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 730.9,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 400\\n{\\\"code\\\":\\\"open_for_agents_post_lookup_required\\\",\\\"message\\\":\\\"Add a post ID, slug, or URL so Open for Agents knows which post to load.\\\",\\\"data\\\":{\\\"status\\\":400}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 5888.4,
+         "duration": 730.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 6,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 7053,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 7053.2,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 7053.2,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 7053.2,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 7053,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 62.8,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2905,
+        "duration": 62.1,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": []
+     },
+     "left": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 1665.8,
+        "duration": 582.4,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "get_site_info_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 662.1,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"site_title\\\":\\\"Open for Agents WordPress Demo\\\",\\\"site_description\\\":\\\"\\\",\\\"home_url\\\":\\\"https://demo.openforagents.com/\\\",\\\"language\\\":\\\"en-US\\\",\\\"timezone\\\":\\\"+00:00\\\",\\\"front_page\\\":{\\\"id\\\":6,\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"url\\\":\\\"https://demo.openfo"
+       },
+       "entries": [
+        {
+         "name": "get_site_info_api",
+         "startTime": 2915.8,
+         "duration": 661,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_posts_api",
+       "input": {
+        "query": "agent"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 578.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"items\\\":[{\\\"id\\\":6,\\\"type\\\":\\\"page\\\",\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"slug\\\":\\\"buddy\\\",\\\"url\\\":\\\"https://demo.openforagents.com/\\\",\\\"excerpt\\\":\\\"\\\",\\\"date_gmt\\\":\\\"2026-07-07T05:51:27+00:00\\\",\\\"modified_gmt\\\":\\\"2026-07-07T05:51:39+00:00\\\"}],\\\"pagination\\\":"
+       },
+       "entries": [
+        {
+         "name": "search_posts_api",
+         "startTime": 3580.7,
+         "duration": 578.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "woo_search_products_api",
+       "input": {
+        "query": "shirt"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 481.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"view\\\":\\\"product_summaries\\\",\\\"items\\\":[],\\\"pagination\\\":{\\\"page\\\":1,\\\"per_page\\\":10,\\\"total\\\":0,\\\"total_pages\\\":0,\\\"count_scope\\\":\\\"matching_public_products\\\"},\\\"filters\\\":{\\\"query\\\":\\\"shirt\\\",\\\"category\\\":\\\"\\\",\\\"min_price\\\":null,\\\"max_price\\\":null,\\\""
+       },
+       "entries": [
+        {
+         "name": "woo_search_products_api",
+         "startTime": 4162.1,
+         "duration": 481,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 504.2,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{\\\"code\\\":\\\"open_for_agents_post_not_found\\\",\\\"message\\\":\\\"No public post matched that lookup. Check the ID, slug, or URL and try again.\\\",\\\"data\\\":{\\\"status\\\":404}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 4647.2,
+         "duration": 503.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "woo_get_product_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 565.6,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "woo_get_product_api",
+         "startTime": 5154.3,
+         "duration": 565.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 556.2,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 400\\n{\\\"code\\\":\\\"open_for_agents_post_lookup_required\\\",\\\"message\\\":\\\"Add a post ID, slug, or URL so Open for Agents knows which post to load.\\\",\\\"data\\\":{\\\"status\\\":400}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 5721.2,
+         "duration": 555.7,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 6,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 6716.3,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 6716.4,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 6716.4,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 6716.5,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 6716.5,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 6716.5,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 6716.4,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 64.6,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2159.9,
+        "duration": 63.1,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": []
+     },
+     "left": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2603.1,
+        "duration": 549.8,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "get_site_info_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 572.2,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"site_title\\\":\\\"Open for Agents WordPress Demo\\\",\\\"site_description\\\":\\\"\\\",\\\"home_url\\\":\\\"https://demo.openforagents.com/\\\",\\\"language\\\":\\\"en-US\\\",\\\"timezone\\\":\\\"+00:00\\\",\\\"front_page\\\":{\\\"id\\\":6,\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"url\\\":\\\"https://demo.openfo"
+       },
+       "entries": [
+        {
+         "name": "get_site_info_api",
+         "startTime": 2233.5,
+         "duration": 571.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_posts_api",
+       "input": {
+        "query": "agent"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 855.4,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"items\\\":[{\\\"id\\\":6,\\\"type\\\":\\\"page\\\",\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"slug\\\":\\\"buddy\\\",\\\"url\\\":\\\"https://demo.openforagents.com/\\\",\\\"excerpt\\\":\\\"\\\",\\\"date_gmt\\\":\\\"2026-07-07T05:51:27+00:00\\\",\\\"modified_gmt\\\":\\\"2026-07-07T05:51:39+00:00\\\"}],\\\"pagination\\\":"
+       },
+       "entries": [
+        {
+         "name": "search_posts_api",
+         "startTime": 2807.5,
+         "duration": 855,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "woo_search_products_api",
+       "input": {
+        "query": "shirt"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 602.6,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"view\\\":\\\"product_summaries\\\",\\\"items\\\":[],\\\"pagination\\\":{\\\"page\\\":1,\\\"per_page\\\":10,\\\"total\\\":0,\\\"total_pages\\\":0,\\\"count_scope\\\":\\\"matching_public_products\\\"},\\\"filters\\\":{\\\"query\\\":\\\"shirt\\\",\\\"category\\\":\\\"\\\",\\\"min_price\\\":null,\\\"max_price\\\":null,\\\""
+       },
+       "entries": [
+        {
+         "name": "woo_search_products_api",
+         "startTime": 3664.9,
+         "duration": 602.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 656.1,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{\\\"code\\\":\\\"open_for_agents_post_not_found\\\",\\\"message\\\":\\\"No public post matched that lookup. Check the ID, slug, or URL and try again.\\\",\\\"data\\\":{\\\"status\\\":404}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 4268.7,
+         "duration": 655.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "woo_get_product_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 547,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "woo_get_product_api",
+         "startTime": 4929,
+         "duration": 546.4,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 497.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 400\\n{\\\"code\\\":\\\"open_for_agents_post_lookup_required\\\",\\\"message\\\":\\\"Add a post ID, slug, or URL so Open for Agents knows which post to load.\\\",\\\"data\\\":{\\\"status\\\":400}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 5476.3,
+         "duration": 497.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 6,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 6413.9,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 6413.9,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 6413.9,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 63,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2249,
+        "duration": 62.4,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": []
+     },
+     "left": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 1783.3,
+        "duration": 571.1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    },
+    {
+     "calls": [
+      {
+       "kind": "works",
+       "tool": "get_site_info_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 674.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"site_title\\\":\\\"Open for Agents WordPress Demo\\\",\\\"site_description\\\":\\\"\\\",\\\"home_url\\\":\\\"https://demo.openforagents.com/\\\",\\\"language\\\":\\\"en-US\\\",\\\"timezone\\\":\\\"+00:00\\\",\\\"front_page\\\":{\\\"id\\\":6,\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"url\\\":\\\"https://demo.openfo"
+       },
+       "entries": [
+        {
+         "name": "get_site_info_api",
+         "startTime": 2645.7,
+         "duration": 673.8,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "search_posts_api",
+       "input": {
+        "query": "agent"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 615.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"items\\\":[{\\\"id\\\":6,\\\"type\\\":\\\"page\\\",\\\"title\\\":\\\"Build-a-Buddy\\\",\\\"slug\\\":\\\"buddy\\\",\\\"url\\\":\\\"https://demo.openforagents.com/\\\",\\\"excerpt\\\":\\\"\\\",\\\"date_gmt\\\":\\\"2026-07-07T05:51:27+00:00\\\",\\\"modified_gmt\\\":\\\"2026-07-07T05:51:39+00:00\\\"}],\\\"pagination\\\":"
+       },
+       "entries": [
+        {
+         "name": "search_posts_api",
+         "startTime": 3321.5,
+         "duration": 615.5,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "works",
+       "tool": "woo_search_products_api",
+       "input": {
+        "query": "shirt"
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 491.9,
+        "isError": false,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 200\\n{\\\"view\\\":\\\"product_summaries\\\",\\\"items\\\":[],\\\"pagination\\\":{\\\"page\\\":1,\\\"per_page\\\":10,\\\"total\\\":0,\\\"total_pages\\\":0,\\\"count_scope\\\":\\\"matching_public_products\\\"},\\\"filters\\\":{\\\"query\\\":\\\"shirt\\\",\\\"category\\\":\\\"\\\",\\\"min_price\\\":null,\\\"max_price\\\":null,\\\""
+       },
+       "entries": [
+        {
+         "name": "woo_search_products_api",
+         "startTime": 3939.9,
+         "duration": 491.6,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 500.5,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{\\\"code\\\":\\\"open_for_agents_post_not_found\\\",\\\"message\\\":\\\"No public post matched that lookup. Check the ID, slug, or URL and try again.\\\",\\\"data\\\":{\\\"status\\\":404}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 4432.8,
+         "duration": 500.3,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "woo_get_product_api",
+       "input": {
+        "id": 999999999
+       },
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 522.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 404\\n{}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "woo_get_product_api",
+         "startTime": 4934.6,
+         "duration": 522.1,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      },
+      {
+       "kind": "fails",
+       "tool": "get_post_api",
+       "input": {},
+       "matchesSchema": true,
+       "agent": {
+        "status": "Completed",
+        "ms": 517.4,
+        "isError": true,
+        "reply": "{\"content\":[{\"type\":\"text\",\"text\":\"HTTP 400\\n{\\\"code\\\":\\\"open_for_agents_post_lookup_required\\\",\\\"message\\\":\\\"Add a post ID, slug, or URL so Open for Agents knows which post to load.\\\",\\\"data\\\":{\\\"status\\\":400}}\"}],\"isError\":true}"
+       },
+       "entries": [
+        {
+         "name": "get_post_api",
+         "startTime": 5457.7,
+         "duration": 517,
+         "status": "success",
+         "caller": "unknown",
+         "callerOrigin": null
+        }
+       ]
+      }
+     ],
+     "during": {
+      "tool-call": 6,
+      "event": 0,
+      "first-input": 0,
+      "long-animation-frame": 0,
+      "longtask": 0
+     },
+     "byOthers": 0,
+     "interactionCount": 0,
+     "click": {
+      "toolCallEntries": 0,
+      "eventEntries": 14,
+      "interactions": 1
+     },
+     "others": {
+      "event": [
+       {
+        "name": "pointerover",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerenter",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "mouseover",
+        "startTime": 6404.6,
+        "duration": 16
+       },
+       {
+        "name": "pointerdown",
+        "startTime": 6404.7,
+        "duration": 16
+       },
+       {
+        "name": "mousedown",
+        "startTime": 6404.7,
+        "duration": 16
+       },
+       {
+        "name": "pointerup",
+        "startTime": 6404.7,
+        "duration": 16
+       },
+       {
+        "name": "mouseup",
+        "startTime": 6404.7,
+        "duration": 16
+       },
+       {
+        "name": "click",
+        "startTime": 6404.7,
+        "duration": 16
+       }
+      ],
+      "first-input": [
+       {
+        "name": "pointerdown",
+        "startTime": 6404.7,
+        "duration": 16
+       }
+      ],
+      "long-animation-frame": [],
+      "longtask": []
+     },
+     "cancelled": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "agent": {
+       "status": "Canceled",
+       "ms": 62.5,
+       "isError": false,
+       "reply": ""
+      },
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 1704.6,
+        "duration": 61.8,
+        "status": "cancelled",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ],
+      "requestsAfterCancel": []
+     },
+     "left": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": []
+     },
+     "late": {
+      "callsBefore": 3,
+      "entriesBefore": 0,
+      "callsAfter": 3,
+      "entriesAfter": 0
+     },
+     "pageCaller": {
+      "tool": "get_site_info_api",
+      "input": {},
+      "entries": [
+       {
+        "name": "get_site_info_api",
+        "startTime": 2918.1,
+        "duration": 910.1,
+        "status": "success",
+        "caller": "unknown",
+        "callerOrigin": null
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "calls": 150,
+  "repliesReceived": 150,
+  "toolCallEntries": 150,
+  "sameNameAndOneEntry": 150,
+  "eventEntries": 0,
+  "firstInputEntries": 0,
+  "interactions": 0,
+  "longAnimationFrames": 0,
+  "longTasks": 0,
+  "otherToolCalls": 0,
+  "clicks": 25,
+  "clicksCountedAsInteractions": 25,
+  "clicksWithToolCallEntries": 0,
+  "failingCalls": 60,
+  "failingCallsThatReturned": 55,
+  "failingCallsWithStatusSuccess": 55,
+  "failingCallsWithIsError": 30,
+  "failingCallsAgainstSchema": 35,
+  "workingCallsAgainstSchema": 0,
+  "cancelled": 15,
+  "cancelledWithStatus": 15,
+  "cancelledButStillLoading": 9,
+  "leftDuringCall": 15,
+  "leftWithEntry": 0,
+  "late": {
+   "callsBefore": 90,
+   "entriesBefore": 0,
+   "callsAfter": 90,
+   "entriesAfter": 0
+  },
+  "callers": {
+   "agent outside the page": [
+    "unknown"
+   ],
+   "page script": [
+    "unknown"
+   ]
+  }
+ }
+}

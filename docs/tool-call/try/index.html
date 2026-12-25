@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Call a page’s tools and see their entries</title>
+<meta name="description" content="Four WebMCP tools for checking who a tool-call entry says made the call.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<style>
+button { min-width: 5.5rem; padding: 0.3rem 0.9rem; border: 1px solid var(--muted); border-radius: 6px; background: none; color: inherit; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+button:hover:enabled { border-color: var(--link); color: var(--link); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.plain { width: 100%; margin: 0 0 1.25rem; }
+.plain :is(th, td) { padding: 0.6rem 1.5rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.plain :is(th, td):last-child { padding-right: 0; }
+.plain td code { white-space: nowrap; }
+.tools :is(th, td) { vertical-align: middle; }
+.tools :is(th, td):last-child { text-align: right; }
+.entries { min-width: 40rem; font-variant-numeric: tabular-nums; }
+.entries :is(th, td):nth-child(n + 5) { text-align: right; }
+.entries .empty td { color: var(--muted); text-align: left; }
+
+@media (max-width: 40rem) {
+  .tools, .tools tbody { display: block; }
+  .tools thead { display: none; }
+  .tools tr { display: grid; grid-template-columns: 1fr auto; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .tools :is(th, td) { padding: 0; border: 0; }
+  .tools td:nth-child(2) { grid-row: 2; }
+  .tools td:nth-child(3) { grid-row: 3; color: var(--muted); }
+  .tools td:nth-child(3)::before { content: "Status: "; }
+  .tools td:last-child { grid-row: 1 / 4; grid-column: 2; align-self: center; padding-left: 1rem; }
+}
+</style>
+<script>const native = 'PerformanceToolCallTiming' in window;</script>
+<script src="../tool-call.js"></script>
+</head>
+<body>
+<header><a href="../">What a tool-call entry records on five public sites</a></header>
+<main>
+<h1>Call these tools from your agent</h1>
+<p class="lead"><a href="https://github.com/adityareddy-dev/agent-interaction-timing/tree/main/harness/tool-call">The tests for <code>tool-call</code> entries</a> call tools from a page. They can’t make a call as a browser’s own agent or as an extension, so this page is for checking those two by hand. Have your agent call each tool, then compare what the entries say.</p>
+<p id="state" role="status"></p>
+
+<h2>The tools</h2>
+<table class="plain tools">
+<thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Status of its entry</th><td></td></tr></thead>
+<tbody>
+<tr><th scope="row"><code>add_numbers</code></th><td>Adds two numbers</td><td><code>success</code></td><td><button disabled>Call</button></td></tr>
+<tr><th scope="row"><code>find_order</code></th><td>Answers that the order doesn’t exist</td><td><code>success</code></td><td><button disabled>Call</button></td></tr>
+<tr><th scope="row"><code>always_fails</code></th><td>Throws an error</td><td><code>error</code></td><td><button disabled>Call</button></td></tr>
+<tr><th scope="row"><code>wait_ten_seconds</code></th><td>Takes ten seconds</td><td><code>cancelled</code> if the caller stops it before the end, or else <code>success</code></td><td><button disabled>Call</button></td></tr>
+</tbody>
+</table>
+<p>The buttons call the tools from this page’s own script.</p>
+
+<h2>The entries</h2>
+<div class="scroll">
+<table class="plain entries">
+<thead><tr><th scope="col">name</th><th scope="col">status</th><th scope="col">caller</th><th scope="col">callerOrigin</th><th scope="col">startTime</th><th scope="col">duration</th></tr></thead>
+<tbody aria-live="polite"><tr class="empty"><td colspan="6">The newest entry will be at the top.</td></tr></tbody>
+</table>
+</div>
+<p><button id="copy" disabled>Copy as JSON</button></p>
+
+<h2>What <code>caller</code> says</h2>
+<div class="scroll">
+<table class="plain">
+<thead><tr><th scope="col">Who made the call</th><th scope="col">caller</th><th scope="col">callerOrigin</th></tr></thead>
+<tbody>
+<tr><th scope="row">The browser’s own agent</th><td><code>browser-agent</code></td><td><code>null</code></td></tr>
+<tr><th scope="row">An extension, through an API that the browser has for extensions</th><td><code>extension</code></td><td><code>null</code></td></tr>
+<tr><th scope="row">Script in a page, such as an agent that uses the Prompt API</th><td><code>page</code></td><td>that page’s origin</td></tr>
+<tr><th scope="row">Developer tools, or anything else</th><td><code>unknown</code></td><td><code>null</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The draft lets a browser say <code>unknown</code> for any call.</p>
+</main>
+<footer>Aditya Reddy</footer>
+<script>
+const number = { type: 'number' };
+const string = { type: 'string' };
+const TOOLS = {
+  add_numbers: {
+    description: 'Adds two numbers.',
+    properties: { a: number, b: number },
+    output: number,
+    example: { a: 2, b: 3 },
+    execute: ({ a, b }) => a + b,
+  },
+  find_order: {
+    description: 'Finds an order by its number.',
+    properties: { order: string },
+    output: string,
+    example: { order: '1234' },
+    execute: ({ order }) => `There is no order ${order}.`,
+  },
+  always_fails: {
+    description: 'Always fails. It is here to test how an error is reported.',
+    properties: {},
+    output: string,
+    example: {},
+    execute() { throw new Error('This tool always fails.'); },
+  },
+  wait_ten_seconds: {
+    description: 'Waits for ten seconds and then answers.',
+    properties: {},
+    output: string,
+    example: {},
+    execute: (input, { signal } = {}) => new Promise((resolve, reject) => {
+      const timer = setTimeout(resolve, 10000, 'Ten seconds are over.');
+      signal?.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(signal.reason);
+      });
+    }),
+  },
+};
+
+const element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const flag = 'chrome://flags/#enable-experimental-web-platform-features';
+const manager = window.toolManager ?? document.modelContext;
+document.querySelector('#state').append(...(!manager
+  ? ['This browser has no WebMCP. In Chrome Canary, turn on ', element('code', flag), ' and restart it.']
+  : native
+    ? ['This browser has ', element('code', 'tool-call'), ' entries.']
+    : ['This browser has WebMCP but no ', element('code', 'tool-call'), ' entries, so a script adds them here. A script can’t know who made a call, so ',
+      element('code', 'caller'), ' is always ', element('code', 'unknown'), '.']));
+
+const entries = [];
+const copy = document.querySelector('#copy');
+if (manager) {
+  new PerformanceObserver(list => {
+    const rows = document.querySelector('.entries tbody');
+    rows.querySelector('.empty')?.remove();
+    for (const entry of list.getEntries()) {
+      entries.push(entry);
+      const row = document.createElement('tr');
+      for (const value of [entry.name, entry.status, entry.caller, entry.callerOrigin]) {
+        row.insertCell().append(element('code', String(value)));
+      }
+      for (const time of [entry.startTime, entry.duration]) row.insertCell().append(`${time.toFixed(1)} ms`);
+      rows.prepend(row);
+    }
+    copy.disabled = false;
+  }).observe({ type: 'tool-call', buffered: true });
+
+  for (const [name, { description, properties, output, execute }] of Object.entries(TOOLS)) {
+    const inputSchema = { type: 'object', properties, required: Object.keys(properties) };
+    manager.registerTool(window.toolManager
+      ? { name, execute, naturalLanguageProperties: { description, inputSchema, outputSchema: output } }
+      : { name, description, inputSchema, execute });
+  }
+}
+
+copy.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify({ browser: navigator.userAgent, entriesFrom: native ? 'browser' : 'script', entries }, null, 1));
+  copy.textContent = 'Copied';
+  setTimeout(() => { copy.textContent = 'Copy as JSON'; }, 2000);
+});
+
+// Only the newer interface lets a page call its tools.
+if (window.ToolSource) {
+  const source = new ToolSource(window);
+  for (const row of document.querySelectorAll('.tools tbody tr')) {
+    const name = row.querySelector('code').textContent;
+    const button = row.querySelector('button');
+    const label = text => {
+      button.textContent = text;
+      button.setAttribute('aria-label', `${text} ${name}`);
+    };
+    label('Call');
+    button.disabled = false;
+    let running;
+    button.addEventListener('click', async () => {
+      if (running) return running.abort();
+      running = new AbortController();
+      const slow = setTimeout(label, 100, 'Cancel');
+      // A call that fails has an entry too, so there's nothing to do for it here.
+      await source.tools.find(tool => tool.name === name)
+        .execute(TOOLS[name].example, { signal: running.signal }).catch(() => {});
+      clearTimeout(slow);
+      running = undefined;
+      label('Call');
+    });
+  }
+}
+</script>
+</body>
+</html>

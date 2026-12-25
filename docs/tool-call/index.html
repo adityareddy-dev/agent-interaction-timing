@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What a tool-call entry records on five public sites</title>
+<meta name="description" content="Measurements for the first draft of Agent Interaction Measurement.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><a href="../">Agent Interaction Timing</a></header>
+<main>
+<h1>300 tool calls on five public sites. Only <span>tool-call</span> entries saw them.</h1>
+<p class="lead">With <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>, a page offers functions to AI agents and calls them tools. <a href="https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft">My first draft</a> for <a href="https://github.com/WICG/agent-interaction-measurement">Agent Interaction Measurement</a> gives every finished call an entry in the performance timeline. I added that entry to Chromium and called the tools of five public sites from outside the page, the way an agent does. This is what it shows, next to what a site can measure today.</p>
+
+<section class="figure" aria-label="One round on each site">
+<fieldset>
+<legend>Site</legend>
+<label><input type="radio" name="site" value="0" checked> Open for Agents shop</label>
+<label><input type="radio" name="site" value="1"> Craft Quantities</label>
+<label><input type="radio" name="site" value="2"> WebPerf Snippets</label>
+<label><input type="radio" name="site" value="3"> Flight search</label>
+<label><input type="radio" name="site" value="4"> Pizza maker</label>
+</fieldset>
+<div class="scroll">
+<div class="site" data-site="0">
+<table class="waterfall">
+<caption>One round on <a href="https://demo.openforagents.com/">Open for Agents shop</a>, a WordPress shop. 6 calls, then one click.</caption>
+<thead><tr><th scope="col">Entry</th><td><div class="lane axis"><span style="left:0.00%">0</span>
+<span style="left:16.67%">1,000</span>
+<span style="left:33.33%">2,000</span>
+<span style="left:50.00%">3,000</span>
+<span style="left:66.67%">4,000</span>
+<span style="left:83.33%">5,000</span>
+<span style="left:100.00%">6,000 ms</span></div></td></tr></thead>
+<tbody style="--ticks:6">
+<tr><th scope="row"><code>get_site_info_api</code></th><td><div class="lane"><span class="bar call" style="left:0.00%;width:11.80%" data-tip="get_site_info_api: 708 ms, status &quot;success&quot;. The caller waited 709 ms."></span><span class="value" style="left:11.80%">708 ms</span></div></td></tr>
+<tr><th scope="row"><code>search_posts_api</code></th><td><div class="lane"><span class="bar call" style="left:11.88%;width:18.44%" data-tip="search_posts_api: 1,107 ms, status &quot;success&quot;. The caller waited 1,107 ms."></span><span class="value" style="left:30.33%">1,107 ms</span></div></td></tr>
+<tr><th scope="row"><code>woo_search_products_api</code></th><td><div class="lane"><span class="bar call" style="left:30.41%;width:9.51%" data-tip="woo_search_products_api: 571 ms, status &quot;success&quot;. The caller waited 571 ms."></span><span class="value" style="left:39.92%">571 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_post_api</code></th><td><div class="lane"><span class="bar call" style="left:39.95%;width:9.22%" data-tip="get_post_api: 553 ms, status &quot;success&quot;. The caller waited 554 ms."></span><span class="value" style="left:49.18%">553 ms</span></div></td></tr>
+<tr><th scope="row"><code>woo_get_product_api</code></th><td><div class="lane"><span class="bar call" style="left:49.21%;width:8.98%" data-tip="woo_get_product_api: 539 ms, status &quot;success&quot;. The caller waited 539 ms."></span><span class="value" style="left:58.19%">539 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_post_api</code></th><td><div class="lane"><span class="bar call" style="left:58.22%;width:18.78%" data-tip="get_post_api: 1,127 ms, status &quot;success&quot;. The caller waited 1,127 ms."></span><span class="value" style="left:77.00%">1,127 ms</span></div></td></tr>
+</tbody>
+<tbody style="--ticks:6">
+<tr><th scope="row"><span>Event Timing</span></th><td><div class="lane"><span class="bar click" style="left:84.26%;width:0.27%" data-tip="The click: 16 ms"></span><span class="value before" style="right:15.74%">the click</span></div></td></tr>
+<tr><th scope="row"><span>Long animation frames</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+<tr><th scope="row"><span>Long tasks</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+</tbody>
+</table></div>
+<div class="site" data-site="1">
+<table class="waterfall">
+<caption>One round on <a href="https://craftquantities.com/calculators/materials-quantities/concrete-calculator/">Craft Quantities</a>, a site with a concrete calculator. 9 calls, then one click.</caption>
+<thead><tr><th scope="col">Entry</th><td><div class="lane axis"><span style="left:0.00%">0</span>
+<span style="left:25.00%">200</span>
+<span style="left:50.00%">400</span>
+<span style="left:75.00%">600</span>
+<span style="left:100.00%">800 ms</span></div></td></tr></thead>
+<tbody style="--ticks:4">
+<tr><th scope="row"><code>search_site</code></th><td><div class="lane"><span class="bar call" style="left:0.00%;width:18.36%" data-tip="search_site: 147 ms, status &quot;success&quot;. The caller waited 148 ms."></span><span class="value" style="left:18.36%">147 ms</span></div></td></tr>
+<tr><th scope="row"><code>search_site</code></th><td><div class="lane"><span class="bar call" style="left:18.57%;width:0.55%" data-tip="search_site: 4.4 ms, status &quot;success&quot;. The caller waited 5.1 ms."></span><span class="value" style="left:19.13%">4.4 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_page_summary</code></th><td><div class="lane"><span class="bar call" style="left:19.43%;width:5.22%" data-tip="get_page_summary: 42 ms, status &quot;success&quot;. The caller waited 43 ms."></span><span class="value" style="left:24.65%">42 ms</span></div></td></tr>
+<tr><th scope="row"><code>run_calculator</code></th><td><div class="lane"><span class="bar call" style="left:25.50%;width:0.63%" data-tip="run_calculator: 5 ms, status &quot;success&quot;. The caller waited 6.3 ms."></span><span class="value" style="left:26.13%">5 ms</span></div></td></tr>
+<tr><th scope="row"><code>read_current_result</code></th><td><div class="lane"><span class="bar call" style="left:27.03%;width:0.23%" data-tip="read_current_result: 1.8 ms, status &quot;success&quot;. The caller waited 3 ms."></span><span class="value" style="left:27.25%">1.8 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_calculator_method</code></th><td><div class="lane"><span class="bar call" style="left:27.60%;width:0.35%" data-tip="get_calculator_method: 2.8 ms, status &quot;success&quot;. The caller waited 3.9 ms."></span><span class="value" style="left:27.95%">2.8 ms</span></div></td></tr>
+<tr><th scope="row"><code>run_calculator</code></th><td><div class="lane"><span class="bar call" style="left:28.85%;width:0.10%" data-tip="run_calculator: 0.8 ms, status &quot;success&quot;. The caller waited 1.4 ms."></span><span class="value" style="left:28.95%">0.8 ms</span></div></td></tr>
+<tr><th scope="row"><code>run_calculator</code></th><td><div class="lane"><span class="bar call" style="left:29.18%;width:0.03%" data-tip="run_calculator: 0.2 ms, status &quot;success&quot;. The caller waited 0.7 ms."></span><span class="value" style="left:29.20%">0.2 ms</span></div></td></tr>
+<tr><th scope="row"><code>search_site</code></th><td><div class="lane"><span class="bar call" style="left:29.38%;width:0.03%" data-tip="search_site: 0.2 ms, status &quot;success&quot;. The caller waited 0.5 ms."></span><span class="value" style="left:29.40%">0.2 ms</span></div></td></tr>
+</tbody>
+<tbody style="--ticks:4">
+<tr><th scope="row"><span>Event Timing</span></th><td><div class="lane"><span class="bar click" style="left:86.81%;width:2.03%" data-tip="The click: 16 ms"></span><span class="value before" style="right:13.19%">the click</span></div></td></tr>
+<tr><th scope="row"><span>Long animation frames</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+<tr><th scope="row"><span>Long tasks</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+</tbody>
+</table></div>
+<div class="site" data-site="2">
+<table class="waterfall">
+<caption>One round on <a href="https://webperf-snippets.net/">WebPerf Snippets</a>, a documentation site. 5 calls, then one click.</caption>
+<thead><tr><th scope="col">Entry</th><td><div class="lane axis"><span style="left:0.00%">0</span>
+<span style="left:25.00%">200</span>
+<span style="left:50.00%">400</span>
+<span style="left:75.00%">600</span>
+<span style="left:100.00%">800 ms</span></div></td></tr></thead>
+<tbody style="--ticks:4">
+<tr><th scope="row"><code>list_snippets</code></th><td><div class="lane"><span class="bar call" style="left:0.00%;width:8.50%" data-tip="list_snippets: 68 ms, status &quot;success&quot;. The caller waited 70 ms."></span><span class="value" style="left:8.50%">68 ms</span></div></td></tr>
+<tr><th scope="row"><code>search_snippets</code></th><td><div class="lane"><span class="bar call" style="left:8.94%;width:0.04%" data-tip="search_snippets: 0.3 ms, status &quot;success&quot;. The caller waited 0.9 ms."></span><span class="value" style="left:8.97%">0.3 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_snippet</code></th><td><div class="lane"><span class="bar call" style="left:9.26%;width:10.54%" data-tip="get_snippet: 84 ms, status &quot;success&quot;. The caller waited 88 ms."></span><span class="value" style="left:19.80%">84 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_snippet</code></th><td><div class="lane"><span class="bar call" style="left:20.51%;width:0.03%" data-tip="get_snippet: 0.2 ms, status &quot;success&quot;. The caller waited 0.8 ms."></span><span class="value" style="left:20.54%">0.2 ms</span></div></td></tr>
+<tr><th scope="row"><code>get_snippet</code></th><td><div class="lane"><span class="bar call" style="left:20.81%;width:0.01%" data-tip="get_snippet: 0.1 ms, status &quot;success&quot;. The caller waited 0.9 ms."></span><span class="value" style="left:20.82%">0.1 ms</span></div></td></tr>
+</tbody>
+<tbody style="--ticks:4">
+<tr><th scope="row"><span>Event Timing</span></th><td><div class="lane"><span class="bar click" style="left:76.68%;width:4.01%" data-tip="The click: 32 ms"></span><span class="value before" style="right:23.32%">the click</span></div></td></tr>
+<tr><th scope="row"><span>Long animation frames</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+<tr><th scope="row"><span>Long tasks</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+</tbody>
+</table></div>
+<div class="site" data-site="3">
+<table class="waterfall">
+<caption>One round on <a href="https://googlechromelabs.github.io/webmcp-tools/demos/react-flightsearch/">Flight search</a>, a demo by Google. 5 calls, then one click.</caption>
+<thead><tr><th scope="col">Entry</th><td><div class="lane axis"><span style="left:0.00%">0</span>
+<span style="left:16.67%">100</span>
+<span style="left:33.33%">200</span>
+<span style="left:50.00%">300</span>
+<span style="left:66.67%">400</span>
+<span style="left:83.33%">500</span>
+<span style="left:100.00%">600 ms</span></div></td></tr></thead>
+<tbody style="--ticks:6">
+<tr><th scope="row"><code>searchFlights</code></th><td><div class="lane"><span class="bar call" style="left:0.00%;width:0.47%" data-tip="searchFlights: 2.8 ms, status &quot;success&quot;. The caller waited 3.7 ms."></span><span class="value" style="left:0.47%">2.8 ms</span></div></td></tr>
+<tr><th scope="row"><code>listFlights</code></th><td><div class="lane"><span class="bar call" style="left:12.20%;width:0.00%" data-tip="listFlights: under 0.1 ms, status &quot;success&quot;. The caller waited 1.4 ms."></span><span class="value" style="left:12.20%">under 0.1 ms</span></div></td></tr>
+<tr><th scope="row"><code>setFilters</code></th><td><div class="lane"><span class="bar call" style="left:12.98%;width:1.37%" data-tip="setFilters: 8.2 ms, status &quot;success&quot;. The caller waited 9.2 ms."></span><span class="value" style="left:14.35%">8.2 ms</span></div></td></tr>
+<tr><th scope="row"><code>searchFlights</code></th><td><div class="lane"><span class="bar call" style="left:15.92%;width:0.02%" data-tip="searchFlights: 0.1 ms, status &quot;success&quot;. The caller waited 0.8 ms."></span><span class="value" style="left:15.93%">0.1 ms</span></div></td></tr>
+<tr><th scope="row"><code>searchFlights</code></th><td><div class="lane"><span class="bar call" style="left:16.43%;width:0.07%" data-tip="searchFlights: 0.4 ms, status &quot;error&quot;. The caller waited 1.9 ms."></span><span class="value" style="left:16.50%">0.4 ms</span></div></td></tr>
+</tbody>
+<tbody style="--ticks:6">
+<tr><th scope="row"><span>Event Timing</span></th><td><div class="lane"><span class="bar click" style="left:90.75%;width:2.68%" data-tip="The click: 16 ms"></span><span class="value before" style="right:9.25%">the click</span></div></td></tr>
+<tr><th scope="row"><span>Long animation frames</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+<tr><th scope="row"><span>Long tasks</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+</tbody>
+</table></div>
+<div class="site" data-site="4">
+<table class="waterfall">
+<caption>One round on <a href="https://googlechromelabs.github.io/webmcp-tools/demos/pizza-maker/">Pizza maker</a>, a demo by Google. 5 calls, then one click.</caption>
+<thead><tr><th scope="col">Entry</th><td><div class="lane axis"><span style="left:0.00%">0</span>
+<span style="left:16.67%">100</span>
+<span style="left:33.33%">200</span>
+<span style="left:50.00%">300</span>
+<span style="left:66.67%">400</span>
+<span style="left:83.33%">500</span>
+<span style="left:100.00%">600 ms</span></div></td></tr></thead>
+<tbody style="--ticks:6">
+<tr><th scope="row"><code>set_pizza_size</code></th><td><div class="lane"><span class="bar call" style="left:0.00%;width:0.07%" data-tip="set_pizza_size: 0.4 ms, status &quot;success&quot;. The caller waited 1.7 ms."></span><span class="value" style="left:0.07%">0.4 ms</span></div></td></tr>
+<tr><th scope="row"><code>add_topping</code></th><td><div class="lane"><span class="bar call" style="left:0.93%;width:0.08%" data-tip="add_topping: 0.5 ms, status &quot;success&quot;. The caller waited 1 ms."></span><span class="value" style="left:1.02%">0.5 ms</span></div></td></tr>
+<tr><th scope="row"><code>share_pizza</code></th><td><div class="lane"><span class="bar call" style="left:1.38%;width:0.75%" data-tip="share_pizza: 4.5 ms, status &quot;success&quot;. The caller waited 5 ms."></span><span class="value" style="left:2.13%">4.5 ms</span></div></td></tr>
+<tr><th scope="row"><code>add_topping</code></th><td><div class="lane"><span class="bar call" style="left:2.50%;width:0.00%" data-tip="add_topping: under 0.1 ms, status &quot;success&quot;. The caller waited 0.5 ms."></span><span class="value" style="left:2.50%">under 0.1 ms</span></div></td></tr>
+<tr><th scope="row"><code>set_pizza_style</code></th><td><div class="lane"><span class="bar call" style="left:2.82%;width:0.00%" data-tip="set_pizza_style: under 0.1 ms, status &quot;success&quot;. The caller waited 0.5 ms."></span><span class="value" style="left:2.82%">under 0.1 ms</span></div></td></tr>
+</tbody>
+<tbody style="--ticks:6">
+<tr><th scope="row"><span>Event Timing</span></th><td><div class="lane"><span class="bar click" style="left:79.03%;width:5.37%" data-tip="The click: 32 ms"></span><span class="value before" style="right:20.97%">the click</span></div></td></tr>
+<tr><th scope="row"><span>Long animation frames</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+<tr><th scope="row"><span>Long tasks</span></th><td><div class="lane"><span class="none">nothing</span></div></td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+
+<h2>What each entry type recorded</h2>
+<p>I ran 5 rounds with the entry built into Chromium and 5 with a script that adds it to an unchanged browser. Every call got one entry, with the right name.</p>
+
+<table class="numbers">
+<thead><tr><th scope="col">Entry type</th><th scope="col">300 tool calls</th><th scope="col">50 clicks</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>tool-call</code></th><td>300</td><td>0</td></tr>
+<tr><th scope="row"><code>event</code> and <code>first-input</code> (Event Timing)</th><td>0</td><td>50</td></tr>
+<tr><th scope="row">Interactions that count for INP</th><td>0</td><td>50</td></tr>
+<tr><th scope="row"><code>long-animation-frame</code></th><td>1</td><td>0</td></tr>
+<tr><th scope="row"><code>longtask</code></th><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Event Timing and INP start from an input event, and a tool call has none. Long animation frames and long tasks need 50 ms of work on the main thread, and none of these calls did that much. On the flight search, two long animation frames of 51 and 54 ms began 11 and 17 ms after <code>searchFlights</code> had finished. The table has the one that began before the caller’s next step.</p>
+
+<h2>How long each tool took</h2>
+<p>One dot is one call, measured by Chromium. The caller’s own clock agrees: it waited a median of 0.6 ms longer than the entry says, which is the way there and back.</p>
+<div class="scroll">
+<table class="strips">
+<thead><tr><th scope="col">Tool</th><td><div class="lane axis"><span style="left:0.00%">0.1</span>
+<span style="left:20.00%">1</span>
+<span style="left:40.00%">10</span>
+<span style="left:60.00%">100</span>
+<span style="left:80.00%">1,000</span>
+<span style="left:100.00%">10,000 ms</span></div></td>
+<th scope="col">Median</th><th scope="col">Range</th></tr></thead>
+<tbody style="--ticks:5">
+<tr class="group"><th scope="rowgroup" colspan="4">Open for Agents shop</th></tr>
+<tr><th scope="row"><code>get_site_info_api</code></th><td><div class="lane"><span class="dot" style="left:77.00%" data-tip="get_site_info_api: 708 ms"></span><span class="dot" style="left:76.15%" data-tip="get_site_info_api: 642 ms"></span><span class="dot" style="left:75.25%" data-tip="get_site_info_api: 579 ms"></span><span class="dot" style="left:74.73%" data-tip="get_site_info_api: 545 ms"></span><span class="dot" style="left:75.26%" data-tip="get_site_info_api: 579 ms"></span></div></td><td>579 ms</td><td>545 to 708</td></tr>
+<tr><th scope="row"><code>search_posts_api</code></th><td><div class="lane"><span class="dot" style="left:80.88%" data-tip="search_posts_api: 1,107 ms"></span><span class="dot" style="left:75.91%" data-tip="search_posts_api: 625 ms"></span><span class="dot" style="left:74.80%" data-tip="search_posts_api: 549 ms"></span><span class="dot" style="left:75.37%" data-tip="search_posts_api: 587 ms"></span><span class="dot" style="left:74.59%" data-tip="search_posts_api: 536 ms"></span></div></td><td>587 ms</td><td>536 to 1,107</td></tr>
+<tr><th scope="row"><code>woo_search_products_api</code></th><td><div class="lane"><span class="dot" style="left:75.13%" data-tip="woo_search_products_api: 571 ms"></span><span class="dot" style="left:74.19%" data-tip="woo_search_products_api: 512 ms"></span><span class="dot" style="left:74.29%" data-tip="woo_search_products_api: 518 ms"></span><span class="dot" style="left:74.29%" data-tip="woo_search_products_api: 518 ms"></span><span class="dot" style="left:78.30%" data-tip="woo_search_products_api: 822 ms"></span></div></td><td>518 ms</td><td>512 to 822</td></tr>
+</tbody>
+<tbody style="--ticks:5">
+<tr class="group"><th scope="rowgroup" colspan="4">Craft Quantities</th></tr>
+<tr><th scope="row"><code>search_site</code> “concrete slab”</th><td><div class="lane"><span class="dot" style="left:63.34%" data-tip="search_site: 147 ms"></span><span class="dot" style="left:63.94%" data-tip="search_site: 157 ms"></span><span class="dot" style="left:63.63%" data-tip="search_site: 152 ms"></span><span class="dot" style="left:64.01%" data-tip="search_site: 159 ms"></span><span class="dot" style="left:62.67%" data-tip="search_site: 136 ms"></span></div></td><td>152 ms</td><td>136 to 159</td></tr>
+<tr><th scope="row"><code>search_site</code> “mortar bags”</th><td><div class="lane"><span class="dot" style="left:32.87%" data-tip="search_site: 4.4 ms"></span><span class="dot" style="left:33.26%" data-tip="search_site: 4.6 ms"></span><span class="dot" style="left:32.87%" data-tip="search_site: 4.4 ms"></span><span class="dot" style="left:33.06%" data-tip="search_site: 4.5 ms"></span><span class="dot" style="left:33.26%" data-tip="search_site: 4.6 ms"></span></div></td><td>4.5 ms</td><td>4.4 to 4.6</td></tr>
+<tr><th scope="row"><code>get_page_summary</code></th><td><div class="lane"><span class="dot" style="left:52.42%" data-tip="get_page_summary: 42 ms"></span><span class="dot" style="left:52.44%" data-tip="get_page_summary: 42 ms"></span><span class="dot" style="left:52.91%" data-tip="get_page_summary: 44 ms"></span><span class="dot" style="left:53.55%" data-tip="get_page_summary: 48 ms"></span><span class="dot" style="left:52.42%" data-tip="get_page_summary: 42 ms"></span></div></td><td>42 ms</td><td>42 to 48</td></tr>
+<tr><th scope="row"><code>run_calculator</code></th><td><div class="lane"><span class="dot" style="left:33.98%" data-tip="run_calculator: 5 ms"></span><span class="dot" style="left:33.62%" data-tip="run_calculator: 4.8 ms"></span><span class="dot" style="left:33.26%" data-tip="run_calculator: 4.6 ms"></span><span class="dot" style="left:33.62%" data-tip="run_calculator: 4.8 ms"></span><span class="dot" style="left:34.32%" data-tip="run_calculator: 5.2 ms"></span></div></td><td>4.8 ms</td><td>4.6 to 5.2</td></tr>
+<tr><th scope="row"><code>read_current_result</code></th><td><div class="lane"><span class="dot" style="left:25.11%" data-tip="read_current_result: 1.8 ms"></span><span class="dot" style="left:25.11%" data-tip="read_current_result: 1.8 ms"></span><span class="dot" style="left:25.11%" data-tip="read_current_result: 1.8 ms"></span><span class="dot" style="left:24.08%" data-tip="read_current_result: 1.6 ms"></span><span class="dot" style="left:25.11%" data-tip="read_current_result: 1.8 ms"></span></div></td><td>1.8 ms</td><td>1.6 to 1.8</td></tr>
+<tr><th scope="row"><code>get_calculator_method</code></th><td><div class="lane"><span class="dot" style="left:28.94%" data-tip="get_calculator_method: 2.8 ms"></span><span class="dot" style="left:28.63%" data-tip="get_calculator_method: 2.7 ms"></span><span class="dot" style="left:28.30%" data-tip="get_calculator_method: 2.6 ms"></span><span class="dot" style="left:28.63%" data-tip="get_calculator_method: 2.7 ms"></span><span class="dot" style="left:28.63%" data-tip="get_calculator_method: 2.7 ms"></span></div></td><td>2.7 ms</td><td>2.6 to 2.8</td></tr>
+</tbody>
+<tbody style="--ticks:5">
+<tr class="group"><th scope="rowgroup" colspan="4">WebPerf Snippets</th></tr>
+<tr><th scope="row"><code>list_snippets</code></th><td><div class="lane"><span class="dot" style="left:56.65%" data-tip="list_snippets: 68 ms"></span><span class="dot" style="left:66.45%" data-tip="list_snippets: 210 ms"></span><span class="dot" style="left:57.94%" data-tip="list_snippets: 79 ms"></span><span class="dot" style="left:66.65%" data-tip="list_snippets: 215 ms"></span><span class="dot" style="left:55.75%" data-tip="list_snippets: 61 ms"></span></div></td><td>79 ms</td><td>61 to 215</td></tr>
+<tr><th scope="row"><code>search_snippets</code></th><td><div class="lane"><span class="dot" style="left:9.54%" data-tip="search_snippets: 0.3 ms"></span><span class="dot" style="left:6.02%" data-tip="search_snippets: 0.2 ms"></span><span class="dot" style="left:6.02%" data-tip="search_snippets: 0.2 ms"></span><span class="dot" style="left:6.02%" data-tip="search_snippets: 0.2 ms"></span><span class="dot" style="left:6.02%" data-tip="search_snippets: 0.2 ms"></span></div></td><td>0.2 ms</td><td>0.2 to 0.3</td></tr>
+<tr><th scope="row"><code>get_snippet</code></th><td><div class="lane"><span class="dot" style="left:58.52%" data-tip="get_snippet: 84 ms"></span><span class="dot" style="left:54.15%" data-tip="get_snippet: 51 ms"></span><span class="dot" style="left:53.53%" data-tip="get_snippet: 48 ms"></span><span class="dot" style="left:56.07%" data-tip="get_snippet: 64 ms"></span><span class="dot" style="left:51.80%" data-tip="get_snippet: 39 ms"></span></div></td><td>51 ms</td><td>39 to 84</td></tr>
+</tbody>
+<tbody style="--ticks:5">
+<tr class="group"><th scope="rowgroup" colspan="4">Flight search</th></tr>
+<tr><th scope="row"><code>searchFlights</code></th><td><div class="lane"><span class="dot" style="left:28.94%" data-tip="searchFlights: 2.8 ms"></span><span class="dot" style="left:26.44%" data-tip="searchFlights: 2.1 ms"></span><span class="dot" style="left:27.60%" data-tip="searchFlights: 2.4 ms"></span><span class="dot" style="left:31.13%" data-tip="searchFlights: 3.6 ms"></span><span class="dot" style="left:27.96%" data-tip="searchFlights: 2.5 ms"></span></div></td><td>2.5 ms</td><td>2.1 to 3.6</td></tr>
+<tr><th scope="row"><code>listFlights</code></th><td><div class="lane"><span class="dot" style="left:0.00%" data-tip="listFlights: under 0.1 ms"></span><span class="dot" style="left:0.00%" data-tip="listFlights: 0.1 ms"></span><span class="dot" style="left:0.00%" data-tip="listFlights: 0.1 ms"></span><span class="dot" style="left:6.02%" data-tip="listFlights: 0.2 ms"></span><span class="dot" style="left:0.00%" data-tip="listFlights: 0.1 ms"></span></div></td><td>0.1 ms</td><td>0 to 0.2</td></tr>
+<tr><th scope="row"><code>setFilters</code></th><td><div class="lane"><span class="dot" style="left:38.28%" data-tip="setFilters: 8.2 ms"></span><span class="dot" style="left:38.17%" data-tip="setFilters: 8.1 ms"></span><span class="dot" style="left:38.38%" data-tip="setFilters: 8.3 ms"></span><span class="dot" style="left:41.73%" data-tip="setFilters: 12 ms"></span><span class="dot" style="left:37.62%" data-tip="setFilters: 7.6 ms"></span></div></td><td>8.2 ms</td><td>7.6 to 12</td></tr>
+</tbody>
+<tbody style="--ticks:5">
+<tr class="group"><th scope="rowgroup" colspan="4">Pizza maker</th></tr>
+<tr><th scope="row"><code>set_pizza_size</code></th><td><div class="lane"><span class="dot" style="left:12.04%" data-tip="set_pizza_size: 0.4 ms"></span><span class="dot" style="left:9.54%" data-tip="set_pizza_size: 0.3 ms"></span><span class="dot" style="left:0.00%" data-tip="set_pizza_size: 0.1 ms"></span><span class="dot" style="left:12.04%" data-tip="set_pizza_size: 0.4 ms"></span><span class="dot" style="left:12.04%" data-tip="set_pizza_size: 0.4 ms"></span></div></td><td>0.4 ms</td><td>0.1 to 0.4</td></tr>
+<tr><th scope="row"><code>add_topping</code></th><td><div class="lane"><span class="dot" style="left:13.98%" data-tip="add_topping: 0.5 ms"></span><span class="dot" style="left:13.98%" data-tip="add_topping: 0.5 ms"></span><span class="dot" style="left:9.54%" data-tip="add_topping: 0.3 ms"></span><span class="dot" style="left:13.98%" data-tip="add_topping: 0.5 ms"></span><span class="dot" style="left:12.04%" data-tip="add_topping: 0.4 ms"></span></div></td><td>0.5 ms</td><td>0.3 to 0.5</td></tr>
+<tr><th scope="row"><code>share_pizza</code></th><td><div class="lane"><span class="dot" style="left:33.06%" data-tip="share_pizza: 4.5 ms"></span><span class="dot" style="left:19.08%" data-tip="share_pizza: 0.9 ms"></span><span class="dot" style="left:29.25%" data-tip="share_pizza: 2.9 ms"></span><span class="dot" style="left:31.13%" data-tip="share_pizza: 3.6 ms"></span><span class="dot" style="left:28.30%" data-tip="share_pizza: 2.6 ms"></span></div></td><td>2.9 ms</td><td>0.9 to 4.5</td></tr>
+</tbody>
+</table></div>
+
+<h2>A refusal can end as a success</h2>
+<p>I also sent each site input that its tools can’t use. The draft reports <code>success</code> when the tool’s function returns a value, and most tools return their error message. So 11 of these 12 calls are successes. In 6 of them the value says <code>isError: true</code>, the way MCP servers do, but a browser can’t rely on that. The draft asks the group whether a name such as <code>completed</code> would be clearer.</p>
+<div class="scroll">
+<table class="refusals">
+<thead><tr><th scope="col">Call</th><th scope="col">What the tool answered</th><th scope="col">Entry</th></tr></thead>
+<tbody>
+<tr class="group"><th scope="rowgroup" colspan="3">Open for Agents shop</th></tr>
+<tr><th scope="row"><code>get_post_api</code></th><td>HTTP 404: No public post matched that lookup. Check the ID, slug, or URL and try again.</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>woo_get_product_api</code></th><td>HTTP 404</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>get_post_api</code></th><td>HTTP 400: Add a post ID, slug, or URL so Open for Agents knows which post to load.</td><td><code>success</code></td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th scope="rowgroup" colspan="3">Craft Quantities</th></tr>
+<tr><th scope="row"><code>run_calculator</code></th><td>Refused (400): The inputs cannot be used by Concrete Calculator - `slabLength`: could not read…</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>run_calculator</code><small>doesn’t match its schema</small></th><td>Refused (400): The inputs cannot be used by Concrete Calculator - `slabDepth`: not an input of…</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>search_site</code><small>doesn’t match its schema</small></th><td>Give the words to search for.</td><td><code>success</code></td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th scope="rowgroup" colspan="3">WebPerf Snippets</th></tr>
+<tr><th scope="row"><code>get_snippet</code></th><td>Snippet &quot;NOPE&quot; not found. Use list_snippets or search_snippets to see the available IDs.</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>get_snippet</code><small>doesn’t match its schema</small></th><td>Snippet &quot;undefined&quot; not found. Use list_snippets or search_snippets to see the available IDs.</td><td><code>success</code></td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th scope="rowgroup" colspan="3">Flight search</th></tr>
+<tr><th scope="row"><code>searchFlights</code><small>doesn’t match its schema</small></th><td>ERROR: `origin` must be a 3 letter city or airport IATA code.</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>searchFlights</code><small>doesn’t match its schema</small></th><td><i>the function threw</i></td><td><code>error</code></td></tr>
+</tbody>
+<tbody>
+<tr class="group"><th scope="rowgroup" colspan="3">Pizza maker</th></tr>
+<tr><th scope="row"><code>add_topping</code><small>doesn’t match its schema</small></th><td>Invalid topping: gravel</td><td><code>success</code></td></tr>
+<tr><th scope="row"><code>set_pizza_style</code><small>doesn’t match its schema</small></th><td>Invalid style: undefined</td><td><code>success</code></td></tr>
+</tbody>
+</table></div>
+
+<h2>Cancelled calls, closed pages and late scripts</h2>
+<table class="numbers three">
+<thead><tr><th scope="col">What happened</th><th scope="col">Entry in Chromium</th><th scope="col">Script</th></tr></thead>
+<tbody>
+<tr><th scope="row">The caller cancelled the call after 60 ms</th><td>15 of 15</td><td>15 of 15</td></tr>
+<tr><th scope="row">The page was left during the call</th><td>0 of 15</td><td>0 of 15</td></tr>
+<tr><th scope="row">The monitoring script loaded after the calls</th><td>90 of 90</td><td>0 of 90</td></tr>
+<tr><th scope="row">The next calls on that page</th><td>90 of 90</td><td>0 of 90</td></tr>
+</tbody>
+</table>
+<p>The entry of a cancelled call says how long the caller waited, not when the work stopped. In 16 of 30 cancelled calls the page went on loading, for a median of 57 ms.</p>
+<p>A page that is left during a call gets no entry in either version. That’s an open question in the draft.</p>
+<p>A script has to wrap the tools before the page registers them, so it misses everything if it loads late. The browser keeps the first 150 entries for an observer that starts later.</p>
+
+<h2>The tests</h2>
+<p>The draft comes with 76 subtests in 13 files, written as <a href="https://web-platform-tests.org/">web platform tests</a>.</p>
+<table class="numbers">
+<thead><tr><th scope="col">Version</th><th scope="col">Pass</th><th scope="col">Can’t say</th><th scope="col">Fail</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chromium with the entry</th><td>76</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Chrome Canary with the script</th><td>69</td><td>5</td><td>2</td></tr>
+<tr><th scope="row">Chrome Canary alone</th><td>1</td><td>0</td><td>75</td></tr>
+</tbody>
+</table>
+<p>A script can’t know who made a call (5 subtests), and it never hears of input that the browser couldn’t read (2).</p>
+<p>To see whether the tests notice a mistake, I broke one step at a time: 35 ways in Chromium and 28 in the script. The tests noticed every one.</p>
+<details>
+<summary>Every broken step</summary>
+<table class="numbers steps">
+<thead><tr><th scope="col">In Chromium</th><th scope="col">Subtests that noticed</th></tr></thead>
+<tbody><tr><td>A cancelled call gets no entry</td><td>11</td></tr>
+<tr><td>A cancelled call is reported after the abort listeners ran</td><td>1</td></tr>
+<tr><td>A callback that settles after a cancellation adds a second entry</td><td>2</td></tr>
+<tr><td>A callback that throws or rejects gets no entry</td><td>13</td></tr>
+<tr><td>A callback that throws or rejects is reported as a success</td><td>12</td></tr>
+<tr><td>A result that can't be serialized is reported as a success</td><td>4</td></tr>
+<tr><td>A callback that succeeds gets no entry</td><td>71</td></tr>
+<tr><td>The end time is read after the result was serialized</td><td>3</td></tr>
+<tr><td>The start time is read after the callback returned its promise</td><td>3</td></tr>
+<tr><td>The duration is always 0</td><td>8</td></tr>
+<tr><td>Times have more precision than performance.now()</td><td>3</td></tr>
+<tr><td>Times are relative to the top document's time origin</td><td>1</td></tr>
+<tr><td>The entry is added when the call starts</td><td>62</td></tr>
+<tr><td>The entry isn't named after the tool</td><td>71</td></tr>
+<tr><td>A tool that is unregistered during a call gets no entry</td><td>1</td></tr>
+<tr><td>A document that isn't fully active still gets entries</td><td>2</td></tr>
+<tr><td>The entry goes to the parent document's timeline</td><td>6</td></tr>
+<tr><td>Observers with the buffered flag don't get earlier entries</td><td>5</td></tr>
+<tr><td>Observers without the buffered flag get earlier entries</td><td>54</td></tr>
+<tr><td>Only 100 entries are buffered</td><td>1</td></tr>
+<tr><td>Every entry is buffered</td><td>1</td></tr>
+<tr><td>Entries that didn't fit aren't counted</td><td>1</td></tr>
+<tr><td>performance.getEntries() returns the entries</td><td>1</td></tr>
+<tr><td>toJSON() leaves out the status</td><td>2</td></tr>
+<tr><td>supportedEntryTypes lists the type twice</td><td>1</td></tr>
+<tr><td>A call counts as an interaction</td><td>1</td></tr>
+<tr><td>An insecure context has the entry type</td><td>1</td></tr>
+<tr><td>A worker has the entry type</td><td>1</td></tr>
+<tr><td>Input that can't be read gets no entry</td><td>2</td></tr>
+<tr><td>Input that can't be read is reported as an error</td><td>2</td></tr>
+<tr><td>Input that can't be read gives an entry with a duration</td><td>1</td></tr>
+<tr><td>A call to an unregistered tool gets an entry</td><td>1</td></tr>
+<tr><td>callerOrigin is null for a page</td><td>7</td></tr>
+<tr><td>callerOrigin is the origin of the tool's document</td><td>4</td></tr>
+<tr><td>A page is reported as the browser's agent</td><td>7</td></tr></tbody>
+<thead><tr><th scope="col">In the script</th><th scope="col">Subtests that noticed</th></tr></thead>
+<tbody><tr><td>A cancelled call gets no entry</td><td>11</td></tr>
+<tr><td>A cancelled call is reported after the abort listeners ran</td><td>3</td></tr>
+<tr><td>A callback that settles after a cancellation adds a second entry</td><td>2</td></tr>
+<tr><td>A callback that throws or rejects gets no entry</td><td>9</td></tr>
+<tr><td>A callback that throws or rejects is reported as a success</td><td>8</td></tr>
+<tr><td>A result that can't be serialized is reported as a success</td><td>4</td></tr>
+<tr><td>A callback that succeeds gets no entry</td><td>71</td></tr>
+<tr><td>The end time is read after the result was serialized</td><td>2</td></tr>
+<tr><td>The start time is read after the callback returned its promise</td><td>2</td></tr>
+<tr><td>The duration is always 0</td><td>7</td></tr>
+<tr><td>Times have more precision than performance.now()</td><td>4</td></tr>
+<tr><td>Times are relative to the top document's time origin</td><td>1</td></tr>
+<tr><td>The entry is added when the call starts</td><td>62</td></tr>
+<tr><td>The entry isn't named after the tool</td><td>71</td></tr>
+<tr><td>A call that overlaps another one gets no entry</td><td>1</td></tr>
+<tr><td>A tool that is unregistered during a call gets no entry</td><td>1</td></tr>
+<tr><td>A document that isn't fully active still gets entries</td><td>1</td></tr>
+<tr><td>The entry goes to the parent document's timeline</td><td>6</td></tr>
+<tr><td>Observers with the buffered flag don't get earlier entries</td><td>5</td></tr>
+<tr><td>Observers without the buffered flag get earlier entries</td><td>53</td></tr>
+<tr><td>Only 100 entries are buffered</td><td>1</td></tr>
+<tr><td>Every entry is buffered</td><td>1</td></tr>
+<tr><td>Entries that didn't fit aren't counted</td><td>1</td></tr>
+<tr><td>performance.getEntries() returns the entries</td><td>1</td></tr>
+<tr><td>toJSON() leaves out the status</td><td>2</td></tr>
+<tr><td>supportedEntryTypes lists the type twice</td><td>1</td></tr>
+<tr><td>A call counts as an interaction</td><td>1</td></tr>
+<tr><td>An insecure context has the entry type</td><td>1</td></tr></tbody>
+</table>
+</details>
+
+<h2>Run it</h2>
+<p>This runs the tests in Chrome Canary with the script. It needs Git and Python 3, and downloads the browser.</p>
+<pre><code>git clone https://github.com/adityareddy-dev/agent-interaction-timing
+cd agent-interaction-timing
+harness/tool-call/run-tests.sh script</code></pre>
+<p>If you have your own build with the entry, pass it instead:</p>
+<pre><code>harness/tool-call/run-tests.sh ~/chromium/src/out/Default/chrome ~/chromium/src/out/Default/chromedriver</code></pre>
+<p>The tests call tools from a page. To check calls from a browser’s own agent or an extension, use <a href="./try/">a page with four tools to call by hand</a>.</p>
+<ul class="links">
+<li><a href="https://github.com/adityareddy-dev/agent-interaction-timing/tree/main/harness/tool-call">The Chromium patch, the measurement and the broken steps</a></li>
+<li><a href="https://github.com/adityareddy-dev/agent-interaction-timing#tool-calls">The script</a></li>
+<li><a href="https://github.com/adityareddy-dev/agent-interaction-timing/tree/main/harness/tool-call/results">The data behind this page</a></li>
+</ul>
+
+<h2>How I measured</h2>
+<ul>
+<li>The caller is a small program that lists and calls tools through the DevTools protocol. There’s no AI model in it, so every round makes the same calls.</li>
+<li>Both versions ran without a window on one Mac, on December 24, 2026. The script ran in Chrome 162.0.8237.0 and the patch in Chromium 162.0.8238.0.</li>
+<li>Each round starts with a new profile. The click is a real input event on the page’s heading.</li>
+<li>The calls only read, or change something that lives in the page until it closes.</li>
+</ul>
+</main>
+<footer>Aditya Reddy</footer>
+<div id="tip" role="presentation" hidden></div>
+<script>
+const tip = document.getElementById('tip');
+addEventListener('pointerover', ({ target }) => {
+  const text = target.dataset?.tip;
+  tip.hidden = !text;
+  if (!text) return;
+  tip.textContent = text;
+  const box = target.getBoundingClientRect();
+  const left = Math.min(box.left + box.width / 2 - tip.offsetWidth / 2, document.documentElement.clientWidth - tip.offsetWidth - 8);
+  tip.style.left = Math.max(8, left) + scrollX + 'px';
+  tip.style.top = box.top + scrollY - tip.offsetHeight - 8 + 'px';
+});
+</script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 {
   "name": "agent-interaction-timing",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Empirical Chrome 158 WebMCP, Event Timing, and Long Animation Frame (LoAF) reproduction harness, tentative WPT suite, and living cross-browser/RUM compatibility matrix.",
   "license": "Apache-2.0",
   "author": "Aditya Reddy",
   "scripts": {
     "test": "node --test packages/agent-interaction-timing/test/*.test.mjs packages/intent-lock/test/*.test.mjs packages/otel-browser-actor-draft/test/*.test.mjs",
+    "build:tool-call": "node packages/agent-interaction-timing/scripts/build-tool-call.mjs",
+    "test:tool-call": "bash harness/tool-call/run-tests.sh script",
     "test:wpt": "node harness/run-wpt.mjs",
     "repro": "node harness/run-timing-repro.mjs",
     "repro:async": "node harness/run-async-boundary-experiment.mjs",
@@ -43,6 +45,7 @@
     "web-vitals": "^6.2.3"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "playwright-core": "^1.64.1"
   }
 }

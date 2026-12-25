@@ -1,0 +1,1087 @@
+diff --git a/android_webview/test/data/web_tests/webexposed/global-interface-listing-expected.txt b/android_webview/test/data/web_tests/webexposed/global-interface-listing-expected.txt
+index 69c0acd4bc06292acbaed62d93436808476c0a66..912d1100e581bfc5c9306507e3b2e56a85deaa59 100644
+--- a/android_webview/test/data/web_tests/webexposed/global-interface-listing-expected.txt
++++ b/android_webview/test/data/web_tests/webexposed/global-interface-listing-expected.txt
+@@ -7585,6 +7585,13 @@ interface PerformanceTimingConfidence
+     getter value
+     method constructor
+     method toJSON
++interface PerformanceToolCallTiming : PerformanceEntry
++    attribute @@toStringTag
++    getter caller
++    getter callerOrigin
++    getter status
++    method constructor
++    method toJSON
+ interface PeriodicWave
+     attribute @@toStringTag
+     method constructor
+diff --git a/content/browser/renderer_host/script_tools/script_tool_document_user_data.cc b/content/browser/renderer_host/script_tools/script_tool_document_user_data.cc
+index 66d187dc2d5b61170ee628682122b4544242ff16..064048a2f3d1f6e6a963af0b44b4ca94b555eace 100644
+--- a/content/browser/renderer_host/script_tools/script_tool_document_user_data.cc
++++ b/content/browser/renderer_host/script_tools/script_tool_document_user_data.cc
+@@ -597,6 +597,7 @@ void ScriptToolDocumentUserData::ExecuteRemoteScriptTool(
+ 
+   target_data->model_context_remote_->ExecuteScriptTool(
+       invocation_id, tool_id, std::move(input),
++      /*caller_origin=*/render_frame_host().GetLastCommittedOrigin(),
+       base::BindOnce(
+           [](base::WeakPtr<ScriptToolPageUserData> page_data,
+              WeakDocumentPtr target_document,
+diff --git a/content/browser/renderer_host/script_tools/script_tools_exploit_browsertest.cc b/content/browser/renderer_host/script_tools/script_tools_exploit_browsertest.cc
+index 0d1d95195538d7a913c619866e89de766824494a..5596c699cd906474d6409b3cc477407995373bc4 100644
+--- a/content/browser/renderer_host/script_tools/script_tools_exploit_browsertest.cc
++++ b/content/browser/renderer_host/script_tools/script_tools_exploit_browsertest.cc
+@@ -119,6 +119,7 @@ class FakeModelContext : public blink::mojom::ModelContext {
+   void ExecuteScriptTool(const blink::ToolInvocationToken& invocation_id,
+                          const blink::ScriptToolToken& tool_id,
+                          blink::mojom::ScriptToolDataPtr input,
++                         const url::Origin& caller_origin,
+                          ExecuteScriptToolCallback callback) override {
+     executed_tool_ids_.push_back(tool_id);
+     if (hold_executions_) {
+diff --git a/third_party/blink/public/mojom/content_extraction/model_context.mojom b/third_party/blink/public/mojom/content_extraction/model_context.mojom
+index f462d2269cc465ba6ad3184bc7779d0e6660eef2..51c08a05180065a77fc65b72c42dbb80fd7d7b03 100644
+--- a/third_party/blink/public/mojom/content_extraction/model_context.mojom
++++ b/third_party/blink/public/mojom/content_extraction/model_context.mojom
+@@ -179,6 +179,9 @@ interface ModelContext {
+   // This invokes JavaScript and obtains a Promise representing the tool result.
+   // `input` is JSON if and only if the tool has natural language properties
+   // (see `ScriptToolData`), and `result` uses the same encoding.
++  // `caller_origin` is the origin of the document that called the tool. The
++  // browser process sets it from that document's last committed origin. It's
++  // only used for the tool's "tool-call" performance entry.
+   //
+   // Resolution of the JavaScript Promise results in the callback being called
+   // with the result and a null error_code, while failure passes a null result
+@@ -186,7 +189,8 @@ interface ModelContext {
+   // is `kToolInvocationFailed` because the tool's `execute()` callback
+   // rejected (as opposed to, e.g., returning an unserializable result).
+   ExecuteScriptTool(blink.mojom.ToolInvocationToken invocation_id,
+-                    blink.mojom.ScriptToolToken tool_id, ScriptToolData input)
++                    blink.mojom.ScriptToolToken tool_id, ScriptToolData input,
++                    url.mojom.Origin caller_origin)
+       => (ScriptToolData? result,
+           ScriptToolErrorCode? error_code,
+           ScriptToolRejection? rejection);
+diff --git a/third_party/blink/renderer/bindings/generated_in_core.gni b/third_party/blink/renderer/bindings/generated_in_core.gni
+index 646b7598e6ef81c1f5ef85498082c4e23a2f128d..d8e67eb2c011fa0229bf64c8314d3a055e2545c9 100644
+--- a/third_party/blink/renderer/bindings/generated_in_core.gni
++++ b/third_party/blink/renderer/bindings/generated_in_core.gni
+@@ -781,6 +781,10 @@ generated_enumeration_sources_in_core = [
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_timeline_range.h",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_audience.cc",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_audience.h",
++  "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_call_status.cc",
++  "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_call_status.h",
++  "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_caller_type.cc",
++  "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_caller_type.h",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_effect.cc",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_effect.h",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_tool_output_trust.cc",
+@@ -1532,6 +1536,8 @@ generated_interface_sources_in_core = [
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_performance_timing.h",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_performance_timing_confidence.cc",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_performance_timing_confidence.h",
++  "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_performance_tool_call_timing.cc",
++  "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_performance_tool_call_timing.h",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_permissions_policy_violation_report_body.cc",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_permissions_policy_violation_report_body.h",
+   "$root_gen_dir/third_party/blink/renderer/bindings/core/v8/v8_pointer_event.cc",
+diff --git a/third_party/blink/renderer/bindings/idl_in_core.gni b/third_party/blink/renderer/bindings/idl_in_core.gni
+index 4dbd2026e3a8c0c0c75daea0fc379f2636442a22..fb7dc2e25c62a8490ab3483ccfc9168283687274 100644
+--- a/third_party/blink/renderer/bindings/idl_in_core.gni
++++ b/third_party/blink/renderer/bindings/idl_in_core.gni
+@@ -803,6 +803,7 @@ static_idl_files_in_core = [
+   "//third_party/blink/renderer/core/timing/performance_soft_navigation.idl",
+   "//third_party/blink/renderer/core/timing/performance_timing.idl",
+   "//third_party/blink/renderer/core/timing/performance_timing_confidence.idl",
++  "//third_party/blink/renderer/core/timing/performance_tool_call_timing.idl",
+   "//third_party/blink/renderer/core/timing/preconnect_data.idl",
+   "//third_party/blink/renderer/core/timing/preload_data.idl",
+   "//third_party/blink/renderer/core/timing/profiler/internals_profiler.idl",
+diff --git a/third_party/blink/renderer/core/exported/web_document.cc b/third_party/blink/renderer/core/exported/web_document.cc
+index a707022a24ce5e1f3e045617b96666cf72a9c474..8188dd428e958fa2e40559fd8e8133a11a769cc2 100644
+--- a/third_party/blink/renderer/core/exported/web_document.cc
++++ b/third_party/blink/renderer/core/exported/web_document.cc
+@@ -478,12 +478,17 @@ bool WebDocument::ExecuteNaturalLanguageTool(
+       ModelContextSupplement::modelContext(*Unwrap<Document>());
+   NaturalLanguageToolExecutedCallback callback =
+       ToNaturalLanguageToolExecutedCallback(std::move(tool_result_cb));
++  // TODO: Take the caller from the embedder. Chrome's agent framework also runs
++  // tasks for an extension API and for remote automation, and doesn't say which
++  // of them a call is for, so all of its calls are "browser-agent" here.
++  constexpr V8ToolCallerType::Enum kCaller =
++      V8ToolCallerType::Enum::kBrowserAgent;
+   if (const ScriptToolToken* tool_id = std::get_if<ScriptToolToken>(&tool)) {
+     return model_context->ExecuteNaturalLanguageTool(
+-        invocation_id, *tool_id, input_arguments, std::move(callback));
++        invocation_id, *tool_id, input_arguments, kCaller, std::move(callback));
+   }
+   return model_context->ExecuteNaturalLanguageToolByName(
+-      invocation_id, std::get<WebString>(tool), input_arguments,
++      invocation_id, std::get<WebString>(tool), input_arguments, kCaller,
+       std::move(callback));
+ }
+ 
+diff --git a/third_party/blink/renderer/core/frame/local_frame_mojo_handler.cc b/third_party/blink/renderer/core/frame/local_frame_mojo_handler.cc
+index 0a662e3ccc06fe22bbee02bebd4fa4895dd91160..bfaf50d7f1d7dd16ad355e367cabf20be95fabba 100644
+--- a/third_party/blink/renderer/core/frame/local_frame_mojo_handler.cc
++++ b/third_party/blink/renderer/core/frame/local_frame_mojo_handler.cc
+@@ -1074,7 +1074,8 @@ void LocalFrameMojoHandler::InvokeScriptToolForInspector(
+               blink::BindOnce(
+                   base::IgnoreResult(&ModelContext::ExecuteNaturalLanguageTool),
+                   WrapPersistent(model_context), invocation_id, *tool_id,
+-                  input_arguments, base::DoNothing()));
++                  input_arguments, V8ToolCallerType::Enum::kUnknown,
++                  base::DoNothing()));
+       std::move(callback).Run(true);
+       return;
+     }
+diff --git a/third_party/blink/renderer/core/script_tools/model_context.cc b/third_party/blink/renderer/core/script_tools/model_context.cc
+index b19b76ec0425daca289fc7adb131e829380c0226..a1d39cd7cb0edca2952bd66e277112457d8872a4 100644
+--- a/third_party/blink/renderer/core/script_tools/model_context.cc
++++ b/third_party/blink/renderer/core/script_tools/model_context.cc
+@@ -61,6 +61,8 @@
+ #include "third_party/blink/renderer/core/script_tools/tool_execution_error.h"
+ #include "third_party/blink/renderer/core/script_tools/tool_source_manager.h"
+ #include "third_party/blink/renderer/core/script_tools/utils.h"
++#include "third_party/blink/renderer/core/timing/dom_window_performance.h"
++#include "third_party/blink/renderer/core/timing/window_performance.h"
+ #include "third_party/blink/renderer/platform/bindings/exception_state.h"
+ #include "third_party/blink/renderer/platform/bindings/source_location.h"
+ #include "third_party/blink/renderer/platform/bindings/v8_binding.h"
+@@ -687,6 +689,7 @@ class ModelContext::ToolFunctionFinishedCallback
+   ~ToolFunctionFinishedCallback() override = default;
+ 
+   void React(ScriptState* script_state, ScriptValue value) {
++    model_context_->OnToolCallbackSettled(invocation_id_);
+     if (!success_) {
+       HandleFailure(script_state, value, /*is_tool_rejection=*/true);
+       return;
+@@ -1262,6 +1265,7 @@ bool ModelContext::ExecuteNaturalLanguageTool(
+     ToolInvocationToken invocation_id,
+     const ScriptToolToken& tool_id,
+     const String& input_arguments,
++    V8ToolCallerType::Enum caller,
+     NaturalLanguageToolExecutedCallback callback) {
+   // Callers only learn the ids of tools with natural language properties. If
+   // the tool is no longer registered, `ExecuteToolInternal()` reports the
+@@ -1272,7 +1276,7 @@ bool ModelContext::ExecuteNaturalLanguageTool(
+       tool_data ? tool_data->ScriptTool().natural_language_properties.Clone()
+                 : nullptr;
+   return ExecuteToolInternal(
+-      invocation_id, tool_id, input_arguments,
++      invocation_id, tool_id, input_arguments, ToolCaller{.type = caller},
+       ToJSONResultCallback(blink::BindOnce(
+           std::move(callback), std::move(natural_language_properties))));
+ }
+@@ -1281,11 +1285,12 @@ bool ModelContext::ExecuteNaturalLanguageToolByName(
+     ToolInvocationToken invocation_id,
+     const String& name,
+     const String& input_arguments,
++    V8ToolCallerType::Enum caller,
+     NaturalLanguageToolExecutedCallback callback) {
+   if (std::optional<ScriptToolToken> tool_id = FindNaturalLanguageTool(
+           *mojom::blink::ScriptToolSelector::NewName(name))) {
+     return ExecuteNaturalLanguageTool(invocation_id, *tool_id, input_arguments,
+-                                      std::move(callback));
++                                      caller, std::move(callback));
+   }
+   probe::WebMCPToolExecuted(document_, name, /*tool_id=*/std::nullopt,
+                             input_arguments, invocation_id);
+@@ -1303,6 +1308,7 @@ bool ModelContext::ExecuteToolInternal(
+     ToolInvocationToken invocation_id,
+     const ScriptToolToken& tool_id,
+     ToolPayload input,
++    ToolCaller caller,
+     ToolExecutedWithPayloadCallback tool_executed_cb) {
+   // Tools with natural language properties take JSON, and only they are
+   // reported to DevTools.
+@@ -1354,7 +1360,8 @@ bool ModelContext::ExecuteToolInternal(
+           it->value->GetV8ToolExecuteCallback()) {
+     if (!ExecuteV8Tool(v8_tool_function, invocation_id, tool_id, name,
+                        std::move(input), abort_controller,
+-                       /*is_resumed=*/false, std::move(tool_executed_cb))) {
++                       /*is_resumed=*/false, std::move(caller),
++                       std::move(tool_executed_cb))) {
+       return false;
+     }
+   } else {
+@@ -1427,6 +1434,14 @@ bool ModelContext::CancelTool(ToolInvocationToken invocation_id) {
+     CHECK(pending_execution->abort_controller);
+     CHECK(pending_execution->callback);
+ 
++    // Report the call before signaling abort, so that the time that the abort
++    // listeners take isn't a part of it.
++    if (pending_execution->caller) {
++      ReportToolCall(pending_execution->tool_name, *pending_execution->caller,
++                     V8ToolCallStatus::Enum::kCancelled,
++                     pending_execution->start_time, base::TimeTicks::Now());
++    }
++
+     ScriptState* script_state =
+         ToScriptStateForMainWorld(document_->GetFrame());
+     if (script_state && script_state->ContextIsValid()) {
+@@ -1558,6 +1573,7 @@ bool ModelContext::ExecuteV8Tool(
+     ToolPayload input,
+     AbortController* abort_controller,
+     bool is_resumed,
++    std::optional<ToolCaller> caller,
+     ToolExecutedWithPayloadCallback tool_executed_cb) {
+   UseCounter::Count(document_, WebFeature::kModelContextExecuteImperativeTool);
+   CHECK(abort_controller);
+@@ -1585,6 +1601,11 @@ bool ModelContext::ExecuteV8Tool(
+   ScriptValue script_value = script_object;
+ 
+   if (try_catch.HasCaught() || script_value.IsEmpty()) {
++    if (caller) {
++      const base::TimeTicks now = base::TimeTicks::Now();
++      ReportToolCall(name, *caller, V8ToolCallStatus::Enum::kInvalidInput, now,
++                     now);
++    }
+     // For structured input, the browser reports this to the caller as a
+     // "DataCloneError" (see `ExecuteRemoteScriptToolError`).
+     OnToolFailed(
+@@ -1606,11 +1627,11 @@ bool ModelContext::ExecuteV8Tool(
+   // Insert into `pending_executions_` before invoking `tool_function` so that
+   // synchronous calls to `options.invocation.requestToken()` inside the
+   // callback can find the active execution.
+-  pending_executions_.insert(
+-      invocation_id,
+-      MakeGarbageCollected<PendingExecution>(
+-          name, tool_id, std::move(tool_executed_cb), abort_controller,
+-          is_resumed, is_natural_language_tool));
++  auto* pending_execution = MakeGarbageCollected<PendingExecution>(
++      name, tool_id, std::move(tool_executed_cb), abort_controller, is_resumed,
++      is_natural_language_tool);
++  pending_execution->caller = std::move(caller);
++  pending_executions_.insert(invocation_id, pending_execution);
+ 
+   ToolExecuteCallbackOptions* execute_options =
+       ToolExecuteCallbackOptions::Create();
+@@ -1620,6 +1641,7 @@ bool ModelContext::ExecuteV8Tool(
+     execute_options->setInvocation(
+         MakeGarbageCollected<ModelContextToolInvocation>(this, invocation_id));
+   }
++  pending_execution->start_time = base::TimeTicks::Now();
+   v8::Maybe<ScriptPromise<IDLAny>> maybe_result =
+       tool_function->Invoke(nullptr, std::move(script_object), execute_options);
+ 
+@@ -1687,6 +1709,29 @@ bool ModelContext::RegisterDeclarativeTool(
+   return true;
+ }
+ 
++void ModelContext::OnToolCallbackSettled(
++    const ToolInvocationToken& invocation_id) {
++  // There is no pending execution if the call was cancelled first.
++  if (auto it = pending_executions_.find(invocation_id);
++      it != pending_executions_.end()) {
++    it->value->settled_time = base::TimeTicks::Now();
++  }
++}
++
++void ModelContext::ReportToolCall(const String& tool_name,
++                                  const ToolCaller& caller,
++                                  V8ToolCallStatus::Enum status,
++                                  base::TimeTicks start_time,
++                                  base::TimeTicks end_time) {
++  LocalDOMWindow* window = document_->domWindow();
++  if (!window || !RuntimeEnabledFeatures::ToolCallTimingEnabled(window)) {
++    return;
++  }
++  DOMWindowPerformance::performance(*window)->AddToolCallTiming(
++      AtomicString(tool_name), start_time, end_time, status, caller.type,
++      caller.origin ? caller.origin->ToString() : String());
++}
++
+ void ModelContext::OnToolExecuted(
+     const ToolInvocationToken& invocation_id,
+     base::expected<ToolPayload, std::pair<ScriptValue, ScriptState*>> result,
+@@ -1697,6 +1742,15 @@ void ModelContext::OnToolExecuted(
+   }
+   CHECK(pending_execution->callback);
+ 
++  if (pending_execution->caller) {
++    // `result` is also an error if the tool's result couldn't be serialized.
++    ReportToolCall(pending_execution->tool_name, *pending_execution->caller,
++                   result.has_value() ? V8ToolCallStatus::Enum::kSuccess
++                                      : V8ToolCallStatus::Enum::kError,
++                   pending_execution->start_time,
++                   pending_execution->settled_time);
++  }
++
+   // TODO(crbug.com/582206288): If this execution minted a continuation token,
+   // report the handoff to DevTools instead of this step's own result, which is
+   // not the final result of the tool call.
+@@ -1775,10 +1829,12 @@ void ModelContext::NotifyObservedScriptToolsChanged(
+       .OnObservedFrameToolsChanged(observed_frame_token, std::move(tools));
+ }
+ 
+-void ModelContext::ExecuteScriptTool(const ToolInvocationToken& invocation_id,
+-                                     const ScriptToolToken& tool_id,
+-                                     mojom::blink::ScriptToolDataPtr input,
+-                                     ExecuteScriptToolCallback callback) {
++void ModelContext::ExecuteScriptTool(
++    const ToolInvocationToken& invocation_id,
++    const ScriptToolToken& tool_id,
++    mojom::blink::ScriptToolDataPtr input,
++    const scoped_refptr<const SecurityOrigin>& caller_origin,
++    ExecuteScriptToolCallback callback) {
+   // The browser only routes JSON input to tools with natural language
+   // properties, and structured input to other tools.
+   ToolPayload payload = input->is_json()
+@@ -1786,6 +1842,8 @@ void ModelContext::ExecuteScriptTool(const ToolInvocationToken& invocation_id,
+                             : ToolPayload(std::move(input->get_structured()));
+   ExecuteToolInternal(
+       invocation_id, tool_id, std::move(payload),
++      ToolCaller{.type = V8ToolCallerType::Enum::kPage,
++                 .origin = caller_origin},
+       blink::BindOnce(
+           [](ExecuteScriptToolCallback callback,
+              base::expected<ToolPayload, ScriptToolError> result) {
+@@ -1870,6 +1928,7 @@ void ModelContext::RunResumedScriptTool(
+   ExecuteV8Tool(v8_tool_function, invocation_id,
+                 /*tool_id=*/std::nullopt, tool_name, input_arguments,
+                 abort_controller, /*is_resumed=*/true,
++                /*caller=*/std::nullopt,
+                 ToJSONResultCallback(blink::BindOnce(
+                     [](ResumeScriptToolCallback callback,
+                        base::expected<String, ScriptToolError> result) {
+diff --git a/third_party/blink/renderer/core/script_tools/model_context.h b/third_party/blink/renderer/core/script_tools/model_context.h
+index 34298c52514dbf66fc749ca765f0b4435dc2c887..e8d88443b05662934f01f06da0d2be8a212532a2 100644
+--- a/third_party/blink/renderer/core/script_tools/model_context.h
++++ b/third_party/blink/renderer/core/script_tools/model_context.h
+@@ -10,6 +10,7 @@
+ #include <variant>
+ 
+ #include "base/functional/callback.h"
++#include "base/time/time.h"
+ #include "base/types/pass_key.h"
+ #include "base/unguessable_token.h"
+ #include "third_party/blink/public/common/tokens/tokens.h"
+@@ -19,6 +20,8 @@
+ #include "third_party/blink/renderer/bindings/core/v8/script_promise.h"
+ #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
+ #include "third_party/blink/renderer/bindings/core/v8/script_value.h"
++#include "third_party/blink/renderer/bindings/core/v8/v8_tool_call_status.h"
++#include "third_party/blink/renderer/bindings/core/v8/v8_tool_caller_type.h"
+ #include "third_party/blink/renderer/core/core_export.h"
+ #include "third_party/blink/renderer/core/dom/abort_signal.h"
+ #include "third_party/blink/renderer/core/dom/scoped_abort_state.h"
+@@ -29,6 +32,7 @@
+ #include "third_party/blink/renderer/platform/mojo/heap_mojo_associated_receiver.h"
+ #include "third_party/blink/renderer/platform/mojo/heap_mojo_associated_remote.h"
+ #include "third_party/blink/renderer/platform/mojo/heap_mojo_remote.h"
++#include "third_party/blink/renderer/platform/weborigin/security_origin.h"
+ #include "third_party/blink/renderer/platform/wtf/base_hash_traits.h"
+ 
+ namespace blink {
+@@ -230,9 +234,11 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+   std::optional<ScriptToolToken> FindNaturalLanguageTool(
+       const mojom::blink::ScriptToolSelector& tool) const;
+ 
++  // `caller` is who called the tool, for the "tool-call" performance entry.
+   bool ExecuteNaturalLanguageTool(ToolInvocationToken invocation_id,
+                                   const ScriptToolToken& tool_id,
+                                   const String& input_arguments,
++                                  V8ToolCallerType::Enum caller,
+                                   NaturalLanguageToolExecutedCallback callback);
+   // Like `ExecuteNaturalLanguageTool()`, but for embedders that identify tools
+   // by name. If no tool with natural language properties is currently
+@@ -241,6 +247,7 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+       ToolInvocationToken invocation_id,
+       const String& name,
+       const String& input_arguments,
++      V8ToolCallerType::Enum caller,
+       NaturalLanguageToolExecutedCallback callback);
+   using CrossDocumentScriptToolResultCallback =
+       base::OnceCallback<void(String)>;
+@@ -309,10 +316,12 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+   void NotifyObservedScriptToolsChanged(
+       const FrameToken& observed_frame_token,
+       Vector<mojom::blink::ExposedScriptToolPtr> tools) override;
+-  void ExecuteScriptTool(const ToolInvocationToken& invocation_id,
+-                         const ScriptToolToken& tool_id,
+-                         mojom::blink::ScriptToolDataPtr input,
+-                         ExecuteScriptToolCallback callback) override;
++  void ExecuteScriptTool(
++      const ToolInvocationToken& invocation_id,
++      const ScriptToolToken& tool_id,
++      mojom::blink::ScriptToolDataPtr input,
++      const scoped_refptr<const SecurityOrigin>& caller_origin,
++      ExecuteScriptToolCallback callback) override;
+   void ResumeScriptTool(const ToolInvocationToken& invocation_id,
+                         const ContinuationToken& token,
+                         const String& tool_name,
+@@ -343,12 +352,21 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+       std::optional<mojom::blink::ExecuteRemoteScriptToolError> error,
+       mojom::blink::ScriptToolRejectionPtr rejection);
+ 
++  // Who called a tool, as established by the user agent. See
++  // https://github.com/WICG/agent-interaction-measurement.
++  struct ToolCaller {
++    V8ToolCallerType::Enum type = V8ToolCallerType::Enum::kUnknown;
++    // Null unless `type` is `kPage`.
++    scoped_refptr<const SecurityOrigin> origin;
++  };
++
+   // Executes any registered tool, with or without natural language properties.
+   // `input` must be JSON if and only if the tool has natural language
+   // properties (if it's still registered).
+   bool ExecuteToolInternal(ToolInvocationToken invocation_id,
+                            const ScriptToolToken& tool_id,
+                            ToolPayload input,
++                           ToolCaller caller,
+                            ToolExecutedWithPayloadCallback tool_executed_cb);
+   void ExecuteDeclarativeTool(DeclarativeWebMCPTool* tool,
+                               ToolInvocationToken invocation_id,
+@@ -359,6 +377,8 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+   // Returns false, without invoking `tool_function`, if `input` is not a JSON
+   // object, or a structured clone of an object that can be deserialized in
+   // `tool_function`'s realm. The result uses the same encoding as `input`.
++  // `caller` is null for a resumed continuation step, which is a part of a call
++  // rather than a call, and doesn't get a "tool-call" performance entry.
+   bool ExecuteV8Tool(V8ToolExecuteCallback* tool_function,
+                      ToolInvocationToken invocation_id,
+                      std::optional<ScriptToolToken> tool_id,
+@@ -366,8 +386,20 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+                      ToolPayload input,
+                      AbortController* abort_controller,
+                      bool is_resumed,
++                     std::optional<ToolCaller> caller,
+                      ToolExecutedWithPayloadCallback tool_executed_cb);
+ 
++  // Called when the promise that a tool's `execute()` callback returned
++  // settles, before the result is serialized.
++  void OnToolCallbackSettled(const ToolInvocationToken& invocation_id);
++
++  // Queues a "tool-call" performance entry in this document.
++  void ReportToolCall(const String& tool_name,
++                      const ToolCaller& caller,
++                      V8ToolCallStatus::Enum status,
++                      base::TimeTicks start_time,
++                      base::TimeTicks end_time);
++
+   void OnToolFailed(ToolExecutedWithPayloadCallback callback,
+                     const ToolInvocationToken& invocation_id,
+                     ScriptToolError&& error,
+@@ -447,6 +479,11 @@ class CORE_EXPORT ModelContext : public GarbageCollected<ModelContext>,
+     // Created for every tool execution; never null.
+     Member<AbortController> abort_controller;
+     bool is_resumed = false;
++    // Set for calls that get a "tool-call" performance entry.
++    std::optional<ToolCaller> caller;
++    // When the `execute()` callback was invoked, and when its promise settled.
++    base::TimeTicks start_time;
++    base::TimeTicks settled_time;
+     // DevTools only shows tools with natural language properties. The tool may
+     // be unregistered by the time it responds, so this is recorded when the
+     // execution starts.
+diff --git a/third_party/blink/renderer/core/script_tools/model_context_test.cc b/third_party/blink/renderer/core/script_tools/model_context_test.cc
+index d28276142d1f9094d2c7fe7c9da51e1f827d02f8..de6df560b4584b0792a063afcff4652f9661e727 100644
+--- a/third_party/blink/renderer/core/script_tools/model_context_test.cc
++++ b/third_party/blink/renderer/core/script_tools/model_context_test.cc
+@@ -80,6 +80,7 @@ bool ExecuteToolById(ModelContext* model_context,
+                      ScriptToolExecutedCallback callback) {
+   return model_context->ExecuteNaturalLanguageTool(
+       invocation_id, tool_id, input_arguments,
++      V8ToolCallerType::Enum::kBrowserAgent,
+       base::IgnoreArgs<mojom::blink::NaturalLanguagePropertiesPtr>(
+           std::move(callback)));
+ }
+@@ -839,6 +840,7 @@ TEST_F(ModelContextTest, ExecuteScriptTool_StructuredInput) {
+     mock_model_context_host_.model_context().ExecuteScriptTool(
+         ToolInvocationToken(), tool_id,
+         mojom::blink::ScriptToolData::NewStructured(std::move(message)),
++        /*caller_origin=*/Window().GetSecurityOrigin()->IsolatedCopy(),
+         future.GetCallback());
+     // Deliver the call, then run the reactions to the promise that the tool
+     // returned.
+@@ -910,6 +912,7 @@ TEST_F(ModelContextTest, ExecuteScriptTool_StructuredInputNotDeserializable) {
+     mock_model_context_host_.model_context().ExecuteScriptTool(
+         ToolInvocationToken(), tool_id,
+         mojom::blink::ScriptToolData::NewStructured(std::move(message)),
++        /*caller_origin=*/Window().GetSecurityOrigin()->IsolatedCopy(),
+         future.GetCallback());
+     test::RunPendingTasks();
+     GetDocument().GetAgent().event_loop()->PerformMicrotaskCheckpoint();
+@@ -1021,6 +1024,7 @@ TEST_F(ModelContextTest, ExecuteScriptTool_LockedRejectionReasonOmitted) {
+   mock_model_context_host_.model_context().ExecuteScriptTool(
+       ToolInvocationToken(), tool_id,
+       mojom::blink::ScriptToolData::NewStructured(std::move(input)),
++      /*caller_origin=*/Window().GetSecurityOrigin()->IsolatedCopy(),
+       future.GetCallback());
+   test::RunPendingTasks();
+   GetDocument().GetAgent().event_loop()->PerformMicrotaskCheckpoint();
+@@ -2044,4 +2048,133 @@ TEST_F(ModelContextToolResultTest, ToolExecuteResolvesWithJSONValue) {
+             "rejected:OperationError");
+ }
+ 
++// The "tool-call" performance entries for calls that no web test can make. The
++// entries for calls that script makes with `Tool.execute()` are covered by
++// external/wpt/agent-interaction-measurement/.
++class ModelContextToolCallTimingTest : public ModelContextTest {
++ protected:
++  // Loads a page that observes "tool-call" entries and then has `html`.
++  void LoadPage(const String& html) {
++    SimRequest main_resource("https://example.com/", "text/html");
++    LoadURL("https://example.com/");
++    main_resource.Complete(StrCat({R"HTML(<!DOCTYPE html>
++      <script>
++      const entries = [];
++      new PerformanceObserver(list => entries.push(...list.getEntries()))
++          .observe({type: "tool-call"});
++      </script>
++    )HTML",
++                                   html}));
++    test::RunPendingTasks();
++  }
++
++  // Calls the tool named `name` as the browser's agent does.
++  void CallToolAsBrowserAgent(
++      const char* name,
++      const char* input,
++      const ToolInvocationToken& invocation_id = ToolInvocationToken()) {
++    succeeded_.reset();
++    MainFrame().GetDocument().ExecuteNaturalLanguageTool(
++        invocation_id, WebString::FromUtf8(name), WebString::FromUtf8(input),
++        base::BindLambdaForTesting(
++            [&](std::unique_ptr<WebScriptToolDeclaration> declaration,
++                base::expected<WebString, WebScriptToolError> result) {
++              succeeded_ = result.has_value();
++            }));
++    // Run the reactions to the promise that the tool returned.
++    GetDocument().GetAgent().event_loop()->PerformMicrotaskCheckpoint();
++  }
++
++  // Returns the entries that were added since the last call, as JSON.
++  String TakeEntries() {
++    test::RunPendingTasks();
++    v8::HandleScope handle_scope(Window().GetIsolate());
++    return EvalJsString(R"JS(
++      JSON.stringify(entries.splice(0).map(
++          entry => [entry.name, entry.status, entry.caller,
++                    entry.callerOrigin]))
++    )JS");
++  }
++
++  // Whether the last call by the browser's agent succeeded, or null if it
++  // hasn't ended.
++  std::optional<bool> succeeded_;
++
++ private:
++  ScopedToolCallTimingForTest scoped_tool_call_timing_{true};
++};
++
++constexpr char kToolCallTimingPage[] = R"HTML(
++  <script>
++  for (const [name, execute] of Object.entries({
++    succeeds: async () => "result",
++    fails: async () => { throw new Error("failure"); },
++    waits: () => new Promise(() => {}),
++  })) {
++    document.modelContext.registerTool({name, description: name, execute});
++  }
++  </script>
++)HTML";
++
++TEST_F(ModelContextToolCallTimingTest, BrowserAgent) {
++  LoadPage(kToolCallTimingPage);
++
++  CallToolAsBrowserAgent("succeeds", "{}");
++  EXPECT_EQ(succeeded_, true);
++  EXPECT_EQ(TakeEntries(), R"([["succeeds","success","browser-agent",null]])");
++
++  CallToolAsBrowserAgent("fails", "{}");
++  EXPECT_EQ(succeeded_, false);
++  EXPECT_EQ(TakeEntries(), R"([["fails","error","browser-agent",null]])");
++
++  // JSON that isn't an object.
++  CallToolAsBrowserAgent("succeeds", "5");
++  EXPECT_EQ(succeeded_, false);
++  EXPECT_EQ(TakeEntries(),
++            R"([["succeeds","invalid-input","browser-agent",null]])");
++
++  const ToolInvocationToken invocation_id;
++  CallToolAsBrowserAgent("waits", "{}", invocation_id);
++  EXPECT_EQ(succeeded_, std::nullopt);
++  EXPECT_EQ(TakeEntries(), "[]");
++  MainFrame().GetDocument().CancelScriptTool(invocation_id);
++  EXPECT_EQ(succeeded_, false);
++  EXPECT_EQ(TakeEntries(), R"([["waits","cancelled","browser-agent",null]])");
++}
++
++// A document with an opaque origin, such as a sandboxed one, called the tool.
++TEST_F(ModelContextToolCallTimingTest, OpaqueCallerOrigin) {
++  LoadPage(kToolCallTimingPage);
++
++  mock_model_context_host_.model_context().ExecuteScriptTool(
++      ToolInvocationToken(),
++      ToolIdFor(ModelContextSupplement::modelContext(GetDocument()),
++                "succeeds"),
++      mojom::blink::ScriptToolData::NewJson("{}"),
++      SecurityOrigin::CreateUniqueOpaque(), base::DoNothing());
++  test::RunPendingTasks();
++  GetDocument().GetAgent().event_loop()->PerformMicrotaskCheckpoint();
++  EXPECT_EQ(TakeEntries(), R"([["succeeds","success","page","null"]])");
++}
++
++// Calls to declarative tools, which are forms, don't have entries.
++TEST_F(ModelContextToolCallTimingTest, DeclarativeTool) {
++  LoadPage(R"HTML(
++    <form toolautosubmit toolname="search" tooldescription="Search">
++      <input name="query">
++      <button type="submit"></button>
++    </form>
++    <script>
++    document.querySelector("form").addEventListener("submit", event => {
++      event.preventDefault();
++      event.respondWith(Promise.resolve("result"));
++    });
++    </script>
++  )HTML");
++
++  CallToolAsBrowserAgent("search", R"({"query": "text"})");
++  EXPECT_EQ(TakeEntries(), "[]");
++  EXPECT_EQ(succeeded_, true);
++}
++
+ }  // namespace blink
+diff --git a/third_party/blink/renderer/core/timing/build.gni b/third_party/blink/renderer/core/timing/build.gni
+index cfd683be5a600cbee92c06d03c40bdeab86a214f..e12323d56163b356130c31a2bae39be316eceee6 100644
+--- a/third_party/blink/renderer/core/timing/build.gni
++++ b/third_party/blink/renderer/core/timing/build.gni
+@@ -94,6 +94,8 @@ blink_core_sources_timing = [
+   "performance_timing_confidence.h",
+   "performance_timing_for_reporting.h",
+   "performance_timing_for_reporting.cc",
++  "performance_tool_call_timing.cc",
++  "performance_tool_call_timing.h",
+   "performance_user_timing.cc",
+   "performance_user_timing.h",
+   "profiler/profiler.cc",
+diff --git a/third_party/blink/renderer/core/timing/performance.cc b/third_party/blink/renderer/core/timing/performance.cc
+index 66065b81636602dd0887ef481cdf0abd510ff977..59ea71c7c9c34ee0858edcb371fb0d7e0906add9 100644
+--- a/third_party/blink/renderer/core/timing/performance.cc
++++ b/third_party/blink/renderer/core/timing/performance.cc
+@@ -93,6 +93,7 @@
+ #include "third_party/blink/renderer/core/timing/performance_scroll_timing.h"
+ #include "third_party/blink/renderer/core/timing/performance_server_timing.h"
+ #include "third_party/blink/renderer/core/timing/performance_soft_navigation.h"
++#include "third_party/blink/renderer/core/timing/performance_tool_call_timing.h"
+ #include "third_party/blink/renderer/core/timing/performance_user_timing.h"
+ #include "third_party/blink/renderer/core/timing/window_performance.h"
+ #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
+@@ -169,6 +170,7 @@ PerformanceEntry::EntryType kDroppableEntryTypes[] = {
+     PerformanceEntry::kInteractionContentfulPaint,
+     PerformanceEntry::kScroll,
+     PerformanceEntry::kContainer,
++    PerformanceEntry::kToolCall,
+ };
+ 
+ void SwapEntries(PerformanceEntryVector& entries,
+@@ -275,6 +277,7 @@ constexpr size_t kDefaultContainerTimingBufferSize = 150;
+ constexpr size_t kDefaultElementTimingBufferSize = 150;
+ constexpr size_t kDefaultScrollTimingBufferSize = 150;
+ constexpr size_t kDefaultLayoutShiftBufferSize = 150;
++constexpr size_t kDefaultToolCallTimingBufferSize = 150;
+ constexpr size_t kDefaultLargestContenfulPaintSize = 150;
+ constexpr size_t kDefaultInteractionContenfulPaintSize = 150;
+ constexpr size_t kDefaultLongTaskBufferSize = 200;
+@@ -707,6 +710,10 @@ PerformanceEntryVector Performance::getEntriesByTypeInternal(
+       entries = &long_animation_frame_buffer_;
+       break;
+ 
++    case PerformanceEntry::kToolCall:
++      entries = &tool_call_timing_buffer_;
++      break;
++
+     // Annotation user timing entries are included in other relevant
+     // Performance entries. They are not retrievable through Performance
+     // interface.
+@@ -944,6 +951,14 @@ void Performance::AddToEventTimingBuffer(PerformanceEventTiming& entry) {
+   }
+ }
+ 
++void Performance::AddToToolCallTimingBuffer(PerformanceToolCallTiming& entry) {
++  if (tool_call_timing_buffer_.size() < kDefaultToolCallTimingBufferSize) {
++    InsertEntryIntoSortedBuffer(tool_call_timing_buffer_, entry);
++  } else {
++    ++(dropped_entries_count_map_.find(PerformanceEntry::kToolCall)->value);
++  }
++}
++
+ void Performance::AddToLayoutShiftBuffer(LayoutShift& entry) {
+   probe::PerformanceEntryAdded(GetExecutionContext(), &entry);
+   if (layout_shift_buffer_.size() < kDefaultLayoutShiftBufferSize) {
+@@ -1616,6 +1631,7 @@ void Performance::Trace(Visitor* visitor) const {
+   visitor->Trace(back_forward_cache_restoration_buffer_);
+   visitor->Trace(soft_navigation_buffer_);
+   visitor->Trace(long_animation_frame_buffer_);
++  visitor->Trace(tool_call_timing_buffer_);
+   visitor->Trace(navigation_timing_);
+   visitor->Trace(user_timing_);
+   visitor->Trace(first_paint_timing_);
+diff --git a/third_party/blink/renderer/core/timing/performance.h b/third_party/blink/renderer/core/timing/performance.h
+index a45a9d597b0a4e433c5108245e7d8224387aea91..c09b1eda4d6450ce1309bae4ab9cda1ca9b0ad77 100644
+--- a/third_party/blink/renderer/core/timing/performance.h
++++ b/third_party/blink/renderer/core/timing/performance.h
+@@ -84,6 +84,7 @@ class PerformanceNavigationTiming;
+ class PerformanceObserver;
+ class PerformanceSoftNavigation;
+ class PerformanceTiming;
++class PerformanceToolCallTiming;
+ class ScriptState;
+ class ScriptValue;
+ class SpeculationData;
+@@ -253,6 +254,8 @@ class CORE_EXPORT Performance : public EventTarget {
+   bool IsEventTimingBufferFull() const;
+   void AddToEventTimingBuffer(PerformanceEventTiming&);
+ 
++  void AddToToolCallTimingBuffer(PerformanceToolCallTiming&);
++
+   bool IsLongAnimationFrameBufferFull() const;
+ 
+   void AddToLayoutShiftBuffer(LayoutShift&);
+@@ -490,6 +493,7 @@ class CORE_EXPORT Performance : public EventTarget {
+   PerformanceEntryVector back_forward_cache_restoration_buffer_;
+   PerformanceEntryVector soft_navigation_buffer_;
+   PerformanceEntryVector long_animation_frame_buffer_;
++  PerformanceEntryVector tool_call_timing_buffer_;
+   Member<PerformanceNavigationTiming> navigation_timing_;
+   Member<UserTiming> user_timing_;
+   Member<PerformancePaintTiming> first_paint_timing_;
+diff --git a/third_party/blink/renderer/core/timing/performance_entry.cc b/third_party/blink/renderer/core/timing/performance_entry.cc
+index e2d8a4e3accac798af7e2b7e75de478b54dd5a2c..ed0858f7409ee20371942f9d4a90aeab1897c0bb 100644
+--- a/third_party/blink/renderer/core/timing/performance_entry.cc
++++ b/third_party/blink/renderer/core/timing/performance_entry.cc
+@@ -167,6 +167,9 @@ PerformanceEntry::EntryType PerformanceEntry::ToEntryTypeEnum(
+   if (entry_type == performance_entry_names::kScroll) {
+     return kScroll;
+   }
++  if (entry_type == performance_entry_names::kToolCall) {
++    return kToolCall;
++  }
+   return kInvalid;
+ }
+ 
+@@ -210,6 +213,8 @@ const AtomicString& PerformanceEntry::ToEntryTypeString(EntryType entry_type) {
+       return performance_entry_names::kContainer;
+     case kScroll:
+       return performance_entry_names::kScroll;
++    case kToolCall:
++      return performance_entry_names::kToolCall;
+     case kScript:
+     case kMarkAnnotation:
+     case kMeasureAnnotation:
+@@ -307,6 +312,8 @@ PerformanceEntry::GetUseCountersForType(EntryType entry_type) {
+     case kScript:
+     case kMarkAnnotation:
+     case kMeasureAnnotation:
++    // TODO: Add use counters before shipping.
++    case kToolCall:
+     case kInvalid:
+       return nullptr;
+     case kBackForwardCacheRestoration:
+diff --git a/third_party/blink/renderer/core/timing/performance_entry.h b/third_party/blink/renderer/core/timing/performance_entry.h
+index 4644b603b14037aed323de00cbbf65c19d2c056d..2526ecb27dbeb7ef1d646aceaab0bbd135beaf7c 100644
+--- a/third_party/blink/renderer/core/timing/performance_entry.h
++++ b/third_party/blink/renderer/core/timing/performance_entry.h
+@@ -89,6 +89,7 @@ class CORE_EXPORT PerformanceEntry : public ScriptWrappable {
+     kScroll = 1 << 19,
+     kMarkAnnotation = 1 << 20,
+     kMeasureAnnotation = 1 << 21,
++    kToolCall = 1 << 22,
+   };
+ 
+   const AtomicString& name() const { return name_; }
+diff --git a/third_party/blink/renderer/core/timing/performance_entry_names.json5 b/third_party/blink/renderer/core/timing/performance_entry_names.json5
+index 6ddb80f93525123ba6ff07a75555372ab7d8ca09..6af45aa51661db4b1c7dbc74b6f1f92ad5d26b57 100644
+--- a/third_party/blink/renderer/core/timing/performance_entry_names.json5
++++ b/third_party/blink/renderer/core/timing/performance_entry_names.json5
+@@ -26,6 +26,7 @@
+     "scroll",
+     "soft-navigation",
+     "taskattribution",
++    "tool-call",
+     "unknown",
+     "visibility-state",
+     "window",
+diff --git a/third_party/blink/renderer/core/timing/performance_observer.cc b/third_party/blink/renderer/core/timing/performance_observer.cc
+index 44dd95d41c701429a78f60a2ee8fba553a4259b1..17d111ccf7f6704830982b2ff583e1c00282d1a1 100644
+--- a/third_party/blink/renderer/core/timing/performance_observer.cc
++++ b/third_party/blink/renderer/core/timing/performance_observer.cc
+@@ -100,6 +100,10 @@ PerformanceEntryType PerformanceObserver::supportedEntryTypeMask(
+           execution_context)) {
+     mask |= PerformanceEntry::kScroll;
+   }
++  if (RuntimeEnabledFeatures::ToolCallTimingEnabled(execution_context) &&
++      execution_context->IsSecureContext()) {
++    mask |= PerformanceEntry::kToolCall;
++  }
+   return mask;
+ }
+ 
+@@ -167,6 +171,9 @@ Vector<AtomicString> PerformanceObserver::supportedEntryTypes(
+   if (mask & PerformanceEntry::kSoftNavigation) {
+     supportedEntryTypes.push_back(performance_entry_names::kSoftNavigation);
+   }
++  if (mask & PerformanceEntry::kToolCall) {
++    supportedEntryTypes.push_back(performance_entry_names::kToolCall);
++  }
+   if (mask & PerformanceEntry::kVisibilityState) {
+     supportedEntryTypes.push_back(performance_entry_names::kVisibilityState);
+   }
+diff --git a/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc b/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc
+new file mode 100644
+index 0000000000000000000000000000000000000000..6735aaa4ec62a2e7ef921af13eb3dc2b46876fe8
+--- /dev/null
++++ b/third_party/blink/renderer/core/timing/performance_tool_call_timing.cc
+@@ -0,0 +1,43 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#include "third_party/blink/renderer/core/timing/performance_tool_call_timing.h"
++
++#include "third_party/blink/renderer/bindings/core/v8/v8_object_builder.h"
++#include "third_party/blink/renderer/core/performance_entry_names.h"
++
++namespace blink {
++
++PerformanceToolCallTiming::PerformanceToolCallTiming(
++    const AtomicString& tool_name,
++    DOMHighResTimeStamp start_time,
++    DOMHighResTimeStamp end_time,
++    V8ToolCallStatus::Enum status,
++    V8ToolCallerType::Enum caller,
++    const String& caller_origin,
++    DOMWindow* source,
++    uint64_t navigation_id)
++    : PerformanceEntry(tool_name, start_time, end_time, source, navigation_id),
++      status_(status),
++      caller_(caller),
++      caller_origin_(caller_origin) {}
++
++PerformanceToolCallTiming::~PerformanceToolCallTiming() = default;
++
++const AtomicString& PerformanceToolCallTiming::entryType() const {
++  return performance_entry_names::kToolCall;
++}
++
++PerformanceEntryType PerformanceToolCallTiming::EntryTypeEnum() const {
++  return PerformanceEntry::EntryType::kToolCall;
++}
++
++void PerformanceToolCallTiming::BuildJSONValue(V8ObjectBuilder& builder) const {
++  PerformanceEntry::BuildJSONValue(builder);
++  builder.AddString("status", status().AsString());
++  builder.AddString("caller", caller().AsString());
++  builder.AddStringOrNull("callerOrigin", caller_origin_);
++}
++
++}  // namespace blink
+diff --git a/third_party/blink/renderer/core/timing/performance_tool_call_timing.h b/third_party/blink/renderer/core/timing/performance_tool_call_timing.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..49e15dd87bcd9b40037b1340b4f2c1e7f5dd37fb
+--- /dev/null
++++ b/third_party/blink/renderer/core/timing/performance_tool_call_timing.h
+@@ -0,0 +1,58 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_PERFORMANCE_TOOL_CALL_TIMING_H_
++#define THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_PERFORMANCE_TOOL_CALL_TIMING_H_
++
++#include "third_party/blink/renderer/bindings/core/v8/v8_tool_call_status.h"
++#include "third_party/blink/renderer/bindings/core/v8/v8_tool_caller_type.h"
++#include "third_party/blink/renderer/core/core_export.h"
++#include "third_party/blink/renderer/core/timing/performance_entry.h"
++#include "third_party/blink/renderer/platform/wtf/casting.h"
++
++namespace blink {
++
++// Describes one call to a WebMCP tool, in the timeline of the document that
++// registered the tool. See
++// https://github.com/WICG/agent-interaction-measurement.
++class CORE_EXPORT PerformanceToolCallTiming final : public PerformanceEntry {
++  DEFINE_WRAPPERTYPEINFO();
++
++ public:
++  PerformanceToolCallTiming(const AtomicString& tool_name,
++                            DOMHighResTimeStamp start_time,
++                            DOMHighResTimeStamp end_time,
++                            V8ToolCallStatus::Enum status,
++                            V8ToolCallerType::Enum caller,
++                            const String& caller_origin,
++                            DOMWindow* source,
++                            uint64_t navigation_id);
++  ~PerformanceToolCallTiming() override;
++
++  const AtomicString& entryType() const override;
++  PerformanceEntryType EntryTypeEnum() const override;
++
++  V8ToolCallStatus status() const { return V8ToolCallStatus(status_); }
++  V8ToolCallerType caller() const { return V8ToolCallerType(caller_); }
++  // Null unless `caller()` is "page".
++  const String& callerOrigin() const { return caller_origin_; }
++
++ private:
++  void BuildJSONValue(V8ObjectBuilder&) const override;
++
++  const V8ToolCallStatus::Enum status_;
++  const V8ToolCallerType::Enum caller_;
++  const String caller_origin_;
++};
++
++template <>
++struct DowncastTraits<PerformanceToolCallTiming> {
++  static bool AllowFrom(const PerformanceEntry& entry) {
++    return entry.EntryTypeEnum() == PerformanceEntry::EntryType::kToolCall;
++  }
++};
++
++}  // namespace blink
++
++#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_PERFORMANCE_TOOL_CALL_TIMING_H_
+diff --git a/third_party/blink/renderer/core/timing/performance_tool_call_timing.idl b/third_party/blink/renderer/core/timing/performance_tool_call_timing.idl
+new file mode 100644
+index 0000000000000000000000000000000000000000..3a400a1fd979e391fd4d985b605e568bf875088d
+--- /dev/null
++++ b/third_party/blink/renderer/core/timing/performance_tool_call_timing.idl
+@@ -0,0 +1,31 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++// https://github.com/WICG/agent-interaction-measurement
++
++enum ToolCallStatus {
++    "success",
++    "error",
++    "invalid-input",
++    "cancelled"
++};
++
++enum ToolCallerType {
++    "browser-agent",
++    "extension",
++    "page",
++    "unknown"
++};
++
++[
++    Exposed=Window,
++    SecureContext,
++    RuntimeEnabled=ToolCallTiming
++] interface PerformanceToolCallTiming : PerformanceEntry {
++    readonly attribute ToolCallStatus status;
++    readonly attribute ToolCallerType caller;
++    readonly attribute USVString? callerOrigin;
++
++    [Affects=Nothing, CallWith=ScriptState, ImplementedAs=toJSONForBinding] object toJSON();
++};
+diff --git a/third_party/blink/renderer/core/timing/window_performance.cc b/third_party/blink/renderer/core/timing/window_performance.cc
+index aad83d033ac87c839b32aad437e996a400df0d2e..ba395a1755ef4a783796cc913f6007af09c5271a 100644
+--- a/third_party/blink/renderer/core/timing/window_performance.cc
++++ b/third_party/blink/renderer/core/timing/window_performance.cc
+@@ -93,6 +93,7 @@
+ #include "third_party/blink/renderer/core/timing/performance_soft_navigation.h"
+ #include "third_party/blink/renderer/core/timing/performance_timing.h"
+ #include "third_party/blink/renderer/core/timing/performance_timing_for_reporting.h"
++#include "third_party/blink/renderer/core/timing/performance_tool_call_timing.h"
+ #include "third_party/blink/renderer/core/timing/soft_navigation_context.h"
+ #include "third_party/blink/renderer/core/timing/soft_navigation_heuristics.h"
+ #include "third_party/blink/renderer/core/timing/visibility_state_entry.h"
+@@ -625,6 +626,24 @@ void WindowPerformance::AddContainerTiming(PerformanceContainerTiming* entry) {
+   AddToContainerTimingBuffer(*entry);
+ }
+ 
++void WindowPerformance::AddToolCallTiming(const AtomicString& tool_name,
++                                          base::TimeTicks start_time,
++                                          base::TimeTicks end_time,
++                                          V8ToolCallStatus::Enum status,
++                                          V8ToolCallerType::Enum caller,
++                                          const String& caller_origin) {
++  if (!DomWindow()) {
++    return;
++  }
++
++  auto* entry = MakeGarbageCollected<PerformanceToolCallTiming>(
++      tool_name, MonotonicTimeToDOMHighResTimeStamp(start_time),
++      MonotonicTimeToDOMHighResTimeStamp(end_time), status, caller,
++      caller_origin, DomWindow(), NavigationId().web_exposed_id);
++  NotifyObserversOfEntry(*entry);
++  AddToToolCallTimingBuffer(*entry);
++}
++
+ namespace {
+ 
+ // Performance Scroll Timing API: map a compositor scroll input type to the
+diff --git a/third_party/blink/renderer/core/timing/window_performance.h b/third_party/blink/renderer/core/timing/window_performance.h
+index f063cd1509e0b576679d2c61494f9bec3bf23ddb..6e14b4beae4feca53e4bbab89d5c9e46c168e6a3 100644
+--- a/third_party/blink/renderer/core/timing/window_performance.h
++++ b/third_party/blink/renderer/core/timing/window_performance.h
+@@ -36,6 +36,8 @@
+ #include "base/time/time.h"
+ #include "third_party/blink/public/mojom/timing/resource_timing.mojom-blink-forward.h"
+ #include "third_party/blink/renderer/bindings/core/v8/v8_navigation_type.h"
++#include "third_party/blink/renderer/bindings/core/v8/v8_tool_call_status.h"
++#include "third_party/blink/renderer/bindings/core/v8/v8_tool_caller_type.h"
+ #include "third_party/blink/renderer/core/core_export.h"
+ #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
+ #include "third_party/blink/renderer/core/frame/performance_monitor.h"
+@@ -123,6 +125,15 @@ class CORE_EXPORT WindowPerformance final : public Performance,
+ 
+   void AddContainerTiming(PerformanceContainerTiming*);
+ 
++  // Queues a "tool-call" entry for a call to a WebMCP tool that this window's
++  // document registered. `caller_origin` is null unless `caller` is `kPage`.
++  void AddToolCallTiming(const AtomicString& tool_name,
++                         base::TimeTicks start_time,
++                         base::TimeTicks end_time,
++                         V8ToolCallStatus::Enum status,
++                         V8ToolCallerType::Enum caller,
++                         const String& caller_origin);
++
+   // Records a completed scroll timing entry. `start_time` is the input
+   // timestamp, while `first_frame_time` and `end_time` are the first and last
+   // movement-frame presentation timestamps; all three must be non-null with
+diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
+index 90770fa9e1fa20570df78fe9b613047ea9c34559..bb1557bd026643db1c3fd42d8bffe50889e437fe 100644
+--- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
++++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
+@@ -7933,6 +7933,13 @@
+       name: "TimeZoneChangeEvent",
+       status: "experimental",
+     },
++    {
++      // Adds "tool-call" performance entries for calls to imperative WebMCP
++      // tools, in the document that registered the tool.
++      // https://github.com/WICG/agent-interaction-measurement
++      name: "ToolCallTiming",
++      status: "experimental",
++    },
+     // This feature allows touch dragging and a context menu to occur
+     // simultaneously, with the assumption that the menu is non-modal.  Without
+     // this feature, a long-press touch gesture can start either a drag or a
+diff --git a/third_party/blink/web_tests/webexposed/global-interface-listing-expected.txt b/third_party/blink/web_tests/webexposed/global-interface-listing-expected.txt
+index b8cf61f2f52cc01b8f9c17c55c3ecb1502bb3685..145703beee804b50b0964e9731d03293b9024a9a 100644
+--- a/third_party/blink/web_tests/webexposed/global-interface-listing-expected.txt
++++ b/third_party/blink/web_tests/webexposed/global-interface-listing-expected.txt
+@@ -7985,6 +7985,13 @@ interface PerformanceTimingConfidence
+     getter value
+     method constructor
+     method toJSON
++interface PerformanceToolCallTiming : PerformanceEntry
++    attribute @@toStringTag
++    getter caller
++    getter callerOrigin
++    getter status
++    method constructor
++    method toJSON
+ interface PeriodicSyncManager
+     attribute @@toStringTag
+     method constructor
