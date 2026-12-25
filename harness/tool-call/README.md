@@ -30,7 +30,14 @@ Anything you add at the end goes to `wpt run`. `--log-mach - --log-mach-verbose`
 
 The five check who made the call, which a script can't know. The two check input that the browser couldn't read, which a script never hears about.
 
-The tests call tools from pages and frames. A page can't make a call as the browser's own agent or as an extension, so a browser that has those needs its own tests for them. In the patch, that's `ModelContextToolCallTimingTest` in `model_context_test.cc`.
+The tests call tools from pages and frames. A page can't make a call as the browser's own agent or as an extension, so a browser that has those needs its own tests for them. In the patch, that's `ModelContextToolCallTimingTest` in `model_context_test.cc`:
+
+```sh
+autoninja -C out/Default blink_unittests
+out/Default/blink_unittests --gtest_filter='ModelContextToolCallTimingTest.*'
+```
+
+It checks the entries for calls by the browser's agent, a call from a page with an opaque origin, and a call to a form, which gets none.
 
 To check them by hand, have the agent call the four tools on [this page](https://adityareddy.dev/agent-interaction-timing/tool-call/try/). It shows every entry, and what `caller` should say.
 

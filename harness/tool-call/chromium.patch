@@ -479,7 +479,7 @@ index 34298c52514dbf66fc749ca765f0b4435dc2c887..e8d88443b05662934f01f06da0d2be8a
      // be unregistered by the time it responds, so this is recorded when the
      // execution starts.
 diff --git a/third_party/blink/renderer/core/script_tools/model_context_test.cc b/third_party/blink/renderer/core/script_tools/model_context_test.cc
-index d28276142d1f9094d2c7fe7c9da51e1f827d02f8..de6df560b4584b0792a063afcff4652f9661e727 100644
+index d28276142d1f9094d2c7fe7c9da51e1f827d02f8..531c58bbfa2eedb7b01a87002c94cb90ac05694a 100644
 --- a/third_party/blink/renderer/core/script_tools/model_context_test.cc
 +++ b/third_party/blink/renderer/core/script_tools/model_context_test.cc
 @@ -80,6 +80,7 @@ bool ExecuteToolById(ModelContext* model_context,
@@ -514,7 +514,7 @@ index d28276142d1f9094d2c7fe7c9da51e1f827d02f8..de6df560b4584b0792a063afcff4652f
        future.GetCallback());
    test::RunPendingTasks();
    GetDocument().GetAgent().event_loop()->PerformMicrotaskCheckpoint();
-@@ -2044,4 +2048,133 @@ TEST_F(ModelContextToolResultTest, ToolExecuteResolvesWithJSONValue) {
+@@ -2044,4 +2048,134 @@ TEST_F(ModelContextToolResultTest, ToolExecuteResolvesWithJSONValue) {
              "rejected:OperationError");
  }
  
@@ -555,7 +555,8 @@ index d28276142d1f9094d2c7fe7c9da51e1f827d02f8..de6df560b4584b0792a063afcff4652f
 +    GetDocument().GetAgent().event_loop()->PerformMicrotaskCheckpoint();
 +  }
 +
-+  // Returns the entries that were added since the last call, as JSON.
++  // Runs the pending tasks, such as the one that reports a call's failure, and
++  // returns the entries that were added since the last call, as JSON.
 +  String TakeEntries() {
 +    test::RunPendingTasks();
 +    v8::HandleScope handle_scope(Window().GetIsolate());
@@ -590,26 +591,26 @@ index d28276142d1f9094d2c7fe7c9da51e1f827d02f8..de6df560b4584b0792a063afcff4652f
 +  LoadPage(kToolCallTimingPage);
 +
 +  CallToolAsBrowserAgent("succeeds", "{}");
-+  EXPECT_EQ(succeeded_, true);
 +  EXPECT_EQ(TakeEntries(), R"([["succeeds","success","browser-agent",null]])");
++  EXPECT_EQ(succeeded_, true);
 +
 +  CallToolAsBrowserAgent("fails", "{}");
-+  EXPECT_EQ(succeeded_, false);
 +  EXPECT_EQ(TakeEntries(), R"([["fails","error","browser-agent",null]])");
++  EXPECT_EQ(succeeded_, false);
 +
 +  // JSON that isn't an object.
 +  CallToolAsBrowserAgent("succeeds", "5");
-+  EXPECT_EQ(succeeded_, false);
 +  EXPECT_EQ(TakeEntries(),
 +            R"([["succeeds","invalid-input","browser-agent",null]])");
++  EXPECT_EQ(succeeded_, false);
 +
 +  const ToolInvocationToken invocation_id;
 +  CallToolAsBrowserAgent("waits", "{}", invocation_id);
-+  EXPECT_EQ(succeeded_, std::nullopt);
 +  EXPECT_EQ(TakeEntries(), "[]");
++  EXPECT_EQ(succeeded_, std::nullopt);
 +  MainFrame().GetDocument().CancelScriptTool(invocation_id);
-+  EXPECT_EQ(succeeded_, false);
 +  EXPECT_EQ(TakeEntries(), R"([["waits","cancelled","browser-agent",null]])");
++  EXPECT_EQ(succeeded_, false);
 +}
 +
 +// A document with an opaque origin, such as a sandboxed one, called the tool.
