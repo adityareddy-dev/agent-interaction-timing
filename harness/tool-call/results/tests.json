@@ -236,7 +236,7 @@
       "status": "PASS"
      },
      {
-      "name": "No entry if serializing the result removes the tool's document",
+      "name": "No entry if reading the result or the error removes the tool's document",
       "status": "PASS"
      },
      {
@@ -366,7 +366,7 @@
       "status": "PASS"
      },
      {
-      "name": "duration covers work that the callback does before it returns",
+      "name": "duration covers work that the callback does before it returns, and in the task that settles its promise",
       "status": "PASS"
      },
      {
@@ -630,7 +630,7 @@
       "status": "PASS"
      },
      {
-      "name": "No entry if serializing the result removes the tool's document",
+      "name": "No entry if reading the result or the error removes the tool's document",
       "status": "PASS"
      },
      {
@@ -760,7 +760,7 @@
       "status": "PASS"
      },
      {
-      "name": "duration covers work that the callback does before it returns",
+      "name": "duration covers work that the callback does before it returns, and in the task that settles its promise",
       "status": "PASS"
      },
      {
@@ -1024,7 +1024,7 @@
       "status": "FAIL"
      },
      {
-      "name": "No entry if serializing the result removes the tool's document",
+      "name": "No entry if reading the result or the error removes the tool's document",
       "status": "FAIL"
      },
      {
@@ -1154,7 +1154,7 @@
       "status": "FAIL"
      },
      {
-      "name": "duration covers work that the callback does before it returns",
+      "name": "duration covers work that the callback does before it returns, and in the task that settles its promise",
       "status": "FAIL"
      },
      {

@@ -28,8 +28,8 @@
     "replace": ""
    },
    {
-    "find": "if (running) report('error', finish());",
-    "replace": "report('error', finish());"
+    "find": "if (running) {\n        const endTime = finish();\n",
+    "replace": "{\n        const endTime = finish();\n"
    }
   ]
  },
@@ -38,8 +38,8 @@
   "broken": "A callback that throws or rejects gets no entry",
   "edits": [
    {
-    "find": "if (running) report('error', finish());",
-    "replace": "if (running) finish();"
+    "find": "report('error', endTime);\n      }",
+    "replace": "}"
    }
   ]
  },
@@ -48,8 +48,8 @@
   "broken": "A callback that throws or rejects is reported as a success",
   "edits": [
    {
-    "find": "if (running) report('error', finish());",
-    "replace": "if (running) report('success', finish());"
+    "find": "report('error', endTime);\n      }",
+    "replace": "report('success', endTime);\n      }"
    }
   ]
  },
@@ -109,7 +109,7 @@
   "edits": [
    {
     "find": "reporters.get(win)?.({ name: registration.name, startTime, duration: endTime - startTime, status });",
-    "replace": "reporters.get(win)?.({ name: registration.name, startTime: startTime + 0.0123, duration: endTime - startTime, status });"
+    "replace": "const extra = () => Math.random() * 0.05;\n      reporters.get(win)?.({ name: registration.name, startTime: startTime + extra(), duration: endTime - startTime + extra(), status });"
    }
   ]
  },

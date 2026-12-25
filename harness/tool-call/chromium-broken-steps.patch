@@ -315,7 +315,7 @@ index 0000000000000000000000000000000000000000..d62cc655acf2cf15f31d69a021ce0217
 +
 +#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_TIMING_TOOL_CALL_BROKEN_STEP_H_
 diff --git a/third_party/blink/renderer/core/timing/window_performance.cc b/third_party/blink/renderer/core/timing/window_performance.cc
-index ba395a1755ef4a783796cc913f6007af09c5271a..213493ffdc946bf51e85cc99b0a23c0840081d1c 100644
+index ba395a1755ef4a783796cc913f6007af09c5271a..21813e0426fc3872a2172438c3467dc27f39977a 100644
 --- a/third_party/blink/renderer/core/timing/window_performance.cc
 +++ b/third_party/blink/renderer/core/timing/window_performance.cc
 @@ -93,7 +93,9 @@
@@ -328,7 +328,7 @@ index ba395a1755ef4a783796cc913f6007af09c5271a..213493ffdc946bf51e85cc99b0a23c08
  #include "third_party/blink/renderer/core/timing/soft_navigation_context.h"
  #include "third_party/blink/renderer/core/timing/soft_navigation_heuristics.h"
  #include "third_party/blink/renderer/core/timing/visibility_state_entry.h"
-@@ -626,19 +628,35 @@ void WindowPerformance::AddContainerTiming(PerformanceContainerTiming* entry) {
+@@ -626,19 +628,38 @@ void WindowPerformance::AddContainerTiming(PerformanceContainerTiming* entry) {
    AddToContainerTimingBuffer(*entry);
  }
  
@@ -356,18 +356,21 @@ index ba395a1755ef4a783796cc913f6007af09c5271a..213493ffdc946bf51e85cc99b0a23c08
 +  if (ToolCallStepBroken("zero-duration")) {
 +    end_time = start_time;
 +  }
-+  const double shift = ToolCallStepBroken("own-clock") ? 0.0123 : 0;
++  // Without the coarsening that every other time on the timeline gets.
++  auto to_page_time = [clock](base::TimeTicks time) {
++    return ToolCallStepBroken("own-clock")
++               ? (time - clock->GetTimeOriginInternal()).InMillisecondsF()
++               : clock->MonotonicTimeToDOMHighResTimeStamp(time);
++  };
    auto* entry = MakeGarbageCollected<PerformanceToolCallTiming>(
 -      tool_name, MonotonicTimeToDOMHighResTimeStamp(start_time),
 -      MonotonicTimeToDOMHighResTimeStamp(end_time), status, caller,
 +      ToolCallStepBroken("wrong-name") ? AtomicString("tool-call") : tool_name,
-+      clock->MonotonicTimeToDOMHighResTimeStamp(start_time) + shift,
-+      clock->MonotonicTimeToDOMHighResTimeStamp(end_time) + shift, status,
-+      caller,
++      to_page_time(start_time), to_page_time(end_time), status, caller,
        caller_origin, DomWindow(), NavigationId().web_exposed_id);
    NotifyObserversOfEntry(*entry);
    AddToToolCallTimingBuffer(*entry);
-@@ -883,7 +901,8 @@ SpeculationData* WindowPerformance::getSpeculations() {
+@@ -883,7 +904,8 @@ SpeculationData* WindowPerformance::getSpeculations() {
  }
  
  uint64_t WindowPerformance::interactionCount() const {

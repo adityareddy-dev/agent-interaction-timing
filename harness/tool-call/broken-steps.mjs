@@ -10,7 +10,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -37,6 +37,7 @@ function run(id, script) {
     writeFileSync(file, script);
     args.push('--inject-script', file);
   }
+  rmSync(report, { force: true }); // So that a run that can't start isn't compared with an old report.
   const { status } = spawnSync(here('run-tests.sh'), args, { env, stdio: ['ignore', 'ignore', 'inherit'] });
   if (status === null) throw new Error(`${id}: the tests did not run`);
   return new Map(JSON.parse(readFileSync(report, 'utf8')).results.flatMap(({ test, subtests }) =>

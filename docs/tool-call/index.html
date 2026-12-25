@@ -13,7 +13,7 @@
 <header><a href="../">Agent Interaction Timing</a></header>
 <main>
 <h1>300 tool calls on five public sites. Only <span>tool-call</span> entries saw them.</h1>
-<p class="lead">With <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>, a page offers functions to AI agents and calls them tools. <a href="https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft">My first draft</a> for <a href="https://github.com/WICG/agent-interaction-measurement">Agent Interaction Measurement</a> gives every finished call an entry in the performance timeline. I added that entry to Chromium and called the tools of five public sites from outside the page, the way an agent does. This is what it shows, next to what a site can measure today.</p>
+<p class="lead">With <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>, a page offers functions to AI agents and calls them tools. <a href="https://github.com/adityareddy-dev/agent-interaction-measurement/tree/tool-call-draft">My first draft</a> for <a href="https://github.com/WICG/agent-interaction-measurement">Agent Interaction Measurement</a> gives a finished call to a tool that a script registered an entry in the performance timeline. I added that entry to Chromium and called the tools of five public sites from outside the page, the way an agent does. This is what it shows, next to what a site can measure today.</p>
 
 <section class="figure" aria-label="One round on each site">
 <fieldset>
@@ -160,7 +160,7 @@
 <p>Event Timing and INP start from an input event, and a tool call has none. Long animation frames and long tasks need 50 ms of work on the main thread, and none of these calls did that much. On the flight search, two long animation frames of 51 and 54 ms began 11 and 17 ms after <code>searchFlights</code> had finished. The table has the one that began before the caller’s next step.</p>
 
 <h2>How long each tool took</h2>
-<p>One dot is one call, measured by Chromium. The caller’s own clock agrees: it waited a median of 0.6 ms longer than the entry says, which is the way there and back.</p>
+<p>One dot is one call, measured by Chromium. The caller’s own clock agrees: it waited a median of 0.7 ms longer than the entry says, which is the way there and back.</p>
 <div class="scroll">
 <table class="strips">
 <thead><tr><th scope="col">Tool</th><td><div class="lane axis"><span style="left:0.00%">0.1</span>
@@ -277,7 +277,7 @@
 <tr><td>A result that can't be serialized is reported as a success</td><td>4</td></tr>
 <tr><td>A callback that succeeds gets no entry</td><td>71</td></tr>
 <tr><td>The end time is read after the result was serialized</td><td>3</td></tr>
-<tr><td>The start time is read after the callback returned its promise</td><td>3</td></tr>
+<tr><td>The start time is read after the callback returned its promise</td><td>4</td></tr>
 <tr><td>The duration is always 0</td><td>8</td></tr>
 <tr><td>Times have more precision than performance.now()</td><td>3</td></tr>
 <tr><td>Times are relative to the top document's time origin</td><td>1</td></tr>
@@ -315,7 +315,7 @@
 <tr><td>The end time is read after the result was serialized</td><td>2</td></tr>
 <tr><td>The start time is read after the callback returned its promise</td><td>2</td></tr>
 <tr><td>The duration is always 0</td><td>7</td></tr>
-<tr><td>Times have more precision than performance.now()</td><td>4</td></tr>
+<tr><td>Times have more precision than performance.now()</td><td>6</td></tr>
 <tr><td>Times are relative to the top document's time origin</td><td>1</td></tr>
 <tr><td>The entry is added when the call starts</td><td>62</td></tr>
 <tr><td>The entry isn't named after the tool</td><td>71</td></tr>
@@ -341,7 +341,7 @@
 <pre><code>git clone https://github.com/adityareddy-dev/agent-interaction-timing
 cd agent-interaction-timing
 harness/tool-call/run-tests.sh script</code></pre>
-<p>If you have your own build with the entry, pass it instead:</p>
+<p>If you have your own build with the entry, pass it instead. It has to be 162.0.8220.0 or later, because the tests find tools with WebMCP’s <code>ToolSource</code>.</p>
 <pre><code>harness/tool-call/run-tests.sh ~/chromium/src/out/Default/chrome ~/chromium/src/out/Default/chromedriver</code></pre>
 <p>The tests call tools from a page. To check calls from a browser’s own agent or an extension, use <a href="./try/">a page with four tools to call by hand</a>.</p>
 <ul class="links">

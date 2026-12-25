@@ -189,7 +189,7 @@ const both = key => browser.summary[key] + script.summary[key];
 const failures = browser.pages.flatMap(page => page.runs[0].calls).filter(call => call.kind === 'fails');
 const asSuccess = failures.filter(call => call.entries[0].status === 'success');
 const cancelled = [...runs(browser), ...runs(script)].map(run => run.cancelled).filter(Boolean);
-const waits = [...runs(browser), ...runs(script)].flatMap(run => run.calls).map(call => call.agent.ms - call.entries[0].duration);
+const waits = runs(browser).flatMap(run => run.calls).map(call => call.agent.ms - call.entries[0].duration);
 const missed = [...broken.browser, ...broken.script].filter(step => !step.noticedBy.length);
 const testRow = (name, { pass, unsupported, fail }) => `<tr><th scope="row">${name}</th><td>${pass}</td><td>${unsupported}</td><td>${fail}</td></tr>`;
 
@@ -208,7 +208,7 @@ const page = `<!doctype html>
 <header><a href="../">Agent Interaction Timing</a></header>
 <main>
 <h1>${number(all.calls)} tool calls on five public sites. Only <span>tool-call</span> entries saw them.</h1>
-<p class="lead">With <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>, a page offers functions to AI agents and calls them tools. <a href="${DRAFT}">My first draft</a> for <a href="https://github.com/WICG/agent-interaction-measurement">Agent Interaction Measurement</a> gives every finished call an entry in the performance timeline. I added that entry to Chromium and called the tools of five public sites from outside the page, the way an agent does. This is what it shows, next to what a site can measure today.</p>
+<p class="lead">With <a href="https://webmachinelearning.github.io/webmcp/">WebMCP</a>, a page offers functions to AI agents and calls them tools. <a href="${DRAFT}">My first draft</a> for <a href="https://github.com/WICG/agent-interaction-measurement">Agent Interaction Measurement</a> gives a finished call to a tool that a script registered an entry in the performance timeline. I added that entry to Chromium and called the tools of five public sites from outside the page, the way an agent does. This is what it shows, next to what a site can measure today.</p>
 
 <section class="figure" aria-label="One round on each site">
 <fieldset>
@@ -274,7 +274,7 @@ ${testRow('Chrome Canary alone', stock)}
 <pre><code>git clone https://github.com/adityareddy-dev/agent-interaction-timing
 cd agent-interaction-timing
 harness/tool-call/run-tests.sh script</code></pre>
-<p>If you have your own build with the entry, pass it instead:</p>
+<p>If you have your own build with the entry, pass it instead. It has to be 162.0.8220.0 or later, because the tests find tools with WebMCP’s <code>ToolSource</code>.</p>
 <pre><code>harness/tool-call/run-tests.sh ~/chromium/src/out/Default/chrome ~/chromium/src/out/Default/chromedriver</code></pre>
 <p>The tests call tools from a page. To check calls from a browser’s own agent or an extension, use <a href="./try/">a page with four tools to call by hand</a>.</p>
 <ul class="links">

@@ -154,7 +154,12 @@ function timeExecute(win, execute, registration) {
     try {
       value = await run();
     } catch (error) {
-      if (running) report('error', finish());
+      if (running) {
+        const endTime = finish();
+        // The browser reads this next. A getter can remove the document, and then there's no entry.
+        try { error?.message; } catch {}
+        report('error', endTime);
+      }
       throw error;
     }
     if (!running) return value;

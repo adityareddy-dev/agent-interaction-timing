@@ -18,6 +18,8 @@ harness/tool-call/run-tests.sh script
 
 Both need Git and Python 3. They get [WPT](https://web-platform-tests.org/) and the draft's tests, and the second one also downloads the browser. Everything goes to `harness/tool-call/work`.
 
+The tests find tools with WebMCP's `ToolSource`, which Chrome has from 162.0.8220.0 on. In the patch, calls through the older `document.modelContext.executeTool()` get the same entries.
+
 Anything you add at the end goes to `wpt run`. `--log-mach - --log-mach-verbose` lists every subtest. On Linux, `--binary-arg=--no-sandbox` gets past "No usable sandbox!".
 
 | Version | Pass | `PRECONDITION_FAILED` | Fail |
@@ -62,17 +64,20 @@ It's a prototype, and these calls need more work:
 - A call from an extension's content script is `"page"`.
 - A call that [goes on in a second callback](https://github.com/webmachinelearning/webmcp/blob/main/continuations-explainer.md) gets one entry, for the first callback.
 - A call to a declarative tool, which is a form, gets no entry. The draft leaves those out for now.
+- Chromium [doesn't pass on a `SharedArrayBuffer` or a `WebAssembly.Module` yet](https://crbug.com/599870740), even where WebMCP allows it. A call with one in its input gets no entry, and a tool that returns one gets `"error"`. In the draft, that call gets an entry and that tool gets `"success"`.
 
 ## Break it
 
 To check that the tests notice a mistake, I broke one step at a time:
 
 ```sh
-node harness/tool-call/broken-steps.mjs /path/to/browser /path/to/chromedriver
-node harness/tool-call/broken-steps.mjs /path/to/browser /path/to/chromedriver --native
+node harness/tool-call/broken-steps.mjs /path/to/canary /path/to/its/chromedriver
+node harness/tool-call/broken-steps.mjs /path/to/patched/chrome /path/to/its/chromedriver --native
 ```
 
-The first command breaks the script in the 28 ways that `broken-steps.json` lists. The second breaks Chromium in the 35 ways in `chromium-broken-steps.json`, and needs a build with `chromium-broken-steps.patch` on top of `chromium.patch`. That build works as usual until `TOOL_CALL_BROKEN_STEP` names a step. The tests noticed every one. `results/broken-steps-script.json` and `results/broken-steps-browser.json` say which subtests did.
+The first command breaks the script in the 28 ways that `broken-steps.json` lists. It needs a browser without the entry, because the script does nothing in one that has it. The second breaks Chromium in the 35 ways in `chromium-broken-steps.json`, and needs a build with `chromium-broken-steps.patch` on top of `chromium.patch`. That build works as usual until `TOOL_CALL_BROKEN_STEP` names a step.
+
+The tests noticed every one. `results/broken-steps-script.json` and `results/broken-steps-browser.json` say which subtests did. Run one command at a time, because WPT's servers always use the same ports.
 
 ## Measure the sites
 
@@ -83,4 +88,4 @@ CHROME_BIN=/path/to/patched/chrome node harness/tool-call/measure-pages.mjs --na
 node harness/tool-call/build-page.mjs
 ```
 
-`measure-pages.mjs` lists the sites, the calls and what each round does. `build-page.mjs` writes [the results page](https://adityareddy.dev/agent-interaction-timing/tool-call/) from the files in `results/`.
+`measure-pages.mjs` lists the sites, the calls and what each round does, and prints a summary. `build-page.mjs` writes [the results page](https://adityareddy.dev/agent-interaction-timing/tool-call/) from the files in `results/`. The page's text describes my results, so it stops with an error if new ones say something else, or if they come from another browser version than `results/tests.json`.

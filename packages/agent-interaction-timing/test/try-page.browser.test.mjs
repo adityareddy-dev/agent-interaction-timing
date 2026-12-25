@@ -35,6 +35,7 @@ for (const [name, flags] of [
   // This also turns on the browser's own entry, if it has one.
   ['with experimental web platform features', [...SURFACES.current, '--enable-experimental-web-platform-features']],
   ['with WebMCP', SURFACES.current],
+  ['with the WebMCP of Chrome 158 to 161', SURFACES.older],
 ]) {
   test(`the page for checking entries by hand works ${name}`, { skip }, async () => {
     const lab = await openLab(flags);

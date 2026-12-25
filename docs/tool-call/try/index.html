@@ -162,9 +162,15 @@ copy.addEventListener('click', async () => {
   setTimeout(() => { copy.textContent = 'Copy as JSON'; }, 2000);
 });
 
-// Only the newer interface lets a page call its tools.
-if (window.ToolSource) {
-  const source = new ToolSource(window);
+if (manager) {
+  // Chrome 158 to 161 have no ToolSource. There the manager finds the tools and calls them.
+  const source = window.ToolSource && new ToolSource(window);
+  const call = async (name, options) => {
+    const named = tool => tool.name === name;
+    return source
+      ? source.tools.find(named).execute(TOOLS[name].example, options)
+      : manager.executeTool((await manager.getTools()).find(named), TOOLS[name].example, options);
+  };
   for (const row of document.querySelectorAll('.tools tbody tr')) {
     const name = row.querySelector('code').textContent;
     const button = row.querySelector('button');
@@ -180,8 +186,7 @@ if (window.ToolSource) {
       running = new AbortController();
       const slow = setTimeout(label, 100, 'Cancel');
       // A call that fails has an entry too, so there's nothing to do for it here.
-      await source.tools.find(tool => tool.name === name)
-        .execute(TOOLS[name].example, { signal: running.signal }).catch(() => {});
+      await call(name, { signal: running.signal }).catch(() => {});
       clearTimeout(slow);
       running = undefined;
       label('Call');

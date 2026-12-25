@@ -242,35 +242,46 @@ for (const [browser, surfaces] of [['current', ['toolManager', 'modelContext']],
         assert.equal(without.seen.filter(s => s === 'get x').length, 1);
       });
 
-      test(`${surface}: no entry if the document is gone when the result is serialized`, async () => {
+      test(`${surface}: no entry if the document is gone when the result or the error is read`, async () => {
         const counts = await lab.run('/installed', async surface => {
           const counts = {};
-          for (const removes of [false, true]) {
-            const frame = document.createElement('iframe');
-            frame.src = '/installed';
-            document.body.append(frame);
-            await new Promise(resolve => (frame.onload = resolve));
-            const inner = frame.contentWindow;
-            const entries = inner.lab.observe({ type: 'tool-call' });
-            let taken;
-            await inner.lab.register(surface, {
-              name: 'leaves',
-              execute: () => ({
-                get x() {
+          // Chrome 158 to 161 don't read the message of an object that a tool throws.
+          for (const kind of window.ToolSource ? ['result', 'error'] : ['result']) {
+            for (const removes of [false, true]) {
+              const frame = document.createElement('iframe');
+              frame.src = '/installed';
+              document.body.append(frame);
+              await new Promise(resolve => (frame.onload = resolve));
+              const inner = frame.contentWindow;
+              const entries = inner.lab.observe({ type: 'tool-call' });
+              let read = false;
+              const value = {
+                get message() {
                   if (removes) frame.remove();
-                  // Runs right after the entry would have been added.
-                  Promise.resolve().then(() => { taken = entries.observer.takeRecords().length; });
+                  read = true;
+                  return 'reason';
                 },
-              }),
-            });
-            inner.lab.outcome(inner.lab.call(surface, 'leaves'));
-            await lab.until(() => taken !== undefined);
-            counts[removes ? 'removed' : 'kept'] = taken;
-            frame.remove();
+              };
+              await inner.lab.register(surface, {
+                name: 'leaves',
+                execute() {
+                  if (kind === 'error') throw value;
+                  return value;
+                },
+              });
+              inner.lab.outcome(inner.lab.call(surface, 'leaves'));
+              await lab.until(() => read);
+              await lab.wait(20);
+              // A removed document's observer isn't called any more, but it still has its entries.
+              counts[`${kind}, ${removes ? 'removed' : 'kept'}`] =
+                entries.length + entries.observer.takeRecords().length;
+              frame.remove();
+            }
           }
           return counts;
         }, surface);
-        assert.deepEqual(counts, { kept: 1, removed: 0 });
+        assert.deepEqual(counts, { 'result, kept': 1, 'result, removed': 0,
+          ...(browser === 'current' && { 'error, kept': 1, 'error, removed': 0 }) });
       });
     }
 

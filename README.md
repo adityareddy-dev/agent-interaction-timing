@@ -138,10 +138,13 @@ This is where it differs from an entry that the browser adds:
 
 - It doesn't know who made a call. `caller` is always `"unknown"` and `callerOrigin` is `null`.
 - It never hears about input that the browser couldn't read, so `status` is never `"invalid-input"`.
-- It doesn't see calls to declarative tools, or to tools that an extension's content script registered.
+- It doesn't see calls to tools that an extension's content script registered.
 - An observer of `"tool-call"` and other types gets the tool calls in callbacks of their own.
 - A tool's result is serialized twice, once here and once by the browser.
+- If a tool returns a `SharedArrayBuffer` or a `WebAssembly.Module`, `status` is `"success"`. Chrome [can't pass those on yet](https://crbug.com/599870740), so the caller gets an error.
 - Long animation frames can't name a tool's callback or its file any more, because the browser now calls this script instead.
+
+Calls to declarative tools get no entry either way. The draft leaves them out for now.
 
 `AgentInteractionTiming` records each entry as `browser.agent.tool_call`, or `browser.agent.tool_cancel` if the call was cancelled.
 
