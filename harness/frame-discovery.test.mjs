@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { runFrameDiscovery } from './run-frame-discovery.mjs';
+import { buildRegisterToolArgs, runFrameDiscovery } from './run-frame-discovery.mjs';
 
 function compare({ reader, origin, deadlineMs, pairs }, repetitions) {
   assert.equal(deadlineMs, 150);
@@ -120,6 +120,25 @@ test('ToolSource readers in the Canary 162 recording, including release without 
     }
     assert.deepEqual(update.tools.map(t => t.name), ['global_help', 'global_nav', 'page_update']);
   }
+});
+
+test('buildRegisterToolArgs emits dual-compat exposedToOrigins and legacy exposedTo', () => {
+  const reader = 'http://127.0.0.1:41234';
+  const v2 = buildRegisterToolArgs({ name: 'global_help', reader, useToolManager: true });
+  assert.equal(v2.tool.name, 'global_help');
+  assert.deepEqual(v2.tool.exposedToOrigins, [reader]);
+  assert.deepEqual(v2.tool.naturalLanguageProperties.outputSchema, { type: 'object' });
+  assert.deepEqual(v2.options, { exposedToOrigins: [reader], exposedTo: [reader] });
+
+  const legacy = buildRegisterToolArgs({ name: 'global_help', reader, useToolManager: false });
+  assert.equal(legacy.tool.name, 'global_help');
+  assert.equal(legacy.tool.description, 'Fixture tool global_help');
+  assert.equal(legacy.tool.naturalLanguageProperties, undefined);
+  assert.equal(legacy.tool.exposedToOrigins, undefined);
+  assert.deepEqual(legacy.options, { exposedToOrigins: [reader], exposedTo: [reader] });
+
+  assert.throws(() => buildRegisterToolArgs({ name: '', reader }), TypeError);
+  assert.throws(() => buildRegisterToolArgs({ name: 't', reader: '' }), TypeError);
 });
 
 test('read the same two tools while only one publisher is done', async t => {

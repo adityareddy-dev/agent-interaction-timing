@@ -42,8 +42,27 @@ const child = `<!doctype html><title>Catalog reader</title><script>
   window.readerResults = () => ({early: early.finish(), late: late.finish()});
 </script>`;
 
+// Shared by Node unit tests and the inline publisher fixture so both use the same payload shape.
+export function buildRegisterToolArgs({ name, reader, useToolManager = false }) {
+  if (typeof name !== 'string' || !name) throw new TypeError('Expected a non-empty tool name');
+  if (typeof reader !== 'string' || !reader) throw new TypeError('Expected a non-empty reader origin');
+  const fields = { description: 'Fixture tool ' + name, inputSchema: { type: 'object' } };
+  // Pass exposedToOrigins on ToolManagerRegisterToolOptions (WebMCP #439), on the tool object
+  // (Chrome 162.0.8243.0 drift tracked in webmcp#441), and keep legacy exposedTo for older builds.
+  const tool = useToolManager
+    ? {
+      name,
+      naturalLanguageProperties: { ...fields, outputSchema: { type: 'object' } },
+      exposedToOrigins: [reader],
+    }
+    : { name, ...fields };
+  const options = { exposedToOrigins: [reader], exposedTo: [reader] };
+  return { tool, options };
+}
+
 const parent = reader => `<title>Tool publisher</title><script>
   const api = window.toolManager ?? document.modelContext;
+  const buildRegisterToolArgs = ${buildRegisterToolArgs.toString()};
   const events = [];
   let resolve;
   const done = new Promise(r => { resolve = r; });
@@ -62,11 +81,12 @@ const parent = reader => `<title>Tool publisher</title><script>
     isSettled: () => settled,
     async add(names) {
       for (const name of names) {
-        const fields = {description: 'Fixture tool ' + name, inputSchema: {type: 'object'}};
-        const properties = window.toolManager ?
-          {naturalLanguageProperties: {...fields, outputSchema: {type: 'object'}}} : fields;
-        await api.registerTool({name, ...properties, execute: () => ({tool: name})},
-          {exposedTo: ['${reader}']});
+        const { tool, options } = buildRegisterToolArgs({
+          name,
+          reader: ${JSON.stringify(reader)},
+          useToolManager: Boolean(window.toolManager),
+        });
+        await api.registerTool({ ...tool, execute: () => ({ tool: name }) }, options);
         events.push({stage: 'register', name, atMs: performance.now()});
       }
     },

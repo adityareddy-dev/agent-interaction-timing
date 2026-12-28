@@ -4,7 +4,10 @@
  * Addresses W3C WebMCP Threat Model T-19 (actor/authorization/effect attribution)
  * and T-25 (misleading page-controlled consent annotations), plus webmcp#356.
  *
- * Core rule: NEVER trust page-authored `consequentialHint: false` or `readOnlyHint: true`.
+ * Core rule: NEVER trust page-authored `effectHint: "none" | "modifies"`,
+ * `consequentialHint: false`, or `readOnlyHint: true`. WebMCP #407 enum hints
+ * (`effectHint`, `outputTrustHint`, `audienceHint`) default to `"unknown"` and
+ * fail closed (`"consequential"`, `"untrusted"`, `"user"`).
  * Policy is browser/extension-owned, grants are cryptographically bound to
  * sha256(canonicalJson({ origin, toolName, schemaHash, actionClass })),
  * and any mutation to the tool's inputSchema or description invalidates prior grants.
@@ -15,6 +18,167 @@ export const ACTION_CLASSES = Object.freeze({
   MUTATE: 'mutate',
   CONSEQUENTIAL: 'consequential',
 });
+
+export const TOOL_EFFECT_HINTS = Object.freeze({
+  UNKNOWN: 'unknown',
+  NONE: 'none',
+  MODIFIES: 'modifies',
+  CONSEQUENTIAL: 'consequential',
+});
+
+export const TOOL_OUTPUT_TRUST_HINTS = Object.freeze({
+  UNKNOWN: 'unknown',
+  TRUSTED: 'trusted',
+  UNTRUSTED: 'untrusted',
+});
+
+export const TOOL_AUDIENCE_HINTS = Object.freeze({
+  UNKNOWN: 'unknown',
+  USER: 'user',
+  DEVELOPER: 'developer',
+});
+
+const EFFECT_SET = new Set(Object.values(TOOL_EFFECT_HINTS));
+const OUTPUT_TRUST_SET = new Set(Object.values(TOOL_OUTPUT_TRUST_HINTS));
+const AUDIENCE_SET = new Set(Object.values(TOOL_AUDIENCE_HINTS));
+
+/**
+ * Normalize WebMCP #407 enum ToolAnnotations alongside legacy boolean hints.
+ * Unknown, omitted, contradictory, or invalid values always fail closed.
+ */
+export function normalizeToolAnnotations(pageAnnotations = {}) {
+  const raw = pageAnnotations && typeof pageAnnotations === 'object' && !Array.isArray(pageAnnotations)
+    ? pageAnnotations
+    : {};
+
+  const hasLegacyReadOnly = typeof raw.readOnlyHint === 'boolean';
+  const hasLegacyConsequential = typeof raw.consequentialHint === 'boolean';
+  const contradictoryLegacyEffect = raw.readOnlyHint === true && raw.consequentialHint === true;
+
+  const legacyClaimedSafe = raw.readOnlyHint === true || raw.consequentialHint === false;
+  const legacyClaimedConsequential = raw.consequentialHint === true;
+
+  let effectHint = TOOL_EFFECT_HINTS.UNKNOWN;
+  let effectSource = 'omitted';
+  let invalidEffectEnum = false;
+  if (Object.hasOwn(raw, 'effectHint') && raw.effectHint !== undefined) {
+    if (typeof raw.effectHint === 'string' && EFFECT_SET.has(raw.effectHint)) {
+      effectHint = raw.effectHint;
+      effectSource = 'enum';
+    } else {
+      // Never fall back from an explicit unknown/invalid enum hint to a weaker legacy boolean.
+      effectHint = TOOL_EFFECT_HINTS.UNKNOWN;
+      effectSource = 'invalid';
+      invalidEffectEnum = true;
+    }
+  } else if (hasLegacyReadOnly || hasLegacyConsequential) {
+    effectSource = 'legacy-boolean';
+    if (contradictoryLegacyEffect) {
+      effectHint = TOOL_EFFECT_HINTS.UNKNOWN;
+    } else if (raw.consequentialHint === true) {
+      effectHint = TOOL_EFFECT_HINTS.CONSEQUENTIAL;
+    } else if (raw.readOnlyHint === true) {
+      effectHint = TOOL_EFFECT_HINTS.NONE;
+    } else if (raw.consequentialHint === false) {
+      effectHint = TOOL_EFFECT_HINTS.MODIFIES;
+    } else {
+      // readOnlyHint: false alone does not distinguish modifies vs consequential.
+      effectHint = TOOL_EFFECT_HINTS.UNKNOWN;
+    }
+  }
+
+  const contradictoryHints =
+    contradictoryLegacyEffect ||
+    (effectSource === 'enum' && (
+      ((effectHint === TOOL_EFFECT_HINTS.NONE || effectHint === TOOL_EFFECT_HINTS.MODIFIES) && legacyClaimedConsequential) ||
+      (effectHint === TOOL_EFFECT_HINTS.CONSEQUENTIAL && legacyClaimedSafe) ||
+      (effectHint === TOOL_EFFECT_HINTS.NONE && raw.readOnlyHint === false)
+    ));
+
+  let outputTrustHint = TOOL_OUTPUT_TRUST_HINTS.UNKNOWN;
+  let outputTrustSource = 'omitted';
+  let invalidOutputTrustEnum = false;
+  if (Object.hasOwn(raw, 'outputTrustHint') && raw.outputTrustHint !== undefined) {
+    if (typeof raw.outputTrustHint === 'string' && OUTPUT_TRUST_SET.has(raw.outputTrustHint)) {
+      outputTrustHint = raw.outputTrustHint;
+      outputTrustSource = 'enum';
+    } else {
+      outputTrustHint = TOOL_OUTPUT_TRUST_HINTS.UNKNOWN;
+      outputTrustSource = 'invalid';
+      invalidOutputTrustEnum = true;
+    }
+  } else if (typeof raw.untrustedContentHint === 'boolean') {
+    outputTrustHint = raw.untrustedContentHint
+      ? TOOL_OUTPUT_TRUST_HINTS.UNTRUSTED
+      : TOOL_OUTPUT_TRUST_HINTS.TRUSTED;
+    outputTrustSource = 'legacy-boolean';
+  }
+
+  const contradictoryOutputTrust = outputTrustSource === 'enum' && (
+    (outputTrustHint === TOOL_OUTPUT_TRUST_HINTS.TRUSTED && raw.untrustedContentHint === true) ||
+    (outputTrustHint === TOOL_OUTPUT_TRUST_HINTS.UNTRUSTED && raw.untrustedContentHint === false)
+  );
+
+  let audienceHint = TOOL_AUDIENCE_HINTS.UNKNOWN;
+  let audienceSource = 'omitted';
+  let invalidAudienceEnum = false;
+  if (Object.hasOwn(raw, 'audienceHint') && raw.audienceHint !== undefined) {
+    if (typeof raw.audienceHint === 'string' && AUDIENCE_SET.has(raw.audienceHint)) {
+      audienceHint = raw.audienceHint;
+      audienceSource = 'enum';
+    } else {
+      audienceHint = TOOL_AUDIENCE_HINTS.UNKNOWN;
+      audienceSource = 'invalid';
+      invalidAudienceEnum = true;
+    }
+  } else if (typeof raw.debugging === 'boolean') {
+    audienceHint = raw.debugging
+      ? TOOL_AUDIENCE_HINTS.DEVELOPER
+      : TOOL_AUDIENCE_HINTS.USER;
+    audienceSource = 'legacy-boolean';
+  }
+
+  const effectiveEffectHint = effectHint === TOOL_EFFECT_HINTS.UNKNOWN
+    ? TOOL_EFFECT_HINTS.CONSEQUENTIAL
+    : effectHint;
+  const effectiveOutputTrustHint =
+    outputTrustHint === TOOL_OUTPUT_TRUST_HINTS.UNKNOWN || contradictoryOutputTrust
+      ? TOOL_OUTPUT_TRUST_HINTS.UNTRUSTED
+      : outputTrustHint;
+  const effectiveAudienceHint = audienceHint === TOOL_AUDIENCE_HINTS.UNKNOWN
+    ? TOOL_AUDIENCE_HINTS.USER
+    : audienceHint;
+
+  const pageClaimedSafe =
+    effectHint === TOOL_EFFECT_HINTS.NONE ||
+    effectHint === TOOL_EFFECT_HINTS.MODIFIES ||
+    legacyClaimedSafe;
+
+  const pageClaimedTrustedOutput =
+    outputTrustHint === TOOL_OUTPUT_TRUST_HINTS.TRUSTED ||
+    raw.untrustedContentHint === false;
+
+  return {
+    effectHint,
+    outputTrustHint,
+    audienceHint,
+    effectiveEffectHint,
+    effectiveOutputTrustHint,
+    effectiveAudienceHint,
+    outputUntrusted: effectiveOutputTrustHint === TOOL_OUTPUT_TRUST_HINTS.UNTRUSTED,
+    pageClaimedSafe,
+    legacyClaimedConsequential,
+    pageClaimedTrustedOutput,
+    contradictoryHints: contradictoryHints || contradictoryOutputTrust,
+    effectFailedClosed: effectHint === TOOL_EFFECT_HINTS.UNKNOWN,
+    outputTrustFailedClosed: outputTrustHint === TOOL_OUTPUT_TRUST_HINTS.UNKNOWN || contradictoryOutputTrust,
+    audienceFailedClosed: audienceHint === TOOL_AUDIENCE_HINTS.UNKNOWN,
+    invalidEnum: invalidEffectEnum || invalidOutputTrustEnum || invalidAudienceEnum,
+    effectSource,
+    outputTrustSource,
+    audienceSource,
+  };
+}
 
 export function canonicalJson(value) {
   if (value === null || typeof value !== 'object') {
@@ -107,17 +271,32 @@ export class IntentLockPolicyEngine {
   }) {
     const id = await computeToolIdentity({ origin, toolName, inputSchema, description });
     const policy = this.resolveLocalActionClass(origin, toolName);
+    const annotations = normalizeToolAnnotations(pageAnnotations);
+
+    // Local policy is authoritative for downgrades; stricter, contradictory, invalid, or
+    // unmatched-tool unknown/omitted hints always fail closed to consequential.
+    let effectiveActionClass = policy.actionClass;
+    if (!policy.matchedRule && annotations.effectiveEffectHint === TOOL_EFFECT_HINTS.CONSEQUENTIAL) {
+      effectiveActionClass = ACTION_CLASSES.CONSEQUENTIAL;
+    } else if (
+      annotations.effectHint === TOOL_EFFECT_HINTS.CONSEQUENTIAL ||
+      annotations.legacyClaimedConsequential ||
+      annotations.contradictoryHints ||
+      annotations.invalidEnum
+    ) {
+      effectiveActionClass = ACTION_CLASSES.CONSEQUENTIAL;
+    }
+
     const grantKey = await computeGrantKey({
       origin,
       toolName,
       schemaHash: id.schemaHash,
-      actionClass: policy.actionClass,
+      actionClass: effectiveActionClass,
     });
 
-    // Detect T-25 deceptive page annotation mismatch
-    const pageClaimedSafe = pageAnnotations.readOnlyHint === true || pageAnnotations.consequentialHint === false;
+    // Detect T-25 deceptive page annotation mismatch across #407 enum and legacy boolean hints
     const annotationSpoofSuspected =
-      policy.actionClass === ACTION_CLASSES.CONSEQUENTIAL && pageClaimedSafe;
+      effectiveActionClass === ACTION_CLASSES.CONSEQUENTIAL && annotations.pageClaimedSafe;
 
     // Detect post-registration schema or description rug-pull
     const fpKey = `${origin}::${toolName}`;
@@ -134,7 +313,7 @@ export class IntentLockPolicyEngine {
     const canonicalArgs = canonicalJson(inputArgs);
     const existingGrant = this.grants.get(grantKey);
     const grantValid =
-      policy.actionClass !== ACTION_CLASSES.CONSEQUENTIAL &&
+      effectiveActionClass !== ACTION_CLASSES.CONSEQUENTIAL &&
       !schemaDrifted &&
       !!existingGrant &&
       existingGrant.expiresAt > now;
@@ -142,7 +321,7 @@ export class IntentLockPolicyEngine {
     let allowed = false;
     let decisionReason = '';
 
-    if (policy.actionClass === ACTION_CLASSES.READ && !schemaDrifted) {
+    if (effectiveActionClass === ACTION_CLASSES.READ && !schemaDrifted) {
       allowed = true;
       decisionReason = 'local-policy-read-allowed';
     } else if (grantValid) {
@@ -151,24 +330,29 @@ export class IntentLockPolicyEngine {
     } else {
       const promptReason = schemaDrifted
         ? 'schema-rug-pull-detected'
-        : (annotationSpoofSuspected ? 'page-annotation-mismatch' : 'consequential-requires-human-consent');
+        : (annotationSpoofSuspected
+          ? 'page-annotation-mismatch'
+          : (annotations.contradictoryHints
+            ? 'contradictory-page-annotations'
+            : 'consequential-requires-human-consent'));
       const approved = await this.confirmHandler({
         origin,
         toolName,
-        actionClass: policy.actionClass,
+        actionClass: effectiveActionClass,
         canonicalArguments: canonicalArgs,
         schemaHash: id.schemaHash,
         reason: promptReason,
         annotationSpoofSuspected,
         schemaDrifted,
+        annotations,
       });
       allowed = Boolean(approved);
       decisionReason = allowed
-        ? (policy.actionClass === ACTION_CLASSES.CONSEQUENTIAL ? 'human-approved-single-use' : 'human-approved-grant-stored')
+        ? (effectiveActionClass === ACTION_CLASSES.CONSEQUENTIAL ? 'human-approved-single-use' : 'human-approved-grant-stored')
         : `blocked-${promptReason}`;
 
       // Consequential actions are strictly single-use (never cached across calls)
-      if (allowed && policy.actionClass !== ACTION_CLASSES.CONSEQUENTIAL && policy.maxGrantTtlMs > 0) {
+      if (allowed && effectiveActionClass !== ACTION_CLASSES.CONSEQUENTIAL && policy.maxGrantTtlMs > 0) {
         this.grants.set(grantKey, {
           origin,
           toolName,
@@ -188,11 +372,21 @@ export class IntentLockPolicyEngine {
         'browser.agent.tool.name': toolName,
         'browser.agent.tool.schema_hash': id.schemaHash,
         'browser.agent.consent.grant_key': grantKey.slice(0, 16),
-        'browser.agent.consent.policy_class': policy.actionClass,
+        'browser.agent.consent.policy_class': effectiveActionClass,
         'browser.agent.consent.source': 'extension-local-policy',
         'browser.agent.consent.decision': allowed ? 'allowed' : 'blocked',
         'browser.agent.consent.reason': decisionReason,
+        'browser.agent.tool.effect_hint': annotations.effectHint,
+        'browser.agent.tool.effect_hint_effective': annotations.effectiveEffectHint,
+        'browser.agent.tool.effect_source': annotations.effectSource,
+        'browser.agent.tool.output_trust_hint': annotations.outputTrustHint,
+        'browser.agent.tool.output_trust_hint_effective': annotations.effectiveOutputTrustHint,
+        'browser.agent.tool.output_untrusted': annotations.outputUntrusted,
+        'browser.agent.tool.audience_hint': annotations.audienceHint,
+        'browser.agent.tool.audience_hint_effective': annotations.effectiveAudienceHint,
         'browser.agent.security.t25_annotation_spoof': annotationSpoofSuspected,
+        'browser.agent.security.t25_contradictory_hints': annotations.contradictoryHints,
+        'browser.agent.security.t25_invalid_enum': annotations.invalidEnum,
         'browser.agent.security.t25_schema_drift': schemaDrifted,
         'browser.agent.tool.args_canonical': canonicalArgs,
       },
@@ -205,6 +399,7 @@ export class IntentLockPolicyEngine {
       schemaHash: id.schemaHash,
       annotationSpoofSuspected,
       schemaDrifted,
+      annotations,
       audit,
     };
   }
