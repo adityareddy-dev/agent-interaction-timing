@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use agent-interaction-timing in your research, please cite this software and record the revision you ran."
+type: software
+title: agent-interaction-timing
+authors:
+  - family-names: Reddy
+    given-names: Aditya
+    orcid: "https://orcid.org/0009-0001-3891-6546"
+repository-code: "https://github.com/adityareddy-dev/agent-interaction-timing"
+url: "https://adityareddy.dev/agent-interaction-timing/"
+license: Apache-2.0
+keywords:
+  - WebMCP
+  - Event Timing
+  - browser performance
+  - performance measurement

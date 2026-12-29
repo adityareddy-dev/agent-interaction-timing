@@ -4,9 +4,51 @@ import {
   ACTOR_TYPES,
   ACTOR_DETAILS,
   AgentInteractionTiming,
+  buildOtelRecord,
   classifyLoafScript,
 } from '../src/index.mjs';
 import { attachFaroAdapter } from '../src/faro-adapter.mjs';
+
+test('extra attributes cannot replace or delete the measured value or its attribution', () => {
+  const options = {
+    eventName: 'app', metricName: 'INP', valueMs: 10.126, actorType: 'human',
+    actorDetail: 'controlled.human', provenanceMode: 'controlled-harness', toolName: 'checkout',
+  };
+  const expected = {
+    'browser.web_vital.name': 'INP',
+    'browser.web_vital.value': 10.13,
+    'browser.interaction.actor': 'human',
+    'browser.interaction.actor.detail': 'controlled.human',
+    'browser.interaction.actor.provenance': 'controlled-harness',
+    'browser.agent.tool.name': 'checkout',
+    'app.cart.items': 2,
+  };
+  const conflicts = {
+    'browser.web_vital.name': 'other',
+    'browser.web_vital.value': 'unknown',
+    'browser.interaction.actor': 'bot',
+    'browser.interaction.actor.detail': 'other',
+    'browser.interaction.actor.provenance': 'other',
+    'browser.agent.tool.name': 'other',
+    'browser.agent.tool.status': 'sold',
+    'browser.agent.tool.caller': 'bot',
+  };
+  const unset = Object.fromEntries(Object.keys(conflicts).map(key => [key, undefined]));
+  const replacements = { 'browser.web_vital.value': 0, 'browser.interaction.actor': 'automation' };
+  for (const overrides of [conflicts, unset, replacements]) {
+    const extraAttributes = { ...overrides, 'app.cart.items': 2, 'app.optional': undefined };
+    assert.deepEqual(buildOtelRecord({ ...options, extraAttributes }).attributes, expected);
+  }
+});
+
+test('extra attributes can supply a valid tool status and caller', () => {
+  const { attributes } = buildOtelRecord({
+    eventName: 'app', metricName: 'duration', valueMs: 10,
+    extraAttributes: { 'browser.agent.tool.status': 'invalid-input', 'browser.agent.tool.caller': 'page' },
+  });
+  assert.equal(attributes['browser.agent.tool.status'], 'invalid-input');
+  assert.equal(attributes['browser.agent.tool.caller'], 'page');
+});
 
 test('defaults unattributed LoAF scripts to unknown instead of assuming human', () => {
   const res = classifyLoafScript({ invoker: 'BUTTON#buy.onclick', invokerType: 'event-listener', duration: 90 });
@@ -147,4 +189,73 @@ test('an explicit native signal on the click entry applies to its Event Timing a
     assert.equal(record.attributes['browser.interaction.actor'], 'agent');
     assert.equal(record.attributes['browser.interaction.actor.provenance'], 'native-browser-signal');
   }
+});
+
+test('a buffered interaction is counted once across restarts, even with multiple entries per ID', t => {
+  const click = { name: 'click', interactionId: 7, startTime: 1000, duration: 56 };
+  const entries = [{ ...click, name: 'pointerup' }, click];
+  class Observer {
+    static supportedEntryTypes = ['event'];
+    constructor(callback) { this.callback = callback; }
+    observe({ buffered }) {
+      if (buffered) this.callback({ getEntries: () => entries });
+    }
+    disconnect() {}
+  }
+  const prior = globalThis.PerformanceObserver;
+  globalThis.window = {};
+  globalThis.PerformanceObserver = Observer;
+  const timing = new AgentInteractionTiming();
+  t.after(() => {
+    timing.stop();
+    delete globalThis.window;
+    globalThis.PerformanceObserver = prior;
+  });
+  timing.start();
+  timing.stop();
+  entries.push({ ...click, interactionId: 8 });
+  timing.start();
+  assert.deepEqual(timing.records.map(r => r.attributes['browser.event.name']), ['pointerup', 'click', 'click']);
+});
+
+test('stop silences INP reports and a restart reuses only the requested subscription', t => {
+  globalThis.window = {};
+  const timing = new AgentInteractionTiming();
+  t.after(() => { timing.stop(); delete globalThis.window; });
+  const reports = [];
+  const onINP = (report, options) => {
+    assert.equal(options.reportAllChanges, true);
+    reports.push(report);
+  };
+  const send = value => reports.forEach(report => report({ value, entries: [] }));
+  timing.start({ onINP });
+  send(10);
+  timing.stop();
+  send(20);
+  timing.start();
+  send(30);
+  timing.stop();
+  timing.start({ onINP });
+  send(40);
+  assert.equal(reports.length, 1);
+  timing.stop();
+  timing.start({ onINP: (report, options) => onINP(report, options) });
+  send(50);
+  assert.deepEqual(timing.records.map(r => r.attributes['browser.web_vital.value']), [10, 40, 50]);
+});
+
+test('a failed INP subscription releases the observers and can be retried', t => {
+  globalThis.window = {};
+  const timing = new AgentInteractionTiming();
+  t.after(() => { timing.stop(); delete globalThis.window; });
+  const reports = [];
+  const onINP = report => {
+    reports.push(report);
+    if (reports.length === 1) throw new Error('registration failed');
+  };
+  assert.throws(() => timing.start({ onINP }), /registration failed/);
+  assert.equal(timing.started, false);
+  timing.start({ onINP });
+  reports.forEach(report => report({ value: 48 }));
+  assert.equal(timing.getSummary().unknownInpCount, 1);
 });

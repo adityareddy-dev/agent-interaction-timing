@@ -15,7 +15,7 @@
  * Input.dispatchMouseEvent. Physical human pointer input requires a headed manual arm
  * and is never labeled "human" in headless runs.
  *
- * Writes:
+ * Writes to AIT_RESULTS_DIR when set, otherwise:
  *   harness/results/chrome158_empirical_report.json
  *   harness/results/demo_dashboard_live.png
  *   harness/results/demo_dashboard_light.png
@@ -25,12 +25,13 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { createDemoServer } from './serve-demo.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const RESULTS_DIR = path.resolve(__dirname, 'results');
+const RESULTS_DIR = process.env.AIT_RESULTS_DIR || path.resolve(__dirname, 'results');
 fs.mkdirSync(RESULTS_DIR, { recursive: true });
 
 const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -42,8 +43,7 @@ const srv = createDemoServer();
 await new Promise(resolve => srv.listen(0, '127.0.0.1', resolve));
 const httpPort = srv.address().port;
 const cdpPort = 9610 + Math.floor(Math.random() * 200);
-const tmpProfile = `/tmp/chrome158-aiv-bench-${cdpPort}`;
-fs.rmSync(tmpProfile, { recursive: true, force: true });
+const tmpProfile = fs.mkdtempSync(path.join(tmpdir(), 'chrome158-aiv-bench-'));
 
 const proc = spawn(CHROME, [
   '--headless=new',

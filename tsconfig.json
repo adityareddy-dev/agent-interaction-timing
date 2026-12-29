@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "module": "NodeNext",
+    "target": "ES2022",
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["packages/agent-interaction-timing/test/types/*"]
+}

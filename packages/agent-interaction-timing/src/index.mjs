@@ -100,6 +100,9 @@ function closest(items, time, from, to) {
     .sort((a, b) => Math.abs(a.startTime - time) - Math.abs(b.startTime - time))[0];
 }
 
+const TOOL_STATUSES = new Set(['success', 'error', 'invalid-input', 'cancelled']);
+const TOOL_CALLERS = new Set(['browser-agent', 'extension', 'page', 'unknown']);
+
 export function buildOtelRecord({
   eventName,
   actorType = ACTOR_TYPES.UNKNOWN,
@@ -116,6 +119,7 @@ export function buildOtelRecord({
   extraAttributes = {},
 }) {
   const attributes = {
+    ...extraAttributes,
     'browser.web_vital.name': metricName,
     'browser.web_vital.value': Math.round(valueMs * 100) / 100,
     'browser.interaction.actor': actorType,
@@ -127,9 +131,15 @@ export function buildOtelRecord({
     'browser.agent.tool.name': toolName || undefined,
     'browser.agent.script.invoker': invoker || undefined,
     'browser.agent.script.source_url': sourceURL || undefined,
-    ...extraAttributes,
   };
 
+  // Tool entries supply these two optional attributes through extraAttributes.
+  if (!TOOL_STATUSES.has(attributes['browser.agent.tool.status'])) {
+    delete attributes['browser.agent.tool.status'];
+  }
+  if (!TOOL_CALLERS.has(attributes['browser.agent.tool.caller'])) {
+    delete attributes['browser.agent.tool.caller'];
+  }
   for (const k of Object.keys(attributes)) {
     if (attributes[k] === undefined) delete attributes[k];
   }
@@ -141,6 +151,13 @@ export function buildOtelRecord({
   };
 }
 
+// web-vitals has no unsubscribe handle. Keep its callback independent of the
+// instrumentation instance so stop() can release it and start() can reuse it.
+function inpSubscription() {
+  const slot = { timing: null, report: metric => slot.timing?.processInPMetric(metric) };
+  return slot;
+}
+
 export class AgentInteractionTiming {
   constructor(options = {}) {
     this.onRecord = options.onRecord || (() => {});
@@ -150,6 +167,8 @@ export class AgentInteractionTiming {
     this.automationWindows = [];
     this.humanWindows = [];
     this.seenLoafKeys = new Set();
+    this._seenEvents = new WeakSet();
+    this._inpSubscriptions = new WeakMap();
     this.observers = [];
     this.started = false;
     this.toolCalls = new Set();
@@ -476,7 +495,13 @@ export class AgentInteractionTiming {
       }
       if (supported.includes('event')) {
         const obs = new PerformanceObserver((list) => {
-          for (const entry of list.getEntries()) this.processEventTimingEntry(entry);
+          for (const entry of list.getEntries()) {
+            // A new buffered observer sees prior entries again. A pointerup and
+            // click can share one interactionId, so compare entry identities.
+            if (this._seenEvents.has(entry)) continue;
+            this._seenEvents.add(entry);
+            this.processEventTimingEntry(entry);
+          }
         });
         obs.observe({ type: 'event', buffered: true, durationThreshold: this.durationThreshold });
         this.observers.push(obs);
@@ -491,7 +516,19 @@ export class AgentInteractionTiming {
     }
 
     if (typeof onINP === 'function') {
-      onINP((metric) => this.processInPMetric(metric), { reportAllChanges: true });
+      const previous = this._inpSubscriptions.get(onINP);
+      const slot = previous ?? inpSubscription();
+      slot.timing = this;
+      this._undo.push(() => { slot.timing = null; });
+      if (!previous) {
+        try {
+          onINP(slot.report, { reportAllChanges: true });
+          this._inpSubscriptions.set(onINP, slot);
+        } catch (error) {
+          this.stop();
+          throw error;
+        }
+      }
     }
 
     return this;

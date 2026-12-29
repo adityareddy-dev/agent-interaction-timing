@@ -58,24 +58,35 @@ for (const [name, { args, surfaces }] of Object.entries(BROWSERS)) {
 
       test(`${surface}: long frames name their own tool, whichever entry comes first`, async () => {
         const result = await run(surface, async surface => {
-          const { register, call, until, wait, burn, draw } = lab;
+          const { register, call, until, observe, burn, draw } = lab;
+          const rawFrames = observe({ type: 'long-animation-frame' });
           lab.start();
           let finish;
           const work = () => { burn(80); draw(); };
           // "pending" is still running when its frame is reported. "quick" ends before its frame does.
           await register(surface, { name: 'pending', async execute() { work(); await new Promise(resolve => (finish = resolve)); } });
           await register(surface, { name: 'quick', async execute() { work(); } });
-          const pending = call(surface, 'pending');
-          await until(() => finish);
-          await wait(200);
-          await call(surface, 'quick');
-          await call(surface, 'quick');
-          await until(() => lab.frames().filter(tool => tool === 'quick').length === 2);
-          const beforeEnd = lab.frames();
-          finish();
-          await pending;
-          await until(() => lab.frames().length === 3);
-          return { beforeEnd, afterEnd: lab.frames(), calls: lab.calls().map(c => c.tool) };
+          try {
+            const pending = call(surface, 'pending');
+            // Keep callbacks on separate paints. Timing can hold the first
+            // frame until the pending call ends, so observe it directly.
+            await until(() => finish && rawFrames.some(frame =>
+              frame.scripts.some(script => script.invoker === 'ToolExecuteCallback')));
+            await call(surface, 'quick');
+            await until(() => lab.frames().includes('quick'));
+            await call(surface, 'quick');
+            await until(() => lab.frames().filter(tool => tool === 'quick').length === 2);
+            const beforeEnd = lab.frames();
+            finish();
+            await pending;
+            await until(() => lab.frames().length === 3 && lab.calls().length === 3);
+            return { beforeEnd, afterEnd: lab.frames(), calls: lab.calls().map(c => c.tool) };
+          } catch (error) {
+            const details = { rawFrames, frames: lab.frames(), calls: lab.calls() };
+            throw new Error(`${error.message}\n${JSON.stringify(details)}`, { cause: error });
+          } finally {
+            rawFrames.observer.disconnect();
+          }
         });
         assert.deepEqual(result.afterEnd.toSorted(), ['pending', 'quick', 'quick']);
         assert.ok(!result.beforeEnd.includes('unknown'));

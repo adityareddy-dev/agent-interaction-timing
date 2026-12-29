@@ -50,7 +50,13 @@ export async function openLab(args) {
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true, args });
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true, args });
+  } catch (error) {
+    server.close();
+    throw error;
+  }
   return {
     version: browser.version(),
     /** Opens a page and runs `task` in it. */

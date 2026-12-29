@@ -1,10 +1,43 @@
 # agent-interaction-timing
 
-Empirical reproduction harness, local Chrome 158 checks, and living cross-browser/RUM compatibility matrix measuring how **Chrome `158.0.8127.38`** (`WebMCP` + `Event Timing` + `LoAF`) behaves across human, browser-automation, and WebMCP agent interactions.
+A WebMCP tool can hold the main thread for 200 ms without producing an Event Timing interaction. This library records tool callbacks alongside Event Timing and long animation frames. The experiments below let you repeat the measurements and check which signals a browser exposes.
 
 **Interactive Trace Viewer:** [adityareddy.dev/agent-interaction-timing](https://adityareddy.dev/agent-interaction-timing/)
 
 **`"tool-call"` entries:** [What they show on five public sites](https://adityareddy.dev/agent-interaction-timing/tool-call/) · [My draft of the entry](https://github.com/WICG/agent-interaction-measurement/pull/5) · [Tests and a Chromium patch](harness/tool-call/README.md) · [A script that adds the entry today](#tool-calls)
+
+## Try the library locally
+
+From a checkout with Node 22.13 or later, run `npm ci`, `npm run build` and `npm pack`. Install the resulting tarball in your app with `npm install /path/to/agent-interaction-timing-0.3.0.tgz`. In your browser bundle, start the observer before registering tools.
+
+```js
+import { AgentInteractionTiming } from 'agent-interaction-timing';
+
+const timing = new AgentInteractionTiming({
+  onRecord({ name, attributes }) {
+    console.log(name, attributes['browser.web_vital.value'], attributes['browser.interaction.actor']);
+  },
+});
+timing.start();
+// Register tools and run the interaction you want to measure.
+// When collection ends, call timing.stop() and inspect timing.getSummary().
+```
+
+For INP reports, pass `timing.start({ onINP })` with `onINP` from your own installation of `web-vitals/attribution`. The [Faro adapter](packages/agent-interaction-timing/src/faro-adapter.mjs) exports `attachFaroAdapter` from `agent-interaction-timing/faro`. It returns a function that detaches the adapter. Each module ships TypeScript declarations. CommonJS callers on Node 22.13+ can use `require('agent-interaction-timing')` to load the same ES module.
+
+The observer retains records for the lifetime of the instance. A restart preserves the summary and ignores buffered events it has already seen. Multiple entries can share an interaction ID. Coverage counts records, including unknown callers.
+
+## Measure the cost of observing a tool
+
+```sh
+CHROME_BIN=/path/to/chrome-162 npm run benchmark:tool-call -- /tmp/ait-results
+```
+
+The [benchmark](harness/benchmark-tool-call.mjs) uses local pages in Chrome for Testing `162.0.8245.0` with WebMCP v2. Each of 12 pairs alternates which page runs first. One page uses the observer and the other calls the same tools directly. After 32 warmup calls per page, each page makes 256 calls in the order `lookup`, `empty`, `lookup`, `reject`, repeated 64 times. The empty result fulfils the callback and the rejection throws.
+
+The run fails if a result, callback sequence, record count, tool name, status or unknown caller check differs. The two reports, `tool-call-benchmark.json` and `tool-call-benchmark.md`, give each batch time and the median of the paired differences per call. Caller time includes the work during the batch and excludes setup and final observer draining. Timing varies with machine load. Keep the raw pairs, including negative differences.
+
+For research use, cite [the software](CITATION.cff) and record the commit, browser build and flags. [Changelog](CHANGELOG.md) · [Contributing and support](CONTRIBUTING.md)
 
 ![agent-interaction-timing Chrome 158 workbench](harness/results/demo_dashboard_live.png)
 
@@ -122,7 +155,7 @@ Every summary also reports `attributionCoverage` (`attributed`, `unknown`, `cove
 [Agent Interaction Measurement](https://github.com/WICG/agent-interaction-measurement) proposes a `"tool-call"` performance entry for WebMCP. In [my draft](https://github.com/WICG/agent-interaction-measurement/pull/5), a finished call to a tool that a script registered gets one. No browser has the entry yet. `packages/agent-interaction-timing/src/tool-call.mjs` adds it from page script:
 
 ```js
-import { installToolCallTiming } from './packages/agent-interaction-timing/src/tool-call.mjs';
+import { installToolCallTiming } from 'agent-interaction-timing/tool-call';
 
 installToolCallTiming();
 new PerformanceObserver(list => {
@@ -130,7 +163,7 @@ new PerformanceObserver(list => {
 }).observe({ type: 'tool-call', buffered: true });
 ```
 
-`packages/agent-interaction-timing/dist/tool-call.js` is the same code as a classic script that installs itself. It works with `window.toolManager` and with the older `document.modelContext`. If the browser has the entry, it changes nothing.
+`agent-interaction-timing/tool-call.js` resolves to `packages/agent-interaction-timing/dist/tool-call.js`, a classic script that installs itself. It works with `window.toolManager` and with the older `document.modelContext`. If the browser has the entry, it changes nothing.
 
 It replaces `registerTool()` and `PerformanceObserver`, so it has to run before the page registers its tools and before other scripts create observers. If the page gets WebMCP from an origin trial token or a polyfill, that has to come first. Each frame needs its own copy.
 
@@ -150,10 +183,13 @@ Calls to declarative tools get no entry either way. The draft leaves them out fo
 
 ## Quick Start & Reproducibility
 
-Requires Node 22+ and Google Chrome 158+ (set `CHROME_BIN` if Chrome is not at the default macOS path):
+Use Node 22.13 or later. Set `CHROME_BIN` to the build for each experiment. The original controls use Chrome 158 and the new observer tests use Chrome 162.
 
 ```bash
-npm install
+npm ci
+npm run build
+npm run typecheck       # Strict consumer checks with both web-vitals entry points
+npm run test:package    # Pack, install offline, load from ESM and CommonJS, compile both consumers
 npm test                # Unit tests (4-value actor model + OTel #486 actor draft + experimental consent checks)
 CHROME_BIN=/path/to/chrome npm test # Also runs the tool-call tests in a headless Chrome 162 or later
 npm run build:tool-call # Writes packages/agent-interaction-timing/dist/tool-call.js
@@ -172,7 +208,7 @@ npm run repro:loaf-nav-id        # Measures LoAF & PerformanceScriptTiming navig
 npm run repro:browsers  # Runs cross-engine sweep across Chrome 158 default, Firefox 157 (Gecko), and WebKit 27.2
 npm run repro:softnavs  # Compares web-vitals 6.2.3, OTel Browser #512, Faro #2370 current & guarded across 3 engines
 npm run replay:inp      # Replays web-vitals v6.2.3 vs main (#810/#815/#816/#817/#822) on saved INP attribution traces
-npm run benchmark       # Runs Controls A-E live in Chrome 158 -> chrome158_empirical_report.json
+AIT_RESULTS_DIR=/tmp/ait-158 npm run benchmark # Controls A-E in Chrome 158, preserving saved results
 npm run demo            # Serves interactive workbench at http://127.0.0.1:4158/
 ```
 

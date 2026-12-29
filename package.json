@@ -2,10 +2,43 @@
   "name": "agent-interaction-timing",
   "version": "0.3.0",
   "type": "module",
-  "description": "Empirical Chrome 158 WebMCP, Event Timing, and Long Animation Frame (LoAF) reproduction harness, tentative WPT suite, and living cross-browser/RUM compatibility matrix.",
+  "description": "Measure Event Timing, long animation frames and WebMCP tool calls in the browser.",
   "license": "Apache-2.0",
   "author": "Aditya Reddy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adityareddy-dev/agent-interaction-timing.git"
+  },
+  "homepage": "https://github.com/adityareddy-dev/agent-interaction-timing#readme",
+  "main": "./packages/agent-interaction-timing/src/index.mjs",
+  "types": "./packages/agent-interaction-timing/src/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./packages/agent-interaction-timing/src/index.d.mts",
+      "default": "./packages/agent-interaction-timing/src/index.mjs"
+    },
+    "./tool-call": {
+      "types": "./packages/agent-interaction-timing/src/tool-call.d.mts",
+      "default": "./packages/agent-interaction-timing/src/tool-call.mjs"
+    },
+    "./faro": {
+      "types": "./packages/agent-interaction-timing/src/faro-adapter.d.mts",
+      "default": "./packages/agent-interaction-timing/src/faro-adapter.mjs"
+    },
+    "./tool-call.js": "./packages/agent-interaction-timing/dist/tool-call.js"
+  },
+  "files": [
+    "packages/agent-interaction-timing/src/*.mjs",
+    "packages/agent-interaction-timing/src/*.d.mts",
+    "packages/agent-interaction-timing/dist/tool-call.js",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
   "scripts": {
+    "build": "npm run build:tool-call",
+    "typecheck": "tsc --noEmit",
+    "test:package": "node packages/agent-interaction-timing/scripts/check-package.mjs",
+    "benchmark:tool-call": "node harness/benchmark-tool-call.mjs",
     "test": "node --test packages/agent-interaction-timing/test/*.test.mjs packages/intent-lock/test/*.test.mjs packages/otel-browser-actor-draft/test/*.test.mjs",
     "build:tool-call": "node packages/agent-interaction-timing/scripts/build-tool-call.mjs",
     "test:tool-call": "bash harness/tool-call/run-tests.sh script",
@@ -41,11 +74,10 @@
     "repro:attendance": "node harness/run-attendance.mjs",
     "repro:catalog": "node harness/run-catalog.mjs"
   },
-  "dependencies": {
-    "web-vitals": "^6.2.3"
-  },
   "devDependencies": {
     "ajv": "^8.20.0",
-    "playwright-core": "^1.64.1"
+    "playwright-core": "^1.64.1",
+    "typescript": "7.1.2",
+    "web-vitals": "^6.2.3"
   }
 }
